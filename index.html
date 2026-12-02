@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Maths · Learn with Asha Ma’am</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Baloo+2:wght@500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="redesign.css">
+<link rel="stylesheet" href="circles.css"><link rel="stylesheet" href="tutor.css"><link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<div class="app">
+<aside class="side" id="side" aria-label="Site navigation">
+ <a href="#welcome" class="s-brand" aria-label="Deep Maths, about this site"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 20 L31.5 12" stroke="var(--tp)" stroke-width="2.8" stroke-linecap="round"/><circle cx="20" cy="20" r="2.8" fill="var(--tp)"/></svg><span><b>Deep Maths</b><small>Learn with Asha Ma’am</small></span></a>
+ <a href="#chapters" class="s-topic" id="topicSw" title="Change chapter"></a>
+ <nav class="s-nav" id="sNav"></nav>
+ <div class="s-foot">
+  <label class="s-lang"><span>Asha Ma’am speaks</span><select id="langSel" aria-label="Language Asha Ma’am uses"></select></label>
+  <div class="s-row"><button id="bigBtn" class="s-chip" aria-pressed="false" title="Bigger text for a projector">A<sup>+</sup> Bigger text</button></div>
+  <div class="s-links"><a href="#welcome">About this site</a><button type="button" id="tourBtn">Take the tour</button></div>
+  <div class="seg s-seg" id="modeSeg"><button class="on" data-mode="student">Student</button><button data-mode="teacher">Teacher</button></div>
+ </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<div class="main">
+ <header class="topbar">
+  <button class="b-menu" id="menuBtn" aria-label="Open menu" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="b-crumb" id="crumb" aria-live="polite"></div>
+  <button class="b-search" id="findBtn" aria-label="Search the site (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search lessons, rules, mistakes</span><kbd>Ctrl K</kbd></button>
+  <button id="helpBtn" class="helpb" aria-haspopup="dialog">Stuck? <b>S·C·A·N·C</b></button>
+  <div class="hud" id="hud"></div>
+ </header>
+ <main id="view"></main>
+ <footer class="foot">Every diagram is computed live from the geometry, so the numbers you see are always exact.</footer>
+</div>
+<nav class="tabs-m" aria-label="Quick links">
+ <a href="#home" data-t="home"><span aria-hidden="true">◉</span>Today</a>
+ <a href="#chapters" data-t="learn"><span aria-hidden="true">▦</span>Chapters</a>
+ <a href="#review" data-t="practise"><span aria-hidden="true">✓</span>Practise</a>
+ <a href="#asha" data-t="asha"><span aria-hidden="true">✦</span>Asha Ma’am</a>
+ <a href="#report" data-t="me"><span aria-hidden="true">☺</span>Me</a>
+</nav>
+<span id="modNav" hidden></span>
+<div class="pal" id="pal" hidden role="dialog" aria-modal="true" aria-label="Search the site"><div class="pal-box"><input id="palIn" type="search" placeholder="Type a topic: tangent, cyclic, semicircle…" autocomplete="off" aria-label="Search"><ul id="palList" role="listbox"></ul><p class="pal-tip">↑ ↓ to move · Enter to open · Esc to close</p></div></div>
+<div id="help" class="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="helpT"><div class="dpanel"><div class="dhead"><h2 id="helpT">Look like a mathematician</h2><button id="helpClose" class="tbtn" aria-label="Close">✕</button></div><div id="helpBody"></div></div></div>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="config.js"></script><script src="platform.js"></script><script src="core.js"></script><script src="movie.js"></script><script src="geo.js"></script><script src="kit.js"></script><script src="art.js"></script><script src="meta.js"></script>
+<script src="m1.js"></script><script src="m2.js"></script><script src="m3.js"></script><script src="m4.js"></script><script src="m5.js"></script><script src="m6.js"></script><script src="m7.js"></script>
+<script src="bank1.js"></script><script src="bank2.js"></script><script src="bank3.js"></script><script src="bankx.js"></script><script src="figanim.js"></script><script src="lay.js"></script><script src="exfig.js"></script><script src="more.js"></script>
+<script src="arena.js"></script><script src="why.js"></script><script src="puzzles.js"></script><script src="labs.js"></script><script src="games.js"></script><script src="hunt.js"></script><script src="lab3d.js"></script><script src="videos.js"></script><script src="teacher.js"></script><script src="revise.js"></script><script src="gen.js"></script><script src="gen2.js"></script><script src="gen3.js"></script><script src="tutor.js"></script><script src="mock.js"></script><script src="coach.js"></script><script src="deep.js"></script><script src="deep2.js"></script><script src="dl1.js"></script><script src="dl3.js"></script><script src="dl4.js"></script><script src="dl5.js"></script><script src="dl6.js"></script><script src="dl7.js"></script>
+<script src="kb.js"></script><script src="kb2.js"></script><script src="figlib.js"></script><script src="draw.js"></script><script src="upload.js"></script><script src="asha.js"></script><script src="topics.js"></script><script src="welcome.js"></script><script src="plus.js"></script><script src="shell.js"></script><script src="app.js"></script>
+</body>
+</html>

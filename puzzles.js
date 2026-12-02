@@ -1,0 +1,52 @@
+'use strict';
+/* ===== Spot it: warm-up puzzles — look first, discover the idea, no formulas yet ===== */
+const SF={W:160,H:120};
+{
+const c=[80,60],r=44,cir=(col='#7C3AED',w=3)=>`<circle cx="80" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="${w}"/>`,L=(a,b,col='#4F46E5',w=3.5)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`,dot=(p,col='#1B1B2F',rr=3.5)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${rr}" fill="${col}"/>`,tx=(p,s,col='#1B1B2F')=>`<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" font-size="13" font-weight="700" fill="${col}" text-anchor="middle" dominant-baseline="middle">${s}</text>`;
+const P=a=>on(c,r,a);
+PZ[1]=[
+{ico:'🔵',t:'Perfectly round',q:'The dots show some points on each shape, all measured from the middle dot. Which shape has <b>every</b> point the same distance from the middle?',figs:[`<ellipse cx="80" cy="60" rx="58" ry="34" fill="none" stroke="#7C3AED" stroke-width="3"/>`+dot(c),cir()+dot(c)+[30,150,260].map(a=>L(c,P(a),'#10B981',2)).join(''),`<rect x="34" y="16" width="92" height="88" rx="30" fill="none" stroke="#7C3AED" stroke-width="3"/>`+dot(c),`<path d="M80,14 C130,14 132,106 80,106 C40,106 28,40 80,14Z" fill="none" stroke="#7C3AED" stroke-width="3"/>`+dot(c)],a:1,hint:'Imagine a rope tied to the middle dot. On which shape does the rope stay the same length all the way round?',why:'Only a <b>circle</b> has all its points at the same distance (the radius) from the centre.',idea:'Circle = same distance from the centre'},
+{ico:'📏',t:'On or not?',q:'The radius is 5 cm. OA = 5 cm, OB = 5 cm, OC = 7 cm. Which point is <b>not</b> on the circle?',figs:[cir()+dot(c)+tx([92,70],'O')+dot(P(150))+tx(add(P(150),[-10,-8]),'A')+dot(P(20))+tx(add(P(20),[10,-6]),'B')+dot(on(c,58,280))+tx(add(on(c,58,280),[12,0]),'C')],o:['A','B','C'],a:2,hint:'Compare each distance with the radius.',why:'OC = 7 cm is more than the radius, so C is <b>outside</b>. Points on the circle are exactly r from O.',idea:'On the circle ⇔ distance = radius'}];
+PZ[2]=[
+{ico:'🍕',t:'Pizza slice',q:'Which shaded piece is a <b>slice cut from the centre</b> (two radii and an arc)?',figs:[cir()+`<path d="M80,60 L${P(20)} A${r},${r} 0 0 0 ${P(90)} Z" fill="#F59E0B" fill-opacity=".6"/>`,cir()+`<path d="M${P(200)} A${r},${r} 0 0 0 ${P(340)} Z" fill="#F59E0B" fill-opacity=".6"/>`,cir()+`<polygon points="${P(30)} ${P(150)} ${P(270)}" fill="#F59E0B" fill-opacity=".6"/>`],a:0,hint:'Which piece has a corner at the centre?',why:'That is a <b>sector</b>. The piece cut off by a straight chord is a <b>segment</b>.',idea:'Sector: from the centre. Segment: cut by a chord.'},
+{ico:'📏',t:'Longest line',q:'Three chords. Which is the longest?',figs:[cir()+dot(c,'#1B1B2F',3)+L(P(160),P(340),'#4F46E5')+tx(add(P(160),[-8,0]),'1')+L(P(60),P(120),'#F4634E')+tx(add(P(90),[0,-10]),'2')+L(P(220),P(300),'#10B981')+tx(add(P(260),[0,12]),'3')],o:['Chord 1','Chord 2','Chord 3'],a:0,hint:'Which one goes through the middle?',why:'Chord 1 passes through the centre — it is a <b>diameter</b>, the longest chord.',idea:'The diameter is the longest chord'}];
+PZ[3]=[
+{ico:'🛞',t:'Roll once',q:'Each wheel rolls exactly one turn. Which one travels farthest?',figs:[`<circle cx="80" cy="74" r="18" fill="none" stroke="#7C3AED" stroke-width="3"/>`,`<circle cx="80" cy="60" r="44" fill="none" stroke="#7C3AED" stroke-width="3"/>`,`<circle cx="80" cy="66" r="30" fill="none" stroke="#7C3AED" stroke-width="3"/>`],a:1,hint:'In one turn, a wheel moves forward by the length of its rim.',why:'The biggest wheel has the longest rim (circumference), so it goes farthest: <b>C = πd</b> grows with d.',idea:'One turn = one circumference'},
+{ico:'🧵',t:'How many diameters?',q:'You lay copies of the diameter around the rim. About how many fit?',figs:[cir()+L(P(180),P(0),'#4F46E5')],o:['2','a bit more than 3','4','6'],a:1,hint:'Try it with a string and a bangle!',why:'About 3.14 diameters fit: that number is <b>π</b>.',idea:'C ÷ d ≈ 3.14 = π'}];
+PZ[4]=[
+{ico:'📐',t:'Fair fold',q:'In each picture a line is drawn from the centre <b>at right angles</b> to the chord. Which picture is drawn correctly?',figs:[cir()+dot(c)+L(P(210),P(330))+L(c,[80,82],'#F4634E')+dot([80,82],'#F4634E'),cir()+dot(c)+L(P(210),P(330))+L(c,[60,82],'#F4634E')+dot([60,82],'#F4634E')],a:0,hint:'Where should a fold through the centre land on the chord?',why:'The perpendicular from the centre always lands at the <b>midpoint</b> of the chord.',idea:'Perpendicular from the centre bisects the chord'},
+{ico:'↔️',t:'Near or far?',q:'A long chord and a short chord. Which one is nearer the centre?',figs:[cir()+dot(c)+L(P(165),P(15),'#4F46E5')+L(P(240),P(300),'#10B981')],o:['the long chord','the short chord','both the same'],a:0,hint:'Where is the very longest chord?',why:'The longest chord (the diameter) goes right through the centre. Longer chords are <b>nearer</b> the centre.',idea:'Longer chord → nearer the centre'}];
+PZ[5]=[
+{ico:'🎭',t:'Best seat?',q:'Three people on the same arc look at the stage AB. Who sees the widest angle?',figs:[cir()+L(P(210),P(330),'#4F46E5',4)+[70,110,150].map((a,i)=>L(P(a),P(210),'#F4634E',2)+L(P(a),P(330),'#F4634E',2)+tx(add(P(a),[0,-9]),'123'[i])).join('')],o:['Person 1','Person 2','Person 3','All the same'],a:3,hint:'Measure the angles with your eyes… then trust the theorem!',why:'They are all on the same arc, so their angles are <b>equal</b>: angles in the same segment are equal.',idea:'Same arc → same angle'},
+{ico:'📐',t:'Corner on a diameter',q:'AB is a diameter and P is on the circle. What is ∠APB?',figs:[cir()+L(P(180),P(0))+L(P(180),P(65),'#7C3AED')+L(P(0),P(65),'#7C3AED')+tx(add(P(180),[-8,0]),'A')+tx(add(P(0),[8,0]),'B')+tx(add(P(65),[4,-9]),'P')],o:['45°','60°','90°','it depends on P'],a:2,hint:'Put the corner of your set square there!',why:'The angle in a semicircle is always <b>90°</b>.',idea:'Diameter → right angle'}];
+PZ[6]=[
+{ico:'🍽️',t:'Fits in a circle?',q:'Which shape can have all four corners on one circle?',figs:[cir('#CBD5E1')+`<polygon points="${P(35)} ${P(145)} ${P(215)} ${P(325)}" fill="#4F46E5" fill-opacity=".15" stroke="#4F46E5" stroke-width="3"/>`,`<polygon points="40,90 110,90 130,30 60,30" fill="#4F46E5" fill-opacity=".15" stroke="#4F46E5" stroke-width="3"/>`,`<polygon points="80,12 120,60 80,108 40,60" fill="#4F46E5" fill-opacity=".15" stroke="#4F46E5" stroke-width="3"/><circle cx="80" cy="60" r="40" fill="none" stroke="#CBD5E1" stroke-width="2"/>`],a:0,hint:'Opposite angles of a shape in a circle must add up to 180°.',why:'A rectangle’s opposite angles are 90° + 90° = 180°. A slanted parallelogram or a non-square rhombus can’t fit.',idea:'Cyclic → opposite angles add to 180°'},
+{ico:'➕',t:'Partner angle',q:'ABCD is a quadrilateral with all corners on a circle. ∠A = 110°. What is ∠C?',figs:[cir()+`<polygon points="${P(200)} ${P(110)} ${P(20)} ${P(290)}" fill="none" stroke="#4F46E5" stroke-width="3"/>`+tx(add(P(200),[-9,4]),'A')+tx(add(P(110),[-4,-9]),'B')+tx(add(P(20),[9,-2]),'C')+tx(add(P(290),[6,10]),'D')],o:['110°','70°','90°','250°'],a:1,hint:'A and C are opposite corners.',why:'Opposite angles of a cyclic quadrilateral add to 180°: 180° − 110° = 70°.',idea:'∠A + ∠C = 180°'}];
+PZ[7]=[
+{ico:'🚗',t:'Just touching',q:'Which line only <b>touches</b> the circle?',figs:[cir()+L([10,40],[150,95],'#0EA5E9'),cir()+L([10,104],[150,104],'#0EA5E9'),cir()+L([10,112],[150,116],'#0EA5E9')],a:1,hint:'Count the points the line shares with the circle.',why:'That line meets the circle at exactly one point: it is a <b>tangent</b>. The first one is a secant; the third misses.',idea:'Tangent = touches at exactly one point'},
+{ico:'📐',t:'Wheel on the road',q:'A wheel touches the road. What angle does the spoke to that point make with the road?',figs:[cir()+L([0,104],[160,104],'#0EA5E9')+L(c,[80,104],'#10B981')],o:['45°','60°','90°','it depends'],a:2,hint:'Look at the corner where the spoke meets the road.',why:'The tangent is always <b>perpendicular</b> to the radius at the point of contact.',idea:'Tangent ⟂ radius'}];
+}
+/* ---------- engine ---------- */
+WG.spot=host=>{
+ const n=+host.dataset.mod,L=PZ[n];if(!L){host.innerHTML='<div class="rd">Puzzles for this module are coming next.</div>';return}
+ let k=0;const got=[];
+ const dots=()=>`<div class="spdots">${L.map((_,i)=>`<i class="${i<k?'dn':i==k?'cu':''}"></i>`).join('')}</div>`;
+ const fig=s=>`<svg viewBox="0 0 ${SF.W} ${SF.H}" class="geo">${s}</svg>`;
+ const show=()=>{
+  if(k>=L.length){host.innerHTML=`<div class="sphead"><b>🎉 Pattern spotter!</b></div><p style="margin:.2em 0 10px">You discovered ${L.length} ideas just by looking:</p><div class="spideas">${L.map(p=>`<span>💡 ${p.idea}</span>`).join('')}</div><button class="btn alt sm" id="spre">↻ Play again</button>`;award(10,'spdone'+n);$('#spre',host).onclick=()=>{k=0;show()};return}
+  const p=L[k],multi=!p.o;
+  host.innerHTML=`<div class="sphead"><span class="tag">${p.ico} Puzzle ${k+1} of ${L.length} · ${p.t}</span>${dots()}</div>
+  ${p.demo?`<div class="spdemo">${p.demo.map(r=>`<div class="sprow"><b>${r[0]}</b><div>${r[1].map(f=>fig(f)).join('')}</div></div>`).join('')}</div>`:''}<div class="spq">${p.q}</div>
+  ${multi?`<div class="spgrid g${p.figs.length}">${p.figs.map((f,i)=>`<button class="spfig" data-i="${i}" aria-label="Option ${String.fromCharCode(65+i)}">${fig(f)}<span class="spl">${String.fromCharCode(65+i)}</span></button>`).join('')}</div>`
+  :`<div class="spgrid ${p.small?'g4':'g1'}">${p.figs.map(f=>`<div class="spfig st">${fig(f)}</div>`).join('')}</div><div class="spopts">${p.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`}
+  <div class="spfb"></div>`;
+  let tries=0;const fb=$('.spfb',host);
+  const pick=(i,b)=>{
+   if(host._done)return;
+   if(i==p.a){host._done=1;b.classList.add('ok');tries?0:award(3,'sp'+n+'_'+k);
+    fb.className='spfb ok';fb.innerHTML=`<div class="idea"><span>💡</span><div><div class="il">The idea</div><b>${p.idea}</b><div class="iw">${p.why}</div></div></div><button class="btn sm" id="spn">${k<L.length-1?'Next puzzle →':'Finish ✔'}</button>`;
+    $('#spn',host).onclick=()=>{host._done=0;k++;show()}}
+   else{tries++;miss();b.classList.add('no');b.disabled=true;fb.className='spfb no';fb.innerHTML='🤔 Look again — <b>hint:</b> '+p.hint}};
+  host._done=0;
+  $$('.spfig[data-i],.opt',host).forEach(b=>b.onclick=()=>pick(+b.dataset.i,b))};
+ show()};

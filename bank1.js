@@ -1,0 +1,213 @@
+'use strict';
+/* =====================================================================
+   Question bank · part 1 · Textbook "Circles" (Objective Book, C4 · IPL/IC Mathematics Part III)
+   Level I — Teacher Task (p.152–154) and Student Task (p.154–156)
+   Every figure is redrawn with fig() from the geometry; every answer was re-worked.
+   m = module (1 meet · 2 parts · 3 measure · 4 chords · 5 angles · 6 cyclic · 7 tangents)
+   ===================================================================== */
+const AR=['Both A and R are true and R is the correct explanation of A','Both A and R are true but R is NOT the correct explanation of A','A is true, but R is false','A is false, but R is true'];
+const Q=[];
+const BQ=(o)=>{o.src=o.src||'P';Q.push(o)};
+/* ---------------- LEVEL I · TEACHER TASK ---------------- */
+BQ({m:4,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q1 (p.152)',
+ q:'A crescent is formed by two circular arcs ACB and ADB of <b>equal radius</b>, with centres E and F. The perpendicular bisector of AB cuts the crescent at C and D, where CD = 12 cm and AB = 16 cm. The radius of arc ACB is',
+ o:['18 cm','16 cm','12 cm','10 cm'],a:3,
+ note:'In the scan the end of the line is cut off after “CD = 1…”. CD = 12 cm is the value that fits the figure and the options.',
+ h1:'Both arcs have the same radius r. The perpendicular from a centre to the chord AB bisects AB, so AG = GB = 8 cm (G = midpoint of AB).',
+ h2:'Let k = distance of each centre from AB. Then k² = r² − 8². C is on the far side of its centre, D is on the near side of its centre.',
+ sol:['AG = 8 cm. Each centre is k cm from AB, where k² = r² − 8².','Arc ACB bulges a long way out: GC = r + k. Arc ADB bulges only a little: GD = r − k.','CD = GC − GD = (r + k) − (r − k) = 2k = 12, so k = 6.','r² = 8² + 6² = 64 + 36 = 100, so r = <b>10 cm</b>.'],
+ fig:{w:240,h:180,c:[[114,90,60,'none'],[186,90,60,'none']],p:{A:[150,42],B:[150,138],E:[114,90],F:[186,90],C:[54,90],D:[126,90],G:[150,90]},arcs:[[0,'A','B'],[1,'A','B']],s:'AB',d:'CF',lab:{E:[0,12],G:[9,-9],F:[0,12],D:[-8,-10]},raw:'<path d="M150,42 A60,60 0 1 0 150,138 A60,60 0 0 1 150,42Z" fill="#F59E0B" fill-opacity=".22"/>'}});
+BQ({m:4,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q2 (p.152)',
+ q:'In the figure, OE ⊥ CD, OF ⊥ AB and AB ∥ CD. AB = 48 cm, CD = 20 cm and the radius OA = 26 cm. The length of EF is',
+ o:['6 cm','8 cm','14 cm','16 cm'],a:2,
+ h1:'The perpendicular from the centre bisects a chord, so you get right triangles with the radius as hypotenuse.',
+ h2:'OF² = 26² − 24² and OE² = 26² − 10². Because AB ∥ CD, O, F and E lie on one straight line.',
+ sol:['F is the midpoint of AB, so AF = 24. In right △OFA: OF² = 26² − 24² = 676 − 576 = 100 → OF = 10 cm.','E is the midpoint of CD, so CE = 10. Join OC (= 26). OE² = 26² − 10² = 676 − 100 = 576 → OE = 24 cm.','AB ∥ CD, so both perpendiculars lie on the same line: EF = OE − OF = 24 − 10 = <b>14 cm</b>.'],
+ fig:{c:[[120,82,65]],p:{O:[120,82],A:[60,107],B:[180,107],C:[95,142],D:[145,142],F:[120,107],E:[120,142]},s:'AB CD OE OA',d:'OC',ra:'OFB OED',lab:{F:[10,-3],E:[-9,11],O:[11,-7]}}});
+BQ({m:5,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q3 (p.152)',
+ q:'ABCDE is a pentagon with AB = BC = CD = DE = EA, drawn in a circle with centre O. If x = ∠AEO, the value of 2x is',
+ o:['36°','54°','72°','108°'],a:3,
+ h1:'Equal chords subtend equal angles at the centre. Five equal chords share 360°.',
+ h2:'Chord EA subtends 72° at O. Triangle OEA is isosceles because OE = OA (radii).',
+ sol:['Five equal chords → five equal angles at O: each is 360° ÷ 5 = 72°. So ∠EOA = 72°.','OE = OA (radii), so △OEA is isosceles: x = (180° − 72°) ÷ 2 = 54°.','2x = <b>108°</b>. (Check: that is exactly one interior angle of a regular pentagon!)'],
+ fig:{c:[[120,95,70]],p:{O:[120,95],E:'0@90',D:'0@18',C:'0@306',B:'0@234',A:'0@162'},s:'ABCDEA EO OA',a:[['AEO','x',22]]}});
+BQ({m:6,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q4 (p.152)',
+ q:'ABCD is a cyclic quadrilateral in a circle with centre O. Chord AB is produced to E. If ∠CDA = 130°, then x = ∠CBE is',
+ o:['130°','260°','140°','280°'],a:0,
+ h1:'Opposite angles of a cyclic quadrilateral add up to 180°.',
+ h2:'Find ∠ABC first, then use the straight line ABE.',
+ sol:['∠ABC + ∠CDA = 180° (opposite angles of cyclic quadrilateral ABCD) → ∠ABC = 50°.','A, B, E are on a straight line: ∠CBE = 180° − 50° = <b>130°</b>.','Shortcut: the exterior angle of a cyclic quadrilateral equals the interior opposite angle.'],
+ fig:{c:[[110,92,62]],p:{O:[110,92],C:'0@110',D:'0@160',A:'0@210',B:'0@280',E:{e:['A','B',1.55]}},s:'ABCDA BE',a:[['CDA','130°',18],['CBE','x',16]],lab:{E:[8,8]}}});
+BQ({m:5,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q5 (p.152)',
+ q:'PQRS is a cyclic quadrilateral in which PS = RS and ∠PQS = 80°. The value of x = ∠SQR is',
+ o:['30°','60°','75°','80°'],a:3,
+ h1:'Equal chords subtend equal angles at any point on the remaining part of the circle.',
+ h2:'Chords PS and RS are equal. Which angles at Q stand on them?',
+ sol:['∠PQS stands on chord PS. ∠SQR stands on chord SR.','PS = RS, so these two angles at Q are equal.','x = ∠SQR = ∠PQS = <b>80°</b>.'],
+ fig:{c:[[120,95,70]],p:{Q:'0@90',P:'0@141',R:'0@39',S:'0@270'},s:'PQRSP QS PR',t:'PS RS',a:[['PQS','80°',26],['SQR','x',20]]}});
+BQ({m:6,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q6 (p.153)',
+ q:'ABCD is a cyclic quadrilateral. BA is produced to E and DC ∥ AB. ∠FAD = 55°. If y : x = 5 : 4, where y = ∠DCB and x = ∠ABC, then z = ∠FAE is',
+ o:['15°','35°','25°','45°'],a:3,
+ h1:'DC ∥ AB, so ∠ABC and ∠BCD are co-interior angles: they add up to 180°.',
+ h2:'Find y, then ∠DAB (cyclic quadrilateral), then use the straight line EAB.',
+ sol:['DC ∥ AB → x + y = 180°. With y : x = 5 : 4: 9 parts = 180° → 1 part = 20°, so y = 100°, x = 80°.','ABCD is cyclic → ∠DAB = 180° − y = 80°.','E, A, B are in a line → ∠DAE = 180° − 80° = 100°.','∠DAE = ∠FAD + ∠FAE → 100° = 55° + z → z = <b>45°</b>.'],
+ fig:{c:[[130,95,62]],p:{A:'0@215',B:'0@325',C:'0@55',D:'0@125',E:{e:['B','A',1.45]},F:{rot:['A','D',55,62]}},s:'ABCDA AE AF',pa:'AB DC',a:[['DCB','y',18],['ABC','x',18],['FAE','z',22],['DAF','55°',30]]}});
+BQ({m:5,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q8 (p.153)',
+ q:'In the figure, O is the centre, ∠AOB = 90° and ∠ABC = 30°. Then ∠CAO is',
+ o:['30°','45°','60°','90°'],a:2,
+ h1:'The angle at the centre is double the angle at the circumference on the same arc.',
+ h2:'Arc AC: ∠ABC = 30° at the circumference, so ∠AOC = 60°. Now look at △AOC.',
+ sol:['∠AOC = 2 × ∠ABC = 2 × 30° = 60° (both stand on arc AC).','OA = OC (radii), so △AOC is isosceles: ∠OAC = ∠OCA = (180° − 60°) ÷ 2 = 60°.','So ∠CAO = <b>60°</b>. (△AOC is in fact equilateral.)'],
+ fig:{c:[[120,95,68]],p:{O:[120,95],C:'0@170',D:'0@350',A:'0@230',B:'0@320'},s:'CD OA OB AB BC CA',ra:'AOB',a:[['ABC','30°',24]]}});
+BQ({m:7,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q9 (p.153)',
+ q:'A circle touches all four sides of quadrilateral ABCD. AB = 8 cm, BC = 7 cm and CD = 4 cm. The length of AD is',
+ o:['3 cm','4 cm','5 cm','6 cm'],a:2,
+ h1:'The two tangents drawn from one outside point to a circle are equal.',
+ h2:'For a quadrilateral drawn round a circle: AB + CD = AD + BC.',
+ sol:['Tangents from each corner are equal: AP = AS, BP = BQ, CR = CQ, DR = DS.','Add them: (AP + BP) + (CR + DR) = (AS + DS) + (BQ + CQ), i.e. AB + CD = AD + BC.','8 + 4 = AD + 7 → AD = <b>5 cm</b>.'],
+ fig:{c:[[120,95,48]],p:{P:'0@262',Q:'0@352',R:'0@100',S:'0@190',A:{tt:[0,190,262]},B:{tt:[0,262,352]},C:{tt:[0,352,100]},D:{tt:[0,100,190]}},s:'ABCDA'}});
+BQ({m:7,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q10 (p.153)',
+ q:'Quadrilateral ABCD is drawn round a circle, touching it at P, Q, R and S. If AP = 6 cm, BP = 5 cm, CQ = 3 cm and DR = 4 cm, then the perimeter of ABCD is',
+ o:['18 cm','27 cm','36 cm','22 cm'],a:2,
+ h1:'Two tangents from the same outside point are equal.',
+ h2:'Every corner gives you TWO equal tangent pieces. Perimeter = 2 × (sum of one tangent from each corner).',
+ sol:['AS = AP = 6, BQ = BP = 5, CR = CQ = 3, DS = DR = 4.','Perimeter = each tangent piece counted twice = 2 × (6 + 5 + 3 + 4).','= 2 × 18 = <b>36 cm</b>.'],
+ fig:{c:[[120,95,48]],p:{P:'0@262',Q:'0@352',R:'0@100',S:'0@190',A:{tt:[0,190,262]},B:{tt:[0,262,352]},C:{tt:[0,352,100]},D:{tt:[0,100,190]}},s:'ABCDA'}});
+BQ({m:7,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q11 (p.153)',
+ q:'O is the centre of the circle. PA and PB are tangents and ∠APB = 75°. Q is on the major arc and M on the minor arc. Then ∠AQB and ∠AMB are',
+ o:['52½°, 127½°','53½°, 127½°','52½°, 128½°','58½°, 127½°'],a:0,
+ h1:'A tangent is perpendicular to the radius: ∠OAP = ∠OBP = 90°.',
+ h2:'Find ∠AOB from quadrilateral OAPB, then halve it.',
+ sol:['In quadrilateral OAPB: ∠AOB = 360° − 90° − 90° − 75° = 105°.','∠AQB = ½ × ∠AOB = ½ × 105° = <b>52½°</b>.','AQBM is cyclic → ∠AMB = 180° − 52½° = <b>127½°</b>.'],
+ fig:{c:[[155,95,55]],p:{O:[155,95],P:[36,95],A:{t:['P',0,1]},B:{t:['P',0,-1]},Q:'0@0',M:'0@180'},s:'PA PB AQ QB AM MB OA OB',a:[['APB','75°',22]],lab:{M:[-11,0]}}});
+BQ({m:4,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q12 (p.154)',
+ q:'The diameter of a circle is 30 cm and a chord is 24 cm long. The distance of the chord from the centre is',
+ o:['6 cm','7 cm','9 cm','10 cm'],a:2,
+ h1:'The perpendicular from the centre bisects the chord, making a right triangle with the radius.',
+ h2:'Radius = 15, half-chord = 12. distance² = 15² − 12².',
+ sol:['Radius = 30 ÷ 2 = 15 cm. Half of the chord = 12 cm.','distance² = 15² − 12² = 225 − 144 = 81.','distance = <b>9 cm</b>.'],
+ fig:{c:[[120,95,70]],p:{O:[120,95],A:'0@205',B:'0@335',M:{m:'AB'}},s:'AB OA',d:'OM',ra:'OMB',len:[['OA','15'],['AM','12',-11]]}});
+BQ({m:7,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q13 (p.154)',
+ q:'Two circles touch at Q, and PQ is their common tangent at Q. SR is a tangent to the small circle (touching at S) and PT is a tangent to the big circle (touching at T). If SR = 4 cm and PT = 7 cm, then RP =',
+ o:['4 cm','3 cm','11 cm','6 cm'],a:1,
+ h1:'Two tangents from the same outside point to the same circle are equal.',
+ h2:'From R to the small circle: RS = RQ. From P to the big circle: PT = PQ.',
+ sol:['R is outside the small circle: RQ = RS = 4 cm.','P is outside the big circle: PQ = PT = 7 cm.','RP = PQ − RQ = 7 − 4 = <b>3 cm</b>.'],
+ fig:{c:[[100,78,60],[100,113,25]],p:{Q:[100,138],P:[190,138],R:[151,138],S:{t:['R',1,-1]},T:{t:['P',0,-1]}},s:'QP RS PT',lab:{Q:[0,12],R:[0,12],P:[8,8]}}});
+BQ({m:7,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q14 (p.154)',
+ q:'△ABC is drawn round a circle that touches the sides at P, Q and R. If AP = 4 cm, BP = 6 cm and AC = 12 cm, then the radius of the circle is',
+ o:['4√6/3 cm','4√6 cm','3√6 cm','3√6/2 cm'],a:0,
+ h1:'Tangent lengths from each corner are equal. That gives you all three sides.',
+ h2:'Area of a triangle = r × s, where s = half the perimeter. Find the area with Heron’s formula √(s(s − a)(s − b)(s − c)).',
+ sol:['AR = AP = 4, so CR = 12 − 4 = 8 = CQ. BQ = BP = 6.','Sides: AB = 10, BC = 6 + 8 = 14, CA = 12. s = (10 + 14 + 12) ÷ 2 = 18.','Area = √(18 × 8 × 4 × 6) = √3456 = 24√6.','Area = r × s → r = 24√6 ÷ 18 = <b>4√6/3 cm</b>.'],
+ fig:{c:[{pc:'I',pr:'Q'}],p:{B:[30,172],C:[198,172],A:[95.1,51],I:{inc:'ABC'},P:{f:['I','AB']},Q:{f:['I','BC']},R:{f:['I','AC']}},s:'ABCA IQ',hide:'I',ra:'IQC'}});
+BQ({m:7,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q15 (p.154)',
+ q:'ABCD is a cyclic quadrilateral and PAT is the tangent at A. BD is a diameter, ∠ABD = 30° and ∠BDC = 60°. Which of the following is true?',
+ o:['∠TAD = 30°','∠BAD = 90°','∠DBC = 30°','All of these'],a:3,
+ h1:'Angle in a semicircle = 90°. Tangent–chord angle = angle in the alternate segment.',
+ h2:'Test each statement separately.',
+ sol:['BD is a diameter → ∠BAD = 90° ✓ and ∠BCD = 90°.','In △BCD: ∠DBC = 180° − 90° − 60° = 30° ✓.','The angle between tangent AT and chord AD equals the angle in the alternate segment: ∠TAD = ∠ABD = 30° ✓.','All three are true → <b>All of these</b>.'],
+ fig:{c:[[120,100,62]],p:{A:'0@80',D:'0@20',B:'0@200',C:'0@320',T:{tan:[0,'A',-62]},P:{tan:[0,'A',62]}},l:'PT',s:'ABCDA BD',a:[['ABD','30°',24],['BDC','60°',20]],lx:6}});
+/* ---------------- LEVEL I · STUDENT TASK ---------------- */
+BQ({m:6,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q1 (p.154)',
+ q:'In a cyclic quadrilateral ABCD, two sides are parallel. Which of the following statements is <b>definitely false</b>?',
+ o:['The remaining two sides are equal','The diagonals are not equal','The diagonals intersect at the centre of the circle','Both (1) and (3)'],a:1,
+ h1:'A cyclic trapezium is always an isosceles trapezium.',
+ h2:'What do you know about the legs and the diagonals of an isosceles trapezium?',
+ sol:['A cyclic quadrilateral with a pair of parallel sides is an <b>isosceles trapezium</b> (or a rectangle).','Its non-parallel sides are equal — (1) is true.','Its diagonals are <b>always equal</b> — so “the diagonals are not equal” is definitely false.','(3) is true only for a rectangle, so it is not <i>definitely</i> false.'],
+ fig:null});
+BQ({m:6,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q2 (p.154)',
+ q:'ABCD is a cyclic quadrilateral and O is the centre. x = ∠ABC, a = ∠AOC (the angle at O facing D) and b = ∠ADC. If a : b = 2 : 5, the value of x is',
+ o:['20°','25°','30°','35°'],a:2,
+ h1:'a = ∠AOC stands on arc AC — the same arc that B looks at. So a = 2x.',
+ h2:'ABCD is cyclic, so b = 180° − x. Now use the ratio.',
+ sol:['∠AOC = 2∠ABC (angle at centre), so a = 2x.','Opposite angles of cyclic ABCD: b = 180° − x.','2x : (180° − x) = 2 : 5 → 10x = 360° − 2x → 12x = 360° → x = <b>30°</b>.'],
+ fig:{c:[[120,95,70]],p:{O:[120,95],B:'0@90',A:'0@243',C:'0@297',D:'0@270'},s:'BA BC AD DC OA OC',a:[['ABC','x',30],['AOC','a',18],['ADC','b',14]]}});
+BQ({m:4,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q3 (p.155)',
+ q:'In the figure, chord RS = chord NS. How is arc RS related to arc NS?',
+ o:['arc RS is smaller than arc NS','Both are equal','arc RS is greater than arc NS','None of these'],a:1,
+ h1:'In the same circle, equal chords cut off equal arcs.',
+ h2:'Equal chords ⇔ equal angles at the centre ⇔ equal arcs.',
+ sol:['RS and NS are chords of the same circle and RS = NS.','Equal chords subtend equal angles at the centre, so they cut off equal arcs.','So arc RS = arc NS — <b>both are equal</b>.'],
+ fig:{c:[[120,95,68]],p:{O:[120,95],M:'0@90',R:'0@200',N:'0@340',S:'0@270'},s:'MR MN RS SN OS OR ON',t:'RS SN'}});
+BQ({m:7,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q4 (p.155)',
+ q:'The length of the tangent drawn from a point 8 cm away from the centre of a circle of radius 6 cm is',
+ o:['√7 cm','2√7 cm','10 cm','5 cm'],a:1,
+ h1:'Tangent ⟂ radius at the point of contact → a right triangle.',
+ h2:'(distance)² = (radius)² + (tangent)².',
+ sol:['In the right triangle, the hypotenuse is the distance 8 cm and one leg is the radius 6 cm.','tangent² = 8² − 6² = 64 − 36 = 28.','tangent = √28 = <b>2√7 cm</b>.'],
+ fig:{c:[[150,95,55]],p:{O:[150,95],P:[30,95],T:{t:['P',0,1]}},s:'PT OT PO',ra:'OTP',len:[['PO','8',-11],['OT','6']]}});
+BQ({m:7,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q5 (p.155)',
+ q:'PQ is a tangent from a point P to a circle with centre O, touching it at Q. If △OPQ is an isosceles triangle, then ∠OPQ is equal to',
+ o:['30°','45°','60°','90°'],a:1,
+ h1:'∠OQP = 90°, because the tangent is perpendicular to the radius.',
+ h2:'A right triangle that is isosceles has its two other angles equal.',
+ sol:['∠OQP = 90° (tangent ⟂ radius).','An isosceles right triangle has its two acute angles equal.','∠OPQ = (180° − 90°) ÷ 2 = <b>45°</b>.'],fig:null});
+BQ({m:7,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q6 (p.155)',
+ q:'From a point Q, the length of the tangent to a circle is 12 cm and the distance of Q from the centre is 15 cm. The radius of the circle is',
+ o:['9 cm','12 cm','15 cm','24.5 cm'],a:0,
+ h1:'Radius, tangent and the line to the centre form a right triangle.',
+ h2:'radius² = 15² − 12².',
+ sol:['The distance to the centre (15) is the hypotenuse.','radius² = 15² − 12² = 225 − 144 = 81.','radius = <b>9 cm</b>.'],fig:null});
+BQ({m:7,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q7 (p.155)',
+ q:'Tangents QR, PR and PQ are drawn at A, B and C to the circle passing through the corners of an acute-angled △ABC, forming another triangle PQR. Then ∠RPQ is equal to',
+ o:['2∠BAC','180° − ∠BAC','½(180° − ∠BAC)','180° − 2∠BAC'],a:3,
+ h1:'P is where the tangents at B and C meet. Look at quadrilateral OBPC.',
+ h2:'∠OBP = ∠OCP = 90° and ∠BOC = 2∠BAC.',
+ sol:['P is the meeting point of the tangents at B and C.','In quadrilateral OBPC: ∠OBP = ∠OCP = 90°, so ∠BPC = 180° − ∠BOC.','∠BOC = 2∠BAC (angle at the centre).','So ∠RPQ = ∠BPC = <b>180° − 2∠BAC</b>.'],
+ fig:{w:240,h:200,c:[[120,100,42]],p:{O:[120,100],A:'0@100',B:'0@215',C:'0@325',P:{tt:[0,215,325]},Q:{tt:[0,-35,100]},R:{tt:[0,100,215]}},s:'PQRP ABCA OB OC',lab:{O:[10,6]}}});
+BQ({m:7,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q8 (p.155)',
+ q:'AB is a chord of a circle with centre O, and PQ is the tangent at B. If ∠AOB = 110°, then ∠ABQ is',
+ o:['45°','70°','55°','35°'],a:2,
+ h1:'OA = OB, so △OAB is isosceles. And OB ⟂ PQ.',
+ h2:'∠OBA = (180° − 110°) ÷ 2. Then ∠ABQ = 90° − ∠OBA.',
+ sol:['OA = OB → ∠OBA = (180° − 110°) ÷ 2 = 35°.','The tangent is perpendicular to the radius: ∠OBQ = 90°.','∠ABQ = 90° − 35° = <b>55°</b>. (Check: it equals ∠ACB = ½ × 110°, the angle in the alternate segment.)'],
+ fig:{c:[[115,92,62]],w:240,h:200,p:{O:[115,92],C:'0@90',A:'0@215',B:'0@325',P:{tan:[0,'B',52]},Q:{tan:[0,'B',-48]}},l:'PQ',lx:4,s:'CA CB AB OA OB',a:[['AOB','110°',18],['ABQ','?',18]]}});
+BQ({m:7,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q9 (p.155)',
+ q:'PQ is a tangent at R to a circle with centre O, and AOB is a diameter. If ∠QRB = 30°, then ∠PRA is',
+ o:['30°','90°','120°','60°'],a:3,
+ h1:'The angle in a semicircle is 90°: ∠ARB = 90°.',
+ h2:'The three angles at R along the straight line PQ add up to 180°.',
+ sol:['AB is a diameter → ∠ARB = 90°.','P, R, Q are in a straight line: ∠PRA + ∠ARB + ∠BRQ = 180°.','∠PRA = 180° − 90° − 30° = <b>60°</b>.'],
+ fig:{c:[[120,100,62]],p:{O:[120,100],R:'0@95',A:'0@215',B:'0@35',P:{tan:[0,'R',70]},Q:{tan:[0,'R',-70]}},l:'PQ',lx:4,s:'RA RB AB',a:[['QRB','30°',22]]}});
+BQ({m:5,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q10 (p.155)',
+ q:'Three wires of lengths l₁, l₂, l₃ form a triangle inside a circular wire, with all three corners on the circle. If l₂ is a diameter and l₂ = 2l₁, then the angle between l₁ and l₂ is',
+ o:['30°','60°','45°','90°'],a:1,
+ h1:'The angle opposite the diameter is 90° (angle in a semicircle).',
+ h2:'Join the centre to the corner where l₁ and l₃ meet: you get an equilateral triangle.',
+ sol:['l₂ is a diameter, so the angle between l₁ and l₃ is 90°.','Let O be the centre (midpoint of l₂). The radius = ½l₂ = l₁.','So the triangle made by l₁ and two radii has all sides equal → it is equilateral.','The angle between l₁ and l₂ is <b>60°</b>.'],
+ fig:{c:[[120,95,65]],p:{O:[120,95],X:'0@180',Y:'0@0',Z:'0@120'},s:'XY XZ ZY',d:'OZ',len:[['XY','l₂',14],['XZ','l₁'],['ZY','l₃']],ra:'XZY',hide:'XYZ'}});
+BQ({m:5,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q11 (p.156)',
+ q:'O is the centre of the circle and ∠BDC = 42°. Then ∠ACB is',
+ o:['42°','45°','48°','60°'],a:2,
+ h1:'AC and BD pass through O — they are diameters. So ∠BCD = 90°… and ABCD is a rectangle.',
+ h2:'Angles in the same segment are equal: ∠ACB = ∠ADB.',
+ sol:['BD is a diameter, so ∠BAD = 90°. And AC is a diameter, so ∠ADC = 90°.','∠ADB = ∠ADC − ∠BDC = 90° − 42° = 48°.','∠ACB and ∠ADB stand on the same arc AB → ∠ACB = <b>48°</b>.'],
+ fig:{c:[[120,95,68]],p:{O:[120,95],D:'0@138',C:'0@42',A:'0@222',B:'0@318'},s:'DC AB AC BD DA CB',a:[['BDC','42°',26],['ACB','?',20]]}});
+BQ({m:4,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q12 (p.156)',
+ q:'In a circular lawn there is a 16 m long path in the form of a chord. If the path is 6 m away from the centre of the lawn, then the radius of the lawn is',
+ o:['16 m','6 cm','10 m','8 m'],a:2,
+ h1:'Perpendicular from the centre bisects the chord.',
+ h2:'radius² = 8² + 6².',
+ sol:['Half the path = 8 m, distance from centre = 6 m.','radius² = 8² + 6² = 64 + 36 = 100.','radius = <b>10 m</b>.'],fig:null});
+BQ({m:7,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q13 (p.156)',
+ q:'PA and PB are tangents drawn from a point P outside a circle, with PA = 10 cm and ∠APB = 60°. The length of chord AB is',
+ o:['6 cm','8 cm','10 cm','None of these'],a:2,
+ h1:'PA = PB (tangents from the same point).',
+ h2:'An isosceles triangle with a 60° angle between the equal sides is equilateral.',
+ sol:['PA = PB = 10 cm, so △PAB is isosceles.','Its base angles are (180° − 60°) ÷ 2 = 60°, so all angles are 60° → equilateral.','AB = PA = <b>10 cm</b>.'],fig:null});
+BQ({m:5,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q14 (p.156)',
+ q:'O is the centre of the circle and ∠AOC = 130°. Then ∠ABC is',
+ o:['50°','65°','115°','130°'],a:2,
+ h1:'B is on the <b>minor</b> arc AC. Which angle at O does it see?',
+ h2:'From the minor arc, ∠ABC is half of the REFLEX angle AOC.',
+ sol:['Reflex ∠AOC = 360° − 130° = 230°.','B is on the minor arc, so ∠ABC = ½ × 230° = <b>115°</b>.','Check another way: a point on the major arc would see 65°, and 65° + 115° = 180° (cyclic quadrilateral).'],
+ fig:{c:[[120,90,68]],p:{O:[120,80],A:'0@205',C:'0@335',B:'0@270'},s:'OA OC AB BC',a:[['AOC','130°',16],['ABC','?',12]]}});
+BQ({m:7,L:1,t:'S',f:'multi',ref:'Level I · Student Task · Q15 (p.156)',
+ q:'O is the centre of the circle and BCD is the tangent at C. B, P, O, A are on one straight line (PA is a diameter). Then ∠BAC + ∠ACD = ______ (tick every correct option)',
+ o:['90°','180°','120°','half of a straight angle'],a:[0,3],
+ note:'The book lists only option 1, but option 4 (half of 180°) is the same value, so both are correct.',
+ h1:'PA is a diameter → ∠PCA = 90°.',
+ h2:'Tangent–chord angle: ∠ACD = ∠APC (angle in the alternate segment).',
+ sol:['PA is a diameter, so ∠PCA = 90° and ∠CAP + ∠APC = 90°.','The angle between tangent CD and chord CA equals the angle in the alternate segment: ∠ACD = ∠APC.','So ∠BAC + ∠ACD = ∠CAP + ∠APC = <b>90°</b> — which is also half of a straight angle.'],
+ fig:{c:[[130,85,55]],p:{O:[130,85],A:'0@30',P:'0@210',C:'0@270',D:{tan:[0,'C',80]},B:{x:['AP','CD']}},s:'BA AC PC BD',lab:{B:[-6,10]}}});
