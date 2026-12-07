@@ -59,10 +59,24 @@ const G={
 };
 /* ---------- the player ---------- */
 /* reading time for one caption: about 0.38 s a word, plus a breath; key steps get extra time */
+const tPlainMv=h=>String(h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 const readMs=(html,isKey)=>clamp(String(html).replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length*.38+1.4,3.2,11)*1000+(isKey?1800:0);
 const FADE=520;
+/* Elements that are new in a step and that the step's own drawing shows at full size from the start
+   are grown in smoothly: lines extend from their first point, arcs and outlines are traced, filled
+   shapes and labels fade in. Elements the step already animates itself are left alone. */
+const MV_RE=/<(line|path|polyline|polygon|circle|text|rect|ellipse)\b[^>]*?(?:\/>|>[\s\S]*?<\/\1>)/g;
+const mvSet=s=>new Set(String(s).match(MV_RE)||[]);
+function mvGrow(out,fresh,el){if(!fresh||!fresh.size)return{out,busy:false};let i=0,busy=false;
+ out=out.replace(MV_RE,m=>{if(!fresh.has(m))return m;const tag=m.slice(1,m.indexOf(' ')),isTxt=tag=='text',g=clamp((el-Math.min(i++,5)*110-(isTxt?260:0))/(isTxt?380:620),0,1);if(g>=1)return m;busy=true;const e=ease(g);
+  const stroked=/stroke="(?!none)/.test(m),filled=/fill="(?!none)/.test(m)&&!/fill-opacity="0"/.test(m);
+  if(tag=='line'&&!/stroke-dasharray/.test(m)){const n=k=>+((m.match(new RegExp(' '+k+'="([-\\d.]+)"'))||[])[1]);const x1=n('x1'),y1=n('y1'),x2=n('x2'),y2=n('y2');
+   if([x1,y1,x2,y2].every(isFinite))return m.replace(/ x2="[-\d.]+"/,` x2="${lerp(x1,x2,e).toFixed(1)}"`).replace(/ y2="[-\d.]+"/,` y2="${lerp(y1,y2,e).toFixed(1)}"`)}
+  if(stroked&&!filled&&!/stroke-dasharray|pathLength/.test(m)&&tag!='text')return m.replace(/^<(\w+)/,`<$1 pathLength="1" stroke-dasharray="${e.toFixed(3)} 1"`);
+  return m.replace(/^<(\w+)/,`<$1 opacity="${e.toFixed(3)}"`).replace(/(<\w+ opacity="[\d.]+")([^>]*?) opacity="([\d.]+)"/,(x,a,b,o)=>a.replace(/opacity="([\d.]+)"/,(y,v)=>`opacity="${(+v*+o).toFixed(3)}"`)+b)});
+ return{out,busy}}
 function Movie(host,key,M){
- const n=M.steps.length,W=M.w||MW,H=M.h||MH;let k=0,t0=performance.now(),auto=false,heldAt=0,raf=0,prev='',fade0=-1e9,started=false,resume=false;
+ const n=M.steps.length,W=M.w||MW,H=M.h||MH;let k=0,t0=performance.now(),auto=false,heldAt=0,raf=0,prev='',fade0=-1e9,started=false,resume=false,fresh=null,narr=false,narrAt=-1;
  host.innerHTML=`<div class="mv" tabindex="0" aria-label="Animation: ${M.title||'concept'}">
  <div class="mv-stage"><svg class="mv-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${M.title||'Animated diagram'}"></svg>
   <button class="mv-big" data-a="auto" aria-label="Play"><span>▶</span></button>
@@ -70,7 +84,7 @@ function Movie(host,key,M){
   <div class="mv-done" hidden>✓ Watched</div><div class="mv-prog" aria-hidden="true"><i></i></div></div>
  <div class="mv-teach"><div class="mv-av" aria-hidden="true">${typeof asha=='function'?asha('talk'):''}<span>Asha Ma'am</span></div><div class="mv-bub" aria-live="polite"><div class="mv-count"></div><div class="mv-key">⭐ Important — remember this!</div><p class="mv-cap"></p></div>
  <details class="mv-all"><summary>Show all steps</summary><ol class="mv-list">${M.steps.map((s,i)=>`<li data-i="${i}"><button data-go="${i}"><span class="mv-num">${i+1}</span><span class="mv-txt">${fm(s.c)}</span></button></li>`).join('')}</ol></details></div>
- <div class="mv-ctl"><button class="mv-b play" data-a="auto"></button><button class="mv-b" data-a="prev" aria-label="Previous step">◀<span> Back</span></button><div class="mv-dots" role="tablist">${M.steps.map((_,i)=>`<button data-go="${i}" aria-label="Step ${i+1}"></button>`).join('')}</div><button class="mv-b" data-a="replay" aria-label="Replay this step">↺<span> Replay</span></button><button class="mv-b pri" data-a="next">Next ▶</button></div></div>`;
+ <div class="mv-ctl"><button class="mv-b play" data-a="auto"></button><button class="mv-b mv-snd" data-a="snd" hidden></button><button class="mv-b" data-a="prev" aria-label="Previous step">◀<span> Back</span></button><div class="mv-dots" role="tablist">${M.steps.map((_,i)=>`<button data-go="${i}" aria-label="Step ${i+1}"></button>`).join('')}</div><button class="mv-b" data-a="replay" aria-label="Replay this step">↺<span> Replay</span></button><button class="mv-b pri" data-a="next">Next ▶</button></div></div>`;
  const box=$('.mv',host),svg=$('svg',host),lis=$$('.mv-list li',host),dots=$$('.mv-dots button',host),nx=$('[data-a=next]',host),cnt=$('.mv-count',host),pb=$('.mv-b.play',host),big=$('.mv-big',host),bar=$('.mv-prog i',host);
  const p_=(t)=>i=>k>i?1:k==i?ease(t):0;
  const markDone=()=>{try{ST.seen=ST.seen||{};if(!ST.seen[key]){ST.seen[key]=1;save();host.dispatchEvent(new CustomEvent('mvdone',{bubbles:true,detail:key}))}}catch(e){}$('.mv-done',host).hidden=false};
@@ -83,30 +97,40 @@ function Movie(host,key,M){
  const atEnd=()=>k==n-1&&performance.now()-t0>=dur(k);
  const playUI=()=>{pb.innerHTML=auto?'❚❚<span> Pause</span>':(atEnd()?'↺<span> Play again</span>':'▶<span> Play</span>');pb.setAttribute('aria-label',auto?'Pause':'Play');box.classList.toggle('playing',auto);
   nx.innerHTML=k<n-1?'Next ▶':'↺ Again';$('[data-a=prev]',host).disabled=k==0};
- const frame=now=>{raf=0;if(!document.body.contains(host)){io&&io.disconnect();return}const st=M.steps[k],d=dur(k),el=now-t0,t=RMO?1:Math.min(1,el/d),T=el/1000;
+ const fin=j=>{try{return M.draw(j,1,p_(1),9)}catch(e){return''}};
+ const freshFor=j=>{if(RMO)return null;const a=mvSet(fin(j)),b=j>0?mvSet(fin(j-1)):new Set();b.forEach(x=>a.delete(x));return a};
+ const frame=now=>{raf=0;if(!document.body.contains(host)){io&&io.disconnect();if(narr&&typeof VO!='undefined')VO.stopIf(host);return}const st=M.steps[k],d=dur(k),el=now-t0,t=RMO?1:Math.min(1,el/d),T=el/1000;if(fresh===null)fresh=freshFor(k);
   let out;try{out=M.draw(k,t,p_(t),RMO&&st.loop?0:T)}catch(e){out=`<text x="20" y="40" fill="red">${e.message}</text>`;console.error(key,e)}
+  const gr=mvGrow(out,fresh,el);out=gr.out;
   const f=RMO?1:Math.min(1,(now-fade0)/FADE);if(f<1&&prev)out+=`<g opacity="${(1-ease(f)).toFixed(3)}" pointer-events="none">${prev}</g>`;
   svg.innerHTML=out;if(f>=1)prev='';
   if(k==n-1&&t>=1)markDone();
-  let ph=t;if(auto&&t>=1){if(!heldAt)heldAt=now;const h=hold(k);ph=1;if(now-heldAt>h){if(k<n-1){go(k+1,true);return}auto=false;playUI()}}
+  let ph=t;if(auto&&t>=1&&!narr){if(!heldAt)heldAt=now;const h=hold(k);ph=1;if(now-heldAt>h){if(k<n-1){go(k+1,true);return}auto=false;playUI()}}
   bar.style.width=((k+Math.min(1,auto?(t<1?t*.5:.5+.5*Math.min(1,(now-(heldAt||now))/hold(k))):t))/n*100).toFixed(2)+'%';
-  if(t<1||f<1||(st.loop&&!RMO)||auto)raf=requestAnimationFrame(frame)};
+  if(t<1||f<1||gr.busy||(st.loop&&!RMO)||auto)raf=requestAnimationFrame(frame)};
  const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
  const busy=()=>{const st=M.steps[k];return!RMO&&!st.loop&&performance.now()-t0<dur(k)};
  const finish=()=>{t0=performance.now()-dur(k)-1;kick()};
- const go=(i,keepAuto)=>{const j=clamp(i,0,n-1);if(j!=k||!keepAuto){prev=svg.innerHTML.replace(/<g opacity="[\d.]+" pointer-events="none">[\s\S]*$/,'');fade0=performance.now()}k=j;t0=performance.now();heldAt=0;if(!keepAuto)auto=false;ui();kick()};
- const play=()=>{auto=true;started=true;if(atEnd())go(0,true);else{heldAt=0;if(!busy()&&M.steps[k].loop!==true){}playUI();kick()}};
- const pause=()=>{auto=false;playUI()};
- host.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-go]');if(!b){if(e.target.closest('.mv-stage')){auto?pause():play()}return}
+ const go=(i,keepAuto)=>{const j=clamp(i,0,n-1);if(j!=k||!keepAuto){prev=svg.innerHTML.replace(/<g opacity="[\d.]+" pointer-events="none">[\s\S]*$/,'');fade0=performance.now()}k=j;fresh=freshFor(k);t0=performance.now();heldAt=0;if(!keepAuto){auto=false;if(narr)stopNarr()}ui();kick()};
+ const say=i=>{const st=M.steps[i];return st.say||tPlainMv(st.c)};
+ const stopNarr=()=>{narr=false;if(typeof VO!='undefined')VO.stopIf(host)};
+ /* Asha Ma'am reads the steps as one smooth reading; each line that starts moves the picture to its step */
+ const startNarr=()=>{if(typeof VO=='undefined'||!VO.canSpeak()||!VO.mv())return;narr=true;const from=k;
+  VO.read(M.steps.slice(from).map((s,i)=>({text:say(from+i),id:'s'+(from+i)})),{owner:host,onLine:id=>{const j=+String(id).slice(1);if(narr&&j!=k&&j<n)go(j,true)}}).then(ok=>{if(!narr)return;narr=false;if(ok){t0=Math.min(t0,performance.now()-dur(k));heldAt=performance.now()-hold(k)+700}kick()})};
+ const play=(byUser)=>{auto=true;started=true;if(atEnd())go(0,true);else heldAt=0;playUI();kick();if(byUser||(typeof VO!='undefined'&&VO.on))startNarr()};
+ const pause=()=>{auto=false;if(narr)stopNarr();playUI()};
+ host.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-go]');if(!b){if(e.target.closest('.mv-stage')){auto?pause():play(true)}return}
   if(b.dataset.go!==undefined){go(+b.dataset.go);return}const a=b.dataset.a;
+  if(a=='snd'){if(typeof VO!='undefined'){VO.setMv(!VO.mv());sndUI();if(!VO.mv()&&narr)stopNarr();else if(VO.mv()&&auto&&!narr)startNarr()}return}
   if(a=='next'){if(busy())finish();else go(k<n-1?k+1:0)}else if(a=='prev')go(k-1);else if(a=='replay')go(k);
-  else if(a=='auto'){auto?pause():play()}
+  else if(a=='auto'){auto?pause():play(true)}
   else if(a=='fs'){try{if(document.fullscreenElement)document.exitFullscreen();else(box.requestFullscreen||box.webkitRequestFullscreen).call(box)}catch(x){box.classList.toggle('mv-max')}}});
- box.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();if(busy())finish();else go(k+1)}else if(e.key=='ArrowLeft'){e.preventDefault();go(k-1)}else if(e.key==' '){e.preventDefault();auto?pause():play()}});
+ box.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();if(busy())finish();else go(k+1)}else if(e.key=='ArrowLeft'){e.preventDefault();go(k-1)}else if(e.key==' '){e.preventDefault();auto?pause():play(true)}});
  /* plays by itself when it comes into view; pauses when scrolled away, resumes on return */
  let io=null;if('IntersectionObserver' in window&&!RMO){io=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(!document.body.contains(host)){io.disconnect();return}
   if(v&&!started){started=true;play()}else if(!v&&auto){resume=true;pause()}else if(v&&resume){resume=false;play()}},{threshold:.55});io.observe($('.mv-stage',host))}
  if(ST.seen&&ST.seen[key])$('.mv-done',host).hidden=false;
+ const sb=$('.mv-snd',host);const sndUI=()=>{if(typeof VO=='undefined')return;sb.hidden=!VO.canSpeak();sb.innerHTML=VO.mv()?'🔊<span> Voice on</span>':'🔇<span> Voice off</span>';sb.setAttribute('aria-pressed',VO.mv());sb.setAttribute('aria-label',VO.mv()?'Asha Ma’am’s voice is on. Turn it off':'Turn on Asha Ma’am’s voice')};sndUI();if(typeof VO!='undefined')VO.whenReady(sndUI);
  ui();kick()}
 WG.movie=h=>{const key=h.dataset.mv,M=MV[key];if(!M){h.innerHTML='<p class="rd">Animation coming soon.</p>';return}
  if(!M.choose){Movie(h,key,M);return}

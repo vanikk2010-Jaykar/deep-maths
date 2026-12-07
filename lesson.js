@@ -1,0 +1,122 @@
+'use strict';
+/* =====================================================================
+   One lesson, six stages (CPA + discover first, rule next):
+   1 Wonder (try it before you know)  2 Hands-on (Concrete)
+   3 Notice (Pictorial: drag and find the pattern)  4 The rule and why (Abstract)
+   5 Use it (traps, figures in disguise)  6 Check (3 questions → lesson done)
+   One stage is on screen at a time. Content comes from the lesson data
+   that already exists (DL / DEEP, CM, KEY, LAY); HANDS adds the hands-on part.
+   ===================================================================== */
+const HANDS={
+ m1c1:{need:'A pencil, a piece of thread, paper',do:['Tie one end of the thread to the pencil.','Hold the other end down on the paper with your finger.','Keep the thread tight and draw all the way round.'],ask:'Every point you drew: how far is it from your finger?'},
+ m1c2:{need:'A roti or a paper circle, a ruler',do:['Fold the circle in half, then in half again. The corner of the folds is the centre.','Measure from the centre to the edge.','Measure straight across, through the centre.'],ask:'How do the two lengths compare? Try it from a different point on the edge.'},
+ m1c3:{need:'A bangle, three coins, a ruler',do:['Put the bangle on the table.','Place one coin inside it, one touching its edge, and one outside.','Measure each coin’s distance from the bangle’s centre.'],ask:'How does each distance compare with the bangle’s radius?'},
+ m1c4:{need:'Bangles of different sizes, two bottle caps that are the same',do:['Put the bangles one inside another so they share the same centre.','Put the two bottle caps side by side.'],ask:'What is the same about the bangles? What is the same about the two caps?'},
+ m2c1:{need:'A paper circle, a ruler, a pencil',do:['Mark two points on the edge and join them with a straight line.','Draw five more such lines in different places.','Measure every line.'],ask:'Which line is the longest? Where does it pass?'},
+ m2c2:{need:'A paper circle, two crayons',do:['Mark two points A and B on the edge.','Colour the short way round from A to B in one colour, and the long way in the other.','Move B until the two coloured parts look equal.'],ask:'When are the two parts equal? Where are A and B then?'},
+ m2c3:{need:'Two paper circles (or a roti), scissors',do:['From the first circle, cut one slice with two straight cuts from the centre.','From the second, cut off one piece with a single straight cut.'],ask:'How are the two pieces different? Which edges does each one have?'},
+ m2c4:{need:'A bangle, a ruler',do:['Lay the ruler across the bangle so it cuts through it.','Move it so it just touches the bangle.','Move it so it misses the bangle.'],ask:'How many points does the ruler share with the bangle each time?'},
+ m3c1:{need:'Thread, a ruler, three round things (a bangle, a plate, a bottle)',do:['Wrap the thread once round each one and measure it: the circumference.','Measure each one straight across: the diameter.','Divide the circumference by the diameter.'],ask:'What do you notice about the three answers?',lab:'lab3'},
+ m3c2:{need:'A bottle cap, thread, a ruler',do:['Measure the radius of the cap.','Wrap the thread once round it and measure.','Work out 2 × 3.14 × radius.'],ask:'How close are your two answers?'},
+ m3c3:{need:'A paper circle, scissors, thread',do:['Fold the circle in half and cut along the fold: a semicircle.','Lay thread all round its edge: the curve and the straight side.','Straighten the thread and measure it.'],ask:'Which two parts make the whole edge of a semicircle?'},
+ m3c4:{need:'A bicycle wheel (or a big coin), chalk',do:['Mark the point of the wheel touching the ground, and mark the ground there too.','Roll the wheel once, until the mark touches the ground again.','Measure how far it moved.'],ask:'How does that distance compare with the wheel’s circumference?'},
+ m3c5:{need:'A paper circle, scissors, glue',do:['Fold the circle into 16 equal slices and cut them out.','Lay them in a row, pointing up and down in turn.'],ask:'What shape do the slices make? How long is it, and how high?',lab:'lab4'},
+ m3c6:{need:'Two bangles of different sizes, paper, a pencil',do:['Draw round both bangles so the circles share the same centre.','Shade the ring between the two circles.'],ask:'How could you find the shaded area from the two circles?'},
+ m4c1:{need:'A paper circle, a ruler, a protractor',do:['Draw two chords of the same length (measure them).','Join both ends of each chord to the centre.','Measure the two angles at the centre.'],ask:'What do you notice about the two angles?'},
+ m4c2:{need:'A paper circle, a pencil',do:['Draw any chord.','Fold the circle so the two ends of the chord meet exactly.','Open it and look at the fold.'],ask:'Where does the fold cut the chord? At what angle? Does it pass through the centre?',lab:'lab6'},
+ m4c3:{need:'A round plate (thali), paper, a pencil',do:['Draw round the plate and cut out the circle.','Draw two chords that are not parallel.','Fold each chord end to end to make its perpendicular bisector.'],ask:'Where do the two folds cross?',lab:'lab5'},
+ m4c4:{need:'A paper circle, a ruler, a set square',do:['Draw three chords of different lengths.','Measure each chord’s distance from the centre, at right angles to it.'],ask:'Which chord is nearest the centre?'},
+ m4c5:{need:'A circle of radius 5 cm on paper, a ruler, a set square',do:['Draw a chord 8 cm long.','From the centre, draw a line at right angles to the chord.','Measure that line.'],ask:'Can you see a right triangle? Which of its sides is the radius?'},
+ m4c6:{need:'A paper circle, a ruler',do:['Draw two chords AB and CD that cross at P.','Measure PA, PB, PC and PD.','Work out PA × PB and PC × PD.'],ask:'What do you notice?'},
+ m4c7:{need:'Two bangles, paper, a ruler',do:['Draw round the two bangles so the circles overlap.','Join the two points where they cross: the common chord.','Join the two centres.'],ask:'How do the two lines meet?'},
+ m5c1:{need:'A paper circle, a ruler, a protractor',do:['Mark A and B on the edge. Join them to the centre O and measure ∠AOB.','Mark P on the big arc. Join PA and PB and measure ∠APB.'],ask:'How do the two angles compare?',lab:'lab7'},
+ m5c2:{need:'A paper circle, a protractor',do:['Mark A and B on the edge.','Mark three points on the same big arc, and join each one to A and B.','Measure the three angles.'],ask:'What do you notice?'},
+ m5c3:{need:'A set square, two pins, paper',do:['Push the two pins into the paper, 8 cm apart.','Slide the set square so its two edges touch both pins, and mark its corner.','Do it again in many positions.'],ask:'What shape do the marks make? Where are the pins on it?',lab:'lab8'},
+ m5c4:{need:'A paper circle, a protractor',do:['Mark A and B on the edge, quite close together.','Mark P on the small arc between them. Join PA and PB and measure ∠APB.','Measure ∠AOB too.'],ask:'Is ∠APB half of ∠AOB? What else could it be half of?'},
+ m5c5:{need:'A paper circle, a ruler, a protractor',do:['Draw two radii OA and OB, and join AB.','Measure ∠OAB and ∠OBA.'],ask:'What do you notice? Why could that be?'},
+ m6c1:{need:'A paper circle, a ruler, scissors',do:['Draw a quadrilateral with all four corners on the circle.','Cut it out. Tear off two opposite corners.','Put the two corners side by side.'],ask:'What do the two corners make together?',lab:'lab9'},
+ m6c2:{need:'A paper circle, a ruler, a protractor',do:['Draw a quadrilateral ABCD with all four corners on the circle.','Extend side AB beyond B.','Measure the outside angle at B and the inside angle at D.'],ask:'What do you notice?'},
+ m6c3:{need:'Paper circles, a ruler',do:['Try to draw a parallelogram with all four corners on a circle.','Now a rectangle.','Now a trapezium.'],ask:'Which ones could you draw? What do they have in common?'},
+ m6c4:{need:'Paper, a ruler, a protractor, a compass',do:['Draw any quadrilateral and measure its opposite angles.','Try to draw one circle through all four corners.','Repeat with a quadrilateral whose opposite angles add to 180°.'],ask:'When can one circle pass through all four corners?'},
+ m7c1:{need:'A bangle, a ruler, a protractor',do:['Lay the ruler so it just touches the bangle.','Draw a line from the bangle’s centre to the touching point.','Measure the angle between that line and the ruler.'],ask:'What angle do you get? Try a different touching point.',lab:'lab11'},
+ m7c2:{need:'A circle of radius 3 cm on paper, a ruler',do:['Mark a point P that is 5 cm from the centre.','Draw a line from P that just touches the circle.','Measure it, and join the touching point to the centre.'],ask:'Can you see a right triangle? Which side is the longest?'},
+ m7c3:{need:'A paper circle, a ruler',do:['Mark a point outside the circle.','Draw both lines from it that just touch the circle.','Measure both lines. Then fold along the line from the point to the centre.'],ask:'What do you notice?',lab:'lab10'},
+ m7c4:{need:'Paper, a coin, a ruler',do:['Draw a square round the coin so each side just touches it.','Now try a long, thin rectangle.'],ask:'Could you do it for both shapes?'},
+ m7c5:{need:'A paper circle, a ruler, a protractor',do:['Draw a line that just touches the circle at A, and a chord AB.','Mark C on the other side of the circle and join CA and CB.','Measure the angle between the touching line and AB, and ∠ACB.'],ask:'What do you notice?'},
+ m7c6:{need:'A paper circle, a ruler',do:['From a point P outside, draw a line PT that just touches the circle.','From P, draw another line that cuts the circle at A and then B.','Measure PT, PA and PB. Work out PT × PT and PA × PB.'],ask:'What do you notice?'},
+ m7c7:{need:'A coin, paper, a ruler, a set square',do:['Draw round the coin and mark its centre.','Draw a radius. At its end on the circle, draw a line at 90° using the set square.'],ask:'How many points does your line share with the circle?'},
+ m7c8:{need:'A bangle, two rulers',do:['Lay one ruler on the table.','Slide the second ruler, always parallel to the first, until it just touches the bangle.','Find every place where it can touch.'],ask:'How many places did you find? Where are they?'},
+ m7c9:{need:'Two coins of different sizes, a ruler',do:['Put the coins side by side so they just touch.','Measure from one centre to the other.','Measure the two radii.'],ask:'What do you notice?'},
+ m7c10:{need:'Paper, a compass (or two coins), a ruler',do:['Draw two circles far apart. Count the straight lines that touch both.','Draw two circles that just touch, then two that cross. Count again.'],ask:'How does the number of lines change?'},
+ m7c11:{need:'A paper triangle with sides 6, 8 and 10 cm, a ruler',do:['Fold each corner in half: the three folds meet at one point.','Draw the biggest circle round that point that touches all three sides, and measure its radius.','Work out radius × half the perimeter, and compare it with the triangle’s area.'],ask:'What do you notice?'}};
+window.HANDS=HANDS;
+const LSTG=[['wonder','Wonder','Try it before you know'],['hands','Hands-on','Concrete'],['notice','Notice','Pictorial'],['rule','The rule & why','Abstract'],['use','Use it','Practise'],['check','Check','3 questions']];
+/* the six stages of lesson i of module n */
+function lessonBody(n,i){const k='m'+n+'c'+(i+1),D=(typeof DL!='undefined'&&DL[k])||null,SP=k=='m5c1'&&typeof DEEP!='undefined'&&DEEP.m5c1&&!DEEP.m5c1.generic,
+  LY=(typeof LAY!='undefined'&&LAY[k])||{},K=KEY[n][i],H=HANDS[k],m=MODS[n-1],ck=CHKAT[n][i],BK=typeof BUILD!='undefined'&&BUILD[k];
+ const lw=(w,x)=>`<div data-lw="${w}" data-c="${k}" ${x||''}></div>`;
+ const lab=H&&H.lab&&typeof LABS!='undefined'&&LABS.find(x=>x.id==H.lab);
+ const st={
+  wonder:BK?`<p class="ls-in">Build it first: discover the rule yourself. Afterwards Asha Ma’am talks about what you tried.</p>${lw('build',`data-k="${k}"`)}`
+   :`<p class="ls-in">You may not know the rule yet. That’s fine: make a guess. By the end of this lesson you will be able to <b>work it out</b>.</p>${SP?lw('dkPuzzle'):D?lw('dlPuzzle'):''}`,
+  hands:H?`<div class="hand"><p class="ls-in">Do this with your hands, at home or in class. Then go on.</p>
+    <p class="hand-need"><b>You need:</b> ${H.need}</p><ol class="hand-do">${H.do.map(x=>`<li>${x}</li>`).join('')}</ol>
+    <p class="hand-ask">🤔 <b>Look:</b> ${H.ask}</p>
+    ${lab?`<a class="wcd-link" href="#m${n}-wcd"><span class="wcd-badge">🧪 We can do!</span><span><b>${lab.title}</b>: the full classroom version (${lab.no}) →</span></a>`:''}
+    <div class="rowb hand-b"><button type="button" class="btn" data-hand="1">I did it</button><button type="button" class="btn alt" data-hand="0">I’ll try it later</button></div></div>`:'',
+  notice:`<p class="ls-in">${SP?(DEEP.m5c1.secs[1][3]||''):(D&&D.notice&&D.notice.task)||'Drag the points and watch what changes and what stays the same.'} Then answer the question: what did you notice?</p>${SP?lw('dkNotice'):D?lw('dlNotice'):`<div class="card trycard">${lw(VIZ[n][i])}</div>`}`,
+  rule:`<div class="simple1"><div class="s1-k">💡 In one sentence</div><div class="s1-t">${LY.say||''}</div>${LY.life?`<div class="s1-l">🏠 You have seen this: ${LY.life}</div>`:''}</div>
+    ${SP?lw('dkRules'):D?lw('dlRules'):''}
+    <h3 class="sec">Watch why it is true</h3><div class="stagehost">${lw('movie',`data-mv="${k}"`)}</div>
+    <h3 class="sec">Why it’s true, step by step</h3>${SP?lw('dkWhy'):D?lw('dlWhy'):''}
+`,
+  use:`<p class="ls-in">Now use the rule. First the traps that catch many children, then figures where the rule is hiding.</p>
+    <h3 class="sec">Where it stops working</h3>${SP?`<div class="dk-trap"><h4>❌ Trap 1: the corner is on the wrong arc</h4>${lw('dkTrap1')}</div><div class="dk-trap"><h4>❌ Trap 2: it is the wrong angle</h4>${lw('dkTrap2')}</div><div class="dk-trap rare"><h4>⚠️ The centre is outside the triangle</h4>${lw('dkCase4')}</div>`:D&&D.traps?lw('dlTraps'):''}
+    <h3 class="sec">Spot it in disguise</h3>${SP?lw('dkDisguise'):D&&D.dis?lw('dlDisguise'):''}
+    ${LY.spot?`<div class="spotbox">🔎 <b>How to spot it:</b> ${LY.spot}</div>`:''}`,
+  check:`<p class="ls-in">Three questions. Get two right and this lesson is done.</p>${lw('lessonCheck')}
+    <details class="ls-more"><summary>More on this lesson <small>(optional)</small></summary>
+     <h3 class="sec">In words: the plain English, then the maths</h3>${m.unpack[i]}
+     ${LY.q?`<h3 class="sec">See it in a real book question</h3>${lw('seeInQ',`data-k="${k}"`)}`:''}
+     ${SP?`<h3 class="sec">If it isn’t a pattern, make it one</h3>${lw('dkMake')}`:D&&D.make?`<h3 class="sec">If it isn’t a pattern, make it one</h3>${lw('dlMake')}`:''}
+     ${D&&D.fam?`<h3 class="sec">How it connects to other rules</h3>${lw('dlFam')}`:''}
+     ${SP?`<h3 class="sec">Think, don’t calculate</h3>${lw('dkThink')}`:D&&D.think?`<h3 class="sec">Think, don’t calculate</h3>${lw('dlThink')}`:''}
+     ${ck?`<h3 class="sec">Pause &amp; think</h3><div data-chk="${ck}"></div>`:''}
+     ${SP?`<h3 class="sec">You have understood it when you can…</h3>${lw('dkCheck')}`:D&&D.chk?`<h3 class="sec">You have understood it when you can…</h3>${lw('dlCheck')}`:''}
+    </details>${typeof tcBlock=='function'?tcBlock(n,i):''}`};
+ const S=LSTG.filter(s=>st[s[0]]);
+ return`<div class="ls" data-key="${k}"><nav class="ls-tabs" aria-label="Stages of this lesson">${S.map((s,j)=>`<button type="button" data-st="${j}"><span class="ls-n">${j+1}</span><span class="ls-t"><b>${s[1]}</b><small>${s[2]}</small></span></button>`).join('')}</nav>
+  ${S.map((s,j)=>`<section class="ls-p" data-st="${j}" data-id="${s[0]}" hidden><h2 class="ls-h"><span>${j+1}</span>${s[1]}</h2>${st[s[0]]}</section>`).join('')}
+  <div class="ls-nav"><button type="button" class="btn alt" data-ls="-1">← Back</button><button type="button" class="btn" data-ls="1">Next</button></div></div>`}
+/* show one stage; widgets are mounted the first time their stage opens */
+function lessonMount(root,n,i,nextHref){const L=$('.ls',root);if(!L)return;const k=L.dataset.key,P=$$('.ls-p',L),T=$$('.ls-tabs button',L);
+ ST.lstage=ST.lstage||{};let cur=Math.min(ST.lstage[k]||0,P.length-1);
+ const go=(j,scroll)=>{cur=Math.max(0,Math.min(P.length-1,j));ST.lstage[k]=cur;save();
+  P.forEach((p,x)=>p.hidden=x!=cur);T.forEach((b,x)=>{b.classList.toggle('on',x==cur);b.classList.toggle('dn',x<cur||(ST.lsdone||{})[k+':'+x]);if(x==cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  (ST.lsdone=ST.lsdone||{});for(let x=0;x<cur;x++)ST.lsdone[k+':'+x]=1;
+  const p=P[cur];$$('[data-lw]',p).forEach(e=>{e.dataset.w=e.dataset.lw;e.removeAttribute('data-lw')});mountAll(p);
+  const last=cur==P.length-1,nb=$('[data-ls="1"]',L);$('[data-ls="-1"]',L).disabled=cur==0;
+  if(last){nb.textContent=nextHref?'Next lesson →':'Done';nb.dataset.href=nextHref||''}else{nb.textContent='Next: '+$('.ls-t b',T[cur+1]).textContent+' →';delete nb.dataset.href}
+  if(scroll)L.scrollIntoView({behavior:'smooth',block:'start'})};
+ L.addEventListener('click',e=>{const t=e.target.closest('[data-st]');if(t&&t.tagName=='BUTTON'){go(+t.dataset.st,false);return}
+  const b=e.target.closest('[data-ls]');if(b){if(b.dataset.href){location.hash=b.dataset.href.slice(1);return}if(b.dataset.ls=='1'&&cur==P.length-1)return;go(cur+ +b.dataset.ls,true);return}
+  const h=e.target.closest('[data-hand]');if(h){ST.hands=ST.hands||{};ST.hands[k]=+h.dataset.hand?'done':'later';save();toast(+h.dataset.hand?'Well done! Now let’s see it in a picture.':'OK. Try it when you can.');go(cur+1,true)}});
+ L.addEventListener('blddone',()=>go(cur+1,true));
+ go(cur,false)}
+window.lessonBody=lessonBody;window.lessonMount=lessonMount;
+/* the check: three fresh questions; two right = lesson done */
+WG.lessonCheck=h=>{const k=h.dataset.c,LV=[1,2,2];let i=0,right=0,att=0,seed=0;const reseed=()=>{seed=(Math.floor(Date.now()/864e5)%997)*31+k.length+att*977};reseed();
+ if(typeof GEN=='undefined'||!GEN[k]){h.innerHTML='';return}
+ const show=()=>{const q=genQ(k,LV[i],seed+i*131);
+  h.innerHTML=`<div class="lc"><p class="lc-h">Question ${i+1} of 3</p><div class="tq lc-q">${qBody(q)}<div class="mk-opts">${q.o.map((o,j)=>`<button type="button" class="mk-o" data-o="${j}"><span>${optL[j]}</span>${fm(o)}</button>`).join('')}</div><div class="lc-tk"></div><div class="lc-fb" aria-live="polite"></div></div></div>`;mountAll(h);
+  const box=$('.lc-q',h);box.onclick=e=>{const b=e.target.closest('.mk-o');if(!b||b.disabled||box.dataset.done)return;const j=+b.dataset.o;
+   if(j!=q.a&&typeof thinkOnButtons=='function'&&thinkOnButtons(box,q,j,$('.lc-tk',box)))return;
+   box.dataset.done=1;const ok=j==q.a,helped=!!box.dataset.tk;if(ok&&!helped)right++;
+   $$('.mk-o',box).forEach(x=>{x.disabled=true;const t=+x.dataset.o;if(t==q.a)x.classList.add('good');if(t==j&&!ok)x.classList.add('bad')});
+   $('.lc-fb',box).innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?(helped?'✓ Right, after thinking it through.':'✓ Right!'):'The right answer is marked.'}</div><button type="button" class="btn" data-x="next">${i<2?'Next question':'See my result'}</button>`;
+   $('[data-x=next]',box).onclick=()=>{i++;i<3?show():end()}}};
+ const end=()=>{const pass=right>=2;if(pass){ST.seen[k]=1;award(15,'lsn-'+k);if(typeof shellSync=='function')shellSync();const a=$('.stp a.on');if(a)a.classList.add('dn')}
+  h.innerHTML=`<div class="lc-end ${pass?'ok':''}">${say(pass?'rem':'care',pass?'Lesson done!':'Almost there',pass?`<p>You got <b>${right} of 3</b> right the first time. This lesson is done. ✓</p>`:`<p>You got <b>${right} of 3</b> right the first time. Look at the rule once more, then try three new questions.</p>`)}
+   <div class="rowb">${pass?'':`<button type="button" class="btn" data-x="again">Try three new questions</button><button type="button" class="btn alt" data-x="rule">See the rule again</button>`}<a class="btn alt" href="#coach-${k}">More practice on this rule</a></div></div>`;
+  h.onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;if(b.dataset.x=='again'){i=0;right=0;att++;reseed();show()}if(b.dataset.x=='rule'){const r=$$('.ls-tabs button',h.closest('.ls')).find(x=>$('.ls-t b',x).textContent.startsWith('The rule'));r&&r.click()}}};
+ show()};

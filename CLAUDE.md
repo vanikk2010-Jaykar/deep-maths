@@ -10,7 +10,7 @@ A static teaching site (no build step, no framework) for geometry, Grades 6 to 1
 - Question generators (`GEN.<key>`) take `(level, rng)` and must be deterministic for a given seed. Wrong options carry a trap type: `idea`, `read` or `calc`.
 - Asha's prompts start with `RULES` (tutor.js). Never put an API key in the site; outside Claude, requests go through `worker/asha-proxy.js`.
 - Colours come from CSS variables. Brand: plum ink `--ink`, kumkum `--kumkum`, marigold `--marigold`, peacock `--peacock`. Each chapter family has its own colour (`FAM` in topics.js), applied as `--tp` / `--tp-tint` / `--tp-deep` by `applyTopic()`. Right and wrong use `--ok` and `--no`. Don't add hex colours in components.
-- Headings use Baloo 2 (it covers Indian scripts); body text uses Atkinson Hyperlegible.
+- Headings use Baloo 2 (it covers Indian scripts); body text uses Lexend (plain zero, easy to read). Avoid fonts with a slashed zero: children read it as Ø.
 - Write for 12-year-olds: short sentences, plain words, sentence case. Indian context (₹, roti, bangle, cricket).
 - Accessibility: every interactive figure works with the keyboard (Enter picks a point, arrows move it), and focus is always visible.
 

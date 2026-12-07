@@ -49,12 +49,12 @@ function wayPanel(h,c,s){const I=cinfo(c),prev=[];
 /* ---------- the ladder ---------- */
 function ladder(h,c){const s=cst(c);TS.ctr=(TS.ctr||0)+1;const seed=TS.seedBase*7919+TS.ctr*31+CKEYS.indexOf(c)*1009;const L=s.done?3:s.lv,q=genQ(c,L,seed);let answered=false;
  h.innerHTML=`${s.done?`<div class="cp-fixed">✅ <b>Fixed!</b> You solved test-level questions on this property by yourself. Keep practising if you like — every question is new.</div>`:''}<div class="tq">${qBody(q)}</div><div class="mk-opts">${q.o.map((o,k)=>`<button class="mk-o" data-o="${k}"><span>${optL[k]}</span>${fm(o)}</button>`).join('')}</div>
- <div class="tabs">${q.steps.some(x=>x.length>1)?`<button class="btn sm alt" data-x="walk">🪜 Help me in small steps</button>`:''}</div><div class="cp-walk"></div><div class="cp-fb"></div>`;
+ <div class="tabs">${q.steps.some(x=>x.length>1)?`<button class="btn sm alt" data-x="walk">🪜 Help me in small steps</button>`:''}</div><div class="cp-walk"></div><div class="cp-tk"></div><div class="cp-fb"></div>`;
  const fb=$('.cp-fb',h),walk=$('.cp-walk',h);let walked=false;
  h.onclick=e=>{const b=e.target.closest('[data-o],[data-x]');if(!b)return;
   if(b.dataset.x=='walk'){walked=true;b.remove();stepsWalk(walk,q);return}
   if(b.dataset.x=='next'){ladder(h,c);h.scrollIntoView({behavior:'smooth',block:'start'});return}
-  if(answered)return;answered=true;const k=+b.dataset.o,ok=k==q.a;$$('.mk-o',h).forEach((x,j)=>{x.disabled=true;if(j==q.a)x.classList.add('good');if(j==k&&!ok)x.classList.add('bad')});
+  if(answered||b.disabled)return;{const k0=+b.dataset.o;if(k0!=q.a&&typeof thinkOnButtons=='function'&&thinkOnButtons(h,q,k0,$('.cp-tk',h),()=>{walked=true})){miss();return}}answered=true;const k=+b.dataset.o,ok=k==q.a;$$('.mk-o',h).forEach((x,j)=>{x.disabled=true;if(j==q.a)x.classList.add('good');if(j==k&&!ok)x.classList.add('bad')});
   const before=s.lv,wasDone=s.done;s.hist.push({L,ok:ok?1:0,w:walked?1:0,wy:s.way,t:Date.now(),ty:ok?null:((q.tr&&q.tr[k]||{}).ty||'idea')});if(s.hist.length>40)s.hist=s.hist.slice(-40);
   let msg='';
   if(ok){if(!walked)s.run++;const need=L==0?1:2;

@@ -17,7 +17,9 @@ function gOpts(R,ans,traps,u){
  for(const [v,ty,why] of traps){if(typeof v=='number'&&(!isFinite(v)||v<=0))continue;const s=F(v);if(seen.has(s))continue;seen.add(s);L.push({v,ty,why});if(L.length==4)break}
  let k=1;while(L.length<4&&typeof ans=='number'&&k<40){const st=ans>=60?10:ans>=20?5:ans>=6?2:1,v=ans+(k%2?1:-1)*Math.ceil(k/2)*st;k++;const s=F(v);if(v<=0||seen.has(s))continue;seen.add(s);L.push({v,ty:'calc',why:'This number comes from a slip in the working.'})}
  const sh=R.shuf(L);return{o:sh.map(x=>F(x.v)),a:sh.findIndex(x=>x.ok),tr:sh.map(x=>x.ok?null:{ty:x.ty,why:x.why})}}
-function QQ(c,L,R,o){const op=gOpts(R,o.ans,o.traps||[],o.u||'');return{c,L,f:'mcq',q:o.q,o:op.o,a:op.a,tr:op.tr,ans:o.ans,u:o.u||'',steps:o.steps||[],fig:o.fig||null,read:o.read||null,ex:o.ex||''}}
+/* write 1x as x and drop “+ 0”, the way a teacher would */
+const tidy=t=>typeof t=='string'?t.replace(/(^|[^\d.])1([a-z])(?![a-z])/g,'$1$2'):t;
+function QQ(c,L,R,o){const op=gOpts(R,o.ans,o.traps||[],o.u||'');if(o.steps)o.steps=o.steps.map(s=>s.map(tidy));o.q=tidy(o.q);return{c,L,f:'mcq',q:o.q,o:op.o,a:op.a,tr:op.tr,ans:o.ans,u:o.u||'',steps:o.steps||[],fig:o.fig||null,read:o.read||null,ex:o.ex||'',think:o.think||null}}
 /* statement pools: pick one TRUE and three FALSE (or the reverse) */
 function pool(c,L,R,items,ask){const T=R.shuf(items.filter(x=>x[1])),F=R.shuf(items.filter(x=>!x[1])),wantFalse=R()<.3&&F.length>=1&&T.length>=3;
  const pick=wantFalse?[F[0],...T.slice(0,3)]:[T[0],...F.slice(0,3)],sh=R.shuf(pick),good=wantFalse?F[0]:T[0];
@@ -39,7 +41,7 @@ GEN.m1c1=(L,R)=>{
 GEN.m1c2=(L,R)=>{const o=ori(R);
  if(L==1){const r=R.int(3,40),useD=R()<.5;
   return useD?QQ('m1c2',L,R,{q:`A wheel is <b>${2*r} cm across</b> (through the centre). What is its radius?`,ans:r,u:' cm',traps:[[2*r,'read','“Across through the centre” is the diameter. The radius is half of it.'],[4*r,'idea','Radius = diameter ÷ 2, not × 2.'],[r+1,'calc']],steps:[['Across through the centre = diameter = '+2*r+' cm'],[`r = d ÷ 2 = ${2*r} ÷ 2`,r,' cm']],fig:fc({A:o(180),B:o(0)},{s:'AB',len:[['AB',2*r+' cm']]})})
-  :QQ('m1c2',L,R,{q:`The radius of a circle is ${r} cm. What is its diameter?`,ans:2*r,u:' cm',traps:[[r/2,'idea','Diameter = 2 × radius (Diameter = Double).'],[r,'read'],[2*r+2,'calc']],steps:[[`d = 2r = 2 × ${r}`,2*r,' cm']],fig:fc({A:o(180),B:o(0),C:o(60)},{s:'AB OC',len:[['OC',r+' cm']]})})}
+  :QQ('m1c2',L,R,{q:`The radius of a circle is ${r} cm. What is its diameter?`,ans:2*r,u:' cm',traps:[[r/2,'idea','The diameter is two radii, so it is the bigger one. Radius given? Double it.'],[r,'read'],[2*r+2,'calc']],steps:[[`d = 2r = 2 × ${r}`,2*r,' cm']],fig:fc({A:o(180),B:o(0),C:o(60)},{s:'AB OC',len:[['OC',r+' cm']]})})}
  if(L==2){const y=R.int(2,9),a=R.int(2,4),r=y+R.int(3,8),b=2*r-a*y;if(b<=0)return GEN.m1c2(L,R);
   return QQ('m1c2',L,R,{q:`AB is a diameter of a circle with centre O. AB = (${a}y + ${b}) cm and the radius OC = ${r} cm. Find y.`,ans:y,u:'',traps:[[(r-b)/a,'idea','AB is a DIAMETER: AB = 2 × OC, not AB = OC.'],[y+1,'calc'],[2*r,'read','That is AB, not y.']],steps:[[`AB = 2 × OC = 2 × ${r}`,2*r,' cm'],[`${a}y + ${b} = ${2*r} → ${a}y = ${2*r-b} → y`,y,'']],fig:fc({A:o(180),B:o(0),C:o(70)},{s:'AB OC',len:[['AB',`${a}y+${b}`,13],['OC',r+' cm']]})})}
  const R2=R.int(2,8)*2,sum=2*R2+R2;

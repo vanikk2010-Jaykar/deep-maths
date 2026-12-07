@@ -31,11 +31,15 @@
  function sample(){if(!CFG.ashaEndpoint)return null;const f=(input,opt)=>call(input,opt,false);f.json=(input,opt)=>call(input,opt,true);
   f.limits=async()=>({maxPromptBytes:200000,images:{maxCount:4}});return f}
 
- /* reading aloud */
- function tts(){if(!('speechSynthesis' in window))return null;const S=window.speechSynthesis;
-  return{speak:(text,o)=>new Promise(ok=>{S.cancel();const u=new SpeechSynthesisUtterance(String(text));u.rate=(o&&o.rate)||1;
-    const v=S.getVoices().find(v=>/en-IN/i.test(v.lang))||S.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.onend=u.onerror=()=>ok();S.speak(u)}),
-   stop:()=>S.cancel()}}
+ /* reading aloud: several lines are spoken as one reading, line by line */
+ function tts(){if(!('speechSynthesis' in window))return null;const S=window.speechSynthesis,H={st:[],line:[]};let rate=1,gen=0;
+  const emit=(k,x)=>H[k].forEach(f=>{try{f(x)}catch(e){}});
+  const voice=()=>S.getVoices().find(v=>/en-IN/i.test(v.lang))||S.getVoices().find(v=>/^en/i.test(v.lang));
+  const speak=(text,o)=>{S.cancel();const my=++gen;const lines=(Array.isArray(text)?text:[{text}]).map(l=>typeof l=='string'?{text:l}:l);rate=(o&&o.rate)||rate;
+   return new Promise((ok,no)=>{let i=0;emit('st',{state:'speaking'});const next=()=>{if(my!=gen){no(err('viewer_stopped'));return}if(i>=lines.length){emit('st',{state:'idle',reason:'completed'});ok();return}
+     const L=lines[i++],u=new SpeechSynthesisUtterance(String(L.text));u.rate=L.rate||rate;const v=voice();if(v)u.voice=v;u.onstart=()=>emit('line',{line:i-1,id:L.id});u.onend=next;u.onerror=next;S.speak(u)};next()})};
+  return{speak,add:l=>speak(l),stop:()=>{gen++;S.cancel();emit('st',{state:'idle',reason:'viewer_stopped'})},pause:()=>S.pause(),resume:()=>S.resume(),setRate:r=>{rate=r},
+   onState:f=>H.st.push(f),onLine:f=>H.line.push(f),onPosition:()=>{}}}
 
  /* listening */
  function dictation(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;let rec=null;const H={st:[],fin:[],part:[]};const emit=(k,x)=>H[k].forEach(f=>f(x));

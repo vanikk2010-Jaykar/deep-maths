@@ -108,12 +108,13 @@ function figPlayer(host,sp,steps,opt={}){const n=steps.length;let k=0,playing=fa
  <div class="fap-bar">${steps.map(()=>'<i><b></b></i>').join('')}</div>
  <div class="fap-ctl"><button class="mv-b" data-f="prev" aria-label="Back">◀ Back</button><button class="mv-b play" data-f="play">▶ Play</button><button class="mv-b pri" data-f="next">Next ▶</button></div></div>`;
  const A=$('.fap-a',host),B=$('.fap-b',host),cap=$('.fap-t',host),bars=$$('.fap-bar i',host),pb=$('[data-f=play]',host),big=$('.fap-big',host),cnt=$('.fap-n',host);let front=A;
- const show=i=>{k=clamp(i,0,n-1);const back=front===A?B:A;back.innerHTML=FA.render(sp,steps[k]);back.classList.add('on');front.classList.remove('on');front=back;cap.innerHTML=fm(steps[k].c);cnt.textContent=`${k+1} / ${n}`;
+ const show=i=>{k=clamp(i,0,n-1);smoothSwap(A,FA.render(sp,steps[k]));A.classList.add('on');B.classList.remove('on');front=A;cap.innerHTML=fm(steps[k].c);cnt.textContent=`${k+1} / ${n}`;
   bars.forEach((b,j)=>{b.className=j<k?'done':j==k?'cur':'';$('b',b).style.transition='none';$('b',b).style.width=j<k?'100%':'0%'});opt.onStep&&opt.onStep(k);if(playing)runBar()};
- const runBar=()=>{clearTimeout(timer);const h=faHold(steps[k].c);const bb=$('b',bars[k]);bb.style.transition='none';bb.style.width='0%';void bb.offsetWidth;bb.style.transition=`width ${h}ms linear`;bb.style.width='100%';t0=performance.now();timer=setTimeout(()=>{if(k<n-1)show(k+1);else{playing=false;ui();opt.onEnd&&opt.onEnd()}},h)};
+ const runBar=()=>{clearTimeout(timer);const h=faHold(steps[k].c),adv=()=>{if(k<n-1)show(k+1);else{playing=false;ui();opt.onEnd&&opt.onEnd()}};const bb=$('b',bars[k]);bb.style.transition='none';bb.style.width='0%';void bb.offsetWidth;bb.style.transition=`width ${h}ms linear`;bb.style.width='100%';t0=performance.now();
+  if(typeof VO!='undefined'&&VO.canSpeak()&&VO.mv()&&started){const mine=k;VO.say(steps[k].c,{owner:host}).then(ok=>{if(!ok||!playing||k!=mine)return;clearTimeout(timer);timer=setTimeout(adv,450)})}else timer=setTimeout(adv,h)};
  const ui=()=>{pb.innerHTML=playing?'❚❚ Pause':(k==n-1?'↺ Play again':'▶ Play');big.hidden=playing||started};
  const play=()=>{started=true;if(k==n-1&&!playing)show(0);playing=true;ui();runBar()};
- const pause=()=>{playing=false;clearTimeout(timer);const bb=$('b',bars[k]);const w=getComputedStyle(bb).width;bb.style.transition='none';bb.style.width=w;ui()};
+ const pause=()=>{playing=false;clearTimeout(timer);if(typeof VO!='undefined')VO.stopIf(host);const bb=$('b',bars[k]);const w=getComputedStyle(bb).width;bb.style.transition='none';bb.style.width=w;ui()};
  host.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){const a=b.dataset.f;if(a=='play')playing?pause():play();else if(a=='next'){pause();show(k+1)}else if(a=='prev'){pause();show(k-1)}return}if(e.target.closest('.fap-stage'))playing?pause():play()});
  show(0);ui();
  if(opt.autoplay!==false){if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(!document.body.contains(host)){io.disconnect();return}if(es.some(x=>x.isIntersecting)&&!started){play()}},{threshold:.35});io.observe($('.fap-stage',host))}else play()}

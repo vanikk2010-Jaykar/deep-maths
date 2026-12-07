@@ -157,12 +157,12 @@ function revView(){const D=TS.rev&&TS.rev.day==dayKey()?TS.rev:null;
   TS.rev={day:dayKey(),items:pick,i:0,res:[],seed:TS.seedBase*7919+Math.floor(Date.now()/DAY)};tsSave();revRun()}}
 function revRun(){const R=TS.rev,c=R.items[R.i],s=cst(c),L=Math.min(3,Math.max(1,s.lv||1));let q;try{q=genQ(c,L,R.seed+R.i*101)}catch(e){R.i++;tsSave();return revView()}
  VW().innerHTML=PG('Today’s 5',`Question ${R.i+1} of ${R.items.length} · ${cinfo(c).title}`,`<div class="rev-dots">${R.items.map((x,i)=>`<i class="${i<R.i?(R.res[i]?'ok':'no'):i==R.i?'cur':''}"></i>`).join('')}</div>
-  <div class="tq rev-q">${qBody(q)}<div class="mk-opts">${q.o.map((o,j)=>`<button class="mk-o" data-o="${j}"><span>${optL[j]}</span>${fm(o)}</button>`).join('')}</div><div class="rev-fb"></div></div>`);
- const box=$('.rev-q',VW());box.onclick=e=>{const b=e.target.closest('[data-o]');if(!b||box.dataset.done)return;box.dataset.done=1;const j=+b.dataset.o,ok=j==q.a,tr=q.tr&&q.tr[j];
+  <div class="tq rev-q">${qBody(q)}<div class="mk-opts">${q.o.map((o,j)=>`<button class="mk-o" data-o="${j}"><span>${optL[j]}</span>${fm(o)}</button>`).join('')}</div><div class="rev-tk"></div><div class="rev-fb"></div></div>`);
+ const box=$('.rev-q',VW());box.onclick=e=>{const b=e.target.closest('[data-o]');if(!b||b.disabled||box.dataset.done)return;{const j0=+b.dataset.o;if(j0!=q.a&&typeof thinkOnButtons=='function'&&thinkOnButtons(box,q,j0,$('.rev-tk',box)))return}box.dataset.done=1;const j=+b.dataset.o,ok=j==q.a,tr=q.tr&&q.tr[j],helped=box.dataset.tk?1:0;
   $$('.mk-o',box).forEach((x,i)=>{x.disabled=true;if(i==q.a)x.classList.add('good');if(i==j&&!ok)x.classList.add('bad')});
-  s.hist.push({L,ok:ok?1:0,w:0,wy:(s.cause||s.wayBy)?s.way:undefined,t:Date.now(),by:'review',ty:ok?null:((tr||{}).ty||'idea')});if(s.hist.length>40)s.hist=s.hist.slice(-40);
+  s.hist.push({L,ok:ok?1:0,w:helped,wy:(s.cause||s.wayBy)?s.way:undefined,t:Date.now(),by:'review',ty:ok?null:((tr||{}).ty||'idea')});if(s.hist.length>40)s.hist=s.hist.slice(-40);
   R.res[R.i]=ok?1:0;R.i++;tsSave();if(ok)award(L==3?8:5);else{miss();memFromMiss(c,L,(tr||{}).ty||'idea','review')}
-  $('.rev-fb',box).innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'Correct. This comes back in '+GAPS[Math.min(revInfo(c).run,5)]+' days.':'Not this one. It comes back tomorrow.'}${!ok&&tr&&tr.why?`<p>${fm(tr.why)}</p>`:''}<details class="fullsol" ${ok?'':'open'}><summary>See the working</summary>${solHTML(q)}</details></div>
+  $('.rev-fb',box).innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?(g=>'Correct. This comes back in '+(g==1?'1 day':g+' days')+'.')(GAPS[Math.min(revInfo(c).run,5)]):'Not this one. It comes back tomorrow.'}${!ok&&tr&&tr.why?`<p>${fm(tr.why)}</p>`:''}<details class="fullsol" ${ok?'':'open'}><summary>See the working</summary>${solHTML(q)}</details></div>
    <button class="btn" id="revNext">${R.i<R.items.length?'Next question':'See today’s result'}</button>`;$('#revNext').onclick=()=>R.i<R.items.length?revRun():revDone()}}
 function revDone(){const R=TS.rev,n=R.res.filter(Boolean).length;
  VW().innerHTML=PG('Today’s 5 is done',`${n} of ${R.items.length} right. Come back tomorrow for the next five.`,`<ul class="rev-out">${R.items.map((c,i)=>{const r=revInfo(c);return`<li class="${R.res[i]?'ok':'no'}"><b>${R.res[i]?'✓':'✗'} ${cinfo(c).title}</b><small>Comes back ${r?new Date(r.due).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}):'soon'}</small>${R.res[i]?'':`<a class="btn sm alt" href="#coach-${c}">Practise now</a>`}</li>`}).join('')}</ul>
@@ -224,6 +224,9 @@ function mistakesView(id){const m=id&&MISBY[id];
 
 /* ---------- routes ---------- */
 function PLUS_ROUTE(h){let m;
+ if(typeof TEACH_ROUTE=='function'&&TEACH_ROUTE(h))return true;
+ if(typeof READY_ROUTE=='function'&&READY_ROUTE(h))return true;
+ if(typeof HUB_ROUTE=='function'&&HUB_ROUTE(h))return true;
  if(h=='welcome'){welcomeView();return true}
  if(h=='topics'||h=='chapters'){chaptersView();return true}
  if(m=h.match(/^chapter-([a-z0-9]+)$/)){chapterPreview(m[1]);return true}

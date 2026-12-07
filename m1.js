@@ -78,7 +78,7 @@ const CMv=[
  ['Concentric and congruent circles','Rings, paths round a park and two equal wheels all use these two words.']];
 CM[1]=CMv;VIZ[1]=['v1_1','v1_2','v1_3','v1_4'];CHKAT[1]={1:'m1a',2:'m1b'};
 KEY[1]=[['What is a circle?','All the points in a plane at the same distance (the radius) from a fixed point (the centre).','Goat on a rope: the rope stays the same length.'],
- ['How are d and r related?','d = 2r and r = d ÷ 2. A circle has unlimited radii — all equal.','Diameter = Double.'],
+ ['How are d and r related?','d = 2r and r = d ÷ 2. A circle has unlimited radii — all equal.','Diameter given? Divide. Radius given? Double.'],
  ['When is P inside, on or outside a circle?','OP < r inside · OP = r on · OP > r outside.','Compare with the rope length.'],
  ['Concentric vs congruent?','Concentric: same centre. Congruent: same radius.','conCENTric = same CENTre.']];
 CMX[1]={0:'A circle is the <b>curve</b> (the boundary) — not the flat region inside it. The region is called the circular region or disc.',1:'The radius is a line segment <em>and</em> a length. “Draw a radius” = a segment; “the radius is 5 cm” = its length.'};

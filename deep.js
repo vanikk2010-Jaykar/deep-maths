@@ -29,7 +29,7 @@ function dArrow(aA,aB,aC,opt){opt=opt||{};const A=dP(aA),B=dP(aB),C=dP(aC),maj=o
   +dDot(A,'A')+dDot(B,'B')+dDot(C,'C')+(opt.noOdot?'':dDot(dO,'O',1))}
 /* ---------- tiny stepper ---------- */
 function dSteps(h,frames){let k=0;h.innerHTML=`<div class="dk-step"><div class="dk-fig"></div><div class="dk-side"><div class="dk-dots">${frames.map((_,i)=>`<i data-k="${i}"></i>`).join('')}</div><div class="dk-txt"></div><div class="tabs"><button class="btn alt" data-x="p">← Back</button><button class="btn" data-x="n">Next →</button></div></div></div>`;
- const show=()=>{$('.dk-fig',h).innerHTML=dSvg(frames[k].s());$('.dk-txt',h).innerHTML=frames[k].t;$$('.dk-dots i',h).forEach((d,i)=>d.className=i==k?'on':i<k?'dn':'');$('[data-x="p"]',h).disabled=k==0;$('[data-x="n"]',h).textContent=k==frames.length-1?'Start again ↺':'Next →'};
+ const show=()=>{smoothSwap($('.dk-fig',h),dSvg(frames[k].s()));$('.dk-txt',h).innerHTML=frames[k].t;$$('.dk-dots i',h).forEach((d,i)=>d.className=i==k?'on':i<k?'dn':'');$('[data-x="p"]',h).disabled=k==0;$('[data-x="n"]',h).textContent=k==frames.length-1?'Start again ↺':'Next →'};
  h.onclick=e=>{const b=e.target.closest('[data-x],[data-k]');if(!b)return;if(b.dataset.k!==undefined)k=+b.dataset.k;else if(b.dataset.x=='p')k=Math.max(0,k-1);else k=k==frames.length-1?0:k+1;show()};show()}
 /* ---------- draggable circle points ---------- */
 function dDrag(svg,S,draw,snap){let on=null;const pos=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};

@@ -7,14 +7,15 @@ const STA=[{k:'start',h:'start',t:'Start here',s:'Why & how'},...MODS.map(m=>({k
 /* ---------- screens of a module ---------- */
 function screens(n){
  if(n===0)return[{id:'why',t:'Why learn this?',g:'Before you start'},{id:'figread',t:'How to read a circle figure',g:'Before you start'},{id:'tools',t:'Tools you’ll need (quick refresher)',g:'Before you start'},{id:'look',t:'How to look at a problem',g:'Before you start'},{id:'clues',t:'Clue finder',g:'Before you start'},{id:'expert',t:'Watch an expert read',g:'Before you start'}];
- return[{id:'why',t:'Why this matters',g:'Warm up'},{id:'spot',t:'Spot it: warm-up puzzles',g:'Warm up'},
-  ...CM[n].map((c,i)=>({id:'c'+(i+1),t:c[0],g:'Concepts',i})),
-  {id:'recap',t:'Remember board',g:'Remember'},
-  ...(LABS.some(x=>x.mod==n)?[{id:'wcd',t:'We can do! (activities)',g:'We can do!'}]:[]),
-  {id:'labs',t:'Labs: play with it',g:'Explore'},{id:'movies',t:'Proof movies & videos',g:'Explore'},
-  {id:'examples',t:'Worked examples',g:'Practise'},{id:'game',t:'Game',g:'Practise'},{id:'hunt',t:'Hunt & check',g:'Practise'},{id:'class',t:'Practise this module',g:'Practise'}]}
+ /* the must-do path: start, the lessons, remember board, practise. Everything else is ex (Explore more). */
+ return[{id:'why',t:'Why this matters',g:'Start'},{id:'spot',t:'Spot it: warm-up puzzles',g:'Explore more',ex:1},
+  ...CM[n].map((c,i)=>({id:'c'+(i+1),t:c[0],g:'Lessons',i})),
+  {id:'recap',t:'Remember board',g:'Explore more',ex:1},
+  ...(LABS.some(x=>x.mod==n)?[{id:'wcd',t:'We can do! (activities)',g:'Explore more',ex:1}]:[]),
+  {id:'labs',t:'Labs: play with it',g:'Explore more',ex:1},{id:'movies',t:'Proof movies & videos',g:'Explore more',ex:1},
+  {id:'examples',t:'Worked examples',g:'Explore more',ex:1},{id:'game',t:'Game',g:'Explore more',ex:1},{id:'hunt',t:'Hunt & check',g:'Explore more',ex:1},{id:'class',t:'Practise this module',g:'Finish'}]}
 const scrDone=(n,s)=>s.i!==undefined?!!ST.seen['m'+n+'c'+(s.i+1)]:!!ST.vis[(n?'m'+n:'start')+'-'+s.id];
-const modPct=n=>{const L=screens(n);return L.filter(s=>scrDone(n,s)).length/L.length};
+const modPct=n=>{const L=screens(n).filter(x=>!x.ex);return L.filter(s=>scrDone(n,s)).length/L.length};
 /* ---------- the "look first" lens for worked examples (reuses the Clue Finder data) ---------- */
 function lens(txt){txt=String(txt).replace(/<[^>]+>/g,' ');const sh=(txt.match(SHAPES)||[])[1],cl=CLK.filter(c=>c[1].test(txt)).slice(0,2).map(c=>CL.find(x=>x[0]==c[0])).filter(Boolean);
  return`<div class="lens"><div class="lens-h">Look before you solve</div><div class="lens-row">${sh?`<span class="lchip ls">Shape: <b>${sh.toLowerCase()}</b></span>`:''}${cl.map(c=>`<span class="lchip lc">Clue: <b>${c[1]}</b></span>`).join('')}</div>${cl.length?`<p><b>Tool:</b> ${cl[0][2]} <br><b>First move:</b> ${cl[0][3]}</p>`:'<p>Underline the shape names and the numbers. Circle exactly what is asked.</p>'}</div>`}
@@ -34,9 +35,11 @@ function body(n,s){
  if(s.id=='why')return`${say('why','Let’s begin!','Look at these real things around us. Tap <b>Spot the shape</b> on each picture to find the geometry hiding inside.')}<div class="hookbox">${m.hook}</div><div data-w="gallery" data-mod="${n}"></div><div class="tbox t-only"><h4>🧑‍🏫 Teacher / Mentor view · Module ${m.n}</h4><b>Lesson flow map</b> (≈ ${MINS.reduce((a,b)=>a+b,0)} min):<div class="tabs">${STEPS.map((x,k)=>`<span class="chip">${k+1}. ${x} · ${MINS[k]}′</span>`).join('')}</div><b>Common misconceptions to listen for</b><ul>${m.t.map(x=>'<li>'+x+'</li>').join('')}</ul><b>Concepts covered:</b> ${m.cov.join(' · ')}</div>${typeof tgBlock=='function'?tgBlock(n):''}
   <h3 class="sec">Your path through this module</h3><ol class="pathlist">${CM[n].map((c,i)=>`<li><a href="#m${n}-c${i+1}"><span class="pn">${i+1}</span><span><b>${c[0]}</b><small>${c[1]}</small></span></a></li>`).join('')}</ol>`;
  if(s.id=='spot')return`<p class="intro">Look closely, answer, then discover the idea yourself. No formulas needed yet.</p><div class="card spot"><div data-w="spot" data-mod="${n}"></div></div>`;
+ if(s.i!==undefined&&typeof lessonBody=='function')return lessonBody(n,s.i);
  if(s.i!==undefined){const i=s.i,key=VIZ[n][i],ck=CHKAT[n][i],K=KEY[n][i],car=[...((CAR[n]||{})[i]||[]).map(j=>m.t[j]),...((CMX[n]||{})[i]?[CMX[n][i]]:[])];
   const LY=(typeof LAY!='undefined'&&LAY['m'+n+'c'+(i+1)])||{};
-  return`${(typeof DEEP!='undefined'&&DEEP['m'+n+'c'+(i+1)])?`<a class="deep-cta" href="#deep-m${n}c${i+1}"><span>🧠</span><span><b>New · Understand it fully</b><small>Find the pattern yourself, see WHY it is true, the traps, and how to spot it in any figure.</small></span><b class="dc-go">Open →</b></a>`:''}<div class="simple1"><div class="s1-k">💡 In one sentence</div><div class="s1-t">${LY.say||''}</div>${LY.life?`<div class="s1-l">🏠 You have seen this: ${LY.life}</div>`:''}</div>
+  const BK=(typeof BUILD!='undefined')&&BUILD['m'+n+'c'+(i+1)],BD=BK&&ST.build&&ST.build['m'+n+'c'+(i+1)]&&ST.build['m'+n+'c'+(i+1)].done;
+  return`${BK?`<h3 class="sec">Build it first <small>— discover the rule yourself before you read it</small></h3><div data-w="build" data-k="m${n}c${i+1}"></div><div class="bld-rest" ${BD?'':'hidden'}>`:''}${(typeof DEEP!='undefined'&&DEEP['m'+n+'c'+(i+1)])?`<a class="deep-cta" href="#deep-m${n}c${i+1}"><span>🧠</span><span><b>New · Understand it fully</b><small>Find the pattern yourself, see WHY it is true, the traps, and how to spot it in any figure.</small></span><b class="dc-go">Open →</b></a>`:''}<div class="simple1"><div class="s1-k">💡 In one sentence</div><div class="s1-t">${LY.say||''}</div>${LY.life?`<div class="s1-l">🏠 You have seen this: ${LY.life}</div>`:''}</div>
   ${say('why','Why do I need this?',CM[n][i][1])}
   <div class="stagehost"><div data-w="movie" data-mv="m${n}c${i+1}"></div></div>
   ${(typeof VIDC!='undefined'&&VIDC['m'+n+'c'+(i+1)])?(v=>vid(v[0],v[1],v[2]))(VIDC['m'+n+'c'+(i+1)]):''}
@@ -47,7 +50,7 @@ function body(n,s){
   ${key?`<h3 class="sec">Try it yourself</h3><div class="card trycard"><div data-w="${key}"></div></div>`:''}
   ${LABS.filter(x=>x.mod==n&&x.links.includes(i)).map(x=>`<a class="wcd-link" href="#m${n}-wcd"><span class="wcd-badge">🧪 We can do!</span><span><b>${x.title}</b> — ${x.no}. Try it with paper, thread and scissors →</span></a>`).join('')}
   ${say('rem','⭐ Remember this!',`<p class="rem-k">${K[1]}</p><p class="rem-t"><b>Memory trick:</b> ${K[2]}</p>`)}
-  ${ck?`<h3 class="sec">Pause &amp; think</h3><div data-chk="${ck}"></div>`:''}<a class="wcd-link coach-link" href="#coach-m${n}c${i+1}"><span class="wcd-badge" style="background:#4F46E5">🎯 Fresh questions</span><span><b>Practise this property with brand-new questions</b> — from “spot the rule” up to test level. →</span></a>${typeof tcBlock=='function'?tcBlock(n,i):''}`}
+  ${ck?`<h3 class="sec">Pause &amp; think</h3><div data-chk="${ck}"></div>`:''}<a class="wcd-link coach-link" href="#coach-m${n}c${i+1}"><span class="wcd-badge" style="background:#4F46E5">🎯 Fresh questions</span><span><b>Practise this property with brand-new questions</b> — from “spot the rule” up to test level. →</span></a>${typeof tcBlock=='function'?tcBlock(n,i):''}${BK?'</div>':''}`}
  if(s.id=='wcd')return`${say('why','Let’s do it with our own hands!','Watch each activity first, then take paper and scissors and do it yourself. When you <b>do</b> it, you <b>see</b> why it is true — and you never forget it.')}<div data-w="labs" data-mod="${n}"></div>`;
  if(s.id=='recap')return`${say('rem','Let’s revise Module '+n,'Read each question and say the answer out loud. Then tap the card to check. Be honest — mark the ones you need to look at again!')}<div data-w="recap" data-mod="${n}"></div>`;
  if(s.id=='labs')return`<p class="intro">Free play. Drag, slide and break things — every number is measured live from the drawing.</p>${m.sandbox}`;
@@ -62,16 +65,41 @@ const V=$('#view');
 function moduleView(n,sid){
  const L=screens(n),idx=Math.max(0,L.findIndex(s=>s.id==sid)),s=L[idx],pre=n?'m'+n:'start';
  ST.vis[pre+'-'+s.id]=1;ST.last=pre+'-'+s.id;save();
- const title=n?`Module ${n} · ${MODS[n-1].title}`:'Start here · Learn to look like a mathematician';
- let groups='',g='';L.forEach((x,i)=>{if(x.g!=g){if(g)groups+='</ol>';g=x.g;groups+=`<div class="rg-h">${g}</div><ol>`}groups+=`<li><a href="#${pre}-${x.id}" class="${i==idx?'on':''} ${scrDone(n,x)?'dn':''}"><span class="st"></span><span class="rt">${x.i!==undefined?(x.i+1)+'. ':''}${x.t}</span></a></li>`});groups+='</ol>';
- const prev=L[idx-1],next=L[idx+1],ci=s.i!==undefined?`Concept ${s.i+1} of ${CM[n].length}`:s.g;
- V.innerHTML=`<div class="mod"><aside class="rail" aria-label="Module map"><div class="rail-top"><a href="#home" class="back">← Journey</a><div class="rail-t">${title}</div><div class="pbar"><i style="width:${Math.round(modPct(n)*100)}%"></i></div></div><nav class="rail-list">${groups}</nav></aside>
- <section class="pane"><div class="crumb"><span>${n?'Module '+n:'Start here'}</span><span>·</span><span>${ci}</span><span class="cnt">Screen ${idx+1} of ${L.length}</span></div><h1 class="ptitle">${s.t}</h1><div class="pbody">${body(n,s)}</div>
- <nav class="pager">${prev?`<a class="pg prev" href="#${pre}-${prev.id}"><small>← Back</small><b>${prev.t}</b></a>`:'<span></span>'}${next?`<a class="pg next" href="#${pre}-${next.id}"><small>Next →</small><b>${next.t}</b></a>`:(n&&n<MODS.length?`<a class="pg next" href="#m${n+1}"><small>Next module →</small><b>${MODS[n].title}</b></a>`:n===0?`<a class="pg next" href="#m1"><small>Start learning →</small><b>Module 1 · ${MODS[0].title}</b></a>`:'<span></span>')}</nav></section></div>`;
+ /* one path to follow; extras have their own short sequence */
+ const path=L.filter(x=>!x.ex),ex=L.filter(x=>x.ex),seq=s.ex?ex:path,k=seq.indexOf(s),prev=seq[k-1],next=seq[k+1];
+ const ci=s.i!==undefined?`Lesson ${s.i+1} of ${CM[n].length}`:s.ex?'Explore more':s.g;
+ const lab=x=>x.i!==undefined?'Lesson '+(x.i+1):x.id=='why'?'Start':x.id=='class'?'Practise':x.t;
+ const stp=`<nav class="stp" aria-label="Your steps in ${n?'Module '+n:'Start here'}"><ol>${path.map(x=>`<li><a href="#${pre}-${x.id}" class="${x===s?'on':''} ${scrDone(n,x)?'dn':''}" title="${tEsc(x.t)}" ${x===s?'aria-current="step"':''}><span class="stp-d">${scrDone(n,x)&&x!==s?'✓':x.i!==undefined?x.i+1:x.id=='why'?'▶':x.id=='recap'?'★':'✎'}</span><span class="stp-t">${lab(x)}</span></a></li>`).join('')}</ol></nav>`;
+ const back=`#all`;
+ const nxt=next?`<a class="pg next" href="#${pre}-${next.id}"><small>Next →</small><b>${next.t}</b></a>`
+  :s.ex?`<a class="pg next" href="${back}"><small>Done exploring →</small><b>All lessons</b></a>`
+  :(n&&n<MODS.length?`<a class="pg next" href="#m${n+1}"><small>Next module →</small><b>${MODS[n].title}</b></a>`:n===0?`<a class="pg next" href="#m1"><small>Start learning →</small><b>Module 1 · ${MODS[0].title}</b></a>`:'<span></span>');
+ const prv=prev?`<a class="pg prev" href="#${pre}-${prev.id}"><small>← Back</small><b>${prev.t}</b></a>`:s.ex?`<a class="pg prev" href="${back}"><small>← Back</small><b>All lessons</b></a>`:'<span></span>';
+ const key=n&&s.i!==undefined?'m'+n+'c'+(s.i+1):null,canSkip=key&&GEN[key]&&!ST.seen[key];
+ V.innerHTML=`<div class="mod one">
+ <section class="pane">${n?stp:''}<div class="crumb"><a class="crumb-all" href="#all">← All lessons</a><span>${n?'Module '+n:'Start here'}</span><span>·</span><span>${ci}</span></div><h1 class="ptitle">${s.t}</h1>
+ ${canSkip?`<div class="skp"><span>Already know this?</span><button type="button" class="btn alt sm" data-skip="${key}">Skip it with a 3-question check</button></div><div class="skp-box" hidden></div>`:''}
+ <div class="pbody">${body(n,s)}</div>
+ ${s.i!==undefined&&typeof lessonBody=='function'?'':`<nav class="pager">${prv}${nxt}</nav>`}</section></div>`;
  mountAll(V);bindGo(V);const d=$('#mdone',V);if(d)d.onclick=()=>{award(25,'mod'+n);toast('Module '+n+' complete!')};
- const on=$('.rail-list a.on',V);if(on)try{on.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}
+ if(s.i!==undefined&&typeof lessonMount=='function')lessonMount(V,n,s.i,next?`#${pre}-${next.id}`:(n<MODS.length?`#m${n+1}`:null));const sk=$('[data-skip]',V);if(sk)sk.onclick=()=>skipCheck($('.skp-box',V),key,n,next?`#${pre}-${next.id}`:null,sk);
  curN=n}
-let curN=null;V.addEventListener('mvdone',()=>{if(curN===null)return;const a=$('.rail-list a.on',V);if(a)a.classList.add('dn');const b=$('.rail .pbar i',V);if(b)b.style.width=Math.round(modPct(curN)*100)+'%'});
+/* skip a lesson the child already knows: three questions on it, all right = skipped */
+function skipCheck(box,key,n,nextHref,btn){box.hidden=false;btn.disabled=true;const LV=[1,2,2],seed=(Date.now()%90000)+7;let i=0;
+ const show=()=>{const q=genQ(key,LV[i],seed+i*131);
+  box.innerHTML=`<div class="skp-in"><p class="skp-h">Quick check · ${i+1} of 3 <button type="button" class="linkish" data-x="stop">Close</button></p><div class="tq">${qBody(q)}<div class="mk-opts">${q.o.map((o,j)=>`<button type="button" class="mk-o" data-o="${j}"><span>${optL[j]}</span>${fm(o)}</button>`).join('')}</div></div><div class="skp-fb" aria-live="polite"></div></div>`;
+  mountAll(box);$('.mk-o',box).focus({preventScroll:true});
+  box.onclick=e=>{if(e.target.closest('[data-x=stop]')){box.hidden=true;btn.disabled=false;return}
+   if(e.target.closest('[data-x=learn]')){box.hidden=true;$('.pbody',V).scrollIntoView({behavior:'smooth'});return}
+   const b=e.target.closest('.mk-o');if(!b||box.dataset.busy)return;const j=+b.dataset.o,ok=j==q.a;
+   $$('.mk-o',box).forEach(x=>{x.disabled=true;const k=+x.dataset.o;if(k==q.a)x.classList.add('good');if(k==j&&!ok)x.classList.add('bad')});
+   if(!ok){$('.skp-fb',box).innerHTML=`<div class="fb no">Not yet: the right answer is marked. This lesson will help, and it doesn’t take long.</div><button type="button" class="btn" data-x="learn">Learn this lesson</button>`;btn.disabled=false;return}
+   i++;if(i<3){box.dataset.busy=1;setTimeout(()=>{delete box.dataset.busy;show()},450);return}
+   ST.seen[key]=1;ST.skip=ST.skip||{};ST.skip[key]=Date.now();save();award(10,'skip-'+key);
+   $('.skp-fb',box).innerHTML=`<div class="fb ok">✓ All 3 right. You know this one, so you can skip it.</div><div class="rowb">${nextHref?`<a class="btn" href="${nextHref}">Go to the next step</a>`:''}<button type="button" class="btn alt" data-x="learn">Read it anyway</button></div>`;
+   if(typeof shellSync=='function')shellSync()}};
+ show()}
+let curN=null;V.addEventListener('mvdone',()=>{if(curN===null)return;const a=$('.stp a.on',V);if(a)a.classList.add('dn')});
 function homeView(){curN=null;
  const last=ST.last,lastLbl=last?(()=>{const [p,id]=last.split('-');const n=p=='start'?0:+p.slice(1),s=screens(n).find(x=>x.id==id);return s?(n?'Module '+n+' · ':'Start here · ')+s.t:''})():'';
  V.innerHTML=`<section class="hero band"><div class="hero-in"><div class="hero-txt"><p class="kick">Grade 7 · IIT Foundation · self-paced</p><h1>Circles</h1><p class="lead">Watch every property come alive, drag it yourself, and see <em>why</em> it is true. By the end you will solve every question in your book’s Circles chapter — Level I, II and III — on your own.</p>
@@ -104,7 +132,7 @@ function simpleView(id){curN=null;
  const T={practice:['Practice Arena','Every question from your book’s Circles chapter (Level I, II, III · Teacher Task and Student Task), plus extra practice. Filter by module, level, format or task. Stuck? Tap <b>🧠 Reveal next thought</b>.','<div data-w="arena"></div>'],
   games:['Play &amp; Test','Four games to lock it in.','<div class="tabs" id="gtabs"></div><div id="gbody"></div>'],
   lab:['3D Lab · Circles you can hold','Drag to rotate. Slice a ball with a knife and watch the circle grow and shrink — the biggest slice goes through the centre, just like the diameter is the longest chord.','<div class="card"><div data-w="lab3d"></div></div>'],
-  revise:['⚡ Quick revision · every property on one page','All the circle properties in one place — the rule, a picture, a memory trick, how to spot it in a figure, and its video. Perfect for the night before the exam. Tick “I know this” as you go, or hide the answers to test yourself.','<div data-w="revise"></div>'],
+  revise:['Remember: all the rules in one place','All the circle properties in one place — the rule, a picture, a memory trick, how to spot it in a figure, and its video. Perfect for the night before the exam. Tick “I know this” as you go, or hide the answers to test yourself.','<div data-w="revise"></div>'],
   videos:['🎥 Video shelf','Every concept video in one place. Each one is short — watch it, then try the matching screen.','<div data-w="videoShelf"></div>'],
   teacher:['Teacher / Mentor view','Lesson flow, misconceptions &amp; printable sets.','<div id="tvBody"></div>']}[id];
  V.innerHTML=`<section class="simple"><a href="#home" class="back">← Journey</a><h1 class="ptitle">${T[0]}</h1><p class="intro">${T[1]}</p>${T[2]}</section>`;
@@ -113,14 +141,14 @@ function simpleView(id){curN=null;
  mountAll(V);bindGo(V)}
 function teacherView(){const b=$('#tvBody');b.innerHTML=`${typeof howToTeach=='string'?howToTeach:''}<div class="card"><h3>The 7-step lesson rhythm (same in every module)</h3><div class="tabs">${STEPS.map((s,k)=>`<span class="chip">${k+1}. ${s} · ${MINS[k]}′</span>`).join('')}</div><p class="intro" style="margin:.6em 0 0">In this redesign each concept also has its own captioned animation (Why → Watch → Read → Try → Check), and each Pause &amp; Think sits right after the concept it checks.</p></div>
 <div class="card"><h3>Site map &amp; ${MODS.length}-module curriculum blueprint</h3><div style="overflow:auto"><table class="t" style="text-align:left"><tr><th>#</th><th>Module</th><th>Concepts covered</th><th>Interactive widgets · 3D · video · game</th></tr>${MODS.map(m=>`<tr><td>${m.n}</td><td style="text-align:left"><b>${m.title}</b></td><td style="text-align:left">${m.cov.map(c=>'• '+c).join('<br>')}</td><td style="text-align:left">${m.wid.map(c=>'• '+c).join('<br>')}</td></tr>`).join('')}<tr><td>★</td><td style="text-align:left"><b>3D Lab</b></td><td style="text-align:left">Slicing a sphere, a cylinder and a cone · great circle = diameter idea</td><td style="text-align:left">Three.js: rotate, slice</td></tr><tr><td>★</td><td style="text-align:left"><b>Arena</b></td><td style="text-align:left">${Q.length} questions · Level 1–3 · 6 formats</td><td style="text-align:left">Hint 1 → Hint 2 → full solution</td></tr></table></div></div>
-<div class="card"><h3>Printable Teacher Task vs Student Task sets</h3><div data-w="teacherSets"></div></div>`;mountAll(b)}
+<div class="card tg-links"><h3>More for teachers</h3><div class="tgl"><a href="#lessons"><b>Lesson plans</b><span>A full plan for each of the 7 modules: objectives, timing, concept notes, exit ticket.</span></a><a href="#activities"><b>Learn by doing</b><span>All 11 hands-on activities with materials and steps.</span></a><a href="#qsets"><b>Question sets</b><span>The textbook’s Teacher Task and Student Task questions, with answers.</span></a></div></div>`;if(typeof TNAV=='string'){b.insertAdjacentHTML('afterbegin',TNAV);const t=$('.tch-tabs a[data-tt=teacher]',b);if(t)t.classList.add('on')}mountAll(b)}
 /* ---------- router ---------- */
 function route(){const h=(location.hash||'').slice(1)||(ST.welcomed?'home':'welcome');closeHelp();if(typeof mockStop=='function')mockStop();
  let m;if((m=h.match(/^m([1-9])(?:-([a-z0-9]+))?$/))&&+m[1]<=MODS.length)moduleView(+m[1],m[2]||'why');
  else if(m=h.match(/^start(?:-([a-z]+))?$/))moduleView(0,m[1]||'why');
  else if(m=h.match(/^mock(?:-(run|report-\d+))?$/))mockView(m[1]);
  else if(m=h.match(/^coach(?:-(m\dc\d+))?$/))coachView(m[1]);
- else if(m=h.match(/^deep-(m\dc\d+)$/))deepView(m[1]);
+ else if(m=h.match(/^deep-m(\d)c(\d+)$/)){location.replace('#m'+m[1]+'-c'+m[2]);return}
  else if(h=='asha')ashaView();
  else if(['practice','games','lab','teacher','videos','revise'].includes(h))simpleView(h);
  else if(h=='journey')homeView();
@@ -133,7 +161,7 @@ window.renderMod=i=>{location.hash=i>=MODS.length?'practice':'m'+(i+1)};
 window.go=id=>{const map={lab:'lab',play:'games',arena:'practice',why:'start',videos:'videos'};if(map[id])location.hash=map[id]};
 window.openPractice=n=>{location.hash=n?'m'+n+'-class':'practice'};
 window.bindGo=(r=document)=>{$$('[data-go]',r).forEach(a=>{if(a._g||a.closest('.mv'))return;a._g=1;a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.go)})})};
-function setMode(md){ST.mode=md;save();document.body.classList.toggle('teacher',md=='teacher');$$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode==md))}
+function setMode(md){ST.mode=md;save();document.body.classList.toggle('teacher',md=='teacher');$$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode==md));const tb=$('#tBtn');if(tb){tb.setAttribute('aria-pressed',md=='teacher');tb.title=md=='teacher'?'Teacher mode is on: lesson plans show on every module. Click to switch it off.':'Switch on teacher mode: lesson plans and classroom tips on every module'}}
 /* ---------- S·C·A·N·C help drawer ---------- */
 function openHelp(){const d=$('#help');if(!d.dataset.ok){d.dataset.ok=1;$('#helpBody').innerHTML=`<p class="intro">Stuck on a problem? Run these five moves in order. Then tick the clue words you can see.</p><div data-w="playbook"></div><h3 class="sec">Clue finder</h3><div data-w="clueFinder"></div><p><a class="btn alt" href="#start-look">Watch the S·C·A·N·C animation →</a></p>`}d.hidden=false;document.body.classList.add('noscroll');mountAll(d);setTimeout(()=>$('#helpClose').focus(),30)}
 function closeHelp(){const d=$('#help');if(d&&!d.hidden){d.hidden=true;document.body.classList.remove('noscroll')}}
@@ -144,5 +172,5 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('#helpBtn').onclick=openHelp;$('#helpClose').onclick=closeHelp;$('#help').addEventListener('click',e=>{if(e.target.id=='help')closeHelp()});document.addEventListener('keydown',e=>{if(e.key=='Escape')closeHelp()});
  $('#modNav').innerHTML=MODS.map(m=>`<a href="#m${m.n}" title="Module ${m.n}: ${m.title}" aria-label="Module ${m.n}: ${m.title}">${m.n}</a>`).join('');
  window.addEventListener('hashchange',route);route()});
-window.modPct=modPct;window.screens=screens;window.appSetCur=v=>{curN=v};
+window.setMode=setMode;window.modPct=modPct;window.screens=screens;window.scrDone=scrDone;window.appSetCur=v=>{curN=v};
 }
