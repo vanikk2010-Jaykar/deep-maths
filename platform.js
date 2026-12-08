@@ -24,7 +24,7 @@
    messages[lastU]={role:'user',content:[...(await imageBlocks(opt.images)),{type:'text',text:String(messages[lastU].content)}]};void first}
   let res;try{res=await fetch(CFG.ashaEndpoint,{method:'POST',headers:{'content-type':'application/json'},signal:opt.signal,body:JSON.stringify({model:CFG.model,max_tokens:wantJson?1200:1500,messages})})}
   catch(e){if(e&&e.name=='AbortError')throw err('cancelled');throw err('network','Asha could not be reached.')}
-  if(!res.ok)throw err(res.status==429?'rate_limited':'server_error','Asha is busy. Try again in a moment.');
+  if(!res.ok){let m='';try{const j=await res.json();m=j&&j.error&&j.error.message||''}catch(e){}throw m?err('proxy',m):err(res.status==429?'rate_limited':'server_error','Asha is busy. Try again in a moment.')}
   const data=await res.json();const text=(data.content||[]).filter(b=>b.type=='text').map(b=>b.text).join('');
   if(!wantJson){if(opt.onText)opt.onText({text,delta:text});return{text,truncated:data.stop_reason=='max_tokens'}}
   const m=text.match(/\{[\s\S]*\}/);if(!m)throw err('bad_json','Asha replied in an unexpected way.');return JSON.parse(m[0])}
