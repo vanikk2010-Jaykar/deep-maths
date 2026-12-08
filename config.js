@@ -6,6 +6,6 @@
                  Leave it empty and the site still works, without Asha.
    ===================================================================== */
 window.ASHA_CONFIG={
- ashaEndpoint:'',
+ ashaEndpoint:'https://deep-maths-asha.vanikk2010.workers.dev',
  model:'claude-sonnet-5-5'
 };

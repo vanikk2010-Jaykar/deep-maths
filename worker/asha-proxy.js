@@ -38,7 +38,7 @@ const SAY = {
 export default {
   async fetch(req, env) {
     const origin = req.headers.get('origin') || '';
-    const allowed = env.ALLOWED_ORIGIN || '';
+    const allowed = (env.ALLOWED_ORIGIN || '').trim().replace(/\/+$/, '');   // ignore stray spaces, tabs or a final slash
     const cors = {
       'access-control-allow-origin': allowed,
       'access-control-allow-methods': 'POST, OPTIONS',
