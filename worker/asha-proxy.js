@@ -50,6 +50,24 @@ export default {
     const fail = (type, message, status) => json({ type: 'error', error: { type, message } }, status);
 
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
+    /* open the Worker's address in a browser to check the settings; add /test to ask the AI one tiny question */
+    if (req.method === 'GET') {
+      const url = new URL(req.url), provider = (env.PROVIDER || 'cloudflare').toLowerCase();
+      const lines = [
+        'Asha proxy is running.',
+        'AI: ' + (provider === 'claude' ? 'Claude (' + (env.ANTHROPIC_API_KEY ? 'key added' : 'KEY MISSING') + ')' : 'Cloudflare Workers AI (' + (env.AI ? 'connected' : 'NOT CONNECTED: add the Workers AI binding named AI') + ')'),
+        'Allowed website: ' + (allowed || 'NOT SET: add the variable ALLOWED_ORIGIN'),
+        'Daily limit per visitor: ' + (env.LIMITS ? (Number(env.DAILY_LIMIT) || 40) + ' questions' : 'off (optional: add the KV binding named LIMITS)'),
+      ];
+      if (url.pathname === '/test') {
+        try {
+          const r = provider === 'claude' ? null : await env.AI.run(env.CF_MODEL || CF_MODEL, { messages: [{ role: 'user', content: 'Reply with the single word: ready' }], max_tokens: 10, chat_template_kwargs: { enable_thinking: false } });
+          const t = r && (r.response !== undefined ? r.response : r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content);
+          lines.push('Test answer from the AI: ' + JSON.stringify(t));
+        } catch (e) { lines.push('Test FAILED: ' + String(e && e.message || e)); }
+      }
+      return new Response(lines.join('\n'), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+    }
     if (req.method !== 'POST') return new Response('Use POST', { status: 405, headers: cors });
     if (!allowed || origin !== allowed) return new Response('Origin not allowed', { status: 403, headers: cors });
 
@@ -61,7 +79,7 @@ export default {
       body.messages.every(m => (m.role === 'user' || m.role === 'assistant') &&
         (typeof m.content === 'string' || Array.isArray(m.content)));
     if (!ok) return fail('bad_request', 'Bad request.', 400);
-    const messages = body.messages.slice(-14);
+    const messages = alternate(body.messages.slice(-14));
     const maxTokens = Math.min(Math.max(Number(body.max_tokens) || 1200, 1), 1500);
 
     /* the daily limit for each visitor (needs the LIMITS binding; without it there is no limit) */
@@ -79,12 +97,28 @@ export default {
       return await askCloudflare(env, messages, maxTokens, json, fail);
     } catch (e) {
       const m = String(e && e.message || e);
+      console.log('AI error:', m);                      // shows in the Worker's logs
       if (/4006|neuron|daily free allocation/i.test(m)) return fail('free_limit', SAY.free, 429);
       if (/429|capacity|3040|rate/i.test(m)) return fail('busy', SAY.busy, 503);
       return fail('server_error', SAY.busy, 502);
     }
   },
 };
+
+/* many open models need user, assistant, user… in turn: join neighbours with the same role */
+function alternate(list) {
+  const parts = c => typeof c === 'string' ? [{ type: 'text', text: c }] : c;
+  const out = [];
+  for (const m of list) {
+    const last = out[out.length - 1];
+    if (last && last.role === m.role) last.content = [...parts(last.content), { type: 'text', text: '\n\n' }, ...parts(m.content)];
+    else out.push({ role: m.role, content: m.content });
+  }
+  while (out.length && out[0].role !== 'user') out.shift();
+  /* plain text again where there are no pictures */
+  for (const m of out) if (Array.isArray(m.content) && m.content.every(b => b.type === 'text')) m.content = m.content.map(b => b.text).join('');
+  return out;
+}
 
 /* Claude Messages format → Workers AI chat format → back to Claude format */
 async function askCloudflare(env, messages, maxTokens, json, fail) {

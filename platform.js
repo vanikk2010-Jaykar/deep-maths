@@ -23,11 +23,11 @@
   if(opt.images&&opt.images.length){const first=messages.findIndex(m=>m.role=='user');const lastU=messages.map(m=>m.role).lastIndexOf('user');
    messages[lastU]={role:'user',content:[...(await imageBlocks(opt.images)),{type:'text',text:String(messages[lastU].content)}]};void first}
   let res;try{res=await fetch(CFG.ashaEndpoint,{method:'POST',headers:{'content-type':'application/json'},signal:opt.signal,body:JSON.stringify({model:CFG.model,max_tokens:wantJson?1200:1500,messages})})}
-  catch(e){if(e&&e.name=='AbortError')throw err('cancelled');throw err('network','Asha could not be reached.')}
-  if(!res.ok){let m='';try{const j=await res.json();m=j&&j.error&&j.error.message||''}catch(e){}throw m?err('proxy',m):err(res.status==429?'rate_limited':'server_error','Asha is busy. Try again in a moment.')}
+  catch(e){if(e&&e.name=='AbortError')throw err('cancelled');throw err('proxy','Asha Ma’am could not be reached just now. Try again in a moment. (network)')}
+  if(!res.ok){let m='';try{const j=await res.json();m=j&&j.error&&j.error.message||''}catch(e){}throw m?err('proxy',m):res.status==429?err('rate_limited'):err('proxy','Asha Ma’am could not answer just now. Try again in a moment. ('+res.status+')')}
   const data=await res.json();const text=(data.content||[]).filter(b=>b.type=='text').map(b=>b.text).join('');
   if(!wantJson){if(opt.onText)opt.onText({text,delta:text});return{text,truncated:data.stop_reason=='max_tokens'}}
-  const m=text.match(/\{[\s\S]*\}/);if(!m)throw err('bad_json','Asha replied in an unexpected way.');return JSON.parse(m[0])}
+  const m=text.match(/\{[\s\S]*\}/);if(!m)throw err('proxy','Asha Ma’am replied in an unexpected way. Try again. (format)');try{return JSON.parse(m[0])}catch(e){throw err('proxy','Asha Ma’am replied in an unexpected way. Try again. (format)')}}
  function sample(){if(!CFG.ashaEndpoint)return null;const f=(input,opt)=>call(input,opt,false);f.json=(input,opt)=>call(input,opt,true);
   f.limits=async()=>({maxPromptBytes:200000,images:{maxCount:4}});return f}
 
