@@ -31,7 +31,7 @@ MV.m7c3={title:'Two tangents from a point are equal',steps:[
   if(k==2){const f=Math.sin(PI*ease(t));s+=`<polygon points="${pts([O,L2(A,B,f*.98),P])}" fill="#0EA5E9" fill-opacity=".3" stroke="#0EA5E9" stroke-width="2"/>`}
   if(k>=2)s+=G.fade(G.tick(P,A,2,CK.ang)+G.tick(P,B,2,CK.ang)+G.tag([250,26],'PA = PB',CK.tan),k==2?p(2):1);
   if(k>=3)s+=K.ang(P,A,O,'',p(3),40)+K.ang(P,O,B,'',p(3),46)+G.fade(G.tag([250,300],'∠APB + ∠AOB = 180°',CK.ink),p(3));return s}};
-MV.m7c4={title:'A circle inside a quadrilateral',steps:[
+MV.m7c4={title:'Circles inside polygons (tangential quadrilaterals)',steps:[
  {c:'A circle touches all four sides of ABCD at P, Q, R, S.',d:1.6},
  {c:'From each corner, the two tangents are equal: colour them in pairs.',d:2.6},
  {c:'AB + CD uses one piece of each colour… and so does AD + BC!',d:2},
@@ -83,7 +83,7 @@ WG.v7_6=h=>circLab(h,{r:90,c:[280,150],pts:{P:{p:[60,230],free:true,col:CK.ang},
 CM[7]=[['Tangent ⟂ radius','The single most useful tangent fact: it hands you a right angle and Pythagoras.'],
  ['The length of a tangent','“A point 13 cm from the centre, radius 5 cm…” — one right triangle gives the answer.'],
  ['Two tangents from a point are equal','The key to every “circle inside a quadrilateral/triangle” question.'],
- ['Circles inside polygons','AB + CD = AD + BC, and the radius of a circle inside a triangle (Level I Q14, Level II Q11).'],
+ ['Circles inside polygons (tangential quadrilaterals)','AB + CD = AD + BC, and the radius of a circle inside a triangle (Level I Q14, Level II Q11).'],
  ['The alternate segment theorem','Links the tangent to angles inside the circle (Level III Q20–21).'],
  ['Tangent and secant from one point','PT² = PA × PB answers questions like Level II Q29 in one line.']];
 VIZ[7]=['v7_1','v7_2','v7_3','v7_4','v7_5','v7_6'];CHKAT[7]={0:'m7a',2:'m7b'};

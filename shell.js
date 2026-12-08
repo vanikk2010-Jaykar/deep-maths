@@ -136,7 +136,7 @@ function todayView(){if(typeof mockStop=='function')mockStop();appSetCur(null);
 /* ---------- boot ---------- */
 document.addEventListener('DOMContentLoaded',()=>{
  applyTopic();
- const ls=$('#langSel');ls.innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');ls.value=TS.lang||'en';
+ const ls=$('#langSel');if(!LANG_ON()){const lb=ls.closest('.s-lang');if(lb)lb.hidden=true}ls.innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');ls.value=TS.lang||'en';
  ls.onchange=()=>{TS.lang=ls.value;tsSave();toast('Asha Ma’am will answer in '+LANGS[ls.value].n)};
  document.addEventListener('tsload',()=>{ls.value=TS.lang||'en';shellSync()});
  $('#menuBtn').onclick=()=>document.body.classList.contains('side-open')?closeSide():openSide();$('#scrim').onclick=closeSide;

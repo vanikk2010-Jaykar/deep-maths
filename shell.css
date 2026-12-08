@@ -357,7 +357,7 @@ body.landing .app{grid-template-columns:1fr}body.landing .main{padding-bottom:0}
 .fab img,.fab svg{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:cover;object-position:top}
 .fab>*:first-child{width:40px;height:40px;border-radius:50%;overflow:hidden;background:#fff;flex:none}
 body[data-route=asha] .fab{display:none}
-@media (max-width:900px){.fab{bottom:76px;right:12px;padding:5px 14px 5px 5px}}
+@media (max-width:900px){.fab{display:none!important}}
 
 /* ---------- tour ---------- */
 .tour{position:fixed;inset:0;z-index:300}
@@ -609,3 +609,23 @@ label.tried{text-decoration:line-through;opacity:.6}
 .aud-l a span{display:grid;line-height:1.25}.aud-l small{color:var(--mute);font-size:.82rem}
 @media (max-width:980px){.aud,.al-start{grid-template-columns:1fr}.al-grid{grid-template-columns:1fr}}
 .s-seg button.on{color:var(--ink)!important;background:var(--paper)!important}
+/* welcome: scope, lesson strip, S·C·A·N·C */
+.wl-scope{margin:10px 0 0;padding:8px 12px;border-left:4px solid var(--marigold);background:var(--paper);color:var(--ink);border-radius:6px;max-width:60ch}
+.wl-six,.wl-scanc{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.wl-six li,.wl-scanc li{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper)}
+.wl-six span,.wl-scanc span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--peacock);color:var(--paper);font:800 1rem 'Baloo 2',sans-serif;margin-right:6px}
+.wl-scanc span{background:var(--kumkum)}
+.wl-six b,.wl-scanc b{font:700 1.05rem 'Baloo 2',sans-serif;color:var(--ink)}
+.wl-six p,.wl-scanc p{margin:6px 0 0;color:var(--mute);font-size:.95rem}
+.wl-cta{margin:0 0 26px}.wl-gh{font:800 1.4rem 'Baloo 2',sans-serif;color:var(--ink);margin:10px 0 4px}
+.wl-g3:has(> div:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.wl-g3,.wl-g3:has(> div:nth-child(4)){grid-template-columns:1fr}}
+.s-lang[hidden]{display:none!important}
+/* print: question sets and lesson plans print as clean worksheets */
+@media print{
+ #ashaFab,.fab,.tch-tabs,.qs-pick,.lp-pick,.qs-bar button,.rowb,.cp-out,.fabtns,.helpb,#view button,#view .btn{display:none!important}
+ .main,#view{margin:0!important;padding:0!important;max-width:none!important}
+ .qs-list>div,.lp-c{break-inside:avoid}
+ .qs-list>div{margin-bottom:10px}
+ svg{max-height:60vh}
+}

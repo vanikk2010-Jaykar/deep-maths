@@ -1,7 +1,7 @@
 'use strict';
 /* =====================================================================
    New in this version
-   1. Language: Asha Ma'am explains in the child's home language
+   1. Language: Asha Ma'am explains in the child's home language (off unless ASHA_CONFIG.languages is true)
    2. Smart search: BM25 finds 15 notes, Claude re-ranks the best ones
    3. Talk mode: speak to Asha Ma’am, she answers aloud, then listens again
    4. What works: success of each teaching way, used when Asha Ma’am chooses
@@ -16,7 +16,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------- 1 · language ---------- */
 const LANGS={en:{n:'English',s:'Latin'},hi:{n:'Hindi',s:'Devanagari'},te:{n:'Telugu',s:'Telugu'},ta:{n:'Tamil',s:'Tamil'},kn:{n:'Kannada',s:'Kannada'},ml:{n:'Malayalam',s:'Malayalam'},mr:{n:'Marathi',s:'Devanagari'},bn:{n:'Bengali',s:'Bengali'},gu:{n:'Gujarati',s:'Gujarati'},pa:{n:'Punjabi',s:'Gurmukhi'},or:{n:'Odia',s:'Odia'},ur:{n:'Urdu',s:'Urdu'}};
-function langWrap(input,opt){const L=LANGS[TS.lang];if(!L||TS.lang=='en')return input;
+const LANG_ON=()=>!!(window.ASHA_CONFIG&&ASHA_CONFIG.languages===true);
+function langWrap(input,opt){if(!LANG_ON())return input;const L=LANGS[TS.lang];if(!L||TS.lang=='en')return input;
  const note=`\n\n[LANGUAGE: Write your reply in simple, everyday ${L.n} (${L.s} script), the way a kind teacher talks to a 12-year-old. Keep maths words (radius, diameter, chord, tangent, arc, angle, sector, segment, cyclic, perpendicular…), all numbers, letters and symbols in English.${opt&&opt.json?' Keep the JSON keys in English; write only the values in '+L.n+'.':''}]`;
  if(typeof input=='string')return input+note;
  if(Array.isArray(input)){const a=input.map(m=>Object.assign({},m));const m=a.find(x=>typeof x.content=='string');if(m)m.content+=note;return a}
@@ -181,7 +182,7 @@ function reportView(){const W=statsWeek(),M=TS.mocks||[],mis=MEM().filter(x=>!x.
   <section class="rp-s"><h2>Misconceptions Asha Ma’am is watching</h2>${open.length?`<ul class="rp-l">${open.slice(0,8).map(n=>`<li>${noteLabel(n)} <small>${n.st}</small></li>`).join('')}</ul>`:'<p class="intro">None open.</p>'}<p class="rp-f">${fixed.length} fixed so far.</p></section>
   <section class="rp-s"><h2>Which way of teaching works</h2>${wayRows?`<table class="rp-t"><tbody>${wayRows}</tbody></table><p class="intro">Answers given while each way was in use. Asha Ma’am uses this when she picks a way.</p>`:'<p class="intro">Shows up after some Coach practice.</p>'}</section>
  </div>
- <section class="rp-s rp-ai" data-ai ${aiOn()?'':'hidden'}><h2>A note for parents</h2><p class="intro">Asha Ma’am writes a short, plain summary of this report${TS.lang&&TS.lang!='en'?' in '+LANGS[TS.lang].n:''}.</p><button class="btn" id="rpAsk">Write the note</button><div id="rpOut"></div></section>
+ <section class="rp-s rp-ai" data-ai ${aiOn()?'':'hidden'}><h2>A note for parents</h2><p class="intro">Asha Ma’am writes a short, plain summary of this report${LANG_ON()&&TS.lang&&TS.lang!='en'?' in '+LANGS[TS.lang].n:''}.</p><button class="btn" id="rpAsk">Write the note</button><div id="rpOut"></div></section>
  <div class="rowb noprint"><button class="btn alt" id="rpPrint">Copy report as text</button></div>`,'rp');
  $('#rpPrint').onclick=()=>{const t=$$('.rp-top .rp-k,.rp-s',VW()).map(e=>e.innerText.replace(/\n{2,}/g,'\n').trim()).join('\n\n');navigator.clipboard.writeText('My report — Circles\n\n'+t).then(()=>toast('Report copied. Paste it into a message or document.'),()=>toast('Copying is not allowed here'))};
  const ask=$('#rpAsk');if(ask)ask.onclick=()=>{ask.disabled=true;const data={week:W,mocks:M.slice(-4).map(m=>({n:m.n,score:m.res.score,of:150,right:m.res.r,wrong:m.res.w,skipped:m.res.s})),plan:P?{fixed:P.items.length-left.length,total:P.items.length,still:left.slice(0,5).map(c=>cinfo(c).title)}:null,watching:open.slice(0,6).map(n=>n.code&&MISBY[n.code]?MISBY[n.code].title:n.text),fixed:fixed.length,ways:ws,pretest:TS.pre&&TS.pre.done?{firm_beliefs:TS.pre.bel,gaps:TS.pre.gap}:null};

@@ -76,13 +76,13 @@ DL.m7c3={title:'Two tangents from a point are equal',
   frames:[{f:TF(35,{s:'PT PS OP',name:{T:'A',S:'B'},a:[['TPS','70°',36]]}),t:'∠APB = 70°. <b>Find ∠AOP.</b>'},
    {f:TF(35,{s:'PT PS OP OT',name:{T:'A',S:'B'},ra:'OTP',a:[['TPO','35°',44]]}),t:'Join OA. OP halves ∠APB: ∠APO = 35°. Right angle at A.'},
    {f:TF(35,{s:'PT PS OP OT',name:{T:'A',S:'B'},ra:'OTP',a:[['TPO','35°',44],['TOP','55°',20,HC.r]]}),t:'∠AOP = 180° − 90° − 35° = <b>55°</b>.'}]},
- fam:[['Tangent ⟂ radius','The two right angles.','#deep-m7c1'],['Circles inside polygons','Equal tangent pieces from each corner.','#deep-m7c4'],['Radii make isosceles triangles','Triangle OAB is isosceles too.','#deep-m5c5'],['The tangent–chord angle','∠PAB = angle in the alternate segment.','#deep-m7c5']],
+ fam:[['Tangent ⟂ radius','The two right angles.','#deep-m7c1'],['Circles inside polygons (tangential quadrilaterals)','Equal tangent pieces from each corner.','#deep-m7c4'],['Radii make isosceles triangles','Triangle OAB is isosceles too.','#deep-m5c5'],['The tangent–chord angle','∠PAB = angle in the alternate segment.','#deep-m7c5']],
  think:[['Why are the two tangents from a point equal?','Triangles OAP and OBP are right-angled with OA = OB and OP shared, so they are congruent; PA = PB.'],['Why is ∠AOB = 180° − ∠APB?','OAPB has angles 90°, 90°, ∠APB, ∠AOB adding to 360°.'],['Why is ∠OAB half of ∠APB?','∠PAB = 90° − ½∠APB (isosceles PAB), and ∠OAB = 90° − ∠PAB = ½∠APB.']],
  chk:['use PA = PB','use ∠APB + ∠AOB = 180°','explain the rule with congruent right triangles','tell ∠PAB from ∠OAB']};
 
 {const QC={w:300,h:236,c:[[150,118,62]],p:{O:[150,118],A:{tt:[0,160,250]},B:{tt:[0,250,340]},C:{tt:[0,340,430]},D:{tt:[0,70,160]},P:'0@250',Q:'0@340',R:'0@70',S:'0@160'}};
  const TC={w:300,h:236,c:[[150,122,46]],p:{O:[150,122],A:{tt:[0,90,210]},B:{tt:[0,210,330]},C:{tt:[0,330,450]},F:'0@210',D:'0@330',E:'0@90'}};
-DL.m7c4={title:'Circles inside polygons',
+DL.m7c4={title:'Circles inside polygons (tangential quadrilaterals)',
  puzzle:{f:Object.assign({},QC,{s:'ABCDA',hide:'PQRSO',len:[['AB','9',12],['BC','7',12],['CD','8',12],['DA','?',12]]}),q:'A circle touches all four sides of ABCD. <b>AB = 9, BC = 7, CD = 8.</b> What is <b>AD</b>?',ans:10,u:'cm',a:'AB + CD = AD + BC → 17 = AD + 7 → AD = <b>10 cm</b>.'},
  notice:{task:'Move the corner sliders. Compare AB + CD with AD + BC.',q:'How do AB + CD and AD + BC compare?',o:[['Always equal',1],['AB + CD is always bigger',0],['They add to the perimeter',0],['It changes',0]],found:'When a circle touches all four sides, the <b>opposite sides add up to the same total</b>.'},
  rules:{cards:[['Rule 1 · Quadrilateral','A circle touching all four sides of ABCD: <b>AB + CD = AD + BC</b>.'],['Rule 2 · Triangle','The circle inside triangle ABC touches AB at F: <b>AF = s − BC</b> (s = half the perimeter).'],['Rule 3 · Right triangle','Inside a right triangle with legs a, b and hypotenuse c: <b>r = (a + b − c) ÷ 2</b>.']],warn:'Pair <b>opposite</b> sides (AB with CD), not neighbours.',
@@ -275,7 +275,7 @@ DL.m7c11={title:'The circle inside a triangle: Area = r × s',
   {f:{w:300,h:236,c:[[110,130,44]],p:{O:[110,130],C:{tt:[0,180,270]},A:{tt:[0,270,405]},B:{tt:[0,45,180]}},s:'ABCA',ra:'ACB',hide:'O'},q:'Right triangle 5, 12, 13. r?',a:'ok',w:'✅ (5 + 12 − 13) ÷ 2 = 2, or 30 ÷ 15 = 2.'},
   {f:Object.assign({},IC,{s:'ABCA',hide:'FDE',len:[['AB','13',12],['BC','14',12],['CA','15',12]]}),q:'Only the sides are given.',a:'make',w:'🔧 Heron first for the area, then r = Area ÷ s.'},
   {f:Object.assign({},IC,{s:'ABCA',hide:'FDE'}),q:'Is r = Area ÷ perimeter?',a:'no',w:'❌ Divide by s, half the perimeter.'}],
- fam:[['Circles inside polygons','Tangent pieces from the corners.','#deep-m7c4'],['Tangent ⟂ radius','Why each small triangle has height r.','#deep-m7c1'],['Area of a triangle','½ × base × height, used three times.','']],
+ fam:[['Circles inside polygons (tangential quadrilaterals)','Tangent pieces from the corners.','#deep-m7c4'],['Tangent ⟂ radius','Why each small triangle has height r.','#deep-m7c1'],['Area of a triangle','½ × base × height, used three times.','']],
  think:[['Why is Area = r × s?','Joining O to the corners splits the triangle into three triangles with bases a, b, c and height r: ½r(a + b + c) = r × s.'],['Why must s be half the perimeter?','The ½ from each triangle’s area formula combines with a + b + c.'],['How do you find r when only the sides are given?','Heron’s formula for the area, then divide by s.']],
  chk:['use r = Area ÷ s','use Heron’s formula','use the right-triangle shortcut','explain Area = r × s with three triangles']};}
 dlReg();

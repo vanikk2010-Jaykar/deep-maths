@@ -7,17 +7,17 @@ import asyncio
 from playwright.async_api import async_playwright
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(args=['--allow-file-access-from-files'])
+        b=await p.chromium.launch(args=['--no-sandbox','--allow-file-access-from-files'])
         pg=await b.new_page(viewport={'width':1280,'height':900})
         errs=[]
         pg.on('pageerror',lambda e: errs.append('PAGEERR '+pg.url.split('#')[-1]+': '+str(e)))
         pg.on('console',lambda m: errs.append('CONSOLE '+pg.url.split('#')[-1]+': '+m.text) if m.type=='error' and 'ERR_TUNNEL' not in m.text and 'Failed to load resource' not in m.text else None)
         await pg.goto(ROOT.as_uri());await pg.wait_for_timeout(800)
-        routes=['topics','home','journey','pretest','review','report','check','mistakes','mistakes-C2-1','asha','start','start-look','start-clues','start-expert','practice','games','videos','lab','teacher','revise','mock','coach','coach-m5c1','coach-m7c11','coach-m2c3','coach-m6c3','deep-m5c1','m5-c1']
+        routes=['lessons','lessons-3','lessons-7','activities','activities-lab9','qsets','qsets-3-S','qsets-2-T','welcome','chapters','chapter-trig10','topics','home','journey','pretest','review','report','check','mistakes','mistakes-C2-1','asha','start','start-look','start-clues','start-expert','practice','games','videos','lab','teacher','revise','mock','coach','coach-m5c1','coach-m7c11','coach-m2c3','coach-m6c3','deep-m5c1','deep-m3c2','m5-c1','all','revise','ready','practise','explore','start-why','start-figread','start-tools']
         for n in range(1,8):
             ids=await pg.evaluate(f"(()=>{{location.hash='m{n}';return null}})()")
             await pg.wait_for_timeout(300)
-            hs=await pg.evaluate("[...document.querySelectorAll('.rail-list a')].map(a=>a.getAttribute('href').slice(1))")
+            hs=await pg.evaluate(f"screens({n}).map(x=>'m{n}-'+x.id)")
             routes+=hs
         for r in routes:
             await pg.evaluate(f"location.hash='{r}'");await pg.wait_for_timeout(250)
