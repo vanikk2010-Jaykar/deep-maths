@@ -31,11 +31,8 @@ function welcomeView(){if(typeof mockStop=='function')mockStop();document.body.c
   <p class="wl-try">Try it now: answer the question, then see how Asha Ma’am explains it to four children who answered it four different ways.</p>
   
   <div class="rowb"><button class="btn big" data-go2="chapters">Choose my chapter</button><a class="btn big alt" href="#wl-path">See how it works</a></div></div>
-  <div class="wl-demo" id="wlDemo"><div class="wd-h"><span class="wd-badge">Try it</span><b>${DEMO.q}</b></div><div class="wd-body"><div class="wd-figw">${demoFig(-1)}</div>
-   <div class="wd-opts">${DEMO.opts.map((o,i)=>`<button class="wd-o" data-o="${i}">${o.v}</button>`).join('')}</div></div><div class="wd-out" aria-live="polite"><p class="wd-hint">Pick an answer. There is no wrong way to try.</p></div></div></section>
- <section class="wl-four" id="wlFour"><h2>One question. Four children. Four different lessons.</h2><p class="wl-lead">Most websites mark three of these answers “wrong” and show all three children the same solution. Asha Ma’am asks: what was each child thinking? Then she teaches to that thinking.</p>
-  <div class="wk-tabs" role="tablist">${DEMO.opts.map((o,i)=>`<button role="tab" data-kid="${i}" style="--c:${TYC[o.ty]}" aria-selected="${i==0}"><b>${o.who}</b><span>answered ${o.said}</span></button>`).join('')}</div>
-  <div class="wk-panel"></div></section>
+  <div class="wl-right"><h2 class="wl-qh">One question. Four children. Four different lessons.</h2><div class="wl-demo" id="wlDemo"><div class="wd-h"><span class="wd-badge">Try it</span><b>${DEMO.q}</b></div><div class="wd-body"><div class="wd-figw">${demoFig(-1)}</div>
+   <div class="wd-opts">${DEMO.opts.map((o,i)=>`<button class="wd-o" data-o="${i}">${o.v}</button>`).join('')}</div></div><div class="wd-out" aria-live="polite"><p class="wd-hint">Pick an answer. There is no wrong way to try. Then see how Asha Ma’am explains it.</p></div></div></div></section>
  <section class="wl-sec" id="wl-why"><h2>Why Deep Maths</h2><p class="wl-lead wl-goal">The goal is not only the right answer. It is to help every child think.</p>
   <div class="wl-belief"><p class="wl-bh">Concepts first. Then thinking.</p><p>Schools say “understand the concept”, but rarely show what the concept is. Here, every concept is named, shown and explained. Then children learn to use it in problems they have never seen.</p><p><b>To understand a concept fully, you need all four: what it is, what is always true, how it is related, and when to use it.</b></p><p><a href="#map">See the whole chapter on one page</a></p></div>
   ${WGRP.map(([g,items])=>`<h3 class="wl-gh">${g}</h3><div class="wl-str">${items.map(([i,t,d])=>`<div class="ws"><svg viewBox="0 0 32 32" aria-hidden="true">${WICO[i]}</svg><b>${t}</b><p>${d}</p></div>`).join('')}</div>`).join('')}</section>
@@ -53,18 +50,9 @@ function welcomeView(){if(typeof mockStop=='function')mockStop();document.body.c
   <div><b>How the maths is checked</b><p>Practice questions and answer keys are worked out by the site’s own code, not written by AI, so every answer is exact. Every figure is drawn from real geometry, so the angles and lengths you see are true. Asha Ma’am uses AI and can make mistakes; when she and the answer key disagree, trust the answer key.</p></div></div></section>
  <section class="wl-end"><h2>Start with the chapter you are studying now.</h2><p>Chapter 1, Circles (Grade 7), is ready now. The same framework will be used for every chapter and class.</p><button class="btn big" data-go2="chapters">Choose my chapter</button></section>
  <footer class="wl-foot">Deep Maths · every figure is computed from real geometry, so the numbers you see are always exact.</footer></div>`;
- const d=$('#wlDemo');d.onclick=e=>{const b=e.target.closest('.wd-o');if(!b)return;const i=+b.dataset.o,o=DEMO.opts[i];
-  $$('.wd-o',d).forEach((x,j)=>{x.classList.toggle('on',j==i);x.classList.toggle('good',j==0&&i!=0?false:j==i&&!!o.ok);x.classList.toggle('bad',j==i&&!o.ok)});
-  $('.wd-figw',d).innerHTML=demoFig(i);
-  $('.wd-out',d).innerHTML=`<div class="wd-r" style="--c:${TYC[o.ty]}"><b>${o.ok?'Correct.':'Here is what your answer tells Asha Ma’am.'}</b><p>${o.reads}</p><p class="wd-w">${o.ok?'Asha Ma’am’s next step':'Asha Ma’am would teach you with'}: <b>${o.way}</b></p></div><button class="linkb" data-see>See how she teaches the other three answers</button>`;
-  kidShow(i,true)};
- const KIDS=['kidMeera','kidArjun','kidKavya','kidRahul'],HAB=['Explain your answer, don’t just give it.','Check if your answer makes sense.','Read the figure before choosing the rule.','Check your answer by working backwards.'];
- const kidShow=(i,scroll)=>{$$('.wk-tabs button').forEach((b,j)=>{b.setAttribute('aria-selected',j==i);b.classList.toggle('on',j==i)});const o=DEMO.opts[i];
-  $('.wk-panel').innerHTML=`<div class="wk-p" style="--c:${TYC[o.ty]}"><div class="wk-v"><div data-w="movie" data-mv="${KIDS[i]}"></div></div><aside class="wk-s"><p class="wk-who"><b>${o.who}</b> answered <b>${o.said}</b></p><h4>What the answer shows</h4><p>${o.reads}</p><h4>${o.ok?'Asha Ma’am’s next step':'How Asha Ma’am teaches it'}</h4><p><b>${o.way}.</b> ${o.teach}</p><h4>Thinking habit</h4><p class="wk-hab">${HAB[i]}</p></aside></div>`;mountAll($('.wk-panel'));if(scroll)$('#wlFour').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
- kidShow(0);$('.wk-tabs').onclick=e=>{const b=e.target.closest('[data-kid]');if(b)kidShow(+b.dataset.kid)};
+ const d=$('#wlDemo');d.onclick=e=>{const b=e.target.closest('.wd-o');if(!b)return;location.hash='four-'+b.dataset.o};
  VW().onclick=e=>{if(e.target.closest('[data-teach]')){ST.welcomed=1;save();return}const g=e.target.closest('[data-go2]');if(g){ST.welcomed=1;save();location.hash=back?'home':'chapters'}
-  if(e.target.closest('[data-see]'))$('#wlFour').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  const a=e.target.closest('a[href^="#wl-"]');if(a){e.preventDefault();const t=$(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})}}}
+   const a=e.target.closest('a[href^="#wl-"]');if(a){e.preventDefault();const t=$(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})}}}
 const WGRP=[
  ['Shaping the thinking',[['think','Think before you are told','Every rule starts with a puzzle or a question. Children notice the pattern themselves before Asha Ma’am names it.'],['why','Always ask “why?”','Every rule comes with the reason it is true, shown step by step, so children understand it instead of memorising it.'],['eye','Read, then reason, then calculate','Children learn to read the figure first: what is given, what is asked, which rule links them. The five S·C·A·N·C moves guide them when they are stuck.'],['check','Check if it makes sense','“Can an angle in a triangle be 200°?” “Does my answer work backwards?” Checking becomes a habit.']]],
  ['Correcting mistakes with the right teaching',[['find','Finds the thinking behind a mistake','A wrong answer shows how the child was thinking: a wrong idea, a misread figure, or a small slip.'],['hand','The right teaching for that mistake','A wrong idea is rediscovered by hand, a misread figure is practised with reading drills, and a slip is worked step by step.'],['heart','Finds hidden beliefs','The mistakes check asks “How sure are you?” A wrong answer given with confidence is a belief that needs new teaching, not just more practice.'],['mem','Remembers and comes back','Asha Ma’am remembers each child’s mistakes and checks them again on later days, until they are truly fixed.']]],
@@ -161,3 +149,24 @@ function tourEnd(){const o=$('#tour');if(o)o.hidden=true;ST.toured=1;save()}
 
 /* ---------- floating Ask Asha Ma’am ---------- */
 document.addEventListener('DOMContentLoaded',()=>{document.body.insertAdjacentHTML('beforeend',`<a href="#asha" id="ashaFab" class="fab" aria-label="Ask Asha Ma’am">${asha('talk')}<span>Ask Asha Ma’am</span></a>`)});
+
+/* ---------- page: one question, four children (opens after the child answers) ---------- */
+const KIDS=['kidMeera','kidArjun','kidKavya','kidRahul'],HAB=['Explain your answer, don’t just give it.','Check if your answer makes sense.','Read the figure before choosing the rule.','Check your answer by working backwards.'];
+function kidShow(i){$$('.wk-tabs button').forEach((b,j)=>{b.setAttribute('aria-selected',j==i);b.classList.toggle('on',j==i)});const o=DEMO.opts[i];
+ $('.wk-panel').innerHTML=`<div class="wk-p" style="--c:${TYC[o.ty]}"><div class="wk-v"><div data-w="movie" data-mv="${KIDS[i]}"></div></div><aside class="wk-s"><p class="wk-who"><b>${o.who}</b> answered <b>${o.said}</b></p><h4>What the answer shows</h4><p>${o.reads}</p><h4>${o.ok?'Asha Ma’am’s next step':'How Asha Ma’am teaches it'}</h4><p><b>${o.way}.</b> ${o.teach}</p><h4>Thinking habit</h4><p class="wk-hab">${HAB[i]}</p></aside></div>`;mountAll($('.wk-panel'))}
+function fourView(i){if(typeof mockStop=='function')mockStop();document.body.classList.add('landing');
+ i=Math.max(0,Math.min(3,i|0));const o=DEMO.opts[i];
+ VW().innerHTML=`<div class="wl">
+ <header class="wl-top"><a class="wl-brand" href="#welcome"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="#2E1A3D" stroke-width="2.6"/><path d="M20 20L31.5 12" stroke="#D6336C" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="3" fill="#F2A007"/></svg><b>Deep Maths</b></a>
+  <nav><a href="#welcome">← Back to the welcome page</a></nav><button class="btn" data-go2="chapters">Choose my chapter</button></header>
+ <section class="wl-four fv"><h1 class="fv-h">One question. Four children. Four different lessons.</h1>
+  <div class="fv-you" style="--c:${TYC[o.ty]}"><div class="fv-fig">${demoFig(i)}</div><div class="fv-r"><p class="fv-q">${DEMO.q}</p><p class="fv-a">You answered <b>${o.v}</b>${o.ok?' ✓':''}</p>
+   <h2>${o.ok?'Correct.':'Here is what your answer tells Asha Ma’am.'}</h2><p>${o.reads}</p><p class="wd-w">${o.ok?'Asha Ma’am’s next step':'Asha Ma’am would teach you with'}: <b>${o.way}</b></p><a class="btn alt sm" href="#welcome">Try the question again</a></div></div>
+  <h2 class="fv-h2">Now see the other three answers</h2><p class="wl-lead">Most websites mark three of these answers “wrong” and show all three children the same solution. Asha Ma’am asks: what was each child thinking? Then she teaches to that thinking.</p>
+  <div class="wk-tabs" role="tablist">${DEMO.opts.map((x,j)=>`<button role="tab" data-kid="${j}" style="--c:${TYC[x.ty]}" aria-selected="false"><b>${x.who}${j==i?' <small>(like you)</small>':''}</b><span>answered ${x.said}</span></button>`).join('')}</div>
+  <div class="wk-panel"></div>
+  <div class="rowb fv-end"><button class="btn big" data-go2="chapters">Choose my chapter</button><a class="btn big alt" href="#welcome">Back to the welcome page</a></div></section></div>`;
+ kidShow((i+1)%4);$('.wk-tabs').onclick=e=>{const b=e.target.closest('[data-kid]');if(b)kidShow(+b.dataset.kid)};
+ VW().onclick=e=>{const g=e.target.closest('[data-go2]');if(g){ST.welcomed=1;save();location.hash=ST.topic?'home':'chapters'}};
+ window.scrollTo(0,0)}
+window.fourView=fourView;

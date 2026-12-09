@@ -729,3 +729,15 @@ label.tried{text-decoration:line-through;opacity:.6}
 .wl-hero .wl-copy{container-type:inline-size}
 .wl-hero .wl-copy .wl-cap{font-size:clamp(.72rem,3.4cqi,1.25rem)}
 @media(max-width:600px){.wl-hero .wl-copy .wl-cap{font-size:clamp(.72rem,3.4cqi,1.25rem)}}
+/* welcome: the question sits under its heading; the explanation opens on its own page */
+.wl-right{display:flex;flex-direction:column;gap:12px}
+.wl-qh{margin:0;font:800 clamp(1.2rem,2.2vw,1.6rem)/1.2 'Baloo 2',sans-serif;color:var(--ink)}
+.fv{padding-top:28px}
+.fv-h{font:800 clamp(1.7rem,3.4vw,2.6rem)/1.1 'Baloo 2',sans-serif;color:var(--ink);margin:0 0 18px}
+.fv-you{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:20px;align-items:center;border:2px solid var(--c);border-radius:18px;padding:16px 20px;background:var(--paper);margin:0 0 28px}
+.fv-fig svg{width:100%;height:auto}
+.fv-q{margin:0 0 4px;font-weight:700;color:var(--ink)}.fv-a{margin:0 0 10px;color:var(--mute)}.fv-a b{color:var(--ink);font-size:1.15rem}
+.fv-r h2{margin:0 0 6px;font:800 1.3rem 'Baloo 2',sans-serif;color:var(--c)}.fv-r p{margin:0 0 8px}
+.fv-h2{font:800 clamp(1.3rem,2.6vw,1.8rem)/1.2 'Baloo 2',sans-serif;color:var(--ink);margin:0 0 6px}
+.fv-end{margin-top:24px}
+@media(max-width:700px){.fv-you{grid-template-columns:1fr}.fv-fig{max-width:300px;margin:0 auto}}
