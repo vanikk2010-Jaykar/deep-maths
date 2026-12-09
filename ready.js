@@ -1,5 +1,6 @@
 /* ---------- Am I ready? ----------
-   12 questions on what Circles needs from earlier grades. A wrong answer
+   A quick check of 6 questions on what Circles needs most (about 5 minutes),
+   and an optional full check of 12 for a child who wants or needs it. A wrong answer
    opens a short refresher: the rule, why it is true, two practice
    questions, then the first question again. Route: #ready, #ready-run. */
 {
@@ -56,19 +57,22 @@ const R=[
   'Area of a triangle = <b>½ × base × height</b>.','Two copies of the triangle fit together to make a parallelogram of base × height. One triangle is half of it.',
   [['A triangle has base 8 cm and height 5 cm. Find its area.',['20 cm²','40 cm²','13 cm²','26 cm²'],0,'½ × 8 × 5 = 20 cm².'],['A triangle has area 24 cm² and base 8 cm. Find its height.',['6 cm','3 cm','16 cm','12 cm'],0,'½ × 8 × h = 24, so 4h = 24 and h = 6 cm.']]]];
 window.READY=R;
+/* the quick check: the six ideas the essential lessons use most */
+const QUICK=['line','tri','iso','pyth','pi','eqn'];
 const L='ABCD';
 /* options appear in a mixed order (the same every time for a question); data-o keeps the original index */
 const mix=(n,seed)=>{const a=[...Array(n).keys()];let s=seed*9301+49297;for(let i=n-1;i>0;i--){s=(s*9301+49297)%233280;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 let SEED=0;const opts=(o,cls)=>{const ord=mix(o.length,++SEED);return`<div class="mk-opts">${ord.map((j,k)=>`<button type="button" class="mk-o ${cls||''}" data-o="${j}"><span>${L[k]}</span>${o[j]}</button>`).join('')}</div>`};
 const figH=id=>id?`<div class="rdy-fig">${fig(FIG[id](),'qfig')}</div>`:'';
 function readyIntro(){const D=ST.ready;
- VW().innerHTML=PG('Am I ready?','12 quick questions on what Circles needs from earlier grades: angles, triangles, Pythagoras, 22/7 and simple equations. About 5 minutes.',
+ VW().innerHTML=PG('Am I ready?','6 quick questions on what Circles needs most from earlier grades: angles, triangles, Pythagoras, 22/7 and simple equations. About 5 minutes. If one is new to you, a short refresher opens right there.',
   `${say('why','Why start here?','Every circle rule is built on these. If one of them is missing, Asha Ma’am fixes it first, so the circle lessons make sense.')}
   ${D&&D.done?`<div class="rdy-res"><p><b>You did this check.</b> ${D.gaps.length?`Asha Ma’am refreshed: ${D.gaps.map(g=>R.find(r=>r[0]==g)[1]).join(', ')}.`:'You were ready for everything.'}</p></div>`:''}
-  <div class="rowb"><button class="btn big" id="rdyGo">${D&&D.done?'Do the check again':'Start the check'}</button><a class="btn big alt" href="#m1">Go to Module 1</a></div>`)}
-function readyRun(){const st={i:0,gaps:[],first:[]};
- const step=()=>{if(st.i>=R.length)return readyEnd(st);const r=R[st.i];
-  VW().innerHTML=PG('Am I ready?',`Question ${st.i+1} of ${R.length} · ${r[1]}`,`<div class="rev-dots">${R.map((x,i)=>`<i class="${i<st.i?(st.first[i]?'ok':'no'):i==st.i?'cur':''}"></i>`).join('')}</div>
+  <div class="rowb"><button class="btn big" id="rdyGo">${D&&D.done?'Do the quick check again':'Start the quick check'}</button><a class="btn big alt" href="#m1">Go to Module 1</a></div>
+  <p class="rdy-more">Want a fuller check? The <a href="#ready-full">full check</a> has 12 questions, including quadrilaterals, parallel lines and the area of a triangle (about 15 minutes).</p>`)}
+function readyRun(full){const Q=full?R:R.filter(r=>QUICK.includes(r[0])),st={i:0,gaps:[],first:[],full:!!full};
+ const step=()=>{if(st.i>=Q.length)return readyEnd(st,Q);const r=Q[st.i];
+  VW().innerHTML=PG('Am I ready?',`Question ${st.i+1} of ${Q.length} · ${r[1]}`,`<div class="rev-dots">${Q.map((x,i)=>`<i class="${i<st.i?(st.first[i]?'ok':'no'):i==st.i?'cur':''}"></i>`).join('')}</div>
    <div class="tq rdy-q"><p class="qt">${r[2]}</p>${figH(r[5])}${opts(r[3])}<div class="rdy-fb" aria-live="polite"></div></div>`);
   const box=$('.rdy-q',VW()),fb=$('.rdy-fb',box);
   box.onclick=e=>{const b=e.target.closest('.mk-o');if(!b||box.dataset.done)return;box.dataset.done=1;const j=+b.dataset.o,ok=j==r[4];
@@ -93,11 +97,12 @@ function readyRun(){const st={i:0,gaps:[],first:[]};
     $('.rdy-pf',box).innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'✓ You’ve got it now.':'The right answer is marked. Read the rule above once more before you go on.'}</div><button class="btn" data-x="next">Next question</button>`}};
   one()}
  step()}
-function readyEnd(st){const n=st.first.filter(Boolean).length;ST.ready={done:true,gaps:st.gaps,score:n,t:Date.now()};try{save()}catch(e){}
+function readyEnd(st,Q){const n=st.first.filter(Boolean).length;ST.ready={done:true,gaps:st.gaps,score:n,of:Q.length,full:st.full,t:Date.now()};try{save()}catch(e){}
  const names=st.gaps.map(g=>R.find(r=>r[0]==g)[1]);
- VW().innerHTML=PG(n==R.length?'You are ready!':'You are ready now',`${n} of ${R.length} right the first time.`,
-  say('rem',n==R.length?'Well done!':'What we fixed today',n==R.length?'<p>You know everything Circles needs. Let’s start the chapter.</p>':`<p>We refreshed: <b>${names.join(', ')}</b>. You can do this check again any time.</p>`)+
-  `<div class="rowb"><a class="btn big" href="#m1">Start Module 1</a><a class="btn big alt" href="#ready">Back</a></div>`)}
+ VW().innerHTML=PG(n==Q.length?'You are ready!':'You are ready now',`${n} of ${Q.length} right the first time.`,
+  say('rem',n==Q.length?'Well done!':'What we fixed today',n==R.length?'<p>You know everything Circles needs. Let’s start the chapter.</p>':`<p>We refreshed: <b>${names.join(', ')}</b>. You can do this check again any time.</p>`)+
+  `${!st.full&&n<Q.length?'<p class="rdy-more">Want to check the other ideas too? The <a href="#ready-full">full check</a> has 12 questions (about 15 minutes).</p>':''}<div class="rowb"><a class="btn big" href="#m1">Start Module 1</a><a class="btn big alt" href="#ready">Back</a></div>`)}
 window.READY_ROUTE=h=>{if(h=='ready'){readyIntro();$('#rdyGo').onclick=()=>{location.hash='ready-run'};return true}
- if(h=='ready-run'){readyRun();return true}return false};
+ if(h=='ready-run'){readyRun();return true}
+ if(h=='ready-full'){readyRun(true);return true}return false};
 }

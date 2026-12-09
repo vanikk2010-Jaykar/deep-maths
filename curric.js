@@ -15,15 +15,23 @@ const CUR={
  m5c4:['fdn','9','angles round a point (360°)'],m5c5:['fdn','9','isosceles triangles'],
  m6c1:['fdn','9','angle at the centre'],m6c2:['fdn','9','angles on a straight line'],m6c3:['fdn','9','properties of quadrilaterals'],m6c4:['fdn','9','opposite angles'],
  m7c1:['fdn','10','the shortest distance is the perpendicular'],m7c2:['fdn','10','Pythagoras'],m7c3:['fdn','10','congruent triangles (RHS)'],
- m7c4:['fdn','10','equal tangents'],m7c5:['ext',null,'the angle in a semicircle and the angle sum of a triangle'],m7c6:['ext',null,'similar triangles'],
- m7c7:['fdn','10','tangent ⟂ radius'],m7c8:['fdn','10','tangent ⟂ radius'],m7c9:['ext',null,'distances along a line'],
- m7c10:['ext',null,'touching circles'],m7c11:['fdn','10','area of a triangle = ½ × base × height']
+ m7c4:['fdn','10','equal tangents',1],m7c5:['ext',null,'the angle in a semicircle and the angle sum of a triangle'],m7c6:['ext',null,'similar triangles'],
+ m7c7:['fdn','10','tangent ⟂ radius'],m7c8:['fdn','10','tangent ⟂ radius',1],m7c9:['ext',null,'distances along a line'],
+ m7c10:['ext',null,'touching circles'],m7c11:['fdn','10','area of a triangle = ½ × base × height',1]
 };
+/* The essential journey is 32 lessons. These 9 are "Explore further": optional, for children
+   who are ready. The chapter is complete without them. */
+const EXPLORE=['m4c6','m4c7','m7c4','m7c5','m7c6','m7c8','m7c9','m7c10','m7c11'];
+const isXF=k=>EXPLORE.includes(k);
+const xfTag=k=>isXF(k)?'<span class="xf" title="Optional: the chapter is complete without it">Explore further</span>':'';
+window.EXPLORE=EXPLORE;window.isXF=isXF;window.xfTag=xfTag;
 const CUR_NAME={core:'Grade 7 core',fdn:'Foundation',ext:'Extension'};
-function curTag(k){const c=CUR[k];if(!c)return'';const t=c[0]=='ext'?'Extension':'Grade '+c[1];return`<span class="lt lt-${c[0]}" title="${c[0]=='core'?'Taught in school by Grade 7':c[0]=='fdn'?'Taught in school in Grade '+c[1]+': built here step by step, with any new tool refreshed first':'Beyond most school books'}">${t}</span>`}
-function curNote(k){const c=CUR[k];if(!c)return'';
+function curTag(k){const c=CUR[k];if(!c)return'';const t=c[0]=='ext'?'Extension':'Grade '+c[1]+(c[3]?' exercise':'');return`<span class="lt lt-${c[0]}" title="${c[0]=='core'?'Taught in school by Grade 7':c[0]=='fdn'?'Taught in school in Grade '+c[1]+': built here step by step, with any new tool refreshed first':'Beyond most school books'}">${t}</span>`}
+function curNote(k){const c=CUR[k];if(!c)return'';const xf=isXF(k)?' <b>Explore further:</b> this lesson is optional. You can finish the chapter without it. Try it when the essential lessons feel easy.':'';let r=curNote0(k);if(xf)r=r.replace(' Try it when the lessons before it feel easy.','');return r+xf}
+function curNote0(k){const c=CUR[k];if(!c)return'';
  const [lv,g,tools]=c;
  if(lv=='core')return`Every school teaches this, by Grade 7.`;
+ if(lv=='fdn'&&c[3])return`In school books this is an exercise problem in Grade ${g}, not a main theorem. Here you build it from ${tools}.`;
  if(lv=='fdn')return`Most schools teach this in Grade ${g}. Here you build it from ${tools}.${/Pythagoras|congruent|isosceles|exterior|similar/.test(tools)?' New to you? <a href="#start-tools">Refresh the tools first</a>.':''}`;
  return`This goes beyond most school books. It uses ${tools}.${/similar|congruent|Pythagoras/.test(tools)?' <a href="#start-tools">Refresh the tools first</a>.':''} Try it when the lessons before it feel easy.`}
 
@@ -42,12 +50,13 @@ window.CUR=CUR;window.curTag=curTag;window.curNote=curNote;window.CUR_MOD=CUR_MO
 
 /* Next steps for a module, from what the child has actually done */
 function modNext(n){const ks=CM[n].map((c,i)=>'m'+n+'c'+(i+1)),T=i=>CM[n][i][0];
- const left=ks.map((k,i)=>[k,i]).filter(([k])=>!ST.seen[k]),chal=ks.map((k,i)=>[k,i]).filter(([k])=>ST.seen[k]&&!(ST.chal&&ST.chal[k])&&CUR[k]&&CUR[k][0]!='core');
+ const left=ks.map((k,i)=>[k,i]).filter(([k])=>!ST.seen[k]&&!isXF(k)),xfl=ks.map((k,i)=>[k,i]).filter(([k])=>!ST.seen[k]&&isXF(k)),chal=ks.map((k,i)=>[k,i]).filter(([k])=>ST.seen[k]&&!(ST.chal&&ST.chal[k])&&CUR[k]&&CUR[k][0]!='core');
  const li=[];
  if(left.length)li.push(`Finish ${left.length==1?'this lesson':'these lessons'}: ${left.slice(0,3).map(([k,i])=>`<a href="#m${n}-c${i+1}">${T(i)}</a>`).join(', ')}${left.length>3?` and ${left.length-3} more`:''}.`);
- else li.push('Every lesson in this module is done. ✓');
+ else li.push('Every essential lesson in this module is understood. ✓');
  if(chal.length)li.push(`Try an IIT Foundation challenge: <a href="#m${n}-c${chal[0][1]+1}">${T(chal[0][1])}</a>${chal.length>1?` (${chal.length} challenges not tried yet)`:''}.`);
  li.push('Then practise below, starting at Level I. Level III questions are IIT Foundation level.');
+ if(xfl.length&&!left.length)li.push(`Ready for more? Explore further (optional): ${xfl.slice(0,2).map(([k,i])=>`<a href="#m${n}-c${i+1}">${T(i)}</a>`).join(', ')}${xfl.length>2?` and ${xfl.length-2} more`:''}.`);
  return`<div class="mn-next"><h3>Your next steps</h3><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
 window.modNext=modNext;
 
@@ -69,12 +78,12 @@ const IDEA={
  m3c1:{k:'C',say:'The circumference is the distance round the circle.<br><b>Always true:</b> for every circle, circumference ÷ diameter is the same number, π (about 3.14 or 22/7).',rel:'circ'},
  m3c2:{k:'S',say:'Find the radius first, then use C = 2πr. If the diameter is given, C = πd.',on:['m3c1','m1c2'],rel:'circ',wi:['What if the question gives the diameter?','Use C = πd straight away. Or halve the diameter to get r, then use 2πr. Both give the same answer.']},
  m3c3:{k:'S',say:'The perimeter of a semicircle is the curved part plus the straight edge: πr + 2r. For a quadrant it is ½πr + 2r.',on:['m3c2','m2c2'],rel:'circ',wi:['What if the shape is three quarters of a circle?','Curved part = ¾ × 2πr, plus the two straight radii: ¾ × 2πr + 2r.']},
- m3c4:{k:'S',say:'In one full turn, a wheel moves forward one circumference. Distance = number of turns × circumference.',on:['m3c2'],rel:'wheel',wi:['What if the wheel is bigger?','Each turn covers more ground, so it needs fewer turns for the same distance.']},
+ m3c4:{k:'S',say:'In one full turn, a wheel that rolls without slipping moves forward one circumference.<br>Distance = number of turns × circumference.',on:['m3c2'],rel:'wheel',wi:['What if the wheel is bigger?','Each turn covers more ground, so it needs fewer turns for the same distance.']},
  m3c5:{k:'P',say:'The area of a circle is πr². It depends on the radius multiplied by itself.',on:['m1c2','m3c1'],rel:'area',wi:['What if the radius is halved?','The area becomes one quarter, because ½ × ½ = ¼.']},
  m3c6:{k:'S',say:'For a ring or a shaded region, find the big area and take away the small one. For a ring: π(R² − r²).',on:['m3c5','m1c4'],rel:'area',wi:['What if both radii grow by 1 cm?','The ring gets bigger, even though its width stays the same, because the outer edge is now longer.']},
  m4c1:{k:'P',say:'In the same circle, equal chords cut off equal arcs and make equal angles at the centre. The reverse is true too.',on:['m2c1','m2c2'],rel:'chord',wi:['What if the two chords are in circles of different sizes?','Then equal chords do not give equal arcs. The property needs the same circle, or circles of the same size.']},
  m4c2:{k:'P',say:'The perpendicular from the centre to a chord cuts the chord into two equal halves.',on:['m2c1','m1c2'],rel:'chord',wi:['What if the line from the centre meets the chord at some other angle, not 90°?','It does not reach the midpoint. Only the perpendicular cuts the chord in half.']},
- m4c3:{k:'P',say:'The perpendicular bisector of every chord passes through the centre, so two of them meet at the centre.',on:['m2c1','m1c1'],wi:['What if you have only one chord?','Its perpendicular bisector passes through the centre, but you cannot tell where on that line. You need a second chord.']},
+ m4c3:{k:'P',say:'The perpendicular bisector of every chord passes through the centre.<br>So the bisectors of two chords that are <b>not parallel</b> meet at the centre.',on:['m2c1','m1c1'],wi:['What if you have only one chord?','Its perpendicular bisector passes through the centre, but you cannot tell where on that line. You need a second chord.']},
  m4c4:{k:'P',say:'In the same circle (or circles of the same size):<br>Equal chords are the same distance from the centre.<br>Chords the same distance from the centre are equal.',on:['m2c1','m4c2'],rel:'chord',wi:['What if one chord is closer to the centre than the other?','The closer chord is longer. The diameter, at distance 0, is the longest of all.']},
  m4c5:{k:'S',say:'When a chord and the radius appear together, draw the perpendicular from the centre. You get a right triangle: r² = d² + (half the chord)².',on:['m4c2'],rel:'chord',wi:['What if you know the chord and its distance, but not the radius?','Use the same right triangle the other way: r² = d² + (half the chord)².']},
  m4c6:{k:'P',say:'When two chords AB and CD cross at P, PA × PB = PC × PD.',on:['m2c1'],wi:['What if the two lines meet outside the circle?','The rule still works, measured from P: PA × PB = PC × PD.']},
@@ -86,7 +95,7 @@ const IDEA={
  m5c5:{k:'S',say:'Join the centre to points on the circle. Two radii are equal, so the triangle is isosceles and its base angles are equal.',on:['m1c2'],wi:['What if the angle at the centre is 60°?','The base angles are (180° − 60°) ÷ 2 = 60° each, so the triangle is equilateral.']},
  m6c1:{k:'P',say:'In a cyclic quadrilateral, opposite angles add up to 180°.',on:['m5c1','m2c2'],rel:'cyclic',wi:['What if the quadrilateral is not cyclic?','Opposite angles need not add up to 180°. All four angles still add up to 360°.']},
  m6c2:{k:'P',say:'If a side of a cyclic quadrilateral is extended, the exterior angle equals the interior opposite angle.',on:['m6c1'],rel:'cyclic',wi:['What if you extend a different side?','The rule works at every corner: each exterior angle equals the interior opposite angle.']},
- m6c3:{k:'P',say:'Only some special quadrilaterals fit in a circle: rectangles, squares and isosceles trapeziums. A cyclic parallelogram is always a rectangle.',on:['m6c1'],wi:['What if you try to draw a rhombus in a circle?','It only fits if it is a square. Any other rhombus cannot be cyclic.']},
+ m6c3:{k:'P',say:'Among the special quadrilaterals, only rectangles, squares and isosceles trapeziums fit in a circle.<br>A cyclic parallelogram is always a rectangle.<br>Many quadrilaterals with no special name are cyclic too.',on:['m6c1'],wi:['What if you try to draw a rhombus in a circle?','It only fits if it is a square. Any other rhombus cannot be cyclic.']},
  m6c4:{k:'P',say:'If the opposite angles of a quadrilateral add up to 180°, its four corners lie on one circle.',on:['m6c1'],rel:'cyclic',wi:['What if the opposite angles add up to 170°?','Then the four corners are not on one circle.']},
  m7c1:{k:'P',say:'A tangent is perpendicular to the radius at the point where it touches the circle.',on:['m2c4','m1c2'],wi:['What if a line meets the end of the radius at 80°?','It is not a tangent. It cuts the circle again at a second point.']},
  m7c2:{k:'S',say:'Join the centre to the outside point and to the touching point. You get a right triangle: PT² = OP² − r².',on:['m7c1'],rel:'tangent',wi:['What if P is on the circle?','Then OP = r, so the tangent length is 0.']},
@@ -97,8 +106,8 @@ const IDEA={
  m7c7:{k:'P',say:'A line at 90° to a radius, at its end on the circle, is a tangent. This is the reverse of tangent ⟂ radius.',on:['m7c1'],wi:['What if the line is at 90° to the radius, but crosses it before the end?','It cuts the circle at two points. It is a secant, not a tangent.']},
  m7c8:{k:'P',say:'For any line, exactly two tangents are parallel to it, at the two ends of the diameter that is perpendicular to it.',on:['m7c1','m2c1'],wi:['What if the given line is itself a tangent?','There are still two: the line itself and one on the opposite side of the circle.']},
  m7c9:{k:'P',say:'When two circles touch, the distance between their centres is:<br>R + r → touching outside<br>R − r → touching inside',on:['m1c2','m1c4'],wi:['What if two circles of the same size touch inside?','That is impossible: R − r = 0, so they would be the same circle.']},
- m7c10:{k:'P',say:'Two circles can have 4, 3, 2, 1 or 0 common tangents, depending on how far apart their centres are.',on:['m2c4','m7c9'],wi:['What if one circle is completely inside the other, without touching?','They have no common tangents at all.']},
- m7c11:{k:'P',say:'For a circle inside a triangle: area of the triangle = r × s, where s is half the perimeter.',on:['m7c3','m7c1'],wi:['What if you know the area and the perimeter, but not r?','Divide: r = area ÷ s.']}
+ m7c10:{k:'P',say:'Two different circles can have 4, 3, 2, 1 or 0 common tangents, depending on how far apart their centres are.<br>(The same circle drawn twice would have endless common tangents.)',on:['m2c4','m7c9'],wi:['What if one circle is completely inside the other, without touching?','They have no common tangents at all.']},
+ m7c11:{k:'P',say:'For the circle inside a triangle (the incircle):<br>r = the inradius, the radius of that circle.<br>s = the semiperimeter, half the perimeter: s = (a + b + c) ÷ 2.<br>Area of the triangle = r × s.<br>Why: join the centre to the three corners. You get three triangles, each with height r and bases a, b and c. Area = ½ r a + ½ r b + ½ r c = r × (a + b + c) ÷ 2 = r × s.',on:['m7c3','m7c1'],wi:['What if you know the area and the perimeter, but not r?','Divide: r = area ÷ s.']}
 };
 const kindCount=k=>Object.values(IDEA).filter(x=>x.k==k).length;
 window.IDEA=IDEA;window.IKIND=IKIND;window.kindCount=kindCount;

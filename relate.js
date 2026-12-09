@@ -83,11 +83,11 @@ function relationsView(focus){
 
 /* ---------- page: Circles, the big picture ---------- */
 function bigPicView(){const st=k=>{const s=ST.chal&&ST.chal[k]?'★':ST.seen[k]?'✓':'';return s?`<span class="bp-s" aria-label="${s=='★'?'mastered':'understood'}">${s}</span>`:''};
- const link=k=>{const n=k[1],c=k.slice(3);return`<li><a href="#m${n}-c${c}">${CM[n][c-1][0]}${st(k)}</a></li>`};
+ const link=k=>{const n=k[1],c=k.slice(3);return`<li><a href="#m${n}-c${c}" class="${isXF(k)?'bp-xf':''}">${CM[n][c-1][0]}${isXF(k)?' <small>(explore further)</small>':''}${st(k)}</a></li>`};
  const by=kd=>CKEYS.filter(k=>IDEA[k]&&IDEA[k].k==kd);
  const props=by('P'),pm=[...new Set(props.map(k=>k[1]))];
  VW().innerHTML=`<section class="simple bigp"><h1 class="ptitle">Circles: the big picture</h1>
-  <p class="lead">Know where you are going. The chapter has five steps, from a shape you see every day to solving problems no one has shown you.</p>
+  <p class="lead">Know where you are going. The chapter has five steps, from a shape you see every day to solving problems no one has shown you.<br>32 lessons make the essential journey. 9 more are marked <i>explore further</i>: try them when you are ready.</p>
   <p class="bp-full">💡 To understand a concept fully, you need all four: what it is, what is always true, how it is related, and when to use it.</p>
   <ol class="bp">
    <li><span class="bp-n">1</span><div><h2>See it</h2><p>Circles are all around you: a roti, a bangle, a wheel, a clock, a coin. What makes them all circles?</p><ul class="bp-l">${link('m1c1')}</ul></div></li>

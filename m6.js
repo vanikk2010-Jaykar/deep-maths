@@ -57,7 +57,7 @@ CM[6]=[['Opposite angles add up to 180°','The headline fact for cyclic quadrila
 VIZ[6]=['v6_1','v6_2','v6_3','v6_4'];CHKAT[6]={0:'m6a',1:'m6b'};
 KEY[6]=[['Opposite angles of a cyclic quadrilateral?','They add up to 180° (supplementary).','Opposite → 180.'],
  ['Exterior angle of a cyclic quadrilateral?','Equals the interior opposite angle.','Outside = opposite inside.'],
- ['Cyclic parallelogram? rhombus? trapezium?','Rectangle<br>Square<br>Isosceles trapezium.','Only “right” or “balanced” shapes fit.'],
+ ['Cyclic parallelogram? rhombus? trapezium?','Among the special quadrilaterals, these are cyclic:<br>Rectangle<br>Square<br>Isosceles trapezium.<br>Many quadrilaterals with no special name are cyclic too.','Only “right” or “balanced” special shapes fit.'],
  ['When are four points concyclic?','When a pair of opposite angles of the quadrilateral adds to 180°.','180 → cyclic.']];
 CMX[6]={0:'Use OPPOSITE angles (A with C, B with D) — not neighbours. Keep the letters in order round the circle.',1:'The exterior angle equals the interior angle OPPOSITE it, not the one next to it.'};
 Object.assign(CHK,{

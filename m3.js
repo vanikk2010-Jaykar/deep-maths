@@ -36,7 +36,7 @@ MV.m3c3={title:'Perimeter of a semicircle and a quadrant',steps:[
 MV.m3c4={title:'How far does a wheel go?',steps:[
  {c:'In <b>one</b> turn, a wheel moves forward exactly one circumference.',d:2.6},
  {c:'In 3 turns it moves 3 circumferences.',d:5},
- {c:'Distance = number of turns × circumference. And: number of turns = distance ÷ circumference.',d:1.2}],keys:[2],
+ {c:'If the wheel rolls without slipping: distance = number of turns × circumference. And: number of turns = distance ÷ circumference.',d:1.2}],keys:[2],
  draw:(k,t,p)=>{const r=20,y0=230,x0=40,C=2*PI*r;const n=k==0?ease(t):k==1?1+2*ease(t):3,cx=x0+C*n;let s=G.seg([20,y0],[470,y0],1,'#94A3B8',3);
   for(let i=1;i<=Math.floor(n+1e-6);i++)s+=G.seg([x0+C*i,y0-8],[x0+C*i,y0+14],1,CK.ang,3)+G.t([x0+C*(i-.5),y0+26],'C',CK.ang,15);
   const c=[cx,y0-r];s+=`<g transform="rotate(${(-n*360).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)})">${K.circle(c,r,1,CK.circ,5)}${G.seg(c,on(c,r,270),1,CK.rad,3)}</g>`;
@@ -94,7 +94,7 @@ VIZ[3]=['v3_1','v3_2','v3_3','v3_4','v3_5','v3_6'];CHKAT[3]={1:'m3a',4:'m3b'};
 KEY[3]=[['What is π?','The circumference ÷ diameter of ANY circle ≈ 3.14 or 22/7.','π = “3 and a bit” diameters go round.'],
  ['Formula for circumference?','C = πd = 2πr.','Two-pie-r goes round.'],
  ['Perimeter of a semicircle? of a quadrant?','Semicircle: πr + 2r. Quadrant: ½πr + 2r.','Don’t forget the straight sides!'],
- ['Distance travelled by a wheel?','Number of turns × circumference.','One turn = one C.'],
+ ['Distance travelled by a wheel?','Number of turns × circumference (if it rolls without slipping).','One turn = one C.'],
  ['Area of a circle?','πr².','Pie are squared: πr².'],
  ['Area of a ring (path)?','π(R² − r²) = big circle − small circle.','Big minus small.']];
 CMX[3]={0:'π is not exactly 22/7 or 3.14 — they are close approximations. Use the one the question tells you.',2:'The perimeter of a semicircle is NOT just πr — add the diameter 2r.',4:'Area uses r², not d². If you are given the diameter, halve it first!'};
@@ -115,7 +115,7 @@ MODS.push({n:3,title:'Circumference & Area',short:'Measure circles',
   pf('So the distance round = π × diameter = 2 × π × radius.','C = πd = 2πr.'),
   pf('Half a circle has a curved part (half the circumference) <b>and</b> a straight part (the diameter).','Perimeter of semicircle = πr + 2r = r(π + 2). Quadrant = ½πr + 2r.'),
   pf('Each turn of a wheel moves it forward by one circumference.','Distance = n × 2πr; n = distance ÷ (2πr).'),
-  pf('Cut a circle into thin slices and line them up: you get a rectangle πr long and r wide.','Area of a circle = πr².'),
+  pf('Cut a circle into thin slices and line them up: you get almost a rectangle, πr long and r wide. The thinner the slices, the closer it gets to a true rectangle.','Area of a circle = πr².'),
   pf('A ring (like a path) is the big circle with the small circle taken out.','Area of ring = πR² − πr² = π(R² − r²) = π(R + r)(R − r).')],
  sandbox:sb('Roll the wheel','Change the diameter, then roll. Is C ÷ d always the same?','v3_1')+sb('Area by slices','Use more and more sectors.','v3_5')+sb('Ring calculator','Make a path round a park.','v3_6'),
  anim:vid('videos/m3c1.mp4','Unrolling a wheel: where π comes from','Watch the rim of a wheel unroll along a ruler — three diameters and a bit.')+vid('videos/m3c5.mp4','Area of a circle = πr²','Cut a circle into more and more slices and turn it into a rectangle.')+mvc('m3c5','Area of a circle (replay)',''),

@@ -9,13 +9,13 @@ function screens(n){
  if(n===0)return[{id:'why',t:'Why learn this?',g:'Before you start'},{id:'figread',t:'How to read a circle figure',g:'Before you start'},{id:'tools',t:'Tools you’ll need (quick refresher)',g:'Before you start'},{id:'look',t:'How to look at a problem',g:'Before you start'},{id:'clues',t:'Clue finder',g:'Before you start'},{id:'expert',t:'Watch an expert read',g:'Before you start'}];
  /* the must-do path: start, the lessons, remember board, practise. Everything else is ex (Explore more). */
  return[{id:'why',t:'Why this matters',g:'Start'},{id:'spot',t:'Spot it: warm-up puzzles',g:'Explore more',ex:1},
-  ...CM[n].map((c,i)=>({id:'c'+(i+1),t:c[0],g:'Lessons',i})),
+  ...CM[n].map((c,i)=>({id:'c'+(i+1),t:c[0],g:'Lessons',i,xf:typeof isXF=='function'&&isXF('m'+n+'c'+(i+1))})),
   {id:'recap',t:'Remember board',g:'Explore more',ex:1},
   ...(LABS.some(x=>x.mod==n)?[{id:'wcd',t:'We can do! (activities)',g:'Explore more',ex:1}]:[]),
   {id:'labs',t:'Labs: play with it',g:'Explore more',ex:1},{id:'movies',t:'Proof movies & videos',g:'Explore more',ex:1},
   {id:'examples',t:'Worked examples',g:'Explore more',ex:1},{id:'game',t:'Game',g:'Explore more',ex:1},{id:'hunt',t:'Hunt & check',g:'Explore more',ex:1},{id:'class',t:'Practise this module',g:'Finish'}]}
 const scrDone=(n,s)=>s.i!==undefined?!!ST.seen['m'+n+'c'+(s.i+1)]:!!ST.vis[(n?'m'+n:'start')+'-'+s.id];
-const modPct=n=>{const L=screens(n).filter(x=>!x.ex);return L.filter(s=>scrDone(n,s)).length/L.length};
+const modPct=n=>{const L=screens(n).filter(x=>!x.ex&&!x.xf);return L.filter(s=>scrDone(n,s)).length/L.length};
 /* ---------- the "look first" lens for worked examples (reuses the Clue Finder data) ---------- */
 function lens(txt){txt=String(txt).replace(/<[^>]+>/g,' ');const sh=(txt.match(SHAPES)||[])[1],cl=CLK.filter(c=>c[1].test(txt)).slice(0,2).map(c=>CL.find(x=>x[0]==c[0])).filter(Boolean);
  return`<div class="lens"><div class="lens-h">Look before you solve</div><div class="lens-row">${sh?`<span class="lchip ls">Shape: <b>${sh.toLowerCase()}</b></span>`:''}${cl.map(c=>`<span class="lchip lc">Clue: <b>${c[1]}</b></span>`).join('')}</div>${cl.length?`<p><b>Tool:</b> ${cl[0][2]} <br><b>First move:</b> ${cl[0][3]}</p>`:'<p>Underline the shape names and the numbers. Circle exactly what is asked.</p>'}</div>`}
@@ -77,7 +77,7 @@ function moduleView(n,sid){
  const prv=prev?`<a class="pg prev" href="#${pre}-${prev.id}"><small>← Back</small><b>${prev.t}</b></a>`:s.ex?`<a class="pg prev" href="${back}"><small>← Back</small><b>All lessons</b></a>`:'<span></span>';
  const key=n&&s.i!==undefined?'m'+n+'c'+(s.i+1):null,canSkip=key&&GEN[key]&&!ST.seen[key];
  V.innerHTML=`<div class="mod one">
- <section class="pane">${n?stp:''}<div class="crumb"><a class="crumb-all" href="#all">← All lessons</a><span>${n?'Module '+n:'Start here'}</span><span>·</span><span>${ci}</span>${s.i!==undefined&&typeof kindTag=="function"?kindTag("m"+n+"c"+(s.i+1)):""}${s.i!==undefined&&typeof curTag=="function"?curTag("m"+n+"c"+(s.i+1)):""}</div><h1 class="ptitle">${s.t}</h1>${s.i!==undefined&&typeof curNote=="function"?`<p class="lt-note">${curNote("m"+n+"c"+(s.i+1))}</p>`:""}
+ <section class="pane">${n?stp:''}<div class="crumb"><a class="crumb-all" href="#all">← All lessons</a><span>${n?'Module '+n:'Start here'}</span><span>·</span><span>${ci}</span>${s.i!==undefined&&typeof kindTag=="function"?kindTag("m"+n+"c"+(s.i+1)):""}${s.i!==undefined&&typeof xfTag=="function"?xfTag("m"+n+"c"+(s.i+1)):""}${s.i!==undefined&&typeof curTag=="function"?curTag("m"+n+"c"+(s.i+1)):""}</div><h1 class="ptitle">${s.t}</h1>${s.i!==undefined&&typeof curNote=="function"?`<p class="lt-note">${curNote("m"+n+"c"+(s.i+1))}</p>`:""}
  ${canSkip?`<div class="skp"><span>Already know this?</span><button type="button" class="btn alt sm" data-skip="${key}">Skip it with a 3-question check</button></div><div class="skp-box" hidden></div>`:''}
  <div class="pbody">${body(n,s)}</div>
  ${s.i!==undefined&&typeof lessonBody=='function'?'':`<nav class="pager">${prv}${nxt}</nav>`}</section></div>`;

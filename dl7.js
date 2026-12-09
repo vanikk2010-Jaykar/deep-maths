@@ -258,7 +258,7 @@ DL.m7c10={title:'Common tangents of two circles',
 {const IC={w:300,h:236,c:[[150,122,46]],p:{O:[150,122],A:{tt:[0,90,210]},B:{tt:[0,210,330]},C:{tt:[0,330,450]},F:'0@210',D:'0@330',E:'0@90'}};
 DL.m7c11={title:'The circle inside a triangle: Area = r × s',
  puzzle:{f:Object.assign({},IC,{s:'ABCA',hide:'FDE',len:[['AB','13',12],['BC','14',12],['CA','15',12]]}),q:'A triangle has sides <b>13, 14, 15 cm</b> and area <b>84 cm²</b>. What is the radius of the circle inside it?',ans:4,u:'cm',a:'s = 21, r = Area ÷ s = 84 ÷ 21 = <b>4 cm</b>.'},
- notice:{task:'Change the three sides. Watch Area, s and r.',q:'Area ÷ s is always…',o:[['the radius r',1],['the perimeter',0],['the longest side',0],['2r',0]],found:'For the circle inside a triangle: <b>Area = r × s</b>, where s is half the perimeter.'},
+ notice:{task:'Change the three sides. Watch Area, s and r.',q:'Area ÷ s is always…',o:[['the radius r',1],['the perimeter',0],['the longest side',0],['2r',0]],found:'For the circle inside a triangle: <b>Area = r × s</b>, where r is the <b>inradius</b> (the radius of that circle) and s is the <b>semiperimeter</b> (half the perimeter).'},
  rules:{cards:[['Rule 1 · Area = r × s','s = (a + b + c) ÷ 2. So <b>r = Area ÷ s</b>.'],['Rule 2 · Heron’s formula','Area = √(s(s − a)(s − b)(s − c)).'],['Rule 3 · Right triangle shortcut','r = (a + b − c) ÷ 2.']],warn:'s is <b>half</b> the perimeter.',
   steps:['s = half the perimeter.','Area (given, ½ × base × height, or Heron).','r = Area ÷ s.'],
   frames:[{f:Object.assign({},IC,{s:'ABCA',hide:'FDE',len:[['AB','13',12],['BC','14',12],['CA','15',12]]}),t:'Sides 13, 14, 15. <b>Find r.</b>'},

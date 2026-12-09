@@ -11,6 +11,7 @@ To understand a concept fully, a child needs all four: **what it is, what is alw
 ## What is ready
 
 - **Chapter 1: Circles, Grade 7.** 7 modules and 41 lessons: 9 concepts, 24 properties and 8 skills.
+- **An essential journey of 32 lessons**, plus **9 to explore further** (crossing chords, the common chord, circles inside polygons, the alternate segment theorem, tangent–secant, parallel tangents, touching circles, common tangents, and area = r × s). The chapter is complete without the 9; they are optional challenges for children who are ready.
 - Each lesson is tagged with the grade where most school books teach it (Grade 6–7, Grade 9–10) or as an Extension. Grade 9–10 ideas are built here step by step. Any tool they need (Pythagoras, congruent triangles, isosceles triangles, angle sum, similar triangles) is refreshed first in the Tools section, so no Grade 9 knowledge is assumed.
 - The same framework is designed to extend to every chapter and class. The other geometry chapters are on the chapter map, marked as planned.
 
@@ -18,7 +19,7 @@ To understand a concept fully, a child needs all four: **what it is, what is alw
 
 Each module follows the same path:
 
-1. **Readiness check:** a few questions on what the child needs to know first, with a quick fix for any gap.
+1. **Readiness check:** 6 quick questions (about 5 minutes) on what the child needs from earlier grades, with a short refresher for any gap. An optional full check has 12.
 2. **Lessons** (41 in all). Each lesson teaches one **concept** (what something is: its name and its definition), **property** (what is always true about it, and why) or **skill** (how to use it in problems). Every lesson has six stages, concrete → pictorial → abstract, discover first and name it next:
    1. *Wonder*: a puzzle before the idea is known.
    2. *Hands-on*: try it with a roti, a bangle or a thread.
@@ -47,6 +48,8 @@ Question levels: **Level I Understand · Level II Apply · Level III IIT Challen
 - **My report:** what the child has finished and which mistakes keep coming back.
 - **Lesson plans** for all 7 modules (objectives, an IIT Foundation design box with prerequisites, the reasoning built and the Foundation extension, timing, hands-on activity, exit ticket) and the textbook’s **question sets**, split into Teacher Task and Student Task. Both can be printed or saved as PDF.
 - **Learn by doing:** classroom activities for each module.
+- **Realistic timings:** each module's plan gives periods for the essential lessons, for practice and challenges, and (optionally) for Explore further.
+- **Try it with children:** a small pilot kit for 6–10 children: a check before, an observation sheet for one session, a check straight after (concept, application, unfamiliar problem), a check one week later, and a table for five measures (independence, understanding, application, transfer, retention).
 
 ## How the maths is checked
 
