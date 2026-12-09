@@ -23,7 +23,7 @@ function lens(txt){txt=String(txt).replace(/<[^>]+>/g,' ');const sh=(txt.match(S
 function body(n,s){
  if(n===0){
   if(s.id=='why')return`${say('why','Hello! I am Asha Ma’am.','I will walk with you through every idea about circles. Watch each animation with me — and whenever I say <b>⭐ Important</b>, that is something to remember for life!')}<p class="intro">Circle geometry is not a list of formulas to memorise. It is a way of <b>seeing</b>: spotting the radius, the chord or the tangent hiding in a problem and giving a reason for every step. Here is where it takes you.</p><div data-w="whyCards"></div>`;
-  if(s.id=='tools')return`${say('why','Five tools from earlier classes','Circle questions often need a few facts about <b>triangles</b> that you learnt before. Watch each one quickly — then you will never get stuck because of them.')}<div data-w="tools"></div>`;
+  if(s.id=='tools')return`${say('why','Six tools to refresh first','Circle questions often need a few facts about <b>triangles</b>. If any one is new to you, learn it here before you need it. Watch each one quickly — then you will never get stuck because of them.')}<div data-w="tools"></div>`;
   if(s.id=='figread')return`${say('why','Every mark in a figure is a message!','Before you can solve a circle question, you must <b>read its figure</b> — like reading a map. Watch the video, then let me read three real book figures with you. Notice how each mark tells you which rule to use.')}
   ${vid('videos/read.mp4','How to read a circle figure','What every dot, line, little square, dash and arrow means — and the rule it points to.')}
   <h3 class="sec">The picture dictionary</h3><div data-w="figDict"></div>

@@ -741,3 +741,24 @@ label.tried{text-decoration:line-through;opacity:.6}
 .fv-h2{font:800 clamp(1.3rem,2.6vw,1.8rem)/1.2 'Baloo 2',sans-serif;color:var(--ink);margin:0 0 6px}
 .fv-end{margin-top:24px}
 @media(max-width:700px){.fv-you{grid-template-columns:1fr}.fv-fig{max-width:300px;margin:0 auto}}
+/* hero: IIT Foundation first; personal teaching beside the question */
+.wl-hero .wl-copy .wl-sub{margin:4px 0 12px;font:800 clamp(1.15rem,2.2vw,1.5rem)/1.25 'Baloo 2',sans-serif;color:var(--kumkum)}
+.wl-hero .wl-copy .wl-fact{margin:10px 0 18px}
+.wl-right .wl-pers{margin:0;font:800 clamp(1.3rem,2.4vw,1.75rem)/1.2 'Baloo 2',sans-serif;color:var(--ink)}
+.wl-right .wl-pp{margin:0;color:var(--mute)}
+.wl-right .wl-try{margin:0}
+.wl-right .wl-qh{margin:6px 0 0;font:800 clamp(1.05rem,1.8vw,1.3rem)/1.2 'Baloo 2',sans-serif;color:var(--kumkum)}
+.wl-right em{font-style:normal;font-weight:800;color:var(--kumkum)}
+/* observation sheet */
+.trial .tr-bar{margin:0 0 12px}.tr-meta{display:flex;flex-wrap:wrap;gap:10px 24px;padding:10px 14px;border:1px dashed var(--line);border-radius:10px;margin:0 0 16px;color:var(--ink)}
+.tr-h{font:800 1.3rem 'Baloo 2',sans-serif;color:var(--ink);margin:20px 0 6px}.tr-l li,.tr-rec li{margin:4px 0}
+.tr-t{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0;background:var(--paper);break-inside:avoid}
+.tr-t h2{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:800 1.2rem 'Baloo 2',sans-serif;color:var(--ink)}
+.tr-t h2 span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:1rem}
+.tr-t h2 small{font:600 .85rem Lexend,sans-serif;color:var(--mute)}
+.tr-ask{margin:0 0 8px;padding:8px 12px;border-left:4px solid var(--marigold);background:color-mix(in srgb,var(--marigold) 10%,var(--paper));border-radius:6px}
+.tr-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tr-g h3{margin:4px 0;font:700 .95rem Lexend,sans-serif;color:var(--mute)}.tr-g ul{margin:0;padding-left:18px}
+.tr-rec{list-style:none;padding-left:0!important}.tr-rec li{padding:4px 0;border-bottom:1px dotted var(--line)}
+.tr-sum{border-collapse:collapse;width:100%;background:var(--paper)}.tr-sum th,.tr-sum td{border:1px solid var(--line);padding:6px 10px;text-align:center}.tr-sum td:first-child,.tr-sum th:first-child{text-align:left}
+.tr-note{margin-top:14px}
+@media(max-width:700px){.tr-g{grid-template-columns:1fr}}

@@ -117,21 +117,30 @@ WG.lessonCheck=h=>{const k=h.dataset.c,LV=[1,2,2];let i=0,right=0,att=0,seed=0;c
    $('.lc-fb',box).innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?(helped?'✓ Right, after thinking it through.':'✓ Right!'):'The right answer is marked.'}</div><button type="button" class="btn" data-x="next">${i<2?'Next question':'See my result'}</button>`;
    $('[data-x=next]',box).onclick=()=>{i++;i<3?show():end()}}};
  const end=()=>{const pass=right>=2;if(pass){ST.seen[k]=1;award(15,'lsn-'+k);if(typeof shellSync=='function')shellSync();const a=$('.stp a.on');if(a)a.classList.add('dn')}
-  h.innerHTML=`<div class="lc-end ${pass?'ok':''}">${say(pass?'rem':'care',pass?'Understood!':'Almost there',pass?`<p>You got <b>${right} of 3</b> right the first time. You have <b>understood</b> this lesson. ✓</p>${IDEA[k]?`<p class="lc-say"><b>Say it in your own words, then check:</b> ${IDEA[k].say}</p>`:''}<p>Solve the IIT Foundation challenge to <b>master</b> it. ★</p>`:`<p>You got <b>${right} of 3</b> right the first time. Look at the rule once more, then try three new questions.</p>`)}
+  h.innerHTML=`<div class="lc-end ${pass?'ok':''}">${say(pass?'rem':'care',pass?'Understood!':'Almost there',pass?`<p>You got <b>${right} of 3</b> right the first time. You have <b>understood</b> this lesson. ✓</p>${IDEA[k]?`<p class="lc-say"><b>Say it in your own words, then check:</b> ${IDEA[k].say}</p>`:''}<p>Solve 2 of the 3 IIT Foundation challenges to <b>master</b> it. ★</p>`:`<p>You got <b>${right} of 3</b> right the first time. Look at the rule once more, then try three new questions.</p>`)}
    <div class="rowb">${pass?`<button type="button" class="btn" data-x="chal">Try the IIT Foundation challenge</button>`:''}${pass?'':`<button type="button" class="btn" data-x="again">Try three new questions</button><button type="button" class="btn alt" data-x="rule">See the rule again</button>`}<a class="btn alt" href="#coach-${k}">More practice on this rule</a></div></div>`;
   h.onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;if(b.dataset.x=='again'){i=0;right=0;att++;reseed();show()}if(b.dataset.x=='rule'){const r=$$('.ls-tabs button',h.closest('.ls')).find(x=>$('.ls-t b',x).textContent.startsWith('The rule'));r&&r.click()}}};
  h.addEventListener('click',e=>{const b=e.target.closest('[data-x=chal]');if(b){e.stopPropagation();lessonChallenge(h,k)}},true);
  show()};
-/* IIT Foundation challenge: one Level 3 question (two or more steps), unlocked after the lesson check */
-function lessonChallenge(h,k,tries){tries=tries||0;ST.chal=ST.chal||{};const q=genQ(k,3,(Math.floor(Date.now()/864e5)%991)*53+k.length*7+tries*389);
- h.innerHTML=`<div class="lc lc-ch"><p class="lc-h"><span class="lt lt-fdn">IIT Foundation challenge</span></p><p class="lc-sub">Optional. This one needs two or more steps. Use S·C·A·N·C: sketch, hunt the clues, aim, name the tool, check.</p>
-  <div class="tq lc-q">${qBody(q)}<div class="mk-opts">${q.o.map((o,j)=>`<button type="button" class="mk-o" data-o="${j}"><span>${optL[j]}</span>${fm(o)}</button>`).join('')}</div><div class="lc-tk"></div><div class="lc-fb" aria-live="polite"></div></div></div>`;mountAll(h);
- const box=$('.lc-q',h);box.onclick=e=>{const b=e.target.closest('.mk-o');if(!b||b.disabled||box.dataset.done)return;const j=+b.dataset.o;
-  if(j!=q.a&&typeof thinkOnButtons=='function'&&thinkOnButtons(box,q,j,$('.lc-tk',box)))return;
-  box.dataset.done=1;const ok=j==q.a;
-  $$('.mk-o',box).forEach(x=>{x.disabled=true;const t=+x.dataset.o;if(t==q.a)x.classList.add('good');if(t==j&&!ok)x.classList.add('bad')});
-  if(ok&&!ST.chal[k]){ST.chal[k]=1;award(20,'chal-'+k);save()}
-  $('.lc-fb',box).innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'★ Solved! You have mastered this lesson at IIT Foundation level.':'Not this time. Here is the working, step by step.'}</div>${q.steps&&q.steps.length&&typeof solHTML=='function'?`<details ${ok?'':'open'}><summary>See the working</summary>${solHTML(q)}</details>`:''}
-   <div class="rowb"><button type="button" class="btn" data-y="more">Try another challenge</button><a class="btn alt" href="#coach-${k}">More practice on this rule</a></div>`;
-  $('[data-y=more]',box).onclick=()=>lessonChallenge(h,k,tries+1)}}
+/* IIT Foundation challenge: three different Level 3 questions (two or more steps each).
+   Mastered = at least 2 of the 3 right the first time, so one lucky guess is not enough. */
+function lessonChallenge(h,k,round){round=round||0;ST.chal=ST.chal||{};
+ const base=(Math.floor(Date.now()/864e5)%991)*53+k.length*7+round*1499,qs=[],seen=new Set();
+ for(let s=0;qs.length<3&&s<40;s++){const q=genQ(k,3,base+s*389),key=String(q.q).replace(/\d+(\.\d+)?/g,'#')+'|'+q.q;if(seen.has(q.q))continue;seen.add(q.q);qs.push(q)}
+ let i=0,right=0;
+ const show=()=>{const q=qs[i];
+  h.innerHTML=`<div class="lc lc-ch"><p class="lc-h"><span class="lt lt-fdn">IIT Foundation challenge</span> <b>Question ${i+1} of ${qs.length}</b></p><p class="lc-sub">Get 2 of the 3 right the first time to master this lesson. Each one needs two or more steps. Use S·C·A·N·C: sketch, hunt the clues, aim, name the tool, check.</p>
+   <div class="tq lc-q">${qBody(q)}<div class="mk-opts">${q.o.map((o,j)=>`<button type="button" class="mk-o" data-o="${j}"><span>${optL[j]}</span>${fm(o)}</button>`).join('')}</div><div class="lc-tk"></div><div class="lc-fb" aria-live="polite"></div></div></div>`;mountAll(h);
+  const box=$('.lc-q',h);box.onclick=e=>{const b=e.target.closest('.mk-o');if(!b||b.disabled||box.dataset.done)return;const j=+b.dataset.o;
+   if(j!=q.a&&typeof thinkOnButtons=='function'&&thinkOnButtons(box,q,j,$('.lc-tk',box)))return;
+   box.dataset.done=1;const ok=j==q.a,helped=!!box.dataset.tk;if(ok&&!helped)right++;
+   $$('.mk-o',box).forEach(x=>{x.disabled=true;const t=+x.dataset.o;if(t==q.a)x.classList.add('good');if(t==j&&!ok)x.classList.add('bad')});
+   $('.lc-fb',box).innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?(helped?'✓ Right, after thinking it through.':'✓ Right!'):'Not this time. Here is the working, step by step.'}</div>${q.steps&&q.steps.length&&typeof solHTML=='function'?`<details ${ok?'':'open'}><summary>See the working</summary>${solHTML(q)}</details>`:''}
+    <div class="rowb"><button type="button" class="btn" data-y="next">${i<qs.length-1?'Next challenge':'See my result'}</button></div>`;
+   $('[data-y=next]',box).onclick=()=>{i++;i<qs.length?show():end()}}};
+ const end=()=>{const pass=right>=2;if(pass&&!ST.chal[k]){ST.chal[k]=1;award(20,'chal-'+k);save()}
+  h.innerHTML=`<div class="lc-end ${pass?'ok':''}">${say(pass?'rem':'care',pass?'Mastered! ★':'Not yet',pass?`<p>You got <b>${right} of ${qs.length}</b> challenges right the first time. You have <b>mastered</b> this lesson at IIT Foundation level. ★</p>`:`<p>You got <b>${right} of ${qs.length}</b> right the first time. Mastery needs 2. Look at the working again, then try three new challenges.</p>`)}
+   <div class="rowb"><button type="button" class="btn ${pass?'alt':''}" data-y="again">Try three new challenges</button><a class="btn alt" href="#coach-${k}">More practice on this rule</a></div></div>`;
+  $('[data-y=again]',h).onclick=()=>lessonChallenge(h,k,round+1)};
+ show()}
 window.lessonChallenge=lessonChallenge;

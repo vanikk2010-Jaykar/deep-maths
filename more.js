@@ -209,15 +209,31 @@ MV.tool5={title:'Similar triangles',steps:[
  draw:(k,t,p)=>{const s0=18,b=[60,270],sm=[[0,0],[4,0],[0,-3]],f=k==1?1+ease(t):k>=2?2:1;const P1=sm.map(q=>add(b,mul(q,s0)));const P2=sm.map(q=>add([230,270],mul(q,s0*f)));
   let s=tri(P1,CK.chord,.1)+lab(P1,'BCA',add(b,[30,-20]))+tri(P2,'#7C3AED',.1)+lab(P2,'QRP',add([230,270],[30*f,-20*f]))+G.right(P1[0],P1[1],P1[2],10)+G.right(P2[0],P2[1],P2[2],10);
   if(k>=2)s+=G.fade(K.len(P1[0],P1[1],'4',CK.chord,14)+K.len(P1[0],P1[2],'3',CK.chord,-14)+K.len(P2[0],P2[1],'8','#7C3AED',14)+K.len(P2[0],P2[2],'6','#7C3AED',-14)+G.tag([360,40],'× 2 everywhere',CK.ink),p(2));return s}};
+MV.tool6={title:'Congruent triangles',steps:[
+ {c:'Two triangles are <b>congruent</b> when one fits exactly on top of the other: every side and every angle matches.',d:1.8},
+ {c:'<b>SSS</b>: all three pairs of sides are equal.',d:1.6},
+ {c:'<b>SAS</b>: two pairs of sides, and the angle <b>between</b> them, are equal.',d:1.6},
+ {c:'<b>ASA</b>: two pairs of angles, and the side <b>between</b> them, are equal.',d:1.6},
+ {c:'<b>RHS</b>: a right angle, the hypotenuse and one more side are equal. In circles, two radii are often the two hypotenuses.',d:2},
+ {c:'Any one of these is enough. Then <b>every</b> matching part is equal. That is how we prove the chord and tangent properties.',d:1.6}],keys:[4],
+ draw:(k,t,p)=>{const A=[60,110],B=[60,270],C=[220,270],P=[270,110],Q=[270,270],R=[430,270];
+  let s=tri([A,B,C],CK.chord,.08)+lab([A,B,C],'ABC',[110,220])+tri([P,Q,R],CK.rad,.08)+lab([P,Q,R],'PQR',[320,220])+G.right(B,A,C,13)+G.right(Q,P,R,13);
+  const tk=(n,a,b,c,d)=>G.tick(a,b,n,CK.ang)+G.tick(c,d,n,CK.ang);
+  if(k==1||k==5)s+=G.fade(tk(1,A,B,P,Q)+tk(2,B,C,Q,R)+tk(3,C,A,R,P),k==1?p(1):1);
+  if(k==2)s+=G.fade(tk(1,A,B,P,Q)+tk(2,B,C,Q,R)+G.arc(B,A,C,1,30)+G.arc(Q,P,R,1,30),p(2));
+  if(k==3)s+=G.fade(G.arc(B,A,C,1,30)+G.arc(Q,P,R,1,30)+G.arc(C,A,B,1,34)+G.arc(R,P,Q,1,34)+tk(2,B,C,Q,R),p(3));
+  if(k==4)s+=G.fade(tk(3,C,A,R,P)+tk(1,A,B,P,Q)+G.tag([240,40],'right angle + hypotenuse + side',CK.ink),p(4));
+  if(k==5)s+=G.fade(G.tag([240,40],'every matching part is equal',CK.ink),p(5));return s}};
 const TOOLS=[
  {k:'tool1',t:'Pythagoras',say:'In a right triangle, (longest side)² = (side)² + (side)².',rule:'hyp² = a² + b²',trick:'3-4-5: 9 + 16 = 25.',where:'Chord distances, tangent lengths (Modules 4 and 7).',chk:{q:'A right triangle has legs 6 and 8. The hypotenuse is',o:['10','12','14','48'],a:0,w:'√(36 + 64) = √100 = 10.'}},
  {k:'tool2',t:'Angles of a triangle and the exterior angle',say:'Inside angles add to 180°; an outside angle = the two far inside angles added.',rule:'∠A + ∠B + ∠C = 180°; exterior = sum of the two opposite interior angles',trick:'Straight line = 180°.',where:'Almost every angle question.',chk:{q:'Two angles of a triangle are 50° and 70°. The exterior angle at the third corner is',o:['60°','120°','180°','110°'],a:1,w:'50° + 70° = 120°.'}},
  {k:'tool3',t:'Isosceles triangles',say:'Two equal sides ↔ two equal angles opposite them.',rule:'AB = AC ⇔ ∠B = ∠C',trick:'Two radii make one!',where:'Every triangle with two radii (Modules 4–7).',chk:{q:'OA = OB are radii and ∠AOB = 100°. Then ∠OAB =',o:['100°','80°','50°','40°'],a:3,w:'(180° − 100°) ÷ 2 = 40°.'}},
  {k:'tool4',t:'The mid-point theorem',say:'Join the middles of two sides: the line is parallel to the third side and half as long.',rule:'D, E mid-points of AB, AC ⇒ DE ∥ BC and DE = ½BC',trick:'Middle + middle = half and parallel.',where:'Level II Student Q9, Level III Student Q15 and Q19.',chk:{q:'D, E are the mid-points of AB and AC, and BC = 14 cm. DE =',o:['28 cm','14 cm','7 cm','3.5 cm'],a:2,w:'Half of 14 = 7 cm.'}},
+ {k:'tool6',t:'Congruent triangles',novid:1,say:'Two triangles are congruent when every side and every angle matches. One of SSS, SAS, ASA or RHS is enough to prove it.',rule:'SSS<br>SAS<br>ASA<br>RHS<br>Any one of these ⇒ the triangles are congruent.',trick:'In a circle, two radii and a shared side often give SSS or RHS.',where:'The proofs in Modules 4 and 7: the perpendicular bisects the chord, and the two tangents are equal.',chk:{q:'OA = OB are radii, OM ⟂ AB, and OM is shared. Triangles OMA and OMB are congruent by',o:['SSS','SAS','ASA','RHS'],a:3,w:'A right angle at M, the hypotenuses OA = OB (radii), and the shared side OM: RHS.'}},
  {k:'tool5',t:'Similar triangles',say:'Same angles → same shape, and the sides grow by the same number.',rule:'Equal angles ⇒ AB/PQ = BC/QR = CA/RP',trick:'Match the sides facing equal angles.',where:'Level II Teacher Q14 (angle bisector), crossing-chords rule.',chk:{q:'Two triangles are similar; sides 3, 4, 5 and 6, 8, x. Then x =',o:['7','9','10','12'],a:2,w:'Each side doubles: x = 10.'}}];
 globalThis.TOOLS=TOOLS;
 TOOLS.forEach(x=>{CHK[x.k]=x.chk});
 WG.tools=h=>{h.innerHTML=TOOLS.map((x,i)=>`<section class="tool" id="${x.k}"><h3 class="sec">${i+1}. ${x.t}</h3><div class="simple1"><div class="s1-k">💡 In one sentence</div><div class="s1-t">${x.say}</div><div class="s1-l">📍 Used in: ${x.where}</div></div>
- <div class="stagehost"><div data-w="movie" data-mv="${x.k}"></div></div>${vid('videos/'+x.k+'.mp4','Video: '+x.t,x.say)}
+ <div class="stagehost"><div data-w="movie" data-mv="${x.k}"></div></div>${x.novid?'':vid('videos/'+x.k+'.mp4','Video: '+x.t,x.say)}
  ${say('rem','⭐ Remember this!',`<p class="rem-k">${x.rule}</p><p class="rem-t"><b>Memory trick:</b> ${x.trick}</p>`)}<div data-chk="${x.k}"></div></section>`).join('');mountAll(h)};
 }

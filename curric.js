@@ -1,7 +1,7 @@
 /* Curriculum map for Circles (Grade 7, IIT Foundation from the school level).
    Every lesson has a level:
      core  = Grade 7 core: what a Grade 7 child meets in school (Grades 6–7)
-     fdn   = Foundation: a theorem schools teach in Grade 9 or 10, built here with Grade 7 tools
+     fdn   = Foundation: a theorem schools teach in Grade 9 or 10, built here step by step; new tools are refreshed first (Tools section)
      ext   = Extension: beyond most school books
    g = the grade where most Indian school books (NCERT/CBSE) first teach it.
    tools = the Grade 7 ideas the lesson is built on. */
@@ -20,23 +20,23 @@ const CUR={
  m7c10:['ext',null,'touching circles'],m7c11:['fdn','10','area of a triangle = ½ × base × height']
 };
 const CUR_NAME={core:'Grade 7 core',fdn:'Foundation',ext:'Extension'};
-function curTag(k){const c=CUR[k];if(!c)return'';const t=c[0]=='ext'?'Extension':'Grade '+c[1];return`<span class="lt lt-${c[0]}" title="${c[0]=='core'?'Taught in school by Grade 7':c[0]=='fdn'?'Taught in school in Grade '+c[1]+': built here from ideas you already have':'Beyond most school books'}">${t}</span>`}
+function curTag(k){const c=CUR[k];if(!c)return'';const t=c[0]=='ext'?'Extension':'Grade '+c[1];return`<span class="lt lt-${c[0]}" title="${c[0]=='core'?'Taught in school by Grade 7':c[0]=='fdn'?'Taught in school in Grade '+c[1]+': built here step by step, with any new tool refreshed first':'Beyond most school books'}">${t}</span>`}
 function curNote(k){const c=CUR[k];if(!c)return'';
  const [lv,g,tools]=c;
  if(lv=='core')return`Every school teaches this, by Grade 7.`;
- if(lv=='fdn')return`Most schools teach this in Grade ${g}. Here you build it from an idea you already have: ${tools}.`;
- return`This goes beyond most school books. It uses ${tools}. Try it when the lessons before it feel easy.`}
+ if(lv=='fdn')return`Most schools teach this in Grade ${g}. Here you build it from ${tools}.${/Pythagoras|congruent|isosceles|exterior|similar/.test(tools)?' New to you? <a href="#start-tools">Refresh the tools first</a>.':''}`;
+ return`This goes beyond most school books. It uses ${tools}.${/similar|congruent|Pythagoras/.test(tools)?' <a href="#start-tools">Refresh the tools first</a>.':''} Try it when the lessons before it feel easy.`}
 
 /* For teachers: for each module, what must be secure first, the reasoning it builds,
    and how it reaches IIT Foundation level. */
 const CUR_MOD={
- 1:{pre:'Measuring length with a ruler; using a compass.',reason:'A circle is all the points at one fixed distance from the centre. Children use that single idea to decide if a point is inside, on or outside.',ext:'Compare a distance with the radius in problems where neither is given directly.'},
- 2:{pre:'Points, lines and line segments; what an angle is.',reason:'Name each part by how it is built (two radii make a sector, a chord makes a segment), not by how it looks. Explain why the diameter is the longest chord.',ext:'Count how a line can meet a circle (0, 1 or 2 points) and justify why never 3.'},
- 3:{pre:'Perimeter and area of rectangles and triangles; multiplying decimals and fractions.',reason:'Discover that C ÷ d is the same for every circle; see πr² by cutting a circle into sectors and rearranging them.',ext:'Doubling the radius doubles C but makes the area 4 times bigger. Explain why, and combine areas in shaded regions.'},
- 4:{pre:'Congruent triangles (SSS, SAS, RHS); Pythagoras’ theorem.',reason:'Spot the hidden right triangle: radius, distance from the centre and half the chord.',ext:'Two parallel chords on the same or opposite sides; the common chord of two circles; crossing chords.'},
- 5:{pre:'Angle sum of a triangle; isosceles triangles; the exterior angle of a triangle.',reason:'Prove that the angle at the centre is double the angle on the circle, then use it for every other angle fact.',ext:'Chains of three or more steps, the reflex-angle case, and figures turned round or drawn untidily.'},
- 6:{pre:'Angle at the centre; angles on a straight line; properties of quadrilaterals.',reason:'Prove that opposite angles add to 180°, and use the reverse to test whether four points lie on a circle.',ext:'Mix cyclic quadrilaterals with isosceles triangles and extended sides.'},
- 7:{pre:'Pythagoras’ theorem; congruent triangles; tangent ⟂ radius from Module 2.',reason:'Use tangent ⟂ radius and equal tangents to turn any tangent figure into right triangles and equal lengths.',ext:'Circles inside polygons, touching circles, common tangents, and the alternate segment theorem.'}
+ 1:{pre:'Measuring length with a ruler; using a compass.',tools:[],from:[],reason:'A circle is all the points at one fixed distance from the centre. Children use that single idea to decide if a point is inside, on or outside.',ext:'Compare a distance with the radius in problems where neither is given directly.'},
+ 2:{pre:'Points, lines and line segments; what an angle is.',tools:[],from:['m1c1','m1c2'],reason:'Name each part by how it is built (two radii make a sector, a chord makes a segment), not by how it looks. Explain why the diameter is the longest chord.',ext:'Count how a line can meet a circle (0, 1 or 2 points) and justify why never 3.'},
+ 3:{pre:'Perimeter and area of rectangles and triangles; multiplying decimals and fractions.',tools:[],from:['m1c2'],reason:'Discover that C ÷ d is the same for every circle; see πr² by cutting a circle into sectors and rearranging them.',ext:'Doubling the radius doubles C but makes the area 4 times bigger. Explain why, and combine areas in shaded regions.'},
+ 4:{pre:'Angle sum of a triangle; right angles; squares and square roots.',tools:['tool1','tool6'],from:['m2c1','m1c2'],reason:'Spot the hidden right triangle: radius, distance from the centre and half the chord.',ext:'Two parallel chords on the same or opposite sides; the common chord of two circles; crossing chords.'},
+ 5:{pre:'Angles on a straight line and round a point.',tools:['tool2','tool3'],from:['m2c2'],reason:'Prove that the angle at the centre is double the angle on the circle, then use it for every other angle fact.',ext:'Chains of three or more steps, the reflex-angle case, and figures turned round or drawn untidily.'},
+ 6:{pre:'Angles on a straight line; the names of quadrilaterals (parallelogram, rhombus, trapezium).',tools:['tool2'],from:['m5c1'],reason:'Prove that opposite angles add to 180°, and use the reverse to test whether four points lie on a circle.',ext:'Mix cyclic quadrilaterals with isosceles triangles and extended sides.'},
+ 7:{pre:'Angles on a straight line; squares and square roots.',tools:['tool1','tool6','tool5'],from:['m2c4','m1c2'],reason:'Use tangent ⟂ radius (taught in Lesson 1 of this module) and equal tangents to turn any tangent figure into right triangles and equal lengths.',ext:'Circles inside polygons, touching circles, common tangents, and the alternate segment theorem.'}
 };
 window.CUR=CUR;window.curTag=curTag;window.curNote=curNote;window.CUR_MOD=CUR_MOD;
 
@@ -75,7 +75,7 @@ const IDEA={
  m4c1:{k:'P',say:'In the same circle, equal chords cut off equal arcs and make equal angles at the centre. The reverse is true too.',on:['m2c1','m2c2'],rel:'chord',wi:['What if the two chords are in circles of different sizes?','Then equal chords do not give equal arcs. The property needs the same circle, or circles of the same size.']},
  m4c2:{k:'P',say:'The perpendicular from the centre to a chord cuts the chord into two equal halves.',on:['m2c1','m1c2'],rel:'chord',wi:['What if the line from the centre meets the chord at some other angle, not 90°?','It does not reach the midpoint. Only the perpendicular cuts the chord in half.']},
  m4c3:{k:'P',say:'The perpendicular bisector of every chord passes through the centre, so two of them meet at the centre.',on:['m2c1','m1c1'],wi:['What if you have only one chord?','Its perpendicular bisector passes through the centre, but you cannot tell where on that line. You need a second chord.']},
- m4c4:{k:'P',say:'Equal chords are the same distance from the centre. Chords the same distance from the centre are equal.',on:['m2c1','m4c2'],rel:'chord',wi:['What if one chord is closer to the centre than the other?','The closer chord is longer. The diameter, at distance 0, is the longest of all.']},
+ m4c4:{k:'P',say:'In the same circle (or circles of the same size):<br>Equal chords are the same distance from the centre.<br>Chords the same distance from the centre are equal.',on:['m2c1','m4c2'],rel:'chord',wi:['What if one chord is closer to the centre than the other?','The closer chord is longer. The diameter, at distance 0, is the longest of all.']},
  m4c5:{k:'S',say:'When a chord and the radius appear together, draw the perpendicular from the centre. You get a right triangle: r² = d² + (half the chord)².',on:['m4c2'],rel:'chord',wi:['What if you know the chord and its distance, but not the radius?','Use the same right triangle the other way: r² = d² + (half the chord)².']},
  m4c6:{k:'P',say:'When two chords AB and CD cross at P, PA × PB = PC × PD.',on:['m2c1'],wi:['What if the two lines meet outside the circle?','The rule still works, measured from P: PA × PB = PC × PD.']},
  m4c7:{k:'P',say:'When two circles cross, the line joining their centres is the perpendicular bisector of their common chord.',on:['m2c1','m4c2'],wi:['What if the two circles are the same size?','Then the common chord also cuts the line of centres in half: the two lines bisect each other.']},

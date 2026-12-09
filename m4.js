@@ -90,10 +90,10 @@ CM[4]=[['Equal chords, equal arcs, equal angles','Many questions say “AB = CD�
  ['Pythagoras in chord problems','r² = d² + (½ chord)² turns every chord question into a right triangle.'],
  ['Two chords that cross','A neat rule for lengths when chords (or secants) meet: PA × PB = PC × PD.']];
 VIZ[4]=['v4_1','v4_2','v4_3','v4_4','v4_5','v4_6'];CHKAT[4]={1:'m4a',4:'m4b'};
-KEY[4]=[['If AB = CD in a circle, what else is equal?','∠AOB = ∠COD and arc AB = arc CD (and the other way round).','Equal chords → equal everything.'],
+KEY[4]=[['If AB = CD in a circle, what else is equal?','In the same circle: ∠AOB = ∠COD and arc AB = arc CD (and the other way round).','Equal chords → equal everything.'],
  ['What does the perpendicular from the centre do to a chord?','It bisects it (AM = MB). And the line from O to the midpoint is perpendicular.','Fold A onto B.'],
  ['Where do perpendicular bisectors of chords meet?','At the centre.','Two creases find the centre.'],
- ['How far from O are equal chords?','Equally far. A longer chord is nearer the centre.','Long and near, short and far.'],
+ ['How far from O are equal chords?','Equally far, in the same circle. A longer chord is nearer the centre.','Long and near, short and far.'],
  ['The chord triangle?','r² = d² + (½ chord)².','Radius is the hypotenuse.'],
  ['Two chords crossing at P?','PA × PB = PC × PD.','Piece × piece = piece × piece.']];
 CMX[4]={1:'The perpendicular must come from the <b>centre</b>. A perpendicular from any other point does not bisect the chord.',4:'Use HALF the chord in Pythagoras, not the whole chord.',5:'Multiply the two pieces of the SAME chord, not one piece from each.'};

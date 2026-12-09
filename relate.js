@@ -98,7 +98,7 @@ function bigPicView(){const st=k=>{const s=ST.chal&&ST.chal[k]?'★':ST.seen[k]?
     <ul class="bp-l">${RELORD.map(id=>`<li><a href="#relations-${id}">${RELS[id].t}${ST.rel&&ST.rel[id]?'<span class="bp-s">✓</span>':''}</a></li>`).join('')}</ul><p><a class="btn sm" href="#relations">Open: how the parts are related</a></p></div></li>
    <li><span class="bp-n">5</span><div><h2>Use it to solve and design <span class="kd kd-S">Skills</span></h2><p><b>A skill is how to use it in problems.</b> Fence a round garden, find how far a wheel goes, plan a running track.</p><ul class="bp-l">${by('S').map(link).join('')}</ul><p><a class="btn sm" href="#which">Stuck? Which formula do I need?</a></p></div></li>
   </ol>
-  <p class="bp-key"><span class="bp-s">✓</span> understood<br><span class="bp-s">★</span> mastered (IIT Foundation challenge solved)</p></section>`}
+  <p class="bp-key"><span class="bp-s">✓</span> understood<br><span class="bp-s">★</span> mastered (2 of 3 IIT Foundation challenges solved)</p></section>`}
 window.RELATE_ROUTE=h=>{let m;if(h=='map'){bigPicView();return true}if(h=='relations'){relationsView();return true}
  if((m=h.match(/^relations-([a-z]+)$/))){relationsView(m[1]);return true}return false};
 window.relCard=relCard;window.RELS=RELS;

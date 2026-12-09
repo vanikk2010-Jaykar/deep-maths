@@ -1,6 +1,6 @@
 # Deep Maths: IIT Foundation from the school level
 
-**Strong basics, deep thinking: the IIT Foundation way.**
+**Strong basics. Deep thinking.** Grade 7 IIT Foundation Mathematics.
 
 An interactive geometry course for Grade 7 that builds real understanding, not rote rules. Children discover each idea before they are told it, see it in animations, drag figures to test it, and get help from an AI tutor, Asha Ma’am.
 
@@ -11,7 +11,7 @@ To understand a concept fully, a child needs all four: **what it is, what is alw
 ## What is ready
 
 - **Chapter 1: Circles, Grade 7.** 7 modules and 41 lessons: 9 concepts, 24 properties and 8 skills.
-- Each lesson is tagged with the grade where most school books teach it (Grade 6–7, Grade 9–10) or as an Extension. Grade 9–10 ideas are built here from Grade 7 tools: angle sum, isosceles triangles, congruence and Pythagoras.
+- Each lesson is tagged with the grade where most school books teach it (Grade 6–7, Grade 9–10) or as an Extension. Grade 9–10 ideas are built here step by step. Any tool they need (Pythagoras, congruent triangles, isosceles triangles, angle sum, similar triangles) is refreshed first in the Tools section, so no Grade 9 knowledge is assumed.
 - The same framework is designed to extend to every chapter and class. The other geometry chapters are on the chapter map, marked as planned.
 
 ## How a child learns here
@@ -25,7 +25,7 @@ Each module follows the same path:
    3. *Notice*: drag the figure. What changes? What stays the same? Make a guess, then test it.
    4. *The concept / property / skill & why*: named only now, in one sentence, with the reason and the concepts it is built on.
    5. *Use it*: **when to use it** (what to look for, what it finds, question words, careful), traps, the idea in disguise, and a **What if…?** question.
-   6. *Check*: three questions. Two right first time and the lesson is **understood** ✓. Then an optional **IIT Foundation challenge**: solve it and the lesson is **mastered** ★. A child who already knows a lesson can skip it with a quick check.
+   6. *Check*: three questions. Two right first time and the lesson is **understood** ✓. Then an optional **IIT Foundation challenge** of three different questions: get 2 of the 3 right the first time and the lesson is **mastered** ★. A child who already knows a lesson can skip it with a quick check.
 3. **Practise:** fresh questions every time, Today’s 5, mock tests and the Coach.
 4. **Stuck? Ask Asha Ma’am.** She explains, gives hints and can read a photo of the child’s working.
 5. **Find my hidden mistakes:** a check that spots the wrong idea behind a wrong answer, not just the wrong answer.
