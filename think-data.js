@@ -472,7 +472,7 @@ window.THINKC={
  m7c9:T('Touching outside: add the radii. Touching inside: subtract.',
   S('Two circles touching from outside: distance between centres =',['r₁ + r₂','r₁ − r₂'],0,'One radius, then the other: <b>add</b>.'),
   S('Touching from inside: distance between centres =',['r₁ − r₂','r₁ + r₂'],0,'The small circle sits inside: <b>subtract</b>.')),
- m7c10:T('Apart 4 · touching outside 3 · crossing 2 · touching inside 1 · inside 0.',
+ m7c10:T('Apart 4<br>Touching outside 3<br>Crossing 2<br>Touching inside 1<br>Inside 0.',
   S('First decide how the circles sit. Compare the distance between centres with…',['r₁ + r₂ and r₁ − r₂','Only one radius'],0,'Compare with the <b>sum</b> and the <b>difference</b> of the radii.'),
   S('Two circles that cross at two points have…',['2 common tangents','4 common tangents'],0,'Crossing circles have only the <b>2</b> outside tangents.')),
  m7c11:T('Area = r × s, where s is half the perimeter.',

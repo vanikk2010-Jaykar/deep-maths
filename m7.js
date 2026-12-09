@@ -65,7 +65,7 @@ WG.v7_1=h=>{const {svg,rd}=mk(h,{w:440,h:300,controls:rng('tilt','Turn the line 
   rd.innerHTML=`angle between OT and the line: <b>${dg(90-v.tilt)}</b><br>${n==1?chip('exactly 90° → it touches at one point: TANGENT',true):chip('not 90° → it cuts again: secant (2 points)',undefined)}`})};
 WG.v7_2=h=>circLab(h,{r:90,c:[270,150],pts:{P:{p:[70,220],free:true,col:CK.ang}},fix:(n,p,P,g)=>{const d=dist(p,g.c);return d<g.R+12?add(g.c,mul(unit(sub(p,g.c)),g.R+12)):p},
  draw:(P,v,g)=>{const [Tt]=tanPts(P.P,g.c,g.R);return K.circle(g.c,g.R,1)+K.cen(g.c)+G.seg(P.P,Tt,1,CK.tan,5)+G.seg(g.c,Tt,1,CK.rad,4)+G.dash(g.c,P.P,1)+G.right(Tt,g.c,P.P,12)+K.lab(Tt,g.c,'T')+G.t(add(P.P,[-14,12]),'P',CK.ink,16)},
- read:(P,v,g)=>{const op=dist(P.P,g.c)/SC,r=g.R/SC,pt=Math.sqrt(op*op-r*r);return`r = ${r.toFixed(1)} cm · OP = <b>${op.toFixed(1)} cm</b><br>PT = √(OP² − r²) = √(${(op*op).toFixed(1)} − ${(r*r).toFixed(1)}) = <b>${pt.toFixed(1)} cm</b>`}});
+ read:(P,v,g)=>{const op=dist(P.P,g.c)/SC,r=g.R/SC,pt=Math.sqrt(op*op-r*r);return`r = ${r.toFixed(1)} cm<br>OP = <b>${op.toFixed(1)} cm</b><br>PT = √(OP² − r²) = √(${(op*op).toFixed(1)} − ${(r*r).toFixed(1)}) = <b>${pt.toFixed(1)} cm</b>`}});
 WG.v7_3=h=>circLab(h,{r:90,c:[280,150],pts:{P:{p:[70,150],free:true,col:CK.ang}},fix:(n,p,P,g)=>{const d=dist(p,g.c);return d<g.R+12?add(g.c,mul(unit(sub(p,g.c)),g.R+12)):p},
  draw:(P,v,g)=>{const [A,B]=tanPts(P.P,g.c,g.R);return K.circle(g.c,g.R,1)+K.cen(g.c)+G.seg(P.P,A,1,CK.tan,5)+G.seg(P.P,B,1,CK.tan,5)+G.seg(g.c,A,1,CK.rad,3)+G.seg(g.c,B,1,CK.rad,3)+G.dash(g.c,P.P,1)+K.ang(P.P,A,B,'',1,30)+K.ang(g.c,A,B,'',1,22,'#7C3AED')+K.lab(A,g.c,'A')+K.lab(B,g.c,'B')+G.t(add(P.P,[-14,12]),'P',CK.ink,16)},
  read:(P,v,g)=>{const [A,B]=tanPts(P.P,g.c,g.R),a=ang3(P.P,A,B),o=ang3(g.c,A,B);return`PA = <b>${(dist(P.P,A)/SC).toFixed(1)} cm</b>, PB = <b>${(dist(P.P,B)/SC).toFixed(1)} cm</b> ${chip('equal',true)}<br>∠APB + ∠AOB = ${dg(a)} + ${dg(o)} = <b>${dg(a+o)}</b>`}});
@@ -74,7 +74,7 @@ WG.v7_4=h=>{const {svg,rd}=mk(h,{w:440,h:310,controls:rng('a','Corner A',170,215
   svg.innerHTML=K.circle(c,r,1)+`<polygon points="${pts(Q)}" fill="#4F46E5" fill-opacity=".06" stroke="#4F46E5" stroke-width="4"/>`+'ABCD'.split('').map((n,i)=>G.t(add(Q[i],mul(unit(sub(Q[i],c)),16)),n,CK.ink,16)).join('');
   const L=(x,y)=>dist(x,y)/SC;rd.innerHTML=`AB + CD = ${L(A,B).toFixed(1)} + ${L(Cc,D).toFixed(1)} = <b>${(L(A,B)+L(Cc,D)).toFixed(1)} cm</b><br>AD + BC = ${L(A,D).toFixed(1)} + ${L(B,Cc).toFixed(1)} = <b>${(L(A,D)+L(B,Cc)).toFixed(1)} cm</b> ${chip('always equal',true)}<br><small>The sliders move where each side touches the circle.</small>`})};
 WG.v7_5=h=>circLab(h,{r:95,c:[230,140],pts:{B:{a:30},C:{a:140,col:'#7C3AED'}},draw:(P,v,g)=>{const A=on(g.c,g.R,270),Tq=[A[0]+180,A[1]],Pq=[A[0]-180,A[1]];return K.circle(g.c,g.R,1)+G.seg(Pq,Tq,1,CK.tan,4.5)+G.seg(A,P.B,1,CK.chord,5)+G.seg(P.C,A,1,'#7C3AED',4)+G.seg(P.C,P.B,1,'#7C3AED',4)+K.ang(A,P.B,Tq,'',1,34,CK.arc)+K.ang(P.C,A,P.B,'',1,30,'#7C3AED')+K.lab(A,g.c,'A')+K.lab(P.B,g.c,'B')+K.lab(P.C,g.c,'C')+G.t(add(Tq,[-10,-14]),'T',CK.ink,15)},
- read:(P,v,g)=>{const A=on(g.c,g.R,270),Tq=[A[0]+180,A[1]],t1=ang3(A,P.B,Tq),t2=ang3(P.C,A,P.B);return`tangent–chord ∠BAT = <b>${dg(t1)}</b> · ∠ACB = <b>${dg(t2)}</b> ${Math.abs(t1-t2)<0.6?chip('equal ✓',true):chip('C is in the wrong segment — move it to the other side of AB',false)}`}});
+ read:(P,v,g)=>{const A=on(g.c,g.R,270),Tq=[A[0]+180,A[1]],t1=ang3(A,P.B,Tq),t2=ang3(P.C,A,P.B);return`tangent–chord ∠BAT = <b>${dg(t1)}</b><br>∠ACB = <b>${dg(t2)}</b> ${Math.abs(t1-t2)<0.6?chip('equal ✓',true):chip('C is in the wrong segment — move it to the other side of AB',false)}`}});
 WG.v7_6=h=>circLab(h,{r:90,c:[280,150],pts:{P:{p:[60,230],free:true,col:CK.ang},X:{a:150,col:CK.chord}},fix:(n,p,P,g)=>{if(n=='X')return on(g.c,g.R,angOf(g.c,p));const d=dist(p,g.c);return d<g.R+12?add(g.c,mul(unit(sub(p,g.c)),g.R+12)):p},
  draw:(P,v,g)=>{const dir=unit(sub(P.X,P.P)),f=sub(P.P,g.c),B0=dot(f,dir),C0=dot(f,f)-g.R*g.R,disc=Math.sqrt(Math.max(0,B0*B0-C0)),A=add(P.P,mul(dir,-B0-disc)),B=add(P.P,mul(dir,-B0+disc)),[Tt]=tanPts(P.P,g.c,g.R);
   return K.circle(g.c,g.R,1)+G.seg(P.P,B,1,CK.chord,4)+G.seg(P.P,Tt,1,CK.tan,4.5)+K.lab(A,g.c,'A')+K.lab(B,g.c,'B')+K.lab(Tt,g.c,'T')+G.t(add(P.P,[-14,10]),'P',CK.ink,16)},
@@ -89,7 +89,7 @@ CM[7]=[['Tangent ⟂ radius','The single most useful tangent fact: it hands you 
 VIZ[7]=['v7_1','v7_2','v7_3','v7_4','v7_5','v7_6'];CHKAT[7]={0:'m7a',2:'m7b'};
 KEY[7]=[['Angle between a tangent and the radius at the point of contact?','90°. Only one tangent at each point.','Tangent ⟂ radius.'],
  ['Length of the tangent from P?','PT² = OP² − r².','Right angle at T.'],
- ['Two tangents from one outside point?','They are equal (PA = PB); OP bisects ∠APB; ∠APB + ∠AOB = 180°.','Fold along OP.'],
+ ['Two tangents from one outside point?','They are equal: PA = PB<br>OP bisects ∠APB<br>∠APB + ∠AOB = 180°','Fold along OP.'],
  ['Quadrilateral drawn round a circle?','AB + CD = AD + BC. Right triangle: r = (a + b − c) ÷ 2.','Pairs of equal tangents.'],
  ['Alternate segment theorem?','Angle between tangent and chord = angle in the alternate segment.','Tangent angle = far inscribed angle.'],
  ['Tangent and secant from P?','PT² = PA × PB.','Tangent squared = part × whole.']];

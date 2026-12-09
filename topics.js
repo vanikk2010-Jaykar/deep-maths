@@ -23,7 +23,7 @@ const CHAPTERS=[
  {id:'lines7',g:7,f:'lines',name:'Lines and angles',covers:['Complementary and supplementary angles','Linear pairs and vertically opposite angles','Parallel lines and transversals']},
  {id:'tri7',g:7,f:'tri',name:'Triangles and their properties',covers:['Angle sum property','Exterior angle property','Isosceles and equilateral triangles','Pythagoras theorem']},
  {id:'cong7',g:7,f:'tri',name:'Congruence of triangles',covers:['SSS, SAS, ASA and RHS','Congruent parts','Using congruence in figures']},
- {id:'circles',g:7,f:'circ',name:'Circles',grades:'Grades 7 to 10',status:'live',home:'#home',covers:['Parts of a circle, chords and arcs','Circumference and area','Chord properties','Angles in a circle','Cyclic quadrilaterals','Tangents']},
+ {id:'circles',g:7,f:'circ',name:'Circles',grades:'Grade 7 · IIT Foundation',status:'live',home:'#home',covers:['Parts of a circle, chords and arcs','Circumference and area','Chord properties','Angles in a circle','Cyclic quadrilaterals','Tangents']},
  {id:'mens7',g:7,f:'mens',name:'Perimeter and area',covers:['Area of parallelograms and triangles','Circumference and area of a circle','Paths and borders']},
  {id:'quad8',g:8,f:'quad',name:'Understanding quadrilaterals',covers:['Polygons and their angle sums','Parallelogram, rhombus, rectangle, square','Kite and trapezium']},
  {id:'cons8',g:8,f:'build',name:'Practical geometry',covers:['Constructing quadrilaterals','Special cases']},

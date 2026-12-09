@@ -228,6 +228,8 @@ function PLUS_ROUTE(h){let m;
  if(typeof TEACH_ROUTE=='function'&&TEACH_ROUTE(h))return true;
  if(typeof READY_ROUTE=='function'&&READY_ROUTE(h))return true;
  if(typeof HUB_ROUTE=='function'&&HUB_ROUTE(h))return true;
+ if(typeof RELATE_ROUTE=='function'&&RELATE_ROUTE(h))return true;
+ if(typeof WHICH_ROUTE=='function'&&WHICH_ROUTE(h))return true;
  if(h=='welcome'){welcomeView();return true}
  if(h=='topics'||h=='chapters'){chaptersView();return true}
  if(m=h.match(/^chapter-([a-z0-9]+)$/)){chapterPreview(m[1]);return true}

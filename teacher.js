@@ -19,7 +19,7 @@ Object.assign(TC,{
 const tgBlock=n=>{const g=TG[n];if(!g)return'';const li=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
  return`<div class="tguide t-only"><h3>🧑‍🏫 Teaching guide · Module ${n}</h3><p class="tg-time"><b>Suggested time:</b> ${g.time}</p>
  <div class="tg-grid"><section><h4>Before class</h4>${li(g.prep)}</section><section><h4>Start the lesson — ask the class</h4>${li(g.open)}</section>
- <section class="tg-wide"><h4>How to run the screens in class</h4>${li(g.run)}<p class="tg-tip"><b>Every concept, every time:</b> 1) read Asha Ma’am’s “Why” aloud · 2) ask the class to <b>predict</b> before each Next · 3) pause at every ⭐ and have a child repeat the rule in their own words · 4) one child drags the “Try it” lab · 5) everyone answers Pause &amp; Think on fingers (1–4).</p></section>
+ <section class="tg-wide"><h4>How to run the screens in class</h4>${li(g.run)}<p class="tg-tip"><b>Every concept, every time:</b><br>1) read Asha Ma’am’s “Why” aloud<br>2) ask the class to <b>predict</b> before each Next<br>3) pause at every ⭐ and have a child repeat the rule in their own words<br>4) one child drags the “Try it” lab<br>5) everyone answers Pause &amp; Think on fingers (1–4).</p></section>
  <section><h4>Pair work</h4><p>${g.pair}</p></section><section><h4>Exit ticket (last 5 minutes)</h4>${li(g.exit)}</section>
  <section><h4>Students who need help</h4>${li(g.support)}</section><section><h4>Students who finish early</h4>${li(g.stretch)}</section></div></div>`};
 const tcBlock=(n,i)=>{const c=(TC[n]||[])[i];if(!c)return'';

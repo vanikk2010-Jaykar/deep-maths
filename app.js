@@ -58,7 +58,7 @@ function body(n,s){
  if(s.id=='examples')return`${LABS.filter(x=>x.mod==n&&x.links.includes('examples')).map(x=>`<a class="wcd-link" href="#m${n}-wcd"><span class="wcd-badge">🧪 We can do!</span><span><b>${x.title}</b> — ${x.no}. Try it before the examples →</span></a>`).join('')}<p class="intro">Before each solution, <b>look first</b>: name the shape, find the clue words, decide the tool. Then reveal the thinking one step at a time.</p>${m.ex.map(k=>`<div class="exwrap">${lens(EX[k].q)}<div data-ex="${k}"></div></div>`).join('')}`;
  if(s.id=='game')return m.game;
  if(s.id=='hunt')return`<p class="intro">Find it, then prove it. Hunt for the idea in real figures, then take the mastery check.</p><div data-w="conceptLab" data-mod="${n}"></div>`;
- if(s.id=='class')return`<p class="intro">The practice questions for this module, Level 1 first. Stuck? Use <b>🧠 Reveal next thought</b> — or the <b>Stuck? S·C·A·N·C</b> button at the top of the screen.</p><div data-w="arena" data-cw="1" data-mod="${n}"></div><div class="finish"><button class="btn big" id="mdone">✔ I finished Module ${n} (+25 XP)</button>${n<MODS.length?`<a class="btn alt big" href="#m${n+1}">Next: Module ${n+1} →</a>`:`<a class="btn alt big" href="#practice">Go to the Practice Arena →</a>`}</div>`;
+ if(s.id=='class')return`${typeof modNext=='function'?modNext(n):''}<p class="intro">The practice questions for this module, Level 1 first. Stuck? Use <b>🧠 Reveal next thought</b> — or the <b>Stuck? S·C·A·N·C</b> button at the top of the screen.</p><div data-w="arena" data-cw="1" data-mod="${n}"></div><div class="finish"><button class="btn big" id="mdone">✔ I finished Module ${n} (+25 XP)</button>${n<MODS.length?`<a class="btn alt big" href="#m${n+1}">Next: Module ${n+1} →</a>`:`<a class="btn alt big" href="#practice">Go to the Practice Arena →</a>`}</div>`;
  return''}
 /* ---------- views ---------- */
 const V=$('#view');
@@ -77,7 +77,7 @@ function moduleView(n,sid){
  const prv=prev?`<a class="pg prev" href="#${pre}-${prev.id}"><small>← Back</small><b>${prev.t}</b></a>`:s.ex?`<a class="pg prev" href="${back}"><small>← Back</small><b>All lessons</b></a>`:'<span></span>';
  const key=n&&s.i!==undefined?'m'+n+'c'+(s.i+1):null,canSkip=key&&GEN[key]&&!ST.seen[key];
  V.innerHTML=`<div class="mod one">
- <section class="pane">${n?stp:''}<div class="crumb"><a class="crumb-all" href="#all">← All lessons</a><span>${n?'Module '+n:'Start here'}</span><span>·</span><span>${ci}</span></div><h1 class="ptitle">${s.t}</h1>
+ <section class="pane">${n?stp:''}<div class="crumb"><a class="crumb-all" href="#all">← All lessons</a><span>${n?'Module '+n:'Start here'}</span><span>·</span><span>${ci}</span>${s.i!==undefined&&typeof kindTag=="function"?kindTag("m"+n+"c"+(s.i+1)):""}${s.i!==undefined&&typeof curTag=="function"?curTag("m"+n+"c"+(s.i+1)):""}</div><h1 class="ptitle">${s.t}</h1>${s.i!==undefined&&typeof curNote=="function"?`<p class="lt-note">${curNote("m"+n+"c"+(s.i+1))}</p>`:""}
  ${canSkip?`<div class="skp"><span>Already know this?</span><button type="button" class="btn alt sm" data-skip="${key}">Skip it with a 3-question check</button></div><div class="skp-box" hidden></div>`:''}
  <div class="pbody">${body(n,s)}</div>
  ${s.i!==undefined&&typeof lessonBody=='function'?'':`<nav class="pager">${prv}${nxt}</nav>`}</section></div>`;

@@ -66,7 +66,7 @@ MV.m3c6={title:'Rings and shaded regions',steps:[
 WG.v3_1=h=>{const {svg,rd}=mk(h,{w:460,h:240,controls:rng('d','Diameter (cm)',2,6,4,0.5,' cm')+`<button class="btn sm" data-roll>▶ Roll one turn</button>`});let u=0,raf=0,V={d:4};
  const draw=()=>{const r=V.d*9,y0=200,x0=30,C=2*PI*r,cx=x0+C*u;let s=G.seg([10,y0],[450,y0],1,'#94A3B8',3)+G.seg([x0,y0-1.5],[x0+C*u,y0-1.5],1,'#DC2626',6);const c=[cx,y0-r];
   s+=`<g transform="rotate(${(-u*360).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)})">${K.circle(c,r,1,CK.circ,4)}${G.dot(on(c,r,270),'#DC2626',5)}</g>`;svg.innerHTML=s;
-  const Cv=PI*V.d;rd.innerHTML=`d = <b>${V.d} cm</b> · rolled: <b>${(Cv*u).toFixed(2)} cm</b>${u>=1?` · C ÷ d = ${(Cv).toFixed(2)} ÷ ${V.d} = <b>3.14</b> ${chip('same for every size!',true)}`:''}`};
+  const Cv=PI*V.d;rd.innerHTML=`d = <b>${V.d} cm</b><br>Rolled: <b>${(Cv*u).toFixed(2)} cm</b>${u>=1?`<br>C ÷ d = ${(Cv).toFixed(2)} ÷ ${V.d} = <b>3.14</b> ${chip('same for every size!',true)}`:''}`};
  live(h,v=>{V=v;u=0;draw()});$('[data-roll]',h).onclick=()=>{cancelAnimationFrame(raf);const t0=performance.now();const f=now=>{u=Math.min(1,(now-t0)/2600);u=ease(u);draw();if(u<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}};
 WG.v3_2=h=>{const {svg,rd}=mk(h,{w:420,h:260,controls:rng('r','Radius r (cm)',1,21,7,0.5,' cm')+sel('pi','Use π =',[['227','22/7'],['314','3.14']],'227')});
  live(h,v=>{const pi=v.pi==227?22/7:3.14,c=[150,130],R=Math.min(110,20+v.r*4.5);svg.innerHTML=K.circle(c,R,1)+K.cen(c)+G.seg(c,on(c,R,20),1,CK.rad,4)+K.len(c,on(c,R,20),v.r+' cm',CK.rad,14);

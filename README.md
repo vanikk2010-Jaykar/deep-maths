@@ -1,26 +1,31 @@
-# Deep Maths: learn with Asha Ma’am
+# Deep Maths: IIT Foundation from the school level
 
-An interactive geometry course that builds real understanding, not rote rules. Children discover each rule before they are told it, see it in animations, drag figures to test it, and get help from an AI tutor, Asha Ma’am.
+**Strong basics, deep thinking: the IIT Foundation way.**
+
+An interactive geometry course for Grade 7 that builds real understanding, not rote rules. Children discover each idea before they are told it, see it in animations, drag figures to test it, and get help from an AI tutor, Asha Ma’am.
+
+To understand a concept fully, a child needs all four: **what it is, what is always true, how it is related, and when to use it.** Every page of the site is built around these four.
 
 **Live site:** https://vanikk2010-jaykar.github.io/deep-maths/
 
 ## What is ready
 
-- **Circles, Grades 7–10:** 7 modules and 41 lessons, complete.
-- The other 27 geometry chapters for Grades 6–10 are on the chapter map, marked as planned.
+- **Chapter 1: Circles, Grade 7.** 7 modules and 41 lessons: 9 concepts, 24 properties and 8 skills.
+- Each lesson is tagged with the grade where most school books teach it (Grade 6–7, Grade 9–10) or as an Extension. Grade 9–10 ideas are built here from Grade 7 tools: angle sum, isosceles triangles, congruence and Pythagoras.
+- The same framework is designed to extend to every chapter and class. The other geometry chapters are on the chapter map, marked as planned.
 
 ## How a child learns here
 
 Each module follows the same path:
 
 1. **Readiness check:** a few questions on what the child needs to know first, with a quick fix for any gap.
-2. **Lessons** (41 in all). Every lesson has six stages, concrete → pictorial → abstract, discover first and rule next:
-   1. *Wonder*: a puzzle before the rule is known.
+2. **Lessons** (41 in all). Each lesson teaches one **concept** (what something is: its name and its definition), **property** (what is always true about it, and why) or **skill** (how to use it in problems). Every lesson has six stages, concrete → pictorial → abstract, discover first and name it next:
+   1. *Wonder*: a puzzle before the idea is known.
    2. *Hands-on*: try it with a roti, a bangle or a thread.
-   3. *Notice*: drag the figure and spot the pattern.
-   4. *The rule and why*: the rule is named only now, with the reason.
-   5. *Use it*: traps to avoid, and the rule in disguise.
-   6. *Check*: three questions; two right first time and the lesson is done. A child who already knows it can skip ahead.
+   3. *Notice*: drag the figure. What changes? What stays the same? Make a guess, then test it.
+   4. *The concept / property / skill & why*: named only now, in one sentence, with the reason and the concepts it is built on.
+   5. *Use it*: **when to use it** (what to look for, what it finds, question words, careful), traps, the idea in disguise, and a **What if…?** question.
+   6. *Check*: three questions. Two right first time and the lesson is **understood** ✓. Then an optional **IIT Foundation challenge**: solve it and the lesson is **mastered** ★. A child who already knows a lesson can skip it with a quick check.
 3. **Practise:** fresh questions every time, Today’s 5, mock tests and the Coach.
 4. **Stuck? Ask Asha Ma’am.** She explains, gives hints and can read a photo of the child’s working.
 5. **Find my hidden mistakes:** a check that spots the wrong idea behind a wrong answer, not just the wrong answer.
@@ -29,12 +34,18 @@ Each module follows the same path:
 
 **S·C·A·N·C** is the problem-solving routine used everywhere: **S**ketch and label, **C**lue-hunt, **A**im, **N**ame the tool and work, **C**heck.
 
-All the rules of the chapter are on one **Remember** page.
+**Pages that show the whole chapter:**
+- **The big picture:** the chapter in five steps: see it → name its parts (concepts) → find what is always true (properties) → see how the parts are related → use it to solve and design (skills).
+- **How the parts are related:** 11 relations (for example, double the radius and the area becomes four times as big). The child predicts first, then tests the guess with a slider.
+- **Which formula do I need?:** organised by what the question asks for (a length, an angle, an area, or yes/no/how many). Each row says what to look for and which tool to use. This is the N step of S·C·A·N·C.
+- **Remember:** every rule in one place, one sentence per line, with its memory trick and when to use it.
+
+Question levels: **Level I Understand · Level II Apply · Level III IIT Challenge.**
 
 ## For parents and teachers
 
 - **My report:** what the child has finished and which mistakes keep coming back.
-- **Lesson plans** for all 7 modules (objectives, timing, hands-on activity, exit ticket) and the textbook’s **question sets**, split into Teacher Task and Student Task. Both can be printed or saved as PDF.
+- **Lesson plans** for all 7 modules (objectives, an IIT Foundation design box with prerequisites, the reasoning built and the Foundation extension, timing, hands-on activity, exit ticket) and the textbook’s **question sets**, split into Teacher Task and Student Task. Both can be printed or saved as PDF.
 - **Learn by doing:** classroom activities for each module.
 
 ## How the maths is checked
@@ -87,7 +98,10 @@ It visits every page, opens every lesson stage, clicks through the animations an
 | `welcome.js` | Welcome page, live demo, first-visit tour |
 | `topics.js` | Chapter map (Grades 6–10) and chapter colours |
 | `app.js` | Module pages and routing |
-| `lesson.js` | The six-stage lesson for each of the 41 lessons |
+| `lesson.js` | The six-stage lesson for each of the 41 lessons, and the IIT Foundation challenge |
+| `curric.js` | Curriculum map: grade tags, concept / property / skill, one-sentence statements, “What if?” questions, module design notes |
+| `relate.js` | The big picture page and “How the parts are related” (predict, then test with a slider) |
+| `when.js` | “When to use it” cards and the “Which formula do I need?” page |
 | `ready.js` | Readiness checks |
 | `think.js`, `think-data.js` | Thinking picks for wrong answers |
 | `build.js` | Build tasks (for example, fit a circle inside a quadrilateral) |

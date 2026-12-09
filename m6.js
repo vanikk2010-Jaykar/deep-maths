@@ -42,7 +42,7 @@ MV.m6c4={title:'Do four points lie on one circle?',steps:[
 WG.v6_1=h=>circLab(h,{r:105,pts:{A:{a:200},B:{a:120},C:{a:40},D:{a:300}},draw:(P,v,g)=>{const Q=[P.A,P.B,P.C,P.D];return K.circle(g.c,g.R,1)+quad(Q)+Q.map((q,i)=>K.ang(q,Q[(i+3)%4],Q[(i+1)%4],'',1,24,i%2?'#7C3AED':CK.ang)).join('')+'ABCD'.split('').map(n=>K.lab(P[n],g.c,n)).join('')},
  read:(P)=>{const a=ang3(P.A,P.D,P.B),b=ang3(P.B,P.A,P.C),c=ang3(P.C,P.B,P.D),d=ang3(P.D,P.C,P.A);return`∠A + ∠C = ${dg(a)} + ${dg(c)} = <b>${dg(a+c)}</b><br>∠B + ∠D = ${dg(b)} + ${dg(d)} = <b>${dg(b+d)}</b><br><small>Keep the letters in order round the circle.</small>`}});
 WG.v6_2=h=>circLab(h,{r:105,pts:{A:{a:210},B:{a:300},C:{a:40},D:{a:130}},draw:(P,v,g)=>{const E=add(P.B,mul(unit(sub(P.B,P.A)),90));return K.circle(g.c,g.R,1)+quad([P.A,P.B,P.C,P.D])+G.seg(P.B,E,1,CK.chord,4)+K.ang(P.B,P.C,E,'',1,30)+K.ang(P.D,P.A,P.C,'',1,30)+'ABCD'.split('').map(n=>K.lab(P[n],g.c,n)).join('')+G.t(add(E,[10,8]),'E',CK.ink,16)},
- read:(P)=>{const E=add(P.B,mul(unit(sub(P.B,P.A)),90));return`exterior ∠CBE = <b>${dg(ang3(P.B,P.C,E))}</b> · interior opposite ∠ADC = <b>${dg(ang3(P.D,P.A,P.C))}</b> ${chip('always equal',true)}`}});
+ read:(P)=>{const E=add(P.B,mul(unit(sub(P.B,P.A)),90));return`exterior ∠CBE = <b>${dg(ang3(P.B,P.C,E))}</b><br>Interior opposite ∠ADC = <b>${dg(ang3(P.D,P.A,P.C))}</b> ${chip('always equal',true)}`}});
 WG.v6_3=h=>{const {svg,rd}=mk(h,{w:440,h:300,controls:rng('sl','Slant of the parallelogram',-40,40,25,1,'°')+rng('sk','Make sides unequal ↔ equal',0,1,0,1,'')});const c=[220,150];
  live(h,v=>{const a=v.sk?70:100,b=55,dx=Math.tan(rad(v.sl))*b*2;const Q=[[c[0]-a-dx/2,c[1]+b],[c[0]+a-dx/2,c[1]+b],[c[0]+a+dx/2,c[1]-b],[c[0]-a+dx/2,c[1]-b]];
   const ang=ang3(Q[0],Q[3],Q[1]),cyc=Math.abs(ang-90)<0.6;let s=quad(Q,cyc?CK.rad:CK.chord);if(cyc)s+=K.circle(c,dist(c,Q[0]),1,CK.circ,3);svg.innerHTML=s+Q.map((q,i)=>K.ang(q,Q[(i+3)%4],Q[(i+1)%4],'',1,20)).join('');
@@ -57,7 +57,7 @@ CM[6]=[['Opposite angles add up to 180°','The headline fact for cyclic quadrila
 VIZ[6]=['v6_1','v6_2','v6_3','v6_4'];CHKAT[6]={0:'m6a',1:'m6b'};
 KEY[6]=[['Opposite angles of a cyclic quadrilateral?','They add up to 180° (supplementary).','Opposite → 180.'],
  ['Exterior angle of a cyclic quadrilateral?','Equals the interior opposite angle.','Outside = opposite inside.'],
- ['Cyclic parallelogram? rhombus? trapezium?','Rectangle · square · isosceles trapezium.','Only “right” or “balanced” shapes fit.'],
+ ['Cyclic parallelogram? rhombus? trapezium?','Rectangle<br>Square<br>Isosceles trapezium.','Only “right” or “balanced” shapes fit.'],
  ['When are four points concyclic?','When a pair of opposite angles of the quadrilateral adds to 180°.','180 → cyclic.']];
 CMX[6]={0:'Use OPPOSITE angles (A with C, B with D) — not neighbours. Keep the letters in order round the circle.',1:'The exterior angle equals the interior angle OPPOSITE it, not the one next to it.'};
 Object.assign(CHK,{

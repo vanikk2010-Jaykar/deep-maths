@@ -81,18 +81,18 @@ MV.m7c9={title:'Circles that touch each other',steps:[
 WG.v7_9=h=>{const {svg,rd}=mk(h,{w:460,h:300,controls:rng('r1','Radius of circle 1 (cm)',2,6,4,0.5,' cm')+rng('r2','Radius of circle 2 (cm)',1,6,3,0.5,' cm')+rng('d','Distance between centres (cm)',0,12,7,0.5,' cm')});
  live(h,v=>{const k=20,c1=[150,150],c2=[150+v.d*k,150];svg.innerHTML=K.circle(c1,v.r1*k,1)+K.circle(c2,v.r2*k,1,'#C084FC')+G.dot(c1)+G.dot(c2)+G.seg(c1,c2,1,CK.ink,2.5)+G.t([c1[0]-4,c1[1]+20],'O',CK.ink,15)+G.t([c2[0]+4,c2[1]+20],'O′',CK.ink,15);
   const s=v.r1+v.r2,df=Math.abs(v.r1-v.r2);let msg=Math.abs(v.d-s)<0.01?chip('d = r₁ + r₂ → touching from OUTSIDE',true):Math.abs(v.d-df)<0.01&&v.d>0?chip('d = r₁ − r₂ → touching from INSIDE',true):v.d>s?chip('d > r₁ + r₂ → apart',undefined):v.d<df?chip('d < r₁ − r₂ → one inside the other',undefined):chip('crossing at two points',undefined);
-  rd.innerHTML=`d = <b>${v.d} cm</b> · r₁ + r₂ = ${s} · r₁ − r₂ = ${df}<br>${msg}<br><small>Try to make them touch from outside, then from inside.</small>`})};
+  rd.innerHTML=`d = <b>${v.d} cm</b><br>r₁ + r₂ = ${s}<br>r₁ − r₂ = ${df}<br>${msg}<br><small>Try to make them touch from outside, then from inside.</small>`})};
 /* ---------- M7 c10 · common tangents ---------- */
 MV.m7c10={title:'How many tangents can two circles share?',steps:[
  {c:'Two circles far apart. A line that is a tangent to <b>both</b> circles is a <b>common tangent</b>. Here there are <b>4</b>: 2 outside (blue) and 2 crossing between them (red).',d:2},
  {c:'Move them closer until they <b>touch from outside</b>: the two red ones become one. Now there are <b>3</b> (one is the tangent at the touching point).',d:3},
  {c:'Move closer: the circles <b>cross</b>. No line can pass between them any more: <b>2</b> common tangents.',d:3},
  {c:'Closer: the small circle <b>touches from inside</b>. Only <b>1</b> common tangent, at the touching point.',d:3},
- {c:'Fully inside: <b>0</b>. Apart 4 · touching outside 3 · crossing 2 · touching inside 1 · inside 0.',d:2.4}],keys:[4],
+ {c:'Fully inside: <b>0</b>. Apart 4<br>Touching outside 3<br>Crossing 2<br>Touching inside 1<br>Inside 0.',d:2.4}],keys:[4],
  draw:(k,t,p)=>{const r1=80,r2=45,stops=[210,r1+r2,80,r1-r2,12];const d=k==0?stops[0]:lerp(stops[k-1],stops[k],ease(t));const c1=[180,160],c2=[180+d,160];
   let s=drawCT(c1,r1,c2,r2)+K.circle(c1,r1,1)+K.circle(c2,r2,1,'#C084FC')+G.dot(c1)+G.dot(c2);const n=ctCount(d/20,r1/20,r2/20);s+=G.tag([240,26],n+' common tangent'+(n==1?'':'s'),n?CK.tan:CK.mute);return s}};
 WG.v7_10=h=>{const {svg,rd}=mk(h,{w:460,h:300,controls:rng('d','Distance between centres (cm)',0,12,9,0.25,' cm')});const k=20,r1=4,r2=2.25,c1=[150,150];
- live(h,v=>{const c2=[150+v.d*k,150];svg.innerHTML=drawCT(c1,r1*k,c2,r2*k)+K.circle(c1,r1*k,1)+K.circle(c2,r2*k,1,'#C084FC')+G.dot(c1)+G.dot(c2);const n=ctCount(v.d,r1,r2);rd.innerHTML=`radii 4 cm and 2.25 cm · d = <b>${v.d} cm</b><br>${chip(ctWord(n),true)}<br><small>Try d = 6.25 (touch outside) and d = 1.75 (touch inside).</small>`})};
+ live(h,v=>{const c2=[150+v.d*k,150];svg.innerHTML=drawCT(c1,r1*k,c2,r2*k)+K.circle(c1,r1*k,1)+K.circle(c2,r2*k,1,'#C084FC')+G.dot(c1)+G.dot(c2);const n=ctCount(v.d,r1,r2);rd.innerHTML=`radii 4 cm and 2.25 cm<br>d = <b>${v.d} cm</b><br>${chip(ctWord(n),true)}<br><small>Try d = 6.25 (touch outside) and d = 1.75 (touch inside).</small>`})};
 /* ---------- M7 c11 · circle inside a triangle ---------- */
 MV.m7c11={title:'The circle inside a triangle: Area = r × s',steps:[
  {c:'A circle sits inside triangle ABC, touching all three sides. Its centre is I and its radius is r.',d:1.8},
@@ -131,9 +131,9 @@ addC(7,['Circles that touch each other','Two circles touching: the distance betw
  pf('When two circles touch, the touching point is on the line joining the centres. From outside, add the radii; from inside, subtract.','If circles touch externally, OO′ = r₁ + r₂; internally, OO′ = r₁ − r₂ (r₁ > r₂). The point of contact lies on OO′.'),
  {say:'Touching from outside: add the radii. Touching from inside: subtract them.',life:'Two coins side by side; a small coin rolling inside a ring.',spot:'Two circles touching at one point → draw the line of centres through the touching point.',q:'Level II · Student Task · Q7'},'m7e');
 addC(7,['Common tangents of two circles','How many lines can touch both circles? 4, 3, 2, 1 or 0 (Level II Q26).'],'v7_10',
- ['How many common tangents do two circles have?','Apart 4 · touching outside 3 · crossing 2 · touching inside 1 · one inside the other 0.','Count down 4-3-2-1-0 as they move together.'],
+ ['How many common tangents do two circles have?','Apart 4<br>Touching outside 3<br>Crossing 2<br>Touching inside 1<br>One inside the other 0.','Count down 4-3-2-1-0 as they move together.'],
  pf('A common tangent touches both circles. The closer the circles, the fewer such lines: 4, then 3, 2, 1 and 0.','Number of common tangents: d > r₁ + r₂: 4; d = r₁ + r₂: 3; |r₁ − r₂| < d < r₁ + r₂: 2; d = |r₁ − r₂|: 1; d < |r₁ − r₂|: 0.'),
- {say:'Two circles apart share 4 tangents; touching outside 3; crossing 2; touching inside 1; one inside the other 0.',life:'A belt round two pulleys runs along common tangents.',spot:'Two circles with one line touching both → a common tangent. Tangents from one point to both circles are equal.',q:'Level I · Teacher Task · Q13'},'m7f');
+ {say:'Two circles apart share 4 tangents.<br>Touching outside: 3<br>Crossing: 2<br>Touching inside: 1<br>One inside the other: 0',life:'A belt round two pulleys runs along common tangents.',spot:'Two circles with one line touching both → a common tangent. Tangents from one point to both circles are equal.',q:'Level I · Teacher Task · Q13'},'m7f');
 addC(7,['The circle inside a triangle: Area = r × s','To find the radius of a circle inside any triangle (Level I Q14).'],'v7_11',
  ['Radius of the circle inside a triangle?','Area = r × s, so r = Area ÷ s (s = half the perimeter). Area by Heron: √(s(s−a)(s−b)(s−c)).','r = Area ÷ s.'],
  pf('Cut the triangle into three slices from the circle’s centre. Each slice has height r. Add them: area = r × half the perimeter.','For a triangle with sides a, b, c and in-radius r: Area = r·s, s = (a + b + c)/2. Heron: Area = √(s(s − a)(s − b)(s − c)).'),

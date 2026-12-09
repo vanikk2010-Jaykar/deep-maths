@@ -17,7 +17,8 @@ function lessonsView(n){n=Math.min(MODS.length,Math.max(1,+n||1));const M=MODS[n
  `<div class="lp-pick" role="tablist">${MODS.map(m=>`<a role="tab" href="#lessons-${m.n}" class="${m.n==n?'on':''}" aria-selected="${m.n==n}"><b>${m.n}</b><span>${m.title}</span></a>`).join('')}</div>
  <article class="lp">
   <header class="lp-h"><div><p class="lp-k">Module ${n} · ${g.time||''}</p><h2>${M.title}</h2></div><a class="btn sm alt" href="#m${n}">Open the module</a></header>
-  <section class="lp-s"><h3>Learning objectives</h3><p>By the end of the lesson, students can:</p><ol>${C.map(c=>`<li>${c[0]}</li>`).join('')}</ol></section>
+  <section class="lp-s"><h3>Learning objectives</h3><p>By the end of the lesson, students can:</p><ol>${C.map((c,i)=>`<li>${c[0]} ${typeof curTag=='function'?curTag('m'+n+'c'+(i+1)):''}</li>`).join('')}</ol></section>
+  ${typeof CUR_MOD!='undefined'&&CUR_MOD[n]?`<section class="lp-s lp-fdn"><h3>IIT Foundation design</h3><dl><dt>Must be secure first</dt><dd>${CUR_MOD[n].pre}</dd><dt>Reasoning this module builds</dt><dd>${CUR_MOD[n].reason}</dd><dt>Foundation extension</dt><dd>${CUR_MOD[n].ext}</dd></dl><p class="lp-m"><span class="lt lt-core">Grade 7 core</span> every child · <span class="lt lt-fdn">Foundation</span> Grade 9–10 theorem, built from ideas they already have · <span class="lt lt-ext">Extension</span> beyond most school books</p></section>`:''}
   <section class="lp-s lp-2"><div><h3>Prepare before class</h3>${ul(g.prep)}${labs.length?`<p class="lp-m"><b>For the activity:</b> ${[...new Set(labs.flatMap(x=>x.mat))].join(', ')}</p>`:''}</div>
    <div><h3>Open the lesson: ask the class</h3>${ul(g.open)}</div></section>
   <section class="lp-s"><h3>Lesson flow <small>(about ${total} minutes per concept block)</small></h3><ol class="lp-flow">${STEPS.map((s,k)=>`<li><b>${s}</b><span>${MINS[k]} min</span></li>`).join('')}</ol>

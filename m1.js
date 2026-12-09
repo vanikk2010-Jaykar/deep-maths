@@ -39,7 +39,7 @@ MV.m1c3={title:'Inside, on or outside',steps:[
  {c:'Point A: measure OA. It is <b>shorter</b> than the radius → A is <b>inside</b> (in the interior).',d:2},
  {c:'Point B: OB is <b>exactly</b> the radius → B is <b>on</b> the circle.',d:2},
  {c:'Point C: OC is <b>longer</b> than the radius → C is <b>outside</b> (in the exterior).',d:2},
- {c:'Compare the distance from O with r: <b>&lt; r inside · = r on · &gt; r outside</b>.',d:1.2}],keys:[4],
+ {c:'Compare the distance from O with r: <b>&lt; r inside<br>= r on<br>&gt; r outside</b>.',d:1.2}],keys:[4],
  draw:(k,t,p)=>{let s='';if(k==0||k==4)s+=G.fade(`<rect width="480" height="320" fill="#F1F5F9"/>`+K.disc(O,R,'#6366F1',.16),k==0?p(0):1);s+=K.circle(O,R,1)+K.cen(O);
   const A=on(O,R*.55,140),B=on(O,R,35),Cc=on(O,R*1.35,-30);
   [[A,'A','inside',CK.chord,1],[B,'B','on',CK.arc,2],[Cc,'C','outside',CK.ang,3]].forEach(([P,n,w,col,i])=>{if(k<i)return;const a=k==i?p(i):1;s+=G.seg(O,P,a,col,5)+G.fade(K.pt(P,col)+G.t(add(P,[14,-14]),n,col,18)+G.tag(add(P,[0,i==3?28:-30]),`O${n} ${i==1?'<':i==2?'=':'>'} r · ${w}`,col),a)});
@@ -64,10 +64,10 @@ WG.v1_1=h=>{circLab(h,{controls:rng('r','Radius (cm)',3,7,6,1,' cm'),pts:{P:{a:6
 WG.v1_2=h=>{circLab(h,{controls:rng('r','Radius (cm)',2,6,5,0.5,' cm'),pts:{A:{a:160}},
  fix:(n,p,P,g)=>on(g.c,+$('[data-k=r]',h).value*SC,angOf(g.c,p)),
  draw:(P,v,g)=>{const r=v.r*SC,c=g.c,a=angOf(c,P.A),A=on(c,r,a),B=on(c,r,a+180);P.A=A;return K.circle(c,r,1,CK.circ,4)+G.seg(A,B,1,CK.chord,5)+G.seg(c,A,1,CK.rad,3)+K.len(c,A,'r',CK.rad,14)+K.lab(A,c,'A')+K.lab(B,c,'B')+K.cen(c)},
- read:(P,v)=>`radius r = <b>${v.r} cm</b> · diameter AB = <b>${fmt(2*v.r)} cm</b> = 2 × ${v.r}. Turn the diameter: it always goes through O and is always 2r.`})};
+ read:(P,v)=>`radius r = <b>${v.r} cm</b><br>Diameter AB = <b>${fmt(2*v.r)} cm</b> = 2 × ${v.r}. Turn the diameter: it always goes through O and is always 2r.`})};
 WG.v1_3=h=>{circLab(h,{pts:{P:{p:[300,120],free:true,col:CK.ang}},
  draw:(P,v,g)=>{const d=dist(P.P,g.c)/SC,r=g.R/SC,inS=d<r-0.08,onC=Math.abs(d-r)<=0.08;return K.disc(g.c,g.R,'#6366F1',.12)+K.circle(g.c,g.R,1,CK.circ,4)+K.cen(g.c)+G.dash(g.c,P.P,1,CK.ang,3)+K.len(g.c,P.P,'OP = '+d.toFixed(1)+' cm',CK.ang,14)},
- read:(P,v,g)=>{const d=dist(P.P,g.c)/SC,r=g.R/SC,onC=Math.abs(d-r)<=0.08;return `r = ${fmt(r)} cm · OP = <b>${d.toFixed(1)} cm</b> ${onC?chip('P is ON the circle (OP = r)',true):d<r?chip('P is INSIDE (OP < r)',true):chip('P is OUTSIDE (OP > r)',false)}<br><small>Tip: try to put P exactly on the circle — OP must equal ${fmt(r)} cm.</small>`}})};
+ read:(P,v,g)=>{const d=dist(P.P,g.c)/SC,r=g.R/SC,onC=Math.abs(d-r)<=0.08;return `r = ${fmt(r)} cm<br>OP = <b>${d.toFixed(1)} cm</b> ${onC?chip('P is ON the circle (OP = r)',true):d<r?chip('P is INSIDE (OP < r)',true):chip('P is OUTSIDE (OP > r)',false)}<br><small>Tip: try to put P exactly on the circle — OP must equal ${fmt(r)} cm.</small>`}})};
 WG.v1_4=h=>{circLab(h,{controls:rng('r1','Radius of circle 1',2,7,4,0.5,' cm')+rng('r2','Radius of circle 2',2,7,4,0.5,' cm'),pts:{Q:{p:[320,160],free:true,col:CK.arc}},c:[170,160],
  draw:(P,v,g)=>{const c=g.c,Q=P.Q;return K.circle(c,v.r1*SC,1,CK.circ,4)+K.circle(Q,v.r2*SC,1,CK.arc,4)+K.cen(c,1,'O')+K.pt(Q,CK.arc)+G.t(add(Q,[14,16]),"O′",CK.arc,16)},
  read:(P,v,g)=>{const same=dist(P.Q,g.c)<6,cong=Math.abs(v.r1-v.r2)<1e-9;return `${chip(same?'same centre → concentric':'different centres',same?true:undefined)} ${chip(cong?'equal radii → congruent':'radii differ',cong?true:undefined)} ${same&&cong?chip('both! the two circles are the same circle',true):''}<br><small>Drag O′ onto O, and move the sliders.</small>`}})};
@@ -79,7 +79,7 @@ const CMv=[
 CM[1]=CMv;VIZ[1]=['v1_1','v1_2','v1_3','v1_4'];CHKAT[1]={1:'m1a',2:'m1b'};
 KEY[1]=[['What is a circle?','All the points in a plane at the same distance (the radius) from a fixed point (the centre).','Goat on a rope: the rope stays the same length.'],
  ['How are d and r related?','d = 2r and r = d ÷ 2. A circle has unlimited radii — all equal.','Diameter given? Divide. Radius given? Double.'],
- ['When is P inside, on or outside a circle?','OP < r inside · OP = r on · OP > r outside.','Compare with the rope length.'],
+ ['When is P inside, on or outside a circle?','OP < r inside<br>OP = r on<br>OP > r outside.','Compare with the rope length.'],
  ['Concentric vs congruent?','Concentric: same centre. Congruent: same radius.','conCENTric = same CENTre.']];
 CMX[1]={0:'A circle is the <b>curve</b> (the boundary) — not the flat region inside it. The region is called the circular region or disc.',1:'The radius is a line segment <em>and</em> a length. “Draw a radius” = a segment; “the radius is 5 cm” = its length.'};
 Object.assign(CHK,{
@@ -90,12 +90,12 @@ Object.assign(EX,{
  e1b:{q:'O is the centre of a circle of radius 6 cm. OA = 4 cm, OB = 6 cm, OC = 8.5 cm. Where are A, B and C?',s:[['Compare','Compare each distance with r = 6.'],['A','4 < 6 → A is inside.'],['B','6 = 6 → B is on the circle.'],['C','8.5 > 6 → C is outside.']]},
  e1c:{q:'Two concentric circles have radii 9 cm and 5 cm. How wide is the ring between them?',s:[['Picture','Draw one radius of the big circle. It passes through the small circle.'],['Work','Width = 9 − 5 = 4 cm.'],['Why','Same centre, so the gap is the same all the way round.']]}});
 MODS.push({n:1,title:'Meet the Circle',short:'Meet the circle',
- cov:['Definition: points at a fixed distance from the centre','Centre, radius (unlimited radii)','Diameter d = 2r','Interior · on · exterior points','Concentric and congruent circles'],
+ cov:['Definition: points at a fixed distance from the centre','Centre, radius (unlimited radii)','Diameter d = 2r','Interior, on and exterior points','Concentric and congruent circles'],
  wid:['Goat-and-compass movie','Compass lab','Diameter turner','Inside / on / outside detector','Concentric vs congruent lab','Game · Radius Rally'],
  hook:`<h3>Why is a wheel round?</h3><p>A wheel turns smoothly because every point on its rim is the <em>same distance</em> from the axle. That one idea — a fixed distance from a centre — is what a circle is. Let’s meet it properly.</p><div class="spark"><div><span>🕐</span>A clock: the hands are radii; they turn round the centre.</div><div><span>💍</span>Bangles of one size are congruent circles.</div><div><span>🚲</span>A bicycle wheel: every spoke is a radius.</div></div>`,
  unpack:[pf('Tie a goat to a peg. The goat walks with the rope tight. Its path is a <b>circle</b>; the peg is the <b>centre</b>.','A <b>circle</b> is the set of all points in a plane at a constant distance from a fixed point O, called the <b>centre</b>.'),
   pf('The rope is the <b>radius</b>. You can draw as many radii as you like — all the same length.','A <b>radius</b> joins the centre to any point on the circle. Its length is r. A circle has infinitely many radii.'),
-  pf('A point is inside if it is closer than the rope, on the circle if it is exactly a rope away, outside if farther.','OP &lt; r → P in the interior · OP = r → P on the circle · OP &gt; r → P in the exterior.'),
+  pf('A point is inside if it is closer than the rope, on the circle if it is exactly a rope away, outside if farther.','OP &lt; r → P in the interior<br>OP = r → P on the circle<br>OP &gt; r → P in the exterior.'),
   pf('Ripples in a pond share a centre: <b>concentric</b>. Two same-size bangles: <b>congruent</b>.','Concentric circles have the same centre. Congruent circles have equal radii (one fits exactly on the other).')],
  sandbox:sb('Compass lab','Change the radius and drag the pencil point.','v1_1')+sb('Inside or outside?','Drag P around. When is it exactly on the circle?','v1_3')+sb('Concentric or congruent?','Move the second centre and both radii.','v1_4'),
  anim:mvc('m1c1','What is a circle (replay)','The goat, the rope and the compass.')+mvc('m1c4','Concentric and congruent (replay)',''),
