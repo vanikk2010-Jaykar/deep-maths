@@ -41,6 +41,7 @@ function body(n,s){
   const BK=(typeof BUILD!='undefined')&&BUILD['m'+n+'c'+(i+1)],BD=BK&&ST.build&&ST.build['m'+n+'c'+(i+1)]&&ST.build['m'+n+'c'+(i+1)].done;
   return`${BK?`<h3 class="sec">Build it first <small>— discover the rule yourself before you read it</small></h3><div data-w="build" data-k="m${n}c${i+1}"></div><div class="bld-rest" ${BD?'':'hidden'}>`:''}${(typeof DEEP!='undefined'&&DEEP['m'+n+'c'+(i+1)])?`<a class="deep-cta" href="#deep-m${n}c${i+1}"><span>🧠</span><span><b>New · Understand it fully</b><small>Find the pattern yourself, see WHY it is true, the traps, and how to spot it in any figure.</small></span><b class="dc-go">Open →</b></a>`:''}<div class="simple1"><div class="s1-k">💡 In one sentence</div><div class="s1-t">${LY.say||''}</div>${LY.life?`<div class="s1-l">🏠 You have seen this: ${LY.life}</div>`:''}</div>
   ${say('why','Why do I need this?',CM[n][i][1])}
+  ${typeof picCard=='function'?picCard('m'+n+'c'+(i+1)):''}
   <div class="stagehost"><div data-w="movie" data-mv="m${n}c${i+1}"></div></div>
   ${(typeof VIDC!='undefined'&&VIDC['m'+n+'c'+(i+1)])?(v=>vid(v[0],v[1],v[2]))(VIDC['m'+n+'c'+(i+1)]):''}
   ${car.length?say('care','Careful! Students often get this wrong',car.length>1?'<ul>'+car.map(x=>'<li>'+x+'</li>').join('')+'</ul>':car[0]):''}

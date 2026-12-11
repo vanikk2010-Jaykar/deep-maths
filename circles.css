@@ -63,3 +63,48 @@
 .rv-test .rv:not(.shown) .rv-pic{filter:blur(6px)}.rv-test .rv:not(.shown) .rv-ans{filter:blur(7px);user-select:none;pointer-events:none}
 @media (max-width:600px){.rv-top{flex-direction:column}.rv-pic{flex:none}.rv-fig{width:100%;height:auto}.rv-bar{top:0;position:static}}
 .tool{border-top:2px dashed #E0E7FF;padding-top:8px;margin-top:18px}
+/* ---- picture cards (illustrated posters on lessons) ---- */
+.pic-card{margin:0 0 16px;padding:12px 14px 14px;border:2px solid #E0E7FF;border-radius:18px;background:#fff;max-width:460px}
+.pic-card.wide{max-width:640px}
+.pic-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 8px;font-size:1.02rem}
+.pic-k{font-size:.78rem;font-weight:700;letter-spacing:.02em;color:#4F46E5;background:#EEF2FF;border-radius:999px;padding:2px 10px}
+.pic-zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden}
+.pic-zoom[hidden]{display:none}
+.pic-zoom:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+.pic-img{display:block;width:100%;height:auto;border-radius:12px}
+.pic-q{margin:0 0 8px;font-size:.96rem}
+.pic-c{margin:8px 0 0;font-size:.95rem;color:#334155}
+.pic-rev{margin-top:10px}
+.pic-lb{position:fixed;inset:0;z-index:1000;background:rgba(15,23,42,.88);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.pic-lb img{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);cursor:default}
+.pic-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0F172A;font-size:1.2rem;cursor:pointer}
+@media (max-width:700px){.pic-card,.pic-card.wide{max-width:100%}}
+/* ---- 3D real-life pictures ---- */
+.art3d image{pointer-events:none}
+/* lesson hook: real life first */
+.hook3d{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;margin:0 0 18px;border:2px solid #E0E7FF;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#F5F3FF,#FFF7ED)}
+.hook3d.hk-text{grid-template-columns:1fr}
+.hk-pic{position:relative;line-height:0;min-height:100%}
+.hk-pic svg{display:block;width:100%;height:100%;aspect-ratio:8/5}
+.hook3d .ov,.hook3d .gal-tag{opacity:0;transition:opacity .5s}
+.hook3d.show .ov,.hook3d.show .gal-tag{opacity:1}
+.hk-b{padding:16px 18px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.hk-k{align-self:flex-start;font:700 .82rem 'Baloo 2',sans-serif;color:#9A3412;background:#FFEDD5;border-radius:99px;padding:3px 12px}
+.hk-q{margin:0;font-size:1.12rem;font-weight:600;line-height:1.45;color:#1E1B4B}
+.hk-why{margin:0;font-size:.98rem;color:#334155;line-height:1.5}
+.hk-exam{display:block;margin-top:6px;font-size:.88rem;color:#64748B}
+@media (max-width:760px){.hook3d{grid-template-columns:1fr}}
+/* practice: where does this live? / thinking puzzle */
+.lv{display:flex;gap:12px;align-items:center;margin:8px 0 10px;padding:8px 12px 8px 8px;border-radius:14px;background:#FFF7ED;border:1px solid #FED7AA;max-width:620px}
+.lv>div{display:flex;flex-direction:column;gap:2px;font-size:.93rem;line-height:1.4}
+.lv-k{font:700 .9rem 'Baloo 2',sans-serif;color:#9A3412}
+.lv small{color:#64748B;font-size:.82rem}
+.lv-pic{flex:none;width:128px;line-height:0;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px #0002}
+.lv-pic svg{display:block;width:100%;height:auto;aspect-ratio:8/5}
+.lv-puz{background:#F5F3FF;border-color:#DDD6FE}
+.lv-puz .lv-k{color:#5B21B6}
+@media (max-width:520px){.lv-pic{width:96px}}
+/* introduction banner */
+.wl-banner{max-width:1240px;margin:clamp(12px,2vw,24px) auto 0;padding:0 max(4vw,16px);line-height:0}
+.wl-banner img{display:block;width:100%;height:auto;aspect-ratio:21/8;object-fit:cover;object-position:50% 55%;border-radius:clamp(14px,2vw,26px);box-shadow:0 18px 40px -18px #2E1A3D80}
+@media (max-width:700px){.wl-banner img{aspect-ratio:16/10}}

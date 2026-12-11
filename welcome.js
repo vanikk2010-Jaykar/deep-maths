@@ -26,6 +26,7 @@ function welcomeView(){if(typeof mockStop=='function')mockStop();document.body.c
  VW().innerHTML=`<div class="wl">
  <header class="wl-top"><a class="wl-brand" href="#welcome"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="#2E1A3D" stroke-width="2.6"/><path d="M20 20L31.5 12" stroke="#D6336C" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="3" fill="#F2A007"/></svg><b>Deep Maths</b></a>
   <nav><a href="#wl-why">Why Deep Maths</a><a href="#wl-path">How to learn</a><a href="#wl-lesson">A lesson</a><a href="#wl-grown">Parents and teachers</a></nav><button class="btn" data-go2="chapters">${back?'Back to my chapter':'Choose my chapter'}</button></header>
+ <figure class="wl-banner"><img src="pics/intro.webp" alt="A compass drawing circles and lines on squared paper, with a ruler and geometry constructions all around" width="1600" height="900" fetchpriority="high"></figure>
  <section class="wl-hero"><div class="wl-copy"><h1>Strong basics. Deep thinking.</h1>
   <p class="wl-sub">Grade 7 IIT Foundation Mathematics</p>
   <p>Discover why properties work, and learn to solve problems you have never seen.</p>

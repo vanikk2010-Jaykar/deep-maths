@@ -57,15 +57,16 @@ function lessonBody(n,i){const k='m'+n+'c'+(i+1),D=(typeof DL!='undefined'&&DL[k
  const lw=(w,x)=>`<div data-lw="${w}" data-c="${k}" ${x||''}></div>`;
  const lab=H&&H.lab&&typeof LABS!='undefined'&&LABS.find(x=>x.id==H.lab);
  const st={
-  wonder:BK?`<p class="ls-in">Build it first: discover the rule yourself. Afterwards Asha Ma’am talks about what you tried.</p>${lw('build',`data-k="${k}"`)}`
-   :`<p class="ls-in">You may not know the rule yet. That’s fine: make a guess. By the end of this lesson you will be able to <b>work it out</b>.</p>${SP?lw('dkPuzzle'):D?lw('dlPuzzle'):''}`,
+  wonder:(typeof hookCard=='function'?hookCard(k):'')+(BK?`<p class="ls-in">Build it first: discover the rule yourself. Afterwards Asha Ma’am talks about what you tried.</p>${lw('build',`data-k="${k}"`)}`
+   :`<p class="ls-in">You may not know the rule yet. That’s fine: make a guess. By the end of this lesson you will be able to <b>work it out</b>.</p>${SP?lw('dkPuzzle'):D?lw('dlPuzzle'):''}`),
   hands:H?`<div class="hand"><p class="ls-in">Do this with your hands, at home or in class. Then go on.</p>
     <p class="hand-need"><b>You need:</b> ${H.need}</p><ol class="hand-do">${H.do.map(x=>`<li>${x}</li>`).join('')}</ol>
     <p class="hand-ask">🤔 <b>Look:</b> ${H.ask}</p>
     ${lab?`<a class="wcd-link" href="#m${n}-wcd"><span class="wcd-badge">🧪 We can do!</span><span><b>${lab.title}</b>: the full classroom version (${lab.no}) →</span></a>`:''}
     <div class="rowb hand-b"><button type="button" class="btn" data-hand="1">I did it</button><button type="button" class="btn alt" data-hand="0">I’ll try it later</button></div></div>`:'',
   notice:`<p class="ls-in">${SP?(DEEP.m5c1.secs[1][3]||''):(D&&D.notice&&D.notice.task)||'Drag the points and watch what changes and what stays the same.'} Then answer the question: what did you notice?</p>${typeof guessCard=='function'?guessCard():''}${SP?lw('dkNotice'):D?lw('dlNotice'):`<div class="card trycard">${lw(VIZ[n][i])}</div>`}`,
-  rule:`${typeof ideaBox=='function'&&IDEA[k]?ideaBox(k)+(LY.life?`<div class="s1-l">🏠 You have seen this: ${LY.life}</div>`:''):`<div class="simple1"><div class="s1-k">💡 In one sentence</div><div class="s1-t">${LY.say||''}</div>${LY.life?`<div class="s1-l">🏠 You have seen this: ${LY.life}</div>`:''}</div>`}
+  rule:`${typeof ideaBox=='function'&&IDEA[k]?ideaBox(k):`<div class="simple1"><div class="s1-k">💡 In one sentence</div><div class="s1-t">${LY.say||''}</div></div>`}
+    ${typeof picCard=='function'?picCard(k):''}
     ${SP?lw('dkRules'):D?lw('dlRules'):''}
     <h3 class="sec">Watch why it is true</h3><div class="stagehost">${lw('movie',`data-mv="${k}"`)}</div>
     <h3 class="sec">Why it’s true, step by step</h3>${SP?lw('dkWhy'):D?lw('dlWhy'):''}
