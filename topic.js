@@ -70,7 +70,7 @@ function tpDerive(){
  if(!Object.keys(FIGBY).length)FIGLIB.forEach(e=>FIGBY[e.id]=e);
  /* the chapter's words on shared pages: plain defaults for any it leaves out */
  const ch=CHAPTERS.find(c=>c.id==TPK.cur)||{},nm=TXT.name||ch.name||'This chapter',lc=nm.toLowerCase();
- const D={name:nm,hero:'Let’s learn '+lc+', one idea at a time.',dial:MODS.length+' modules. Tap one to open it.',
+ const D={name:nm,hero:'Let’s learn '+lc+', one idea at a time.',dial:MODS.length+(MODS.length==1?' module':' modules')+'. Tap one to open it.',
   lead:'Watch every idea come alive, try it yourself, and see <em>why</em> it is true. By the end you will solve every question in your book’s '+nm+' chapter on your own.',
   legend:'',lab:'',practice:'Every question from your book’s '+nm+' chapter, plus extra practice. Filter by module, level, format or task. Stuck? Tap <b>🧠 Reveal next thought</b>.',
   revise:'All the rules of '+lc+' in one place: the rule, a picture, a memory trick and how to spot it. Tick “I know this” as you go, or hide the answers to test yourself.',

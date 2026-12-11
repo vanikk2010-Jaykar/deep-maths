@@ -19,7 +19,8 @@ Run the Playwright crawl and the two-chapter test before every commit. The crawl
 ```bash
 python3 tests/crawl.py
 python3 tests/topics.py
+python3 tests/chapter.py sav7
 ```
 
 ## Chapters
-Content is keyed by chapter through `topic.js`: a chapter's files in `topics/<id>/` call `topicPack(id, fn)` to fill the shared tables, and `topicSwitch()` swaps them. Routes are `#<id>-<page>` (`#sav7-m1-c2`); Circles keeps bare links. Chapter words on shared pages go in `TXT`, never hard-coded. See README, "Adding the next chapter". Run `python3 tests/topics.py` as well as the crawl; it must print `ALL TOPIC CHECKS PASSED`.
+Content is keyed by chapter through `topic.js`: a chapter's files in `topics/<id>/` call `topicPack(id, fn)` to fill the shared tables, and `topicSwitch()` swaps them. Routes are `#<id>-<page>` (`#sav7-m1-c2`); Circles keeps bare links. Chapter words on shared pages go in `TXT`, never hard-coded. Everything a chapter file puts into a shared table (MV, GEN, DL, LAY…) must be assigned inside its `topicPack()` function, never at load time, or it overwrites Circles. Solids are drawn with `solid.js` from their measurements. See README, "Adding the next chapter". Run `python3 tests/topics.py` as well as the crawl; it must print `ALL TOPIC CHECKS PASSED`.

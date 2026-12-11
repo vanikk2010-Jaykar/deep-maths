@@ -24,7 +24,7 @@ const CHAPTERS=[
  {id:'tri7',g:7,f:'tri',name:'Triangles and their properties',covers:['Angle sum property','Exterior angle property','Isosceles and equilateral triangles','Pythagoras theorem']},
  {id:'cong7',g:7,f:'tri',name:'Congruence of triangles',covers:['SSS, SAS, ASA and RHS','Congruent parts','Using congruence in figures']},
  {id:'circles',g:7,f:'circ',name:'Circles',grades:'Grade 7 · IIT Foundation',status:'live',home:'#home',covers:['Parts of a circle, chords and arcs','Circumference and area','Chord properties','Angles in a circle','Cyclic quadrilaterals','Tangents']},
- {id:'sav7',g:7,f:'mens',name:'Surface area and volume – 1',grades:'Grade 7 · IIT Foundation',status:'soon',home:'#sav7-home',files:[],covers:['Solids: faces, edges and vertices; prisms, pyramids, cylinders, cones and spheres','Cuboid and cube: surface area, volume and diagonal','Boxes, walls, tanks and bricks','Prisms','Cylinders and pipes','Cones','Spheres and hemispheres; melting and recasting']},
+ {id:'sav7',g:7,f:'mens',name:'Surface area and volume – 1',grades:'Grade 7 · IIT Foundation',status:'soon',home:'#sav7-home',files:['topics/sav7/kit.js','topics/sav7/m1.js','topics/sav7/m1d.js','topics/sav7/m2.js','topics/sav7/m2d.js','topics/sav7/gen.js','topics/sav7/bank.js'],covers:['Solids: faces, edges and vertices; prisms, pyramids, cylinders, cones and spheres','Cuboid and cube: surface area, volume and diagonal','Boxes, walls, tanks and bricks','Prisms','Cylinders and pipes','Cones','Spheres and hemispheres; melting and recasting']},
  {id:'mens7',g:7,f:'mens',name:'Perimeter and area',covers:['Area of parallelograms and triangles','Circumference and area of a circle','Paths and borders']},
  {id:'quad8',g:8,f:'quad',name:'Understanding quadrilaterals',covers:['Polygons and their angle sums','Parallelogram, rhombus, rectangle, square','Kite and trapezium']},
  {id:'cons8',g:8,f:'build',name:'Practical geometry',covers:['Constructing quadrilaterals','Special cases']},
@@ -47,7 +47,8 @@ const CHAPTERS=[
 CHAPTERS.forEach(c=>{const F=FAM[c.f];Object.assign(c,{hue:F.hue,tint:F.tint,deep:F.deep,glyph:F.glyph,status:c.status||(['tri7','quad8'].includes(c.id)?'soon':'planned'),grade:c.grades||'Grade '+c.g})});
 const TOPICS=CHAPTERS;   /* older code calls them topics */
 const TOPIC=id=>CHAPTERS.find(t=>t.id==id)||CHAPTERS.find(t=>t.id=='circles');
-const curTopic=()=>TOPIC(ST.topic&&TOPIC(ST.topic).status=='live'?ST.topic:'circles');
+/* the open chapter (topic.js); before any switch, the saved one if it is live */
+const curTopic=()=>TOPIC(typeof TPK!='undefined'&&TPK.cur?TPK.cur:ST.topic&&TOPIC(ST.topic).status=='live'?ST.topic:'circles');
 function topicGlyph(g,c){const s=`stroke="${c}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
  return{circle:`<circle cx="24" cy="24" r="15" ${s}/><path d="M24 24L36 15" ${s}/><circle cx="24" cy="24" r="2.4" fill="${c}"/>`,
   axes:`<path d="M8 40V8M8 40h32" ${s}/><circle cx="30" cy="16" r="3" fill="${c}"/><path d="M8 16h22M30 40V16" ${s} stroke-dasharray="3 3" opacity=".6"/>`,

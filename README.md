@@ -92,6 +92,7 @@ In the repository, open **Settings → Pages**, set **Source** to **Deploy from 
 pip install playwright && playwright install chromium
 python3 tests/crawl.py
 python3 tests/topics.py
+python3 tests/chapter.py sav7
 ```
 
 The first visits every page, opens every lesson stage, clicks through the animations and checks, and must report `NO ERRORS`. The second checks that a second chapter works next to Circles and must report `ALL TOPIC CHECKS PASSED`.
@@ -105,6 +106,8 @@ The first visits every page, opens every lesson stage, clicks through the animat
 | `welcome.js` | Welcome page, live demo, first-visit tour |
 | `topics.js` | Chapter map (Grades 6–10) and chapter colours |
 | `topic.js` | Switches the open chapter: its content, links and progress |
+| `solid.js` | 3D solids drawn from their measurements: turn, unfold into a net, fill with unit cubes |
+| `topics/sav7/` | Surface area and volume – 1: lessons, movies, questions, videos |
 | `app.js` | Module pages and routing |
 | `lesson.js` | The six-stage lesson for each of the 41 lessons, and the IIT Foundation challenge |
 | `curric.js` | Curriculum map: grade tags, concept / property / skill, one-sentence statements, “What if?” questions, module design notes |
@@ -126,6 +129,7 @@ The first visits every page, opens every lesson stage, clicks through the animat
 | `worker/` | The Cloudflare Worker for Asha Ma’am |
 | `tests/crawl.py` | The full-site test |
 | `tests/topics.py` | The two-chapter test |
+| `tests/chapter.py` | Crawls every page of one chapter (default sav7) and checks Circles is left untouched |
 
 ## Adding the next chapter
 
