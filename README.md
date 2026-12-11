@@ -91,9 +91,10 @@ In the repository, open **Settings → Pages**, set **Source** to **Deploy from 
 ```bash
 pip install playwright && playwright install chromium
 python3 tests/crawl.py
+python3 tests/topics.py
 ```
 
-It visits every page, opens every lesson stage, clicks through the animations and checks, and must report `NO ERRORS`.
+The first visits every page, opens every lesson stage, clicks through the animations and checks, and must report `NO ERRORS`. The second checks that a second chapter works next to Circles and must report `ALL TOPIC CHECKS PASSED`.
 
 ## Project structure
 
@@ -103,6 +104,7 @@ It visits every page, opens every lesson stage, clicks through the animations an
 | `shell.js`, `shell.css` | Menu, search (Ctrl K), Today page, All lessons page, mobile layout |
 | `welcome.js` | Welcome page, live demo, first-visit tour |
 | `topics.js` | Chapter map (Grades 6–10) and chapter colours |
+| `topic.js` | Switches the open chapter: its content, links and progress |
 | `app.js` | Module pages and routing |
 | `lesson.js` | The six-stage lesson for each of the 41 lessons, and the IIT Foundation challenge |
 | `curric.js` | Curriculum map: grade tags, concept / property / skill, one-sentence statements, “What if?” questions, module design notes |
@@ -123,7 +125,20 @@ It visits every page, opens every lesson stage, clicks through the animations an
 | `platform.js`, `config.js` | Make the site work outside Claude |
 | `worker/` | The Cloudflare Worker for Asha Ma’am |
 | `tests/crawl.py` | The full-site test |
+| `tests/topics.py` | The two-chapter test |
 
 ## Adding the next chapter
 
-Every chapter is already on the map in `topics.js`. Before the second chapter, the content (`MODS`, `CM`, `KEY`, `VIZ`, `GEN`, `DL` and Asha’s notes) needs to be keyed by chapter and loaded from `topics/<id>/`. `CLAUDE.md` describes this task and the project’s rules.
+The site now holds more than one chapter. Circles is built in; every other chapter lives in `topics/<id>/`.
+
+1. **Put the chapter on the map.** In `topics.js`, give its `CHAPTERS` entry `files` (its scripts, in load order, for example `['topics/sav7/meta.js','topics/sav7/m1.js']`) and `status:'live'` when it is finished (`'soon'` while it is being built).
+2. **Fill the shared tables.** Each file calls `topicPack('<id>', () => { … })` and fills the same tables Circles uses: `MODS`, `CM`, `KEY`, `VIZ`, `CHKAT`, `GEN`, `Q`, `LAY`, `TXT` and so on. `topic.js` swaps them when a child changes chapter, so every page works without changes. Tables the chapter leaves out get plain defaults (`tpDerive()` in `topic.js`).
+3. **Its own words.** `TXT` holds the chapter's words on shared pages (the Today headline, the journey intro, Asha Ma'am's rules). See the Circles values in `meta.js`.
+4. **Its own pages.** Pages made from chapter content (Start here, the big picture, Which formula, lesson plans, activities and so on) show "This part is being made" until the chapter lists them in `pages` in its `CHAPTERS` entry.
+5. **Videos** go in `topics/<id>/videos/m1c1.mp4` and are found automatically.
+
+**Links.** Circles keeps its old links (`#m5-c1`). Other chapters use `#<id>-<page>`, for example `#sav7-m1-c2`. Inside a chapter, links written as `#m1-c2` are rewritten to the open chapter.
+
+**Progress.** Lesson progress is kept for each chapter separately. XP, streak and level are shared.
+
+**Test.** `python3 tests/topics.py` opens a made-up chapter (`tests/fixtures/stub-topic.js`) next to Circles, visits every page and checks links, progress and that no Circles words appear in it. It must print `ALL TOPIC CHECKS PASSED`.

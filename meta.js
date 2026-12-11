@@ -1,6 +1,15 @@
 'use strict';
 /* registries filled by the module files m1.js … m7.js */
 const MODS=[],CM={},KEY={},VIZ={},CHKAT={},CAR={},CMX={},MVKEY={},PZ={},TG={},TC={};
+/* the chapter's own words on shared pages. Another chapter sets its own TXT; keys it leaves out get plain defaults (topic.js) */
+const TXT={name:'Circles',hero:'Let’s learn circles, one idea at a time.',dial:'Seven modules round the circle. Tap one to open it.',
+ lead:'Watch every property come alive, drag it yourself, and see <em>why</em> it is true. By the end you will solve every question in your book’s Circles chapter — Level I, II and III — on your own.',
+ legend:'<b>Colour code used in every diagram:</b><span><i style="background:#7C3AED"></i>circle</span><span><i style="background:#10B981"></i>radius</span><span><i style="background:#4F46E5"></i>chord / sides</span><span><i style="background:#F59E0B"></i>arc</span><span><i style="background:#0EA5E9"></i>tangent</span><span><i style="background:#F4634E"></i>angles</span>',
+ lab:'Slice a ball, roll a can: circles in 3D',
+ practice:'Every question from your book’s Circles chapter (Level I, II, III · Teacher Task and Student Task), plus extra practice. Filter by module, level, format or task. Stuck? Tap <b>🧠 Reveal next thought</b>.',
+ revise:'All the circle properties in one place — the rule, a picture, a memory trick, how to spot it in a figure, and its video. Perfect for the night before the exam. Tick “I know this” as you go, or hide the answers to test yourself.',
+ ask:'Ask Asha Ma’am anything about circles',askPh:'Ask anything about circles — or say “test me on my weakest topic”',
+ starters:['Draw and explain: O is the centre, ∠AOB = 110° and P is on the major arc. Find ∠APB.','Plan my practice for today','Test me on my weakest property','I don’t understand tangents','Why is the angle in a semicircle 90°?','How do I start a question with crossing chords?']};
 const STEPS=['Hook & real-world spark','Concept movie (watch)','Plain English → formal maths','Try it: drag the figure','Pause & think','Worked IIT-style examples','Game & practice'];
 const MINS=[3,6,6,8,3,10,8];
 /* module-builder helpers */

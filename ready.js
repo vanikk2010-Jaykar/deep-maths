@@ -105,4 +105,5 @@ function readyEnd(st,Q){const n=st.first.filter(Boolean).length;ST.ready={done:t
 window.READY_ROUTE=h=>{if(h=='ready'){readyIntro();$('#rdyGo').onclick=()=>{location.hash='ready-run'};return true}
  if(h=='ready-run'){readyRun();return true}
  if(h=='ready-full'){readyRun(true);return true}return false};
+window.QUICK=QUICK;
 }

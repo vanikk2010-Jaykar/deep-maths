@@ -33,7 +33,7 @@ function cinfo(c){const n=+c[1],i=+c.slice(3)-1,L=(typeof LAY!='undefined'&&LAY[
  const car=[...((CAR[n]||{})[i]||[]).map(j=>m.t[j]),...((CMX[n]||{})[i]?[CMX[n][i]]:[])];
  const dl=typeof DL!='undefined'&&DL[c],dp=typeof DEEP!='undefined'&&DEEP[c],full=dl&&dl.rules&&dl.rules.cards?dl.rules.cards.map(x=>x[1]).join(' '):dp&&dp.rule?dp.rule:(K[0]?K[0]+' → ':'')+(K[1]||'');
  const short=(K[1]||'').replace(/<[^>]+>/g,'').length<48&&K[0]?K[0].replace(/\?$/,'?')+' → '+K[1]:(K[1]||'');
- return{c,n,i,full,short,title:CM[n][i][0],why:CM[n][i][1],rule:K[1]||'',trick:K[2]||'',ask:K[0]||'',say:L.say||'',life:L.life||'',spot:L.spot||'',key:VIZ[n][i],careful:car,mod:m.title}}
+ return{c,n,i,full,short,title:CM[n][i][0],why:CM[n][i][1],rule:K[1]||'',trick:K[2]||'',ask:K[0]||'',say:L.say||'',life:L.life||'',spot:L.spot||'',key:(VIZ[n]||[])[i],careful:car,mod:m.title}}
 const LVN=['Spot the rule','One step','Two steps','Challenge'];
 const WAY={discover:['🔬','Find it yourself','You did not know this rule yet, so you will discover it with your own hands first — then fresh questions, from easy to test level.'],
  figure:['🔎','Read the figure','You knew the rule but used the wrong part of the figure. First a few quick “what am I looking at?” drills, then fresh questions.'],
@@ -64,10 +64,12 @@ function stepsWalk(host,q,done){const S=q.steps.filter(Boolean);let k=0;host.inn
 const AI={s:null,tts:null,dict:null,ok:false,off:false,turns:[]};
 (async()=>{const C=window.claude;if(!C||!C.use)return;try{AI.s=await C.use('sample');AI.ok=!!AI.s}catch(e){}try{AI.tts=await C.use('tts')}catch(e){}try{AI.dict=await C.use('dictation')}catch(e){}document.dispatchEvent(new Event('aiready'));$$('[data-ai]').forEach(e=>e.hidden=!aiOn());$$('[data-noai]').forEach(e=>e.hidden=aiOn());$$('[data-tts]').forEach(e=>e.hidden=!AI.tts)})();
 const aiOn=()=>AI.ok&&!AI.off;
-const RULES=`You are "Asha Ma'am", a warm, patient maths teacher. You are talking to a Grade 7 student in India who is learning the chapter CIRCLES for an IIT-JEE Foundation test.
+/* Asha's rules name the open chapter; topic.js calls ashaRules() again after a chapter switch */
+const ashaRules=()=>`You are "Asha Ma'am", a warm, patient maths teacher. You are talking to a Grade 7 student in India who is learning the chapter ${(TXT.name||"Circles").toUpperCase()} for an IIT-JEE Foundation test.
 How to talk: very simple English, short sentences, everyday words, as if to a 12-year-old. Be kind and encouraging; never scold. Use ∠, °, cm and numbers normally. No headings, no tables, no markdown except **bold** for at most two key words and short numbered steps (1. 2. 3.).
-Stay on the maths in front of you. If the student asks about anything else, gently bring them back to circles. Never ask for or mention personal information.
+Stay on the maths in front of you. If the student asks about anything else, gently bring them back to ${(TXT.name||"circles").toLowerCase()}. Never ask for or mention personal information.
 When this message gives you a correct answer or solution, it was computed by the website and is definitely right: never contradict it.`;
+let RULES=ashaRules();
 function aiHTML(t){let s=tEsc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');return s.split(/\n{2,}/).map(p=>'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('')}
 const AIERR={not_granted:'Asha Ma’am’s live help is switched off for this page. Everything else still works.',sampling_disabled:'Live help is not available on this account. Everything else still works.',rate_limited:'Asha Ma’am needs a short break — try again in a minute.',session_expired:'Please sign in to Claude again to use live help.',refused:'Asha Ma’am could not answer that one. Try asking in a different way.',images_unavailable:'Reading pictures is not switched on here — type the question instead.',image_rejected:'That picture could not be read (too big or an unusual type). Try a clearer photo or a screenshot.',empty_completion:'Asha Ma’am had nothing to say to that — try asking in a different way.'};
 /* run one request into a box: thinking dots, streaming, stop, read-aloud */

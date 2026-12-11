@@ -24,6 +24,7 @@ const CHAPTERS=[
  {id:'tri7',g:7,f:'tri',name:'Triangles and their properties',covers:['Angle sum property','Exterior angle property','Isosceles and equilateral triangles','Pythagoras theorem']},
  {id:'cong7',g:7,f:'tri',name:'Congruence of triangles',covers:['SSS, SAS, ASA and RHS','Congruent parts','Using congruence in figures']},
  {id:'circles',g:7,f:'circ',name:'Circles',grades:'Grade 7 · IIT Foundation',status:'live',home:'#home',covers:['Parts of a circle, chords and arcs','Circumference and area','Chord properties','Angles in a circle','Cyclic quadrilaterals','Tangents']},
+ {id:'sav7',g:7,f:'mens',name:'Surface area and volume – 1',grades:'Grade 7 · IIT Foundation',status:'soon',home:'#sav7-home',files:[],covers:['Solids: faces, edges and vertices; prisms, pyramids, cylinders, cones and spheres','Cuboid and cube: surface area, volume and diagonal','Boxes, walls, tanks and bricks','Prisms','Cylinders and pipes','Cones','Spheres and hemispheres; melting and recasting']},
  {id:'mens7',g:7,f:'mens',name:'Perimeter and area',covers:['Area of parallelograms and triangles','Circumference and area of a circle','Paths and borders']},
  {id:'quad8',g:8,f:'quad',name:'Understanding quadrilaterals',covers:['Polygons and their angle sums','Parallelogram, rhombus, rectangle, square','Kite and trapezium']},
  {id:'cons8',g:8,f:'build',name:'Practical geometry',covers:['Constructing quadrilaterals','Special cases']},
@@ -43,7 +44,7 @@ const CHAPTERS=[
  {id:'height10',g:10,f:'trig',name:'Heights and distances',covers:['Angle of elevation and depression','Solving real problems']},
  {id:'arc10',g:10,f:'mens',name:'Areas related to circles',covers:['Area of sector and segment','Combinations of figures']},
  {id:'sv10',g:10,f:'mens',name:'Surface areas and volumes',covers:['Combinations of solids','Converting one solid to another']}];
-CHAPTERS.forEach(c=>{const F=FAM[c.f];Object.assign(c,{hue:F.hue,tint:F.tint,deep:F.deep,glyph:F.glyph,status:c.status||(['tri7','quad8','mens8'].includes(c.id)?'soon':'planned'),grade:c.grades||'Grade '+c.g})});
+CHAPTERS.forEach(c=>{const F=FAM[c.f];Object.assign(c,{hue:F.hue,tint:F.tint,deep:F.deep,glyph:F.glyph,status:c.status||(['tri7','quad8'].includes(c.id)?'soon':'planned'),grade:c.grades||'Grade '+c.g})});
 const TOPICS=CHAPTERS;   /* older code calls them topics */
 const TOPIC=id=>CHAPTERS.find(t=>t.id==id)||CHAPTERS.find(t=>t.id=='circles');
 const curTopic=()=>TOPIC(ST.topic&&TOPIC(ST.topic).status=='live'?ST.topic:'circles');
@@ -60,11 +61,11 @@ function applyTopic(t){t=t||curTopic();const r=document.documentElement.style;
  r.setProperty('--tp',t.hue);r.setProperty('--tp-tint',t.tint);r.setProperty('--tp-deep',t.deep);
  r.setProperty('--side',t.hue);r.setProperty('--soft',t.tint);r.setProperty('--band',t.deep);document.body.dataset.topic=t.id}
 function openChapter(id){const t=TOPIC(id);if(t.status!='live'){location.hash='chapter-'+id;return}
- ST.topic=t.id;ST.welcomed=1;save();applyTopic(t);location.hash=t.home.slice(1);setTimeout(()=>{if(!ST.toured&&typeof tourStart=='function')tourStart()},700)}
+ ST.topic=t.id;ST.welcomed=1;save();location.hash=t.id=='circles'?'circles-'+t.home.slice(1):t.home.slice(1);setTimeout(()=>{if(!ST.toured&&typeof tourStart=='function')tourStart()},700)}
 
 /* ---------- the chapters page ---------- */
 function chaptersView(){if(typeof mockStop=='function')mockStop();ST.welcomed=1;save();
- const pct=t=>t.id=='circles'?MODS.reduce((s,m)=>s+modPct(m.n),0)/MODS.length:0;const cur=ST.topic&&TOPIC(ST.topic);
+ const pct=t=>t.status!='live'?0:t.id==(typeof TPK!='undefined'?TPK.cur:'circles')?MODS.reduce((s,m)=>s+modPct(m.n),0)/(MODS.length||1):(typeof tpPct=='function'?tpPct(t.id):0);const cur=ST.topic&&TOPIC(ST.topic);
  const grades=[6,7,8,9,10];
  VW().innerHTML=`<section class="npg chp"><header class="ph"><h1>Geometry, Grade 6 to 10</h1><p>One journey, from points and lines to circles and trigonometry. Each chapter builds the ideas the next one needs. Pick the chapter you are studying now.</p></header>
  <div class="chp-key">${Object.values(FAM).map(F=>`<span style="--h:${F.hue};--t:${F.tint}"><i></i>${F.n}</span>`).join('')}</div>

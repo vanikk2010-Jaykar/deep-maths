@@ -69,7 +69,7 @@ function lessonBody(n,i){const k='m'+n+'c'+(i+1),D=(typeof DL!='undefined'&&DL[k
     <p class="hand-ask">🤔 <b>Look:</b> ${H.ask}</p>
     ${lab?`<a class="wcd-link" href="#m${n}-wcd"><span class="wcd-badge">🧪 We can do!</span><span><b>${lab.title}</b>: the full classroom version (${lab.no}) →</span></a>`:''}
     <div class="rowb hand-b"><button type="button" class="btn" data-hand="1">I did it</button><button type="button" class="btn alt" data-hand="0">I’ll try it later</button></div></div>`:''),
-  discover:`<p class="ls-in">${SP?(DEEP.m5c1.secs[1][3]||''):(D&&D.notice&&D.notice.task)||'Drag the points and watch what changes and what stays the same.'} Then answer the question: what did you notice?</p>${typeof guessCard=='function'?guessCard():''}${SP?lw('dkNotice'):D?lw('dlNotice'):`<div class="card trycard">${lw(VIZ[n][i])}</div>`}`,
+  discover:`<p class="ls-in">${SP?(DEEP.m5c1.secs[1][3]||''):(D&&D.notice&&D.notice.task)||'Drag the points and watch what changes and what stays the same.'} Then answer the question: what did you notice?</p>${typeof guessCard=='function'?guessCard():''}${SP?lw('dkNotice'):D?lw('dlNotice'):VIZ[n]&&VIZ[n][i]?`<div class="card trycard">${lw(VIZ[n][i])}</div>`:''}`,
   understand:`${typeof ideaBox=='function'&&IDEA[k]?ideaBox(k):`<div class="simple1"><div class="s1-k">💡 In one sentence</div><div class="s1-t">${LY.say||''}</div></div>`}
     ${typeof picCard=='function'?picCard(k):''}
     ${SP?lw('dkRules'):D?lw('dlRules'):''}

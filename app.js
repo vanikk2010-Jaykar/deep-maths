@@ -8,12 +8,12 @@ const STA=[{k:'start',h:'start',t:'Start here',s:'Why & how'},...MODS.map(m=>({k
 function screens(n){
  if(n===0)return[{id:'why',t:'Why learn this?',g:'Before you start'},{id:'figread',t:'How to read a circle figure',g:'Before you start'},{id:'tools',t:'Tools you’ll need (quick refresher)',g:'Before you start'},{id:'look',t:'How to look at a problem',g:'Before you start'},{id:'clues',t:'Clue finder',g:'Before you start'},{id:'expert',t:'Watch an expert read',g:'Before you start'}];
  /* the must-do path: start, the lessons, remember board, practise. Everything else is ex (Explore more). */
- return[{id:'why',t:'Why this matters',g:'Start'},{id:'spot',t:'Spot it: warm-up puzzles',g:'Explore more',ex:1},
+ const M=MODS[n-1]||{};/* a chapter shows a screen only when it has content for it */
+ return[{id:'why',t:'Why this matters',g:'Start'},...(PZ[n]?[{id:'spot',t:'Spot it: warm-up puzzles',g:'Explore more',ex:1}]:[]),
   ...CM[n].map((c,i)=>({id:'c'+(i+1),t:c[0],g:'Lessons',i,xf:typeof isXF=='function'&&isXF('m'+n+'c'+(i+1))})),
   {id:'recap',t:'Remember board',g:'Explore more',ex:1},
   ...(LABS.some(x=>x.mod==n)?[{id:'wcd',t:'We can do! (activities)',g:'Explore more',ex:1}]:[]),
-  {id:'labs',t:'Labs: play with it',g:'Explore more',ex:1},{id:'movies',t:'Proof movies & videos',g:'Explore more',ex:1},
-  {id:'examples',t:'Worked examples',g:'Explore more',ex:1},{id:'game',t:'Game',g:'Explore more',ex:1},{id:'hunt',t:'Hunt & check',g:'Explore more',ex:1},{id:'class',t:'Practise this module',g:'Finish'}]}
+  ...[['labs','Labs: play with it',M.sandbox],['movies','Proof movies & videos',M.anim],['examples','Worked examples',M.ex&&M.ex.length],['game','Game',M.game],['hunt','Hunt & check',window.HUNT&&HUNT[n]]].filter(x=>x[2]).map(([id,t])=>({id,t,g:'Explore more',ex:1})),{id:'class',t:'Practise this module',g:'Finish'}]}
 const scrDone=(n,s)=>s.i!==undefined?!!ST.seen['m'+n+'c'+(s.i+1)]:!!ST.vis[(n?'m'+n:'start')+'-'+s.id];
 const modPct=n=>{const L=screens(n).filter(x=>!x.ex&&!x.xf);return L.filter(s=>scrDone(n,s)).length/L.length};
 /* ---------- the "look first" lens for worked examples (reuses the Clue Finder data) ---------- */
@@ -36,7 +36,7 @@ function body(n,s){
   <h3 class="sec">Your path through this module</h3><ol class="pathlist">${CM[n].map((c,i)=>`<li><a href="#m${n}-c${i+1}"><span class="pn">${i+1}</span><span><b>${c[0]}</b><small>${c[1]}</small></span></a></li>`).join('')}</ol>`;
  if(s.id=='spot')return`<p class="intro">Look closely, answer, then discover the idea yourself. No formulas needed yet.</p><div class="card spot"><div data-w="spot" data-mod="${n}"></div></div>`;
  if(s.i!==undefined&&typeof lessonBody=='function')return lessonBody(n,s.i);
- if(s.i!==undefined){const i=s.i,key=VIZ[n][i],ck=CHKAT[n][i],K=KEY[n][i],car=[...((CAR[n]||{})[i]||[]).map(j=>m.t[j]),...((CMX[n]||{})[i]?[CMX[n][i]]:[])];
+ if(s.i!==undefined){const i=s.i,key=(VIZ[n]||[])[i],ck=CHKAT[n][i],K=KEY[n][i],car=[...((CAR[n]||{})[i]||[]).map(j=>m.t[j]),...((CMX[n]||{})[i]?[CMX[n][i]]:[])];
   const LY=(typeof LAY!='undefined'&&LAY['m'+n+'c'+(i+1)])||{};
   const BK=(typeof BUILD!='undefined')&&BUILD['m'+n+'c'+(i+1)],BD=BK&&ST.build&&ST.build['m'+n+'c'+(i+1)]&&ST.build['m'+n+'c'+(i+1)].done;
   return`${BK?`<h3 class="sec">Build it first <small>— discover the rule yourself before you read it</small></h3><div data-w="build" data-k="m${n}c${i+1}"></div><div class="bld-rest" ${BD?'':'hidden'}>`:''}${(typeof DEEP!='undefined'&&DEEP['m'+n+'c'+(i+1)])?`<a class="deep-cta" href="#deep-m${n}c${i+1}"><span>🧠</span><span><b>New · Understand it fully</b><small>Find the pattern yourself, see WHY it is true, the traps, and how to spot it in any figure.</small></span><b class="dc-go">Open →</b></a>`:''}<div class="simple1"><div class="s1-k">💡 In one sentence</div><div class="s1-t">${LY.say||''}</div>${LY.life?`<div class="s1-l">🏠 You have seen this: ${LY.life}</div>`:''}</div>
@@ -103,13 +103,13 @@ function skipCheck(box,key,n,nextHref,btn){box.hidden=false;btn.disabled=true;co
 let curN=null;V.addEventListener('mvdone',()=>{if(curN===null)return;const a=$('.stp a.on',V);if(a)a.classList.add('dn')});
 function homeView(){curN=null;
  const last=ST.last,lastLbl=last?(()=>{const [p,id]=last.split('-');const n=p=='start'?0:+p.slice(1),s=screens(n).find(x=>x.id==id);return s?(n?'Module '+n+' · ':'Start here · ')+s.t:''})():'';
- V.innerHTML=`<section class="hero band"><div class="hero-in"><div class="hero-txt"><p class="kick">Grade 7 · IIT Foundation · self-paced</p><h1>Circles</h1><p class="lead">Watch every property come alive, drag it yourself, and see <em>why</em> it is true. By the end you will solve every question in your book’s Circles chapter — Level I, II and III — on your own.</p>
+ V.innerHTML=`<section class="hero band"><div class="hero-in"><div class="hero-txt"><p class="kick">Grade 7 · IIT Foundation · self-paced</p><h1>${TXT.name}</h1><p class="lead">${TXT.lead}</p>
  <div class="hero-say">${say('why','Hello! I am Asha Ma’am.','Follow the path, one stop at a time. Every idea has a short animation — and the big ones have a real video too. Watch for my ⭐ Important notes!')}</div><div class="cta">${last?`<a class="btn big glow" href="#${last}">▶ Continue: ${lastLbl}</a><a class="btn big ghost" href="#start">Start here</a>`:`<a class="btn big glow" href="#start">▶ Start the journey</a><a class="btn big ghost" href="#m1">Jump to Module 1</a>`}</div></div>
  <div class="journey" id="journey" aria-label="Learning journey map"><svg></svg></div></div></section>
  <section class="band how"><h2>Every concept is taught the same way</h2><div class="howrow">${[['Why','Why do I need this? One line that tells you where the idea helps.','why'],['Watch','A step-by-step animation. Tap Next at your own speed — or Play all.','watch'],['Read','The same idea in plain English, then in formal maths.','read'],['Try','Drag and slide the figure yourself. Numbers update live.','try'],['Check','A quick question, then worked examples that show how to look at a problem.','check']].map((x,i)=>`<div class="how-c"><svg viewBox="0 0 64 64" class="how-i">${howIcon(i)}</svg><b>${i+1}. ${x[0]}</b><p>${x[1]}</p></div>`).join('')}</div>
- <div class="legend"><b>Colour code used in every diagram:</b><span><i style="background:#7C3AED"></i>circle</span><span><i style="background:#10B981"></i>radius</span><span><i style="background:#4F46E5"></i>chord / sides</span><span><i style="background:#F59E0B"></i>arc</span><span><i style="background:#0EA5E9"></i>tangent</span><span><i style="background:#F4634E"></i>angles</span></div></section>
- <section class="band mods"><h2>${MODS.length} modules, one idea at a time</h2><div class="mgrid">${MODS.map(m=>{const p=Math.round(modPct(m.n)*100);return`<article class="mcard"><a class="mc-pic" href="#m${m.n}" tabindex="-1" aria-hidden="true">${artSVG(MODART[m.n][0])}</a><a class="mc-top" href="#m${m.n}"><svg viewBox="-24 -24 48 48" class="mc-i">${modIcon(m.n)}</svg><span><small>Module ${m.n}</small><b>${m.title}</b></span></a><div class="pbar"><i style="width:${p}%"></i></div><ol>${CM[m.n].map((c,i)=>`<li class="${ST.seen['m'+m.n+'c'+(i+1)]?'dn':''}"><a href="#m${m.n}-c${i+1}">${c[0]}</a></li>`).join('')}</ol></article>`}).join('')}</div></section>
- <section class="band trips"><h2>Side trips</h2><div class="tgrid"><a href="#asha" class="trip" style="border-color:#DB2777;background:#FDF2F8"><b>🤖 Asha Ma’am · your tutor</b><span>Looks things up in your lessons and textbook, tests you, and changes how she teaches you</span></a><a href="#mock" class="trip" style="border-color:#4F46E5;background:#EEF0FF"><b>🎯 Mock test · 150 marks</b><span>50 fresh JEE-Foundation questions · +3 / −1 · a report that finds WHY each answer went wrong</span></a><a href="#coach" class="trip" style="border-color:#10B981;background:#ECFDF5"><b>🧭 Coach</b><span>Fixes weak properties in a new way, with fresh questions from easy to test level · Asha Ma’am live</span></a><a href="#revise" class="trip" style="border-color:#F59E0B;background:#FFFBEB"><b>⚡ Quick revision</b><span>Every property on one page, with its video — for a quick look before the exam</span></a><a href="#practice" class="trip"><b>Practice Arena</b><span>${Q.length} questions · all your book’s questions + extra · hints and full solutions</span></a><a href="#games" class="trip"><b>Play &amp; Test</b><span>Four games to lock it in</span></a><a href="#videos" class="trip"><b>🎥 Video shelf</b><span>All the concept videos in one place</span></a><a href="#lab" class="trip"><b>3D Lab</b><span>Slice a ball, roll a can: circles in 3D</span></a><a href="#teacher" class="trip t-only"><b>Teacher plan</b><span>Lesson flow, misconceptions, printable sets, notes on the book</span></a></div></section>`;
+ ${TXT.legend?`<div class="legend">${TXT.legend}</div>`:''}</section>
+ <section class="band mods"><h2>${MODS.length} modules, one idea at a time</h2><div class="mgrid">${MODS.map(m=>{const p=Math.round(modPct(m.n)*100);return`<article class="mcard">${MODART[m.n]?`<a class="mc-pic" href="#m${m.n}" tabindex="-1" aria-hidden="true">${artSVG(MODART[m.n][0])}</a>`:''}<a class="mc-top" href="#m${m.n}"><svg viewBox="-24 -24 48 48" class="mc-i">${modIcon(m.n)}</svg><span><small>Module ${m.n}</small><b>${m.title}</b></span></a><div class="pbar"><i style="width:${p}%"></i></div><ol>${CM[m.n].map((c,i)=>`<li class="${ST.seen['m'+m.n+'c'+(i+1)]?'dn':''}"><a href="#m${m.n}-c${i+1}">${c[0]}</a></li>`).join('')}</ol></article>`}).join('')}</div></section>
+ <section class="band trips"><h2>Side trips</h2><div class="tgrid"><a href="#asha" class="trip" style="border-color:#DB2777;background:#FDF2F8"><b>🤖 Asha Ma’am · your tutor</b><span>Looks things up in your lessons and textbook, tests you, and changes how she teaches you</span></a><a href="#mock" class="trip" style="border-color:#4F46E5;background:#EEF0FF"><b>🎯 Mock test · 150 marks</b><span>50 fresh JEE-Foundation questions · +3 / −1 · a report that finds WHY each answer went wrong</span></a><a href="#coach" class="trip" style="border-color:#10B981;background:#ECFDF5"><b>🧭 Coach</b><span>Fixes weak properties in a new way, with fresh questions from easy to test level · Asha Ma’am live</span></a><a href="#revise" class="trip" style="border-color:#F59E0B;background:#FFFBEB"><b>⚡ Quick revision</b><span>Every property on one page, with its video — for a quick look before the exam</span></a><a href="#practice" class="trip"><b>Practice Arena</b><span>${Q.length} questions · all your book’s questions + extra · hints and full solutions</span></a><a href="#games" class="trip"><b>Play &amp; Test</b><span>Four games to lock it in</span></a><a href="#videos" class="trip"><b>🎥 Video shelf</b><span>All the concept videos in one place</span></a>${TXT.lab?`<a href="#lab" class="trip"><b>3D Lab</b><span>${TXT.lab}</span></a>`:''}<a href="#teacher" class="trip t-only"><b>Teacher plan</b><span>Lesson flow, misconceptions, printable sets, notes on the book</span></a></div></section>`;
  drawJourney();bindGo(V)}
 function howIcon(i){const s=[`<circle cx="32" cy="32" r="22" fill="#FEF3C7"/><text x="32" y="40" font-size="26" font-weight="800" text-anchor="middle" fill="#B45309">?</text>`,
  `<rect x="8" y="14" width="48" height="34" rx="6" fill="#EEF2FF" stroke="${C.side}" stroke-width="3"/><path d="M27 23 L41 31 L27 39 Z" fill="${C.side}"/>`,
@@ -130,10 +130,10 @@ function drawJourney(){const host=$('#journey');if(!host)return;const svg=$('svg
   svg.innerHTML=s;$$('.jst',svg).forEach(g=>{g.onclick=()=>location.hash=g.dataset.h;g.onkeydown=e=>{if(e.key=='Enter')location.hash=g.dataset.h}})};
  if(jro)jro.disconnect();jro=new ResizeObserver(draw);jro.observe(host);draw()}
 function simpleView(id){curN=null;
- const T={practice:['Practice Arena','Every question from your book’s Circles chapter (Level I, II, III · Teacher Task and Student Task), plus extra practice. Filter by module, level, format or task. Stuck? Tap <b>🧠 Reveal next thought</b>.','<div data-w="arena"></div>'],
+ const T={practice:['Practice Arena',TXT.practice,'<div data-w="arena"></div>'],
   games:['Play &amp; Test','Four games to lock it in.','<div class="tabs" id="gtabs"></div><div id="gbody"></div>'],
   lab:['3D Lab · Circles you can hold','Drag to rotate. Slice a ball with a knife and watch the circle grow and shrink — the biggest slice goes through the centre, just like the diameter is the longest chord.','<div class="card"><div data-w="lab3d"></div></div>'],
-  revise:['Remember: all the rules in one place','All the circle properties in one place — the rule, a picture, a memory trick, how to spot it in a figure, and its video. Perfect for the night before the exam. Tick “I know this” as you go, or hide the answers to test yourself.','<div data-w="revise"></div>'],
+  revise:['Remember: all the rules in one place',TXT.revise,'<div data-w="revise"></div>'],
   videos:['🎥 Video shelf','Every concept video in one place. Each one is short — watch it, then try the matching screen.','<div data-w="videoShelf"></div>'],
   teacher:['Teacher / Mentor view','Lesson flow, misconceptions &amp; printable sets.','<div id="tvBody"></div>']}[id];
  V.innerHTML=`<section class="simple"><a href="#home" class="back">← Journey</a><h1 class="ptitle">${T[0]}</h1><p class="intro">${T[1]}</p>${T[2]}</section>`;
@@ -144,7 +144,16 @@ function teacherView(){const b=$('#tvBody');b.innerHTML=`${typeof howToTeach=='s
 <div class="card"><h3>Site map &amp; ${MODS.length}-module curriculum blueprint</h3><div style="overflow:auto"><table class="t" style="text-align:left"><tr><th>#</th><th>Module</th><th>Concepts covered</th><th>Interactive widgets · 3D · video · game</th></tr>${MODS.map(m=>`<tr><td>${m.n}</td><td style="text-align:left"><b>${m.title}</b></td><td style="text-align:left">${m.cov.map(c=>'• '+c).join('<br>')}</td><td style="text-align:left">${m.wid.map(c=>'• '+c).join('<br>')}</td></tr>`).join('')}<tr><td>★</td><td style="text-align:left"><b>3D Lab</b></td><td style="text-align:left">Slicing a sphere, a cylinder and a cone · great circle = diameter idea</td><td style="text-align:left">Three.js: rotate, slice</td></tr><tr><td>★</td><td style="text-align:left"><b>Arena</b></td><td style="text-align:left">${Q.length} questions · Level 1–3 · 6 formats</td><td style="text-align:left">Hint 1 → Hint 2 → full solution</td></tr></table></div></div>
 <div class="card tg-links"><h3>More for teachers</h3><div class="tgl"><a href="#lessons"><b>Lesson plans</b><span>A full plan for each of the 7 modules: objectives, timing, concept notes, exit ticket.</span></a><a href="#activities"><b>Learn by doing</b><span>All 11 hands-on activities with materials and steps.</span></a><a href="#qsets"><b>Question sets</b><span>The textbook’s Teacher Task and Student Task questions, with answers.</span></a></div></div>`;if(typeof TNAV=='string'){b.insertAdjacentHTML('afterbegin',TNAV);const t=$('.tch-tabs a[data-tt=teacher]',b);if(t)t.classList.add('on')}mountAll(b)}
 /* ---------- router ---------- */
-function route(){const h=(location.hash||'').slice(1)||(ST.welcomed?'home':'welcome');closeHelp();if(typeof mockStop=='function')mockStop();
+let tpFirst=true;
+function route(){const raw=(location.hash||'').slice(1);let h=raw||(ST.welcomed?'home':'welcome');
+ /* which chapter? '#sav7-m1-c2' → sav7. A bare link: on first load it means Circles (old links keep working); inside a chapter it means that chapter. */
+ if(typeof tpParse=='function'){const P=raw?tpParse(raw):{topic:null,h};let tp=P.topic;h=P.h;const first=tpFirst;tpFirst=false;
+  if(!TP_GLOBAL.test(h)){if(!tp)tp=!raw?(ST.topic&&CHAPTERS.some(c=>c.id==ST.topic&&c.status=='live')?ST.topic:'circles'):first||!tpHas(h)?'circles':TPK.cur;
+   if(tp!=TPK.cur){topicSwitch(tp).then(route,e=>{console.error(e);toast('This chapter could not be opened. Please try again.')});return}
+   if(raw&&tp!='circles'&&!P.topic){location.replace('#'+tp+'-'+h);return}
+   if(raw&&raw.startsWith('circles-')){location.replace('#'+h);return}}}
+ closeHelp();if(typeof mockStop=='function')mockStop();
+ if(typeof tpSoon=='function'&&tpSoon(h)){curN=null;tpSoonView(h);tpLinks();return}
  let m;if((m=h.match(/^m([1-9])(?:-([a-z0-9]+))?$/))&&+m[1]<=MODS.length)moduleView(+m[1],m[2]||'why');
  else if(m=h.match(/^start(?:-([a-z]+))?$/))moduleView(0,m[1]||'why');
  else if(m=h.match(/^mock(?:-(run|report-\d+))?$/))mockView(m[1]);
@@ -156,7 +165,7 @@ function route(){const h=(location.hash||'').slice(1)||(ST.welcomed?'home':'welc
  else if(typeof PLUS_ROUTE=='function'&&PLUS_ROUTE(h)){}
  else todayView();
  $$('.topnav a').forEach(a=>{const k=a.getAttribute('href').slice(1);a.classList.toggle('on',h==k||h.startsWith(k+'-'))});
- window.scrollTo(0,0);updHud();if(typeof shellSync=='function')shellSync(h)}
+ window.scrollTo(0,0);updHud();if(typeof shellSync=='function')shellSync(h);if(typeof tpLinks=='function')tpLinks()}
 /* ---------- compatibility with the original widgets ---------- */
 window.renderMod=i=>{location.hash=i>=MODS.length?'practice':'m'+(i+1)};
 window.go=id=>{const map={lab:'lab',play:'games',arena:'practice',why:'start',videos:'videos'};if(map[id])location.hash=map[id]};
@@ -173,5 +182,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('#helpBtn').onclick=openHelp;$('#helpClose').onclick=closeHelp;$('#help').addEventListener('click',e=>{if(e.target.id=='help')closeHelp()});document.addEventListener('keydown',e=>{if(e.key=='Escape')closeHelp()});
  $('#modNav').innerHTML=MODS.map(m=>`<a href="#m${m.n}" title="Module ${m.n}: ${m.title}" aria-label="Module ${m.n}: ${m.title}">${m.n}</a>`).join('');
  window.addEventListener('hashchange',route);route()});
+/* rebuild what this file derived from the chapter's content (topic.js calls it on a chapter switch) */
+window.appTopicReset=()=>{STA.length=0;STA.push({k:'start',h:'start',t:'Start here',s:'Why & how'},...MODS.map(m=>({k:m.n,h:'m'+m.n,t:'Module '+m.n,s:m.short})),{k:'practice',h:'practice',t:'Practice',s:Q.length+' questions'});
+ const mn=$('#modNav');if(mn)mn.innerHTML=MODS.map(m=>`<a href="#m${m.n}" title="Module ${m.n}: ${m.title}" aria-label="Module ${m.n}: ${m.title}">${m.n}</a>`).join('');curN=1};
 window.setMode=setMode;window.modPct=modPct;window.screens=screens;window.scrDone=scrDone;window.appSetCur=v=>{curN=v};
 }

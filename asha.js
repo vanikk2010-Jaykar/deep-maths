@@ -163,7 +163,7 @@ function drCard(id,title,nts,ui){const k='dc'+id+Math.random().toString(36).slic
 
 /* one chat engine for the coach card and the #asha page */
 function ashaEngine(h,opt){opt=opt||{};const c=opt.c||null,turns=[];let busy=false,pendingQ=null;
- h.innerHTML=`<div class="chat-l"></div>${opt.starters?`<div class="ag-start">${opt.starters.map(s=>`<button class="pill" data-s="${tEsc(s)}">${tEsc(s)}</button>`).join('')}</div>`:''}<div class="chat-in"><textarea rows="2" placeholder="${c?'Ask about '+tEsc(cinfo(c).title)+' — or say “test me”':'Ask anything about circles — or say “test me on my weakest topic”'}"></textarea><div class="tabs"><button class="btn sm" data-send>Ask</button><span class="ag-mode"></span></div></div>`;
+ h.innerHTML=`<div class="chat-l"></div>${opt.starters?`<div class="ag-start">${opt.starters.map(s=>`<button class="pill" data-s="${tEsc(s)}">${tEsc(s)}</button>`).join('')}</div>`:''}<div class="chat-in"><textarea rows="2" placeholder="${c?'Ask about '+tEsc(cinfo(c).title)+' — or say “test me”':TXT.askPh}"></textarea><div class="tabs"><button class="btn sm" data-send>Ask</button><span class="ag-mode"></span></div></div>`;
  const ta=$('textarea',h),Lg=$('.chat-l',h),mode=$('.ag-mode',h),m=micBtn(ta);if(m)$('.tabs',h).insertBefore(m,mode);
  const UPC=typeof upControl=='function'?upControl($('.tabs',h)):null;if(UPC)$('.tabs',h).insertBefore($('.up-btn',h),mode);
  const showMode=()=>{mode.textContent=AI.tools?'🤖 Agent mode: Asha Ma’am can search, test you and plan':AI.tools===false?'📚 Asha Ma’am answers from the notes':''};showMode();toolsCheck().then(showMode);document.addEventListener('aitools',showMode);
@@ -212,7 +212,7 @@ function ashaView(){if(typeof mockStop=='function')mockStop();kbBuild();
  <details class="card"><summary><b>🔎 Search the notes yourself</b> <small>(lessons, rule cards, common mistakes, worked examples, book questions, textbook pages)</small></summary><div data-w="kbFind"></div></details>
  <p class="syncst">${syncLabel()}</p></section>`;
  mountAll(VW())}
-WG.ashaPage=h=>ashaEngine(h,{starters:['Draw and explain: O is the centre, ∠AOB = 110° and P is on the major arc. Find ∠APB.','Plan my practice for today','Test me on my weakest property','I don’t understand tangents','Why is the angle in a semicircle 90°?','How do I start a question with crossing chords?']});
+WG.ashaPage=h=>ashaEngine(h,{starters:TXT.starters});
 WG.kbFind=h=>{h.innerHTML=`<div class="kb-in"><input type="search" placeholder="e.g. tangent radius 90, cyclic quadrilateral, equal chords"><button class="btn sm">Search</button></div><div class="kb-out"></div>`;
  const inp=$('input',h),out=$('.kb-out',h);const go=()=>{const r=kbSearch(inp.value,8);out.innerHTML=r.length?r.map(d=>`<div class="kb-r"><div class="kb-h">${KIND[d.kind][0]} <b>${tEsc(d.title)}</b> <small>${tEsc(d.where)}</small>${d.link?` <a href="${d.link}">Open →</a>`:''}</div><p>${tEsc(d.text.slice(0,260))}${d.text.length>260?'…':''}</p></div>`).join(''):(inp.value.trim()?'<p class="ai-note">Nothing found — try other words.</p>':'')};
  $('button',h).onclick=go;inp.onkeydown=e=>{if(e.key=='Enter')go()}};
