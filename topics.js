@@ -24,7 +24,7 @@ const CHAPTERS=[
  {id:'tri7',g:7,f:'tri',name:'Triangles and their properties',covers:['Angle sum property','Exterior angle property','Isosceles and equilateral triangles','Pythagoras theorem']},
  {id:'cong7',g:7,f:'tri',name:'Congruence of triangles',covers:['SSS, SAS, ASA and RHS','Congruent parts','Using congruence in figures']},
  {id:'circles',g:7,f:'circ',name:'Circles',grades:'Grade 7 · IIT Foundation',status:'live',home:'#home',covers:['Parts of a circle, chords and arcs','Circumference and area','Chord properties','Angles in a circle','Cyclic quadrilaterals','Tangents']},
- {id:'sav7',g:7,f:'mens',name:'Surface area and volume – 1',grades:'Grade 7 · IIT Foundation',status:'soon',home:'#sav7-home',files:['topics/sav7/kit.js','topics/sav7/m1.js','topics/sav7/m1d.js','topics/sav7/m2.js','topics/sav7/m2d.js','topics/sav7/gen.js','topics/sav7/bank.js'],covers:['Solids: faces, edges and vertices; prisms, pyramids, cylinders, cones and spheres','Cuboid and cube: surface area, volume and diagonal','Boxes, walls, tanks and bricks','Prisms','Cylinders and pipes','Cones','Spheres and hemispheres; melting and recasting']},
+ {id:'sav7',g:7,f:'mens',name:'Surface area and volume – 1',grades:'Grade 7 · IIT Foundation',status:'soon',pilot:'Modules 1 and 2',home:'#sav7-home',files:['topics/sav7/kit.js','topics/sav7/m1.js','topics/sav7/m1d.js','topics/sav7/m2.js','topics/sav7/m2d.js','topics/sav7/gen.js','topics/sav7/bank.js'],covers:['Solids: faces, edges and vertices; prisms, pyramids, cylinders, cones and spheres','Cuboid and cube: surface area, volume and diagonal','Boxes, walls, tanks and bricks','Prisms','Cylinders and pipes','Cones','Spheres and hemispheres; melting and recasting']},
  {id:'mens7',g:7,f:'mens',name:'Perimeter and area',covers:['Area of parallelograms and triangles','Circumference and area of a circle','Paths and borders']},
  {id:'quad8',g:8,f:'quad',name:'Understanding quadrilaterals',covers:['Polygons and their angle sums','Parallelogram, rhombus, rectangle, square','Kite and trapezium']},
  {id:'cons8',g:8,f:'build',name:'Practical geometry',covers:['Constructing quadrilaterals','Special cases']},
@@ -81,6 +81,7 @@ function chapterPreview(id){const t=TOPIC(id);if(t.id!=id)return chaptersView();
  VW().innerHTML=`<section class="npg chpv" style="--h:${t.hue};--t:${t.tint};--d:${t.deep}"><div class="chpv-h"><svg viewBox="0 0 48 48" aria-hidden="true">${topicGlyph(t.glyph,t.hue)}</svg><div><p>${t.grade} · ${FAM[t.f].n}</p><h1>${t.name}</h1></div></div>
   <p class="chpv-s">${t.status=='soon'?'This chapter is being built now.':'This chapter is planned: it is not built yet.'} It will be taught the same way as Circles: watch it, drag it, try it, and ask Asha Ma’am, with its own mistakes check and practice.</p>
   <h2>What it will cover</h2><ul class="chpv-l">${t.covers.map(x=>`<li>${x}</li>`).join('')}</ul>
-  <div class="rowb"><a class="btn" href="#chapters">Back to all chapters</a><button class="btn alt" data-ch="circles">Learn Circles now</button></div></section>`;
+  ${t.pilot?`<p class="chpv-s"><b>Ready to try:</b> ${t.pilot}. The rest is being built.</p>`:''}
+  <div class="rowb">${t.pilot?`<a class="btn" href="${t.home}">Try ${t.pilot}</a>`:''}<a class="btn${t.pilot?' alt':''}" href="#chapters">Back to all chapters</a><button class="btn alt" data-ch="circles">Learn Circles now</button></div></section>`;
  VW().onclick=e=>{const b=e.target.closest('[data-ch]');if(b){VW().onclick=null;openChapter(b.dataset.ch)}}}
 const topicsView=chaptersView;
