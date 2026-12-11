@@ -81,7 +81,7 @@ const XP={
 Object.assign(PH3,XP);
 let ph3n=0;
 function ph3SVG(id,cls=''){const P=PH3[id],g='ph3g'+(++ph3n);
- return`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" class="art art3d ${cls}" role="img" aria-label="${P.alt}"><defs><radialGradient id="${g}" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="${P.bg[0]}"/><stop offset="1" stop-color="${P.bg[1]}"/></radialGradient></defs><rect width="320" height="200" fill="url(#${g})"/>${P.draw?P.draw():`<image href="pics/3d/${id}.webp" width="320" height="200" preserveAspectRatio="xMidYMid slice"/>`}<g class="ov">${P.shape()}</g></svg>`}
+ return`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" class="art art3d ${cls}" role="img" aria-label="${P.alt}"><defs><radialGradient id="${g}" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="${P.bg[0]}"/><stop offset="1" stop-color="${P.bg[1]}"/></radialGradient></defs><rect width="320" height="200" fill="url(#${g})"/><g class="ph3-obj">${P.draw?P.draw():`<image href="pics/3d/${id}.webp" width="320" height="200" preserveAspectRatio="xMidYMid slice"/>`}</g><g class="ov">${P.shape()}</g></svg>`}
 window.PH3=PH3;window.ph3SVG=ph3SVG;
 
 /* ---------- one real-life hook at the start of every lesson ----------

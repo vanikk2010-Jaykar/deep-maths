@@ -132,3 +132,10 @@
 .lv .lv-k,.hk-k{color:var(--ink)}
 #helpBtn.helpb b{color:color-mix(in srgb,var(--tp,var(--kumkum)) 65%,var(--ink))}
 span.kd.kd-C,.kd.kd-C{background:color-mix(in srgb,var(--peacock) 78%,var(--ink))}
+/* 3D pictures turn once all the way round (like a turntable) when the mouse is over them.
+   The picture and its "Spot the shape" lines turn together about the centre, so they stay lined up. */
+@keyframes ph3Turn{0%{transform:scaleX(1)}25%{transform:scaleX(0)}50%{transform:scaleX(-1)}75%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.art3d .ph3-obj,.art3d .ov{transform-box:view-box;transform-origin:50% 50%}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .art3d:hover .ph3-obj,.art3d:hover .ov{animation:ph3Turn 1.6s cubic-bezier(.45,.05,.55,.95) 1}
+}
