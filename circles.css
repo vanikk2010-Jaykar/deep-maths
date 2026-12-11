@@ -136,6 +136,7 @@ span.kd.kd-C,.kd.kd-C{background:color-mix(in srgb,var(--peacock) 78%,var(--ink)
    The picture and its "Spot the shape" lines turn together about the centre, so they stay lined up. */
 @keyframes ph3Turn{0%{transform:scaleX(1)}25%{transform:scaleX(0)}50%{transform:scaleX(-1)}75%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 .art3d .ph3-obj,.art3d .ov{transform-box:view-box;transform-origin:50% 50%}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
- .art3d:hover .ph3-obj,.art3d:hover .ov{animation:ph3Turn 1.6s cubic-bezier(.45,.05,.55,.95) 1}
-}
+/* turn on mouse hover, and on a tap (class .spin, added by life.js) for touch screens */
+.art3d:hover .ph3-obj,.art3d:hover .ov,.art3d.spin .ph3-obj,.art3d.spin .ov,
+.rv-fig:hover,.rv-fig.spin,.pic-zoom:hover .pic-img,.pic-img.spin{animation:ph3Turn 1.6s cubic-bezier(.45,.05,.55,.95) 1}
+.rv-fig,.pic-img{transform-origin:50% 50%}

@@ -185,3 +185,7 @@ window.liveCard=liveCard;window.ideaOf=ideaOf;
 
 /* tap "Spot the shape" on a lesson hook */
 document.addEventListener('click',e=>{const b=e.target.closest('.hk-spot');if(!b)return;const f=b.closest('.hook3d'),on_=f.classList.toggle('show');b.setAttribute('aria-pressed',on_);b.textContent=on_?'Hide the shape':'Spot the shape'});
+
+/* touch screens have no hover: a tap turns the picture once */
+document.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse')return;const el=e.target.closest('svg.art3d,svg.rv-fig,.pic-img');if(!el||el.classList.contains('spin'))return;
+ el.classList.add('spin');setTimeout(()=>el.classList.remove('spin'),1700)},{passive:true});
