@@ -20,13 +20,16 @@ To understand a concept fully, a child needs all four: **what it is, what is alw
 Each module follows the same path:
 
 1. **Readiness check:** 6 quick questions (about 5 minutes) on what the child needs from earlier grades, with a short refresher for any gap. An optional full check has 12.
-2. **Lessons** (41 in all). Each lesson teaches one **concept** (what something is: its name and its definition), **property** (what is always true about it, and why) or **skill** (how to use it in problems). Every lesson has six stages, concrete → pictorial → abstract, discover first and name it next:
-   1. *Wonder*: a puzzle before the idea is known.
-   2. *Hands-on*: try it with a roti, a bangle or a thread.
-   3. *Notice*: drag the figure. What changes? What stays the same? Make a guess, then test it.
-   4. *The concept / property / skill & why*: named only now, in one sentence, with the reason and the concepts it is built on.
-   5. *Use it*: **when to use it** (what to look for, what it finds, question words, careful), traps, the idea in disguise, and a **What if…?** question.
-   6. *Check*: three questions. Two right first time and the lesson is **understood** ✓. Then an optional **IIT Foundation challenge** of three different questions: get 2 of the 3 right the first time and the lesson is **mastered** ★. A child who already knows a lesson can skip it with a quick check.
+2. **Lessons** (41 in all). Each lesson teaches one **concept** (what something is: its name and its definition), **property** (what is always true about it, and why) or **skill** (how to use it in problems). Every lesson has eight stages, concrete → pictorial → abstract, real life first, discover next, name it last:
+   1. *Connect*: where the idea lives in real life (a 3D picture with “Spot the shape”), a question to wonder about, and why it is worth learning.
+   2. *Explore*: a puzzle before the idea is known, then try it with a roti, a bangle or a thread.
+   3. *Discover*: drag the figure. What changes? What stays the same? Make a guess, then test it.
+   4. *Understand*: the concept, property or skill is named only now, in one sentence, with the reason it is true and the concepts it is built on.
+   5. *Reason*: where it stops working (traps), a **What if…?** question, “think, don’t calculate” and a pause-and-think check.
+   6. *Apply*: **when to use it**, the idea in disguise, then three questions. Two right first time and the lesson is **understood** ✓.
+   7. *Challenge*: three IIT Foundation questions the child has not seen, unlocked once the lesson is understood. Two right first time and the lesson is **mastered** ★.
+   8. *Reflect*: say the rule in your own words and compare, say how sure you are, and name what is still unclear (with links to fix it).
+   A child who already knows a lesson can skip it with a quick check.
 3. **Practise:** fresh questions every time, Today’s 5, mock tests and the Coach.
 4. **Stuck? Ask Asha Ma’am.** She explains, gives hints and can read a photo of the child’s working.
 5. **Find my hidden mistakes:** a check that spots the wrong idea behind a wrong answer, not just the wrong answer.

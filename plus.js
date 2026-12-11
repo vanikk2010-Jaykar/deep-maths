@@ -194,7 +194,7 @@ function checkView(){VW().innerHTML=PG('Check my working','Take a photo of your 
   <label class="ck-l">Or type your working<textarea id="ckW" rows="4" placeholder="Step 1: …&#10;Step 2: …"></textarea></label>
   <div class="tabs ck-tabs"></div><button class="btn big" id="ckGo" data-ai ${aiOn()?'':'hidden'}>Check my working</button></div>
   <ol class="ck-how"><li>Write your working neatly, one step per line.</li><li>Take a photo, or paste a screenshot.</li><li>Asha Ma’am marks each step ✓ or ✗ and gives a hint for the first wrong one. She does not give away the answer.</li></ol></div>
-  <div id="ckOut"></div><p class="ai-off" data-noai ${aiOn()?'hidden':''}>Checking working needs Asha Ma’am, which works when this site is opened in Claude while signed in.</p>`);
+  <div id="ckOut"></div><p class="ai-off" data-noai ${aiOn()?'hidden':''}>Checking working needs Asha Ma’am, which is not switched on in this copy of the site right now.</p>`);
  const tabs=$('.ck-tabs',VW()),UPC=upControl(tabs);const m=micBtn($('#ckW'));if(m)tabs.appendChild(m);
  $('#ckGo').onclick=async()=>{const q=$('#ckQ').value.trim(),w=$('#ckW').value.trim(),files=UPC.take();if(!files.length&&!w){toast('Add a photo of your working, or type it');return}
   const out=$('#ckOut');out.innerHTML='<p class="ai-note">Reading your working…</p>';let imgs=[],extra='';

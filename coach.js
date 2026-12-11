@@ -16,7 +16,7 @@ function coachView(sub){mockStop();if(sub)return coachProp(sub);
   ${nextC?`<a class="btn big" href="#coach-${nextC}">${items.length==left.length?'Start':'Continue'}: ${cinfo(nextC).title} →</a>`:`<div class="cp-done">🎉 <b>Every property in your plan is fixed.</b> You have solved test-level questions on each one by yourself. Time to check it on a brand-new paper.<br><a class="btn big" href="#mock">Take Mock ${TS.mocks.length+1} →</a></div>`}</div>`
  :`${say('why','How the coach works','Take a <a href="#mock">🎯 mock test</a> first. Your report tells the coach which properties went wrong and <b>why</b> — and the coach teaches each one in a new way, with fresh questions. You can also pick any property below to practise right now.')}`}
  <div class="card" data-ai ${aiOn()?'':'hidden'}><h3>💬 Ask Asha Ma’am anything about circles</h3><div data-w="ashaChat"></div></div>
- <p class="ai-off" data-noai ${aiOn()?'hidden':''}>💡 Asha Ma’am’s live help (new explanations, “why is my answer wrong?”, checking your thinking) works when this site is opened in Claude while signed in. Everything else on this page works anywhere.</p>
+ <p class="ai-off" data-noai ${aiOn()?'hidden':''}>💡 Asha Ma’am’s live help (new explanations, “why is my answer wrong?”, checking your thinking) is not switched on in this copy of the site right now. Everything else on this page works anywhere.</p>
  <h3 class="sec">Practise any property</h3><p class="intro">Fresh questions every time — the numbers and figures change, so you can never just remember the answer.</p>
  ${MODS.map(m=>`<div class="cp-mod"><b>${m.n} · ${m.title}</b><div class="cp-props">${CM[m.n].map((x,i)=>{const c='m'+m.n+'c'+(i+1),s=TS.coach[c];return`<a href="#coach-${c}" class="cp-p ${s&&s.done?'dn':''}">${s?pips(s):''}<span>${x[0]}</span></a>`}).join('')}</div></div>`).join('')}
  <p class="syncst">${syncLabel()}</p></section>`;
@@ -30,7 +30,7 @@ function coachProp(c){if(!GEN[c]){location.hash='coach';return}const I=cinfo(c),
  <details class="card cp-new" ${s.hist.length&&s.wayBy!='asha'?'':'open'}><summary><b>${WAY[s.way][0]} A new way to see it · ${WAY[s.way][1]}</b><small>${s.wayBy=='asha'?'🤖 <b>Asha Ma’am chose this way for you:</b> '+tEsc(s.wayWhy||'')+(s.wayFirst?' 👉 First: '+tEsc(s.wayFirst):''):(inPlan&&s.cause?'Your mock: '+CAUSE[s.cause][0]+'. ':'')+WAY[s.way][2]}</small></summary><div id="cpWay"></div></details>
  <div class="card cp-lad"><div class="cp-lh"><b>Fresh questions</b><span class="lvtabs">${LVN.map((n,l)=>`<span class="${s.done||l<s.lv?'on':l==s.lv?'cur':''}">${l} · ${n}</span>`).join('')}</span></div><div id="cpQ"></div></div>
  <div class="card" data-ai ${aiOn()?'':'hidden'}><h3>💬 Ask Asha Ma’am about this property</h3><div data-w="ashaChat" data-c="${c}"></div></div>
- <p class="ai-off" data-noai ${aiOn()?'hidden':''}>💡 Asha Ma’am’s live help works when this site is opened in Claude while signed in.</p>
+ <p class="ai-off" data-noai ${aiOn()?'hidden':''}>💡 Asha Ma’am’s live help is not switched on in this copy of the site right now.</p>
  ${nextC?`<a class="btn alt" href="#coach-${nextC}">Next in my plan: ${cinfo(nextC).title} →</a>`:''}<p class="syncst">${syncLabel()}</p></section>`;
  const sb=$('#cpSay');if(sb){sb.hidden=!AI.tts;sb.onclick=()=>AI.tts&&AI.tts.speak(tPlain(I.full+'. Memory trick: '+I.trick),{rate:.92}).catch(()=>{})}
  $$('.cp-ways [data-way]').forEach(b=>b.onclick=()=>{s.way=b.dataset.way;s.wayBy=null;tsSave();coachProp(c)});if(typeof ashaWayUI=='function')ashaWayUI($('#cpAW'),c);

@@ -178,7 +178,7 @@ BQ({m:5,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q10 (p.155)',
  sol:['l₂ is a diameter, so the angle between l₁ and l₃ is 90°.','Let O be the centre (midpoint of l₂). The radius = ½l₂ = l₁.','So the triangle made by l₁ and two radii has all sides equal → it is equilateral.','The angle between l₁ and l₂ is <b>60°</b>.'],
  fig:{c:[[120,95,65]],p:{O:[120,95],X:'0@180',Y:'0@0',Z:'0@120'},s:'XY XZ ZY',d:'OZ',len:[['XY','l₂',14],['XZ','l₁'],['ZY','l₃']],ra:'XZY',hide:'XYZ'}});
 BQ({m:5,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q11 (p.156)',
- q:'O is the centre of the circle and ∠BDC = 42°. Then ∠ACB is',
+ q:'O is the centre of the circle, and AC and BD pass through O (they are diameters). If ∠BDC = 42°, then ∠ACB is',
  o:['42°','45°','48°','60°'],a:2,
  h1:'AC and BD pass through O — they are diameters. So ∠BCD = 90°… and ABCD is a rectangle.',
  h2:'Angles in the same segment are equal: ∠ACB = ∠ADB.',
@@ -186,7 +186,7 @@ BQ({m:5,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q11 (p.156)',
  fig:{c:[[120,95,68]],p:{O:[120,95],D:'0@138',C:'0@42',A:'0@222',B:'0@318'},s:'DC AB AC BD DA CB',a:[['BDC','42°',26],['ACB','?',20]]}});
 BQ({m:4,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q12 (p.156)',
  q:'In a circular lawn there is a 16 m long path in the form of a chord. If the path is 6 m away from the centre of the lawn, then the radius of the lawn is',
- o:['16 m','6 cm','10 m','8 m'],a:2,
+ o:['16 m','6 m','10 m','8 m'],a:2,
  h1:'Perpendicular from the centre bisects the chord.',
  h2:'radius² = 8² + 6².',
  sol:['Half the path = 8 m, distance from centre = 6 m.','radius² = 8² + 6² = 64 + 36 = 100.','radius = <b>10 m</b>.'],fig:null});

@@ -26,10 +26,10 @@ function thoughts(q){
  T.push(['C · Check it',CHKT[q.f]||CHKT.int]);return T}
 function card(el,q){
 let hints=0,th=0;const done=()=>ST.done['q'+q.id];
-const inp=(sq,k)=>sq.f=='mcq'?sq.o.map((o,i)=>`<label class="opt" style="display:block"><input type="radio" name="r${q.id}_${k}" value="${i}"> ${fm(o)}</label>`).join(''):`<input type="number" step="any" data-s="${k}" style="width:140px" placeholder="your answer">`;
+const inp=(sq,k)=>sq.f=='mcq'?sq.o.map((o,i)=>`<label class="opt" style="display:block"><input type="radio" name="r${q.id}_${k}" value="${i}"> <span class="opt-n">${i+1})</span> ${fm(o)}</label>`).join(''):`<input type="number" step="any" data-s="${k}" style="width:140px" placeholder="your answer">`;
 let body='';
-if(q.f=='mcq'||q.f=='ar'){const o=q.f=='ar'?AR:q.o;body=o.map((x,i)=>`<label class="opt" style="display:block"><input type="radio" name="r${q.id}" value="${i}"> ${q.f=='ar'?(i+1)+') ':''}${fm(x)}</label>`).join('')}
-else if(q.f=='multi')body=q.o.map((x,i)=>`<label class="opt" style="display:block"><input type="checkbox" name="r${q.id}" value="${i}"> ${fm(x)}</label>`).join('');
+if(q.f=='mcq'||q.f=='ar'){const o=q.f=='ar'?AR:q.o;body=o.map((x,i)=>`<label class="opt" style="display:block"><input type="radio" name="r${q.id}" value="${i}"> <span class="opt-n">${i+1})</span> ${fm(x)}</label>`).join('')}
+else if(q.f=='multi')body=q.o.map((x,i)=>`<label class="opt" style="display:block"><input type="checkbox" name="r${q.id}" value="${i}"> <span class="opt-n">${i+1})</span> ${fm(x)}</label>`).join('');
 else if(q.f=='int')body=`<input type="number" step="any" id="n${q.id}" style="width:160px" placeholder="type a number">`;
 else if(q.f=='comp')body=`<div class="passage">${q.pass}</div>`+q.subs.map((s,k)=>`<div data-sub="${k}" style="margin:8px 0"><b>${k+1}.</b> ${fm(s.q)}<br>${inp(s,k)}<span class="fb"></span></div>`).join('');
 else if(q.f=='match')body=`<table class="t m"><tr><th>List I</th><th>Pick from List II: ${q.right.map((r,j)=>(j+1)+') '+r).join(' · ')}</th></tr>${q.left.map((l,i)=>`<tr><td>${String.fromCharCode(80+i)}. ${l}</td><td><select data-m="${i}"><option value="">—</option>${q.right.map((r,j)=>`<option value="${j}">${j+1}) ${fm(r).replace(/<[^>]+>/g,'')}</option>`).join('')}</select></td></tr>`).join('')}</table>`;

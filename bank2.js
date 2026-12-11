@@ -308,7 +308,7 @@ BQ({m:6,L:2,t:'S',f:'match',ref:'Level II · Student Task · Q20 (p.166)',
   'The value of x (AD and BC are diameters)'+mf({c:[[100,80,55]],p:{O:[100,80],A:'0@220',B:'0@320',D:'0@40',C:'0@140'},s:'AB BD DC CA AD BC',a:[['OAB','40°',22],['ODB','x',20]]})],
  right:['105°','150°','160°','50°','220°'],a:[2,4,0,3],
  h1:'A: exterior angle 80° → ∠ABC = 100°, B is on the minor arc.',h2:'B: base angles of isosceles triangles at O. C: ∠BOC = 150° → A on the minor arc. D: the figure is a rectangle.',
- sol:['A: ∠ABC = 100° → ∠AOC = 2 × (180° − 100°) = 160°.','B: ∠AOB = 180° − 120° = 60°, ∠BOC = 180° − 100° = 80° → ∠AOC = 140° → reflex = 220°.','C: ∠BOC = 360° − 120° − 30° = 210° on the far side… A sees the reflex part: ∠BAC = ½(360° − 150°) = 105°.','D: ∠OBA = 40°, ∠ABD = 90° → x = ∠ODB = ∠OBD = 50°.','A–iii, B–v, C–i, D–iv (option 1).']});
+ sol:['A: ∠ABC = 100° → ∠AOC = 2 × (180° − 100°) = 160°.','B: ∠AOB = 180° − 120° = 60°, ∠BOC = 180° − 100° = 80° → ∠AOC = 140° → reflex = 220°.','C: ∠BOC = 120° + 30° = 150°, and A lies on the minor arc BC (between B and C). So A sees the major arc: ∠BAC = ½(360° − 150°) = 105°.','D: ∠OBA = 40°, ∠ABD = 90° → x = ∠ODB = ∠OBD = 50°.','A–iii, B–v, C–i, D–iv (option 1).']});
 BQ({m:7,L:2,t:'S',f:'match',ref:'Level II · Student Task · Q21 (p.167)',
  q:'A circle is inscribed in quadrilateral ABCD in which ∠B = 90°. AD = 23 cm, AB = 29 cm, BC = 25 cm and DS = 5 cm. Match the lists.',
  left:['AQ','Radius r','CD','PC'],right:['19 cm','14 cm','18 cm','11 cm'],a:[2,3,0,1],

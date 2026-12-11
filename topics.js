@@ -43,7 +43,7 @@ const CHAPTERS=[
  {id:'height10',g:10,f:'trig',name:'Heights and distances',covers:['Angle of elevation and depression','Solving real problems']},
  {id:'arc10',g:10,f:'mens',name:'Areas related to circles',covers:['Area of sector and segment','Combinations of figures']},
  {id:'sv10',g:10,f:'mens',name:'Surface areas and volumes',covers:['Combinations of solids','Converting one solid to another']}];
-CHAPTERS.forEach(c=>{const F=FAM[c.f];Object.assign(c,{hue:F.hue,tint:F.tint,deep:F.deep,glyph:F.glyph,status:c.status||'soon',grade:c.grades||'Grade '+c.g})});
+CHAPTERS.forEach(c=>{const F=FAM[c.f];Object.assign(c,{hue:F.hue,tint:F.tint,deep:F.deep,glyph:F.glyph,status:c.status||(['tri7','quad8','mens8'].includes(c.id)?'soon':'planned'),grade:c.grades||'Grade '+c.g})});
 const TOPICS=CHAPTERS;   /* older code calls them topics */
 const TOPIC=id=>CHAPTERS.find(t=>t.id==id)||CHAPTERS.find(t=>t.id=='circles');
 const curTopic=()=>TOPIC(ST.topic&&TOPIC(ST.topic).status=='live'?ST.topic:'circles');
@@ -68,16 +68,16 @@ function chaptersView(){if(typeof mockStop=='function')mockStop();ST.welcomed=1;
  const grades=[6,7,8,9,10];
  VW().innerHTML=`<section class="npg chp"><header class="ph"><h1>Geometry, Grade 6 to 10</h1><p>One journey, from points and lines to circles and trigonometry. Each chapter builds the ideas the next one needs. Pick the chapter you are studying now.</p></header>
  <div class="chp-key">${Object.values(FAM).map(F=>`<span style="--h:${F.hue};--t:${F.tint}"><i></i>${F.n}</span>`).join('')}</div>
- <section class="chp-g chp-now"><h2><span>Ready now</span></h2><div class="chp-row">${CHAPTERS.filter(c=>c.status=='live').map(t=>{const p=pct(t);return`<button class="chp-c live" data-ch="${t.id}" style="--h:${t.hue};--t:${t.tint};--d:${t.deep}"><span class="chp-ic"><svg viewBox="0 0 48 48" aria-hidden="true">${topicGlyph(t.glyph,t.hue)}</svg></span><span class="chp-t"><b>${t.name}</b><small>${t.grades} · ${p>0?Math.round(p*100)+'% done':'ready to start'}</small><span class="chp-bar"><i style="width:${Math.round(p*100)}%"></i></span></span><span class="chp-go">${p>0?'Continue':'Start'}</span></button>`}).join('')}</div></section>
- ${grades.map(g=>{const L=CHAPTERS.filter(c=>c.g==g||(c.id=='circles'&&g==7));return`<section class="chp-g"><h2><span>Grade ${g}</span><small>${L.filter(c=>c.status=='live').length?'':'coming soon'}</small></h2>
-  <div class="chp-row">${L.map(t=>{const live=t.status=='live',p=pct(t);return`<button class="chp-c ${live?'live':'soon'} ${cur&&cur.id==t.id?'cur':''}" data-ch="${t.id}" style="--h:${t.hue};--t:${t.tint};--d:${t.deep}">
+ <section class="chp-g chp-now"><h2><span>Available now</span></h2><div class="chp-row">${CHAPTERS.filter(c=>c.status=='live').map(t=>{const p=pct(t);return`<button class="chp-c live" data-ch="${t.id}" style="--h:${t.hue};--t:${t.tint};--d:${t.deep}"><span class="chp-ic"><svg viewBox="0 0 48 48" aria-hidden="true">${topicGlyph(t.glyph,t.hue)}</svg></span><span class="chp-t"><b>${t.name}</b><small>${t.grades} · ${p>0?Math.round(p*100)+'% done':'ready to start'}</small><span class="chp-bar"><i style="width:${Math.round(p*100)}%"></i></span></span><span class="chp-go">${p>0?'Continue':'Start'}</span></button>`}).join('')}</div></section>
+ ${grades.map(g=>{const L=CHAPTERS.filter(c=>c.g==g||(c.id=='circles'&&g==7));return`<section class="chp-g"><h2><span>Grade ${g}</span><small>${L.some(c=>c.status=='live')?'':L.some(c=>c.status=='soon')?'some coming soon':'planned'}</small></h2>
+  <div class="chp-row">${L.map(t=>{const live=t.status=='live',p=pct(t);return`<button class="chp-c ${live?'live':'soon'} ${t.status=='planned'?'plan':''} ${cur&&cur.id==t.id?'cur':''}" data-ch="${t.id}" style="--h:${t.hue};--t:${t.tint};--d:${t.deep}">
    <span class="chp-ic"><svg viewBox="0 0 48 48" aria-hidden="true">${topicGlyph(t.glyph,t.hue)}</svg></span>
-   <span class="chp-t"><b>${t.name}</b><small>${live?(t.grades||'')+(p>0?' · '+Math.round(p*100)+'% done':' · ready to start'):'Coming soon'}</small>${live?`<span class="chp-bar"><i style="width:${Math.round(p*100)}%"></i></span>`:''}</span>
+   <span class="chp-t"><b>${t.name}</b><small>${live?(t.grades||'')+(p>0?' · '+Math.round(p*100)+'% done':' · ready to start'):t.status=='soon'?'Coming soon':'Planned'}</small>${live?`<span class="chp-bar"><i style="width:${Math.round(p*100)}%"></i></span>`:''}</span>
    <span class="chp-go">${live?(p>0?'Continue':'Start'):'Preview'}</span></button>`}).join('')}</div></section>`}).join('')}</section>`;
  VW().onclick=e=>{const b=e.target.closest('[data-ch]');if(b){VW().onclick=null;openChapter(b.dataset.ch)}}}
 function chapterPreview(id){const t=TOPIC(id);if(t.id!=id)return chaptersView();
  VW().innerHTML=`<section class="npg chpv" style="--h:${t.hue};--t:${t.tint};--d:${t.deep}"><div class="chpv-h"><svg viewBox="0 0 48 48" aria-hidden="true">${topicGlyph(t.glyph,t.hue)}</svg><div><p>${t.grade} · ${FAM[t.f].n}</p><h1>${t.name}</h1></div></div>
-  <p class="chpv-s">This chapter is being built. It will be taught the same way as Circles: watch it, drag it, try it, and ask Asha Ma’am, with its own mistakes check and practice.</p>
+  <p class="chpv-s">${t.status=='soon'?'This chapter is being built now.':'This chapter is planned: it is not built yet.'} It will be taught the same way as Circles: watch it, drag it, try it, and ask Asha Ma’am, with its own mistakes check and practice.</p>
   <h2>What it will cover</h2><ul class="chpv-l">${t.covers.map(x=>`<li>${x}</li>`).join('')}</ul>
   <div class="rowb"><a class="btn" href="#chapters">Back to all chapters</a><button class="btn alt" data-ch="circles">Learn Circles now</button></div></section>`;
  VW().onclick=e=>{const b=e.target.closest('[data-ch]');if(b){VW().onclick=null;openChapter(b.dataset.ch)}}}

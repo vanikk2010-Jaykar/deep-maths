@@ -50,43 +50,52 @@ const HANDS={
  m7c10:{need:'Paper, a compass (or two coins), a ruler',do:['Draw two circles far apart. Count the straight lines that touch both.','Draw two circles that just touch, then two that cross. Count again.'],ask:'How does the number of lines change?'},
  m7c11:{need:'A paper triangle with sides 6, 8 and 10 cm, a ruler',do:['Fold each corner in half: the three folds meet at one point.','Draw the biggest circle round that point that touches all three sides, and measure its radius.','Work out radius × half the perimeter, and compare it with the triangle’s area.'],ask:'What do you notice?'}};
 window.HANDS=HANDS;
-const LSTG=[['wonder','Wonder','Try it before you know'],['hands','Hands-on','Concrete'],['notice','Notice','Pictorial'],['rule','The rule & why','Abstract'],['use','Use it','Practise'],['check','Check','3 questions']];
-/* the six stages of lesson i of module n */
+const LSTG=[['connect','Connect','Why and where'],['explore','Explore','Try it'],['discover','Discover','Find the pattern'],['understand','Understand','The rule and why'],['reason','Reason','Traps and what-ifs'],['apply','Apply','3 questions'],['challenge','Challenge','IIT Foundation'],['reflect','Reflect','What did I learn?']];
+/* the eight stages of lesson i of module n:
+   1 Connect (real life, why learn it)  2 Explore (puzzle + hands-on: Concrete)  3 Discover (Pictorial: drag, find the pattern)
+   4 Understand (Abstract: the rule and why it is true)  5 Reason (traps, exceptions, what-ifs)
+   6 Apply (when to use it, disguises, 3-question check → understood)  7 Challenge (IIT Foundation → mastered)
+   8 Reflect (own words, how sure, what is still unclear) */
 function lessonBody(n,i){const k='m'+n+'c'+(i+1),D=(typeof DL!='undefined'&&DL[k])||null,SP=k=='m5c1'&&typeof DEEP!='undefined'&&DEEP.m5c1&&!DEEP.m5c1.generic,
   LY=(typeof LAY!='undefined'&&LAY[k])||{},K=KEY[n][i],H=HANDS[k],m=MODS[n-1],ck=CHKAT[n][i],BK=typeof BUILD!='undefined'&&BUILD[k];
  const lw=(w,x)=>`<div data-lw="${w}" data-c="${k}" ${x||''}></div>`;
  const lab=H&&H.lab&&typeof LABS!='undefined'&&LABS.find(x=>x.id==H.lab);
+ const hk=typeof hookCard=='function'?hookCard(k):'';
  const st={
-  wonder:(typeof hookCard=='function'?hookCard(k):'')+(BK?`<p class="ls-in">Build it first: discover the rule yourself. Afterwards Asha Ma’am talks about what you tried.</p>${lw('build',`data-k="${k}"`)}`
-   :`<p class="ls-in">You may not know the rule yet. That’s fine: make a guess. By the end of this lesson you will be able to <b>work it out</b>.</p>${SP?lw('dkPuzzle'):D?lw('dlPuzzle'):''}`),
-  hands:H?`<div class="hand"><p class="ls-in">Do this with your hands, at home or in class. Then go on.</p>
+  connect:hk?`<p class="ls-in">Before any rule: where do you meet this in real life, and why is it worth learning?</p>${hk}`:'',
+  explore:(BK?`<p class="ls-in">Build it first: discover the rule yourself. Afterwards Asha Ma’am talks about what you tried.</p>${lw('build',`data-k="${k}"`)}`
+   :`<p class="ls-in">You may not know the rule yet. That’s fine: make a guess. By the end of this lesson you will be able to <b>work it out</b>.</p>${SP?lw('dkPuzzle'):D?lw('dlPuzzle'):''}`)+(H?`<h3 class="sec">Now with your hands</h3><div class="hand"><p class="ls-in">Do this with your hands, at home or in class. Then go on.</p>
     <p class="hand-need"><b>You need:</b> ${H.need}</p><ol class="hand-do">${H.do.map(x=>`<li>${x}</li>`).join('')}</ol>
     <p class="hand-ask">🤔 <b>Look:</b> ${H.ask}</p>
     ${lab?`<a class="wcd-link" href="#m${n}-wcd"><span class="wcd-badge">🧪 We can do!</span><span><b>${lab.title}</b>: the full classroom version (${lab.no}) →</span></a>`:''}
-    <div class="rowb hand-b"><button type="button" class="btn" data-hand="1">I did it</button><button type="button" class="btn alt" data-hand="0">I’ll try it later</button></div></div>`:'',
-  notice:`<p class="ls-in">${SP?(DEEP.m5c1.secs[1][3]||''):(D&&D.notice&&D.notice.task)||'Drag the points and watch what changes and what stays the same.'} Then answer the question: what did you notice?</p>${typeof guessCard=='function'?guessCard():''}${SP?lw('dkNotice'):D?lw('dlNotice'):`<div class="card trycard">${lw(VIZ[n][i])}</div>`}`,
-  rule:`${typeof ideaBox=='function'&&IDEA[k]?ideaBox(k):`<div class="simple1"><div class="s1-k">💡 In one sentence</div><div class="s1-t">${LY.say||''}</div></div>`}
+    <div class="rowb hand-b"><button type="button" class="btn" data-hand="1">I did it</button><button type="button" class="btn alt" data-hand="0">I’ll try it later</button></div></div>`:''),
+  discover:`<p class="ls-in">${SP?(DEEP.m5c1.secs[1][3]||''):(D&&D.notice&&D.notice.task)||'Drag the points and watch what changes and what stays the same.'} Then answer the question: what did you notice?</p>${typeof guessCard=='function'?guessCard():''}${SP?lw('dkNotice'):D?lw('dlNotice'):`<div class="card trycard">${lw(VIZ[n][i])}</div>`}`,
+  understand:`${typeof ideaBox=='function'&&IDEA[k]?ideaBox(k):`<div class="simple1"><div class="s1-k">💡 In one sentence</div><div class="s1-t">${LY.say||''}</div></div>`}
     ${typeof picCard=='function'?picCard(k):''}
     ${SP?lw('dkRules'):D?lw('dlRules'):''}
     <h3 class="sec">Watch why it is true</h3><div class="stagehost">${lw('movie',`data-mv="${k}"`)}</div>
     <h3 class="sec">Why it’s true, step by step</h3>${SP?lw('dkWhy'):D?lw('dlWhy'):''}
     ${typeof relBox=='function'?relBox(k):''}
 `,
-  use:`<p class="ls-in">Now use it. First: when to use it. Then the traps that catch many children, and figures where it is hiding.</p>${typeof whenCard=='function'?whenCard(k):''}
+  reason:`<p class="ls-in">A rule is only useful if you know where it stops working. Find the traps, then test it in new situations.</p>
     <h3 class="sec">Where it stops working</h3>${SP?`<div class="dk-trap"><h4>❌ Trap 1: the corner is on the wrong arc</h4>${lw('dkTrap1')}</div><div class="dk-trap"><h4>❌ Trap 2: it is the wrong angle</h4>${lw('dkTrap2')}</div><div class="dk-trap rare"><h4>⚠️ The centre is outside the triangle</h4>${lw('dkCase4')}</div>`:D&&D.traps?lw('dlTraps'):''}
+    ${typeof whatIf=='function'?whatIf(k):''}
+    ${SP?`<h3 class="sec">Think, don’t calculate</h3>${lw('dkThink')}`:D&&D.think?`<h3 class="sec">Think, don’t calculate</h3>${lw('dlThink')}`:''}
+    ${SP?`<h3 class="sec">If it isn’t a pattern, make it one</h3>${lw('dkMake')}`:D&&D.make?`<h3 class="sec">If it isn’t a pattern, make it one</h3>${lw('dlMake')}`:''}
+    ${ck?`<h3 class="sec">Pause &amp; think</h3><div data-chk="${ck}"></div>`:''}`,
+  apply:`<p class="ls-in">Now use it: first when to use it, then figures where it is hiding, then three questions. Get two right and you have <b>understood</b> this lesson.</p>${typeof whenCard=='function'?whenCard(k):''}
     <h3 class="sec">Spot it in disguise</h3>${SP?lw('dkDisguise'):D&&D.dis?lw('dlDisguise'):''}
-    ${LY.spot?`<div class="spotbox">🔎 <b>How to spot it:</b> ${LY.spot}</div>`:''}${typeof whatIf=='function'?whatIf(k):''}`,
-  check:`<p class="ls-in">Three questions. Get two right and this lesson is done.</p>${lw('lessonCheck')}
+    ${LY.spot?`<div class="spotbox">🔎 <b>How to spot it:</b> ${LY.spot}</div>`:''}
+    <h3 class="sec">Three questions</h3>${lw('lessonCheck')}`,
+  challenge:`<p class="ls-in">Three IIT Foundation questions you have not seen before, each needing two or more steps. Get two right the first time and you have <b>mastered</b> this lesson. ★</p>${lw('lessonChal')}`,
+  reflect:`${lw('lessonReflect')}
     <details class="ls-more"><summary>More on this lesson <small>(optional)</small></summary>
      <h3 class="sec">In words: the plain English, then the maths</h3>${m.unpack[i]}
      ${LY.q?`<h3 class="sec">See it in a real book question</h3>${lw('seeInQ',`data-k="${k}"`)}`:''}
-     ${SP?`<h3 class="sec">If it isn’t a pattern, make it one</h3>${lw('dkMake')}`:D&&D.make?`<h3 class="sec">If it isn’t a pattern, make it one</h3>${lw('dlMake')}`:''}
      ${D&&D.fam?`<h3 class="sec">How it connects to other rules</h3>${lw('dlFam')}`:''}
-     ${SP?`<h3 class="sec">Think, don’t calculate</h3>${lw('dkThink')}`:D&&D.think?`<h3 class="sec">Think, don’t calculate</h3>${lw('dlThink')}`:''}
-     ${ck?`<h3 class="sec">Pause &amp; think</h3><div data-chk="${ck}"></div>`:''}
      ${SP?`<h3 class="sec">You have understood it when you can…</h3>${lw('dkCheck')}`:D&&D.chk?`<h3 class="sec">You have understood it when you can…</h3>${lw('dlCheck')}`:''}
     </details>${typeof tcBlock=='function'?tcBlock(n,i):''}`};
- const S=LSTG.filter(s=>st[s[0]]).map(s=>s[0]=='rule'&&typeof stageName=='function'?[s[0],stageName(k),s[2]]:s);
+ const S=LSTG.filter(s=>st[s[0]]).map(s=>s[0]=='understand'&&typeof stageName=='function'?[s[0],s[1],stageName(k).replace(' & ',' and ')]:s);
  return`<div class="ls" data-key="${k}"><nav class="ls-tabs" aria-label="Stages of this lesson">${S.map((s,j)=>`<button type="button" data-st="${j}"><span class="ls-n">${j+1}</span><span class="ls-t"><b>${s[1]}</b><small>${s[2]}</small></span></button>`).join('')}</nav>
   ${S.map((s,j)=>`<section class="ls-p" data-st="${j}" data-id="${s[0]}" hidden><h2 class="ls-h"><span>${j+1}</span>${s[1]}</h2>${st[s[0]]}</section>`).join('')}
   <div class="ls-nav"><button type="button" class="btn alt" data-ls="-1">← Back</button><button type="button" class="btn" data-ls="1">Next</button></div></div>`}
@@ -103,7 +112,7 @@ function lessonMount(root,n,i,nextHref){const L=$('.ls',root);if(!L)return;const
  L.addEventListener('click',e=>{const t=e.target.closest('[data-st]');if(t&&t.tagName=='BUTTON'){go(+t.dataset.st,false);return}
   const b=e.target.closest('[data-ls]');if(b){if(b.dataset.href){location.hash=b.dataset.href.slice(1);return}if(b.dataset.ls=='1'&&cur==P.length-1)return;go(cur+ +b.dataset.ls,true);return}
   const h=e.target.closest('[data-hand]');if(h){ST.hands=ST.hands||{};ST.hands[k]=+h.dataset.hand?'done':'later';save();toast(+h.dataset.hand?'Well done! Now let’s see it in a picture.':'OK. Try it when you can.');go(cur+1,true)}});
- L.addEventListener('blddone',()=>go(cur+1,true));
+ L.addEventListener('blddone',()=>{const hd=$('.ls-p:not([hidden]) .hand',L);if(hd)hd.scrollIntoView({behavior:'smooth',block:'start'});else go(cur+1,true)});
  go(cur,false)}
 window.lessonBody=lessonBody;window.lessonMount=lessonMount;
 /* the check: three fresh questions; two right = lesson done */
@@ -120,8 +129,8 @@ WG.lessonCheck=h=>{const k=h.dataset.c,LV=[1,2,2];let i=0,right=0,att=0,seed=0;c
  const end=()=>{const pass=right>=2;if(pass){ST.seen[k]=1;award(15,'lsn-'+k);if(typeof shellSync=='function')shellSync();const a=$('.stp a.on');if(a)a.classList.add('dn')}
   h.innerHTML=`<div class="lc-end ${pass?'ok':''}">${say(pass?'rem':'care',pass?'Understood!':'Almost there',pass?`<p>You got <b>${right} of 3</b> right the first time. You have <b>understood</b> this lesson. ✓</p>${IDEA[k]?`<p class="lc-say"><b>Say it in your own words, then check:</b> ${IDEA[k].say}</p>`:''}<p>Solve 2 of the 3 IIT Foundation challenges to <b>master</b> it. ★</p>`:`<p>You got <b>${right} of 3</b> right the first time. Look at the rule once more, then try three new questions.</p>`)}
    <div class="rowb">${pass?`<button type="button" class="btn" data-x="chal">Try the IIT Foundation challenge</button>`:''}${pass?'':`<button type="button" class="btn" data-x="again">Try three new questions</button><button type="button" class="btn alt" data-x="rule">See the rule again</button>`}<a class="btn alt" href="#coach-${k}">More practice on this rule</a></div></div>`;
-  h.onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;if(b.dataset.x=='again'){i=0;right=0;att++;reseed();show()}if(b.dataset.x=='rule'){const r=$$('.ls-tabs button',h.closest('.ls')).find(x=>$('.ls-t b',x).textContent.startsWith('The rule'));r&&r.click()}}};
- h.addEventListener('click',e=>{const b=e.target.closest('[data-x=chal]');if(b){e.stopPropagation();lessonChallenge(h,k)}},true);
+  h.onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;if(b.dataset.x=='again'){i=0;right=0;att++;reseed();show()}if(b.dataset.x=='rule')lsGoto(h,'understand')}};
+ h.addEventListener('click',e=>{const b=e.target.closest('[data-x=chal]');if(b){e.stopPropagation();lsGoto(h,'challenge')}},true);
  show()};
 /* IIT Foundation challenge: three different Level 3 questions (two or more steps each).
    Mastered = at least 2 of the 3 right the first time, so one lucky guess is not enough. */
@@ -145,3 +154,32 @@ function lessonChallenge(h,k,round){round=round||0;ST.chal=ST.chal||{};
   $('[data-y=again]',h).onclick=()=>lessonChallenge(h,k,round+1)};
  show()}
 window.lessonChallenge=lessonChallenge;
+/* jump to a stage of the lesson this element sits in */
+function lsGoto(el,id){const L=el.closest('.ls');if(!L)return;const p=$(`.ls-p[data-id="${id}"]`,L);if(!p)return;const t=$(`.ls-tabs button[data-st="${p.dataset.st}"]`,L);if(t){t.click();L.scrollIntoView({behavior:'smooth',block:'start'})}}
+window.lsGoto=lsGoto;
+/* stage 7: the IIT Foundation challenge, open once the Apply check is passed */
+WG.lessonChal=h=>{const k=h.dataset.c;if(typeof GEN=='undefined'||!GEN[k]){h.innerHTML='';return}
+ if(!ST.seen[k]){h.innerHTML=`<div class="lc-lock">${say('care','First, the three questions','<p>The challenge opens when you get 2 of the 3 questions in <b>Apply</b> right. That shows you have understood the rule; the challenge then tests whether you can use it in problems you have never seen.</p>')}<div class="rowb"><button type="button" class="btn" data-x="apply">Go to the three questions</button></div></div>`;
+  $('[data-x=apply]',h).onclick=()=>lsGoto(h,'apply');return}
+ h.innerHTML=`<div class="lc-start">${ST.chal&&ST.chal[k]?'<p class="lc-in">★ You have already mastered this lesson. Try three new challenges to keep it strong.</p>':''}<button type="button" class="btn" data-x="go">Start the challenge</button></div>`;
+ $('[data-x=go]',h).onclick=()=>lessonChallenge(h,k)};
+/* stage 8: reflect — own words, how sure, what is still unclear (saved on this device) */
+WG.lessonReflect=h=>{const k=h.dataset.c,n=+k[1],i=+k.slice(3)-1;ST.refl=ST.refl||{};const R=ST.refl[k]=ST.refl[k]||{};
+ const I=(typeof IDEA!='undefined'&&IDEA[k])||null,LY=(typeof LAY!='undefined'&&LAY[k])||{},model=(I&&I.say)||LY.say||'';
+ const und=!!ST.seen[k],mas=!!(ST.chal&&ST.chal[k]);
+ const SURE=[['yes','I can explain it to a friend'],['mostly','I mostly get it'],['no','I am still confused']];
+ h.innerHTML=`<div class="rf">
+  <p class="rf-st"><span class="${und?'on':''}">${und?'✓':'○'} Understood</span><span class="${mas?'on':''}">${mas?'★':'☆'} Mastered</span></p>
+  <label class="rf-q"><b>1. Say the rule in your own words.</b><textarea rows="3" data-r="say" placeholder="Write it the way you would tell a friend…"></textarea></label>
+  <div class="rowb"><button type="button" class="btn sm alt" data-x="cmp">Compare with the book’s words</button></div><div class="rf-model" hidden><b>The book’s words:</b> ${model}</div>
+  <fieldset class="rf-q"><legend><b>2. How sure are you?</b></legend><div class="rowb">${SURE.map(([v,t])=>`<button type="button" class="btn sm alt rf-sure" data-s="${v}" aria-pressed="${R.sure==v}">${t}</button>`).join('')}</div></fieldset>
+  <label class="rf-q"><b>3. What is still not clear? <small>(optional)</small></b><textarea rows="2" data-r="gap" placeholder="For example: I don’t see why the angle is halved…"></textarea></label>
+  <div class="rf-help" hidden><p><b>Let’s fix it.</b> Pick one:</p><div class="rowb"><button type="button" class="btn sm" data-x="und">See the rule and why again</button><a class="btn sm alt" href="#coach-${k}">Practise this rule step by step</a><a class="btn sm alt" href="#asha">Ask Asha Ma’am</a></div></div>
+  <p class="rf-save" aria-live="polite"></p></div>`;
+ const ta=$$('textarea',h);ta.forEach(t=>{t.value=R[t.dataset.r]||'';t.oninput=()=>{R[t.dataset.r]=t.value.slice(0,600);save();help()}});
+ const help=()=>{$('.rf-help',h).hidden=!(R.sure=='no'||R.sure=='mostly'||(R.gap||'').trim())};help();
+ h.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.x=='cmp'){$('.rf-model',h).hidden=false;b.remove()}
+  if(b.dataset.x=='und')lsGoto(h,'understand');
+  if(b.dataset.s){R.sure=b.dataset.s;save();$$('.rf-sure',h).forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==R.sure));help();
+   if(!R.xp){R.xp=1;award(5,'refl-'+k)}$('.rf-save',h).textContent=R.sure=='yes'?'Saved. Great — try explaining it to someone at home today.':'Saved. That is honest, and honesty is how you learn.'}}};
