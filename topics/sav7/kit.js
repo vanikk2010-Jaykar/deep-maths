@@ -19,7 +19,32 @@ const fNet=(l,b,h,o={})=>{const B=SOL.box(l,b,h),F=boxNet(B,1),all=Object.values
 const ngonSide=(n,a,a0)=>SOL.ngon(n,a/(2*Math.sin(PI/n)),a0==null?-90+180/n:a0);
 const pName=n=>({3:'triangular',4:'square',5:'pentagonal',6:'hexagonal',7:'heptagonal',8:'octagonal'}[n]||n+'-sided');
 const polyName=n=>({3:'triangle',4:'quadrilateral',5:'pentagon',6:'hexagon',7:'heptagon',8:'octagon'}[n]||n+'-gon');
-Object.assign(window,{SF,fBox,fSol,fNet,ngonSide,pName,polyName});
+/* ---------- round solids with their measurements ----------
+   lbl: {r,h,l,R} texts (false to hide one); o: {w,h,yaw,tilt,op,fill,extra} */
+const YAW=32;
+const rimPt=(vw,r,y,side=1)=>{const t=vw.yaw*PI/180;return[side*r*Math.cos(t),y,-side*r*Math.sin(t)]};
+const roundFig=(S0,pts,o,lab)=>{const w=o.w||300,H=o.h||236,vw=fitView(pts,w,H,{yaw:o.yaw==null?YAW:o.yaw,tilt:o.tilt==null?22:o.tilt,pad:o.pad||44});return SF(solidSVG(S0,vw,{op:o.op,fill:o.fill,hl:o.hl})+(lab?lab(vw):'')+(o.extra?o.extra(vw,S0):''),w,H)};
+const fCyl=(r,h,lbl={},o={})=>{const S0=SOL.cylinder(r,h);return roundFig(S0,S0.V,o,vw=>{const c=[0,h/2,0];let s='';
+ if(lbl.r!==false){s+=G.dot(vw.P([0,h,0]),SK.ink,4)+dimSVG(vw,[0,h,0],rimPt(vw,r,h,-1),lbl.r||'r',SK.r,[0,h+1,0],14)}
+ if(lbl.h!==false)s+=dimSVG(vw,rimPt(vw,r,0,1),rimPt(vw,r,h,1),lbl.h||'h',SK.h,c);return s})};
+const fCone=(r,h,lbl={},o={})=>{const S0=SOL.cone(r,h);return roundFig(S0,S0.V,o,vw=>{let s='';const c=[0,h/2,0];
+ if(lbl.h!==false)s+=G.dash(vw.P([0,0,0]),vw.P([0,h,0]),1,SK.h,2.6)+G.t(add(vw.P([0,h*.45,0]),[12,0]),lbl.h||'h',SK.h,14)+G.dot(vw.P([0,0,0]),SK.ink,4);
+ if(lbl.r!==false)s+=dimSVG(vw,[0,0,0],rimPt(vw,r,0,-1),lbl.r||'r',SK.r,[0,-1,0],14);
+ if(lbl.l!==false)s+=dimSVG(vw,rimPt(vw,r,0,1),[0,h,0],lbl.l||'l',SK.sl,c);return s})};
+const fSph=(r,lbl={},o={})=>{const S0=SOL.sphere(r);return roundFig(S0,solPts(S0),o,vw=>lbl.r===false?'':G.dot(vw.P([0,0,0]),SK.ink,4)+G.seg(vw.P([0,0,0]),add(vw.P([0,0,0]),[r*vw.s,0]),1,SK.r,4)+G.t(add(vw.P([0,0,0]),[r*vw.s/2,-12]),lbl.r||'r',SK.r,14))};
+const fHemi=(r,lbl={},o={})=>{const S0=SOL.hemi(r);return roundFig(S0,solPts(S0),o,vw=>lbl.r===false?'':G.dot(vw.P([0,0,0]),SK.ink,4)+G.seg(vw.P([0,0,0]),add(vw.P([0,0,0]),[r*vw.s,0]),1,SK.r,4)+G.t(add(vw.P([0,0,0]),[r*vw.s/2,-12]),lbl.r||'r',SK.r,14))};
+/* a pipe: outer radius R, inner radius r, length h (standing up) */
+const fPipe=(R,r,h,lbl={},o={})=>{const S0=SOL.cylinder(R,h);return roundFig(S0,S0.V,o,vw=>{const I=SOL.ngon(56,r,0).map(p=>vw.P([p[0],h,p[1]]));let s=`<polygon points="${I.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="#fff" stroke="${SK.edge}" stroke-width="2.2"/>`;
+ if(lbl.R!==false)s+=dimSVG(vw,[0,h,0],rimPt(vw,R,h,-1),'',SK.r,[0,h+1,0],0)+G.t(add(vw.P(rimPt(vw,R,h,-1)),[-14,-10]),lbl.R||'R',SK.r,14);
+ if(lbl.r!==false)s+=G.seg(vw.P([0,h,0]),vw.P(rimPt(vw,r,h,1)),1,SK.b,3.5)+G.t(add(vw.P([0,h,0]),[r*vw.s/2,-10]),lbl.r||'r',SK.b,14)+G.dot(vw.P([0,h,0]),SK.ink,3.5);
+ if(lbl.h!==false)s+=dimSVG(vw,rimPt(vw,R,0,1),rimPt(vw,R,h,1),lbl.h||'h',SK.h,[0,h/2,0]);return s})};
+const fFrust=(R,r,h,lbl={},o={})=>{const S0=SOL.frustum(R,r,h);return roundFig(S0,S0.V,o,vw=>{let s='';
+ if(lbl.R!==false)s+=dimSVG(vw,[0,h,0],rimPt(vw,R,h,-1),lbl.R||'R',SK.r,[0,h+1,0],14);
+ if(lbl.r!==false)s+=dimSVG(vw,[0,0,0],rimPt(vw,r,0,-1),lbl.r||'r',SK.b,[0,-1,0],14);
+ if(lbl.l!==false)s+=dimSVG(vw,rimPt(vw,r,0,1),rimPt(vw,R,h,1),lbl.l||'l',SK.sl,[0,h/2,0]);
+ if(lbl.h!==false)s+=G.dash(vw.P([0,0,0]),vw.P([0,h,0]),1,SK.h,2.4)+G.t(add(vw.P([0,h*.5,0]),[12,0]),lbl.h||'h',SK.h,14);return s})};
+const fTorus=(R,a,lbl={},o={})=>{const S0=SOL.torus(R,a);return roundFig(S0,solPts(S0),Object.assign({tilt:35},o),vw=>{if(lbl===false)return'';const c=vw.P([0,0,0]);return G.dot(c,SK.ink,4)+G.seg(c,add(c,[a*vw.s,0]),1,SK.sl,3)+G.t(add(c,[a*vw.s/2,14]),lbl.a||'a',SK.sl,14)})};
+Object.assign(window,{SVF:SF,fBox,fSol,fNet,ngonSide,pName,polyName,fCyl,fCone,fSph,fHemi,fPipe,fFrust,fTorus,rimPt});
 }
 topicPack('sav7',()=>{
  Object.assign(TXT,{name:'Surface area and volume – 1',

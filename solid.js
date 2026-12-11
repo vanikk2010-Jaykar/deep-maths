@@ -41,6 +41,10 @@ const SOL={
  /* regular n-gon of circumradius R centred at the origin, in the floor plane, anticlockwise from above */
  ngon:(n,R,a0=-90)=>Array.from({length:n},(_,i)=>{const t=(a0+360*i/n)*PI/180;return[R*Math.cos(t),-R*Math.sin(t)]}),
  cylinder:(r,h,seg=56)=>SOL.prism(SOL.ngon(seg,r,0),h,true),
+ /* a frustum (a bucket): radius R at the top (the rim), r at the bottom */
+ frustum:(R,r,h,seg=56)=>{const B=SOL.ngon(seg,r,0),T=SOL.ngon(seg,R,0),n=seg,V=[...B.map(p=>[p[0],0,p[1]]),...T.map(p=>[p[0],h,p[1]])],F=[{v:B.map((_,i)=>i).reverse(),n:'bottom',pair:'base'},{v:T.map((_,i)=>n+i),n:'top',pair:'top'}];
+  for(let i=0;i<n;i++){const j=(i+1)%n;F.push({v:[i,j,n+j,n+i],n:'lat'+i,pair:'lat',smooth:true})}return outward({V,F,kind:'cyl',n,h})},
+ torus:(R,a)=>({V:[[0,0,0]],F:[],kind:'torus',r:R,a}),
  cone:(r,h,seg=56)=>SOL.pyramid(SOL.ngon(seg,r,0),h,true),
  /* sphere and hemisphere are drawn as outlines (see solidSVG); this holds their size */
  sphere:r=>({V:[[0,r,0]],F:[],kind:'sphere',r}),hemi:r=>({V:[[0,0,0]],F:[],kind:'hemi',r})};
@@ -57,7 +61,7 @@ function fitView(pts,w,h,o={}){const ctr=o.ctr||pts.reduce((m,p)=>V3.add(m,V3.mu
  const cx=w/2-s*(Math.max(...xs)+Math.min(...xs))/2,cy=h/2-s*(Math.max(...ys)+Math.min(...ys))/2+(o.dy||0);return view({yaw:o.yaw,tilt:o.tilt,s,c:[cx,cy],ctr})}
 /* points that enclose a solid (for round solids, the corners of the box round them) */
 const boxCorners=(a,b)=>[0,1,2,3,4,5,6,7].map(i=>[i&1?b[0]:a[0],i&2?b[1]:a[1],i&4?b[2]:a[2]]);
-const solPts=S0=>S0.kind=='sphere'?boxCorners([-S0.r,-S0.r,-S0.r],[S0.r,S0.r,S0.r]):S0.kind=='hemi'?boxCorners([-S0.r,-S0.r,-S0.r],[S0.r,0,S0.r]):S0.V;
+const solPts=S0=>S0.kind=='torus'?boxCorners([-S0.a-S0.r,-S0.r,-S0.a-S0.r],[S0.a+S0.r,S0.r,S0.a+S0.r]):S0.kind=='sphere'?boxCorners([-S0.r,-S0.r,-S0.r],[S0.r,S0.r,S0.r]):S0.kind=='hemi'?boxCorners([-S0.r,-S0.r,-S0.r],[S0.r,0,S0.r]):S0.V;
 /* centre of a solid's vertices: the view turns about it */
 const solCtr=S0=>{if(S0.kind=='sphere')return[0,0,0];if(S0.kind=='hemi')return[0,S0.r/2,0];const V=S0.V,m=[0,0,0];V.forEach(p=>{m[0]+=p[0];m[1]+=p[1];m[2]+=p[2]});return[m[0]/V.length,m[1]/V.length,m[2]/V.length]};
 const area2=Q=>{let a=0;for(let i=0;i<Q.length;i++){const p=Q[i],q=Q[(i+1)%Q.length];a+=p[0]*q[1]-q[0]*p[1]}return a/2};
@@ -66,7 +70,7 @@ const ptsS=Q=>Q.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
 /* ---------- drawing a solid ----------
    o: {fill:{pairName|faceName:colour}, op, edge, noHidden, hl:[faceName…] (bright), dim:true} */
 function solidSVG(S0,vw,o={}){
- if(S0.kind=='sphere'||S0.kind=='hemi')return roundSVG(S0,vw,o);
+ if(S0.kind=='sphere'||S0.kind=='hemi'||S0.kind=='torus')return roundSVG(S0,vw,o);
  const V2=S0.V.map(vw.P),V3d=S0.V.map(vw.r3);
  const faces=S0.F.map((f,i)=>{const Q=f.v.map(k=>V2[k]),vis=area2(Q)<-1e-6,dep=f.v.reduce((s,k)=>s+V3d[k][2],0)/f.v.length;return{f,i,Q,vis,dep}});
  /* which faces meet along each edge */
@@ -90,6 +94,8 @@ function solidSVG(S0,vw,o={}){
 function roundSVG(S0,vw,o){const r=S0.r*vw.s,c=vw.P([0,0,0]),t=vw.tilt*PI/180,ry=Math.abs(r*Math.sin(t)),f=(o.fill&&o.fill.curve)||SK.curve;
  const eqF=`<path d="M${(c[0]-r).toFixed(1)},${c[1].toFixed(1)} A${r.toFixed(1)},${ry.toFixed(1)} 0 0 0 ${(c[0]+r).toFixed(1)},${c[1].toFixed(1)}" fill="none" stroke="${SK.edge}" stroke-width="2.2"/>`,
   eqB=`<path d="M${(c[0]-r).toFixed(1)},${c[1].toFixed(1)} A${r.toFixed(1)},${ry.toFixed(1)} 0 0 1 ${(c[0]+r).toFixed(1)},${c[1].toFixed(1)}" fill="none" stroke="${SK.hid}" stroke-width="1.8" stroke-dasharray="6 5"/>`;
+ if(S0.kind=='torus'){const A=S0.a*vw.s,Rr=S0.r*vw.s,sn=Math.abs(Math.sin(t)),cs=Math.cos(t),ox=A+Rr,oy=A*sn+Rr*cs,ix=A-Rr,iy=Math.max(2,A*sn-Rr*cs);
+  return`<g class="sol"><ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${ox.toFixed(1)}" ry="${oy.toFixed(1)}" fill="${f}" fill-opacity="${o.op==null?.2:o.op}" stroke="${SK.edge}" stroke-width="2.6"/><ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${A.toFixed(1)}" ry="${(A*sn).toFixed(1)}" fill="none" stroke="${SK.hid}" stroke-width="1.6" stroke-dasharray="6 5"/><ellipse cx="${c[0].toFixed(1)}" cy="${(c[1]-Rr*cs*.35).toFixed(1)}" rx="${ix.toFixed(1)}" ry="${iy.toFixed(1)}" fill="#fff" stroke="${SK.edge}" stroke-width="2.4"/></g>`}
  if(S0.kind=='sphere')return`<g class="sol"><circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${r.toFixed(1)}" fill="${f}" fill-opacity="${o.op==null?.16:o.op}" stroke="${SK.edge}" stroke-width="2.6"/>${eqB}${eqF}<ellipse cx="${(c[0]-r*.35).toFixed(1)}" cy="${(c[1]-r*.4).toFixed(1)}" rx="${(r*.22).toFixed(1)}" ry="${(r*.12).toFixed(1)}" fill="#fff" fill-opacity=".55"/></g>`;
  /* hemisphere, flat face up: the bowl below the rim */
  return`<g class="sol"><path d="M${(c[0]-r).toFixed(1)},${c[1].toFixed(1)} A${r.toFixed(1)},${r.toFixed(1)} 0 0 0 ${(c[0]+r).toFixed(1)},${c[1].toFixed(1)}" fill="${f}" fill-opacity="${o.op==null?.16:o.op}" stroke="${SK.edge}" stroke-width="2.6"/><ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${r.toFixed(1)}" ry="${ry.toFixed(1)}" fill="${(o.fill&&o.fill.top)||SK.top}" fill-opacity=".22" stroke="${SK.edge}" stroke-width="2.4"/></g>`}

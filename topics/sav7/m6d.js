@@ -1,0 +1,135 @@
+'use strict';
+/* ================= SURFACE AREA AND VOLUME – 1 · MODULE 6 · the full lessons ================= */
+topicPack('sav7',()=>{
+const sm={w:220,h:170};
+const co=(r,h,lbl,o={})=>fCone(r,h,lbl||{},o);
+const fr=(R,r,h,lbl,o={})=>fFrust(R,r,h,lbl||{},o);
+const sect=(L,th,txt)=>{const c=[150,190],R=Math.min(150,120),a0=90-th/2,a1=90+th/2,P=a=>[c[0]+R*Math.cos(a*PI/180),c[1]-R*Math.sin(a*PI/180)],A=P(a0),B=P(a1);
+ return SVF(`<path d="M${c[0]},${c[1]} L${A[0].toFixed(1)},${A[1].toFixed(1)} A${R},${R} 0 ${th>180?1:0} 0 ${B[0].toFixed(1)},${B[1].toFixed(1)} Z" fill="${SK.lat}" fill-opacity=".3" stroke="${SK.edge}" stroke-width="2.4"/>`+G.t([150,212],txt||'',SK.ink,14),300,236)};
+
+Object.assign(DL,{
+m6c1:{title:'The right circular cone',
+ puzzle:{f:co(6,8,{r:'6 m',h:'8 m',l:'?'}),q:'A conical tent is 8 m high and its base radius is 6 m. How long is a pole from the top to the edge of the base, along the side?',ans:10,u:' m',a:'l = √(6² + 8²) = √100 = <b>10 m</b>.'},
+ notice:{task:'Change r and h. Look at the shaded triangle.',q:'Which is always the longest: r, h or l?',o:[['l',1],['h',0],['r',0],['They can be equal',0]],found:'r, h and l make a right triangle with the right angle at the centre of the base. l is the longest side: <b>l = √(r² + h²)</b>.'},
+ rules:{cards:[['Rule 1 · Parts','One circular base (radius r), a curved surface and a vertex. Height h: vertex to the centre of the base, at 90°.'],['Rule 2 · Slant height','l: from the vertex to any point on the rim.'],['Rule 3 · Pythagoras','<b>l² = r² + h²</b>.']],
+  warn:'Do not mix up h (inside, straight down) and l (along the outside).',steps:['Find r (half the diameter).','Use l² = r² + h² to find the missing one.'],
+  frames:[{f:co(4,12,{r:'4',h:'h',l:'12'}),t:'A cone has radius 4 cm and slant height 12 cm. Its height? (book, Level III, comprehension)'},{f:co(4,11.3,{r:'4',h:'8√2',l:'12'}),t:'h = √(144 − 16) = √128 = <b>8√2 cm</b>.'}],
+  say:'r, h, l: a right triangle.',check:'is l the longest?'},
+ why:[{f:co(3,4,{r:'r',h:'h',l:'l'}),t:'The height meets the base at its centre at 90°. The radius goes from there to the rim.'},{f:co(3,4,{r:'r',h:'h',l:'l'}),t:'<span class="dk-win">The slant line joins the two ends: a right triangle with l opposite the right angle, so l² = r² + h².</span>'}],
+ traps:[{t:'Trap 1 — diameter for r',x:'Base diameter 12 → r = 6.'},{t:'Trap 2 — h and l swapped',x:'The height is inside the cone; the slant height lies on its surface.'}],
+ disCh:{ok:'✅ True',no:'❌ False'},
+ dis:[{f:co(5,12,{r:false,h:false,l:false},sm),q:'r 5, h 12 → l 13.',a:'ok',w:'✅'},{f:co(7,24,{r:false,h:false,l:false},sm),q:'r 7, h 24 → l 31.',a:'no',w:'❌ l = 25.'},{f:co(2.1,20,{r:false,h:false,l:false},sm),q:'Corn cob r 2.1, h 20 → l ≈ 20.11.',a:'ok',w:'✅ √404.41.'}],
+ make:{moves:['A cone in a cube: r = half the edge, h = the edge.'],frames:[{f:fBox(8,8,8,{lbl:{l:'8',b:'8',h:'8'}}),t:'The largest cone cut from a cube of edge 8 cm (book, Level I, T1).'},{f:co(4,8,{r:'4',h:'8',l:false}),t:'r = 4, h = 8 → V = ⅓ × 22/7 × 16 × 8 ≈ <b>134.09 cm³</b>.'}]},
+ fam:[['Turning a triangle','Makes a cone.','#sav7-m1-c5'],['CSA','πrl.','#sav7-m6-c2']],
+ think:[['Why does a cone have only one slant height but infinitely many slant lines?','Every slant line from the vertex to the rim has the same length l, because the vertex is straight above the centre.']],
+ chk:['name r, h and l','find l, h or r using Pythagoras']},
+
+m6c2:{title:'Curved and total surface area',
+ puzzle:{f:co(7,24,{r:'7 cm',h:'24 cm',l:'25 cm'}),q:'A joker’s cap is a cone with radius 7 cm and slant height 25 cm. How much paper makes it (no overlap)?',ans:550,u:' cm²',a:'πrl = 22/7 × 7 × 25 = <b>550 cm²</b>.'},
+ notice:{task:'Change the sector’s radius and angle.',q:'The sector’s radius becomes which length of the cone?',o:[['The slant height l',1],['The height h',0],['The radius r',0],['The diameter',0]],found:'Folded, the sector’s radius runs from the vertex to the rim: it is the <b>slant height</b>. Its arc goes round the base: <b>2πr</b>.'},
+ rules:{cards:[['Rule 1 · CSA','<b>CSA = πrl</b>.'],['Rule 2 · TSA','<b>TSA = πrl + πr² = πr(l + r)</b>.'],['Rule 3 · Sector to cone','Sector radius = l; arc length = 2πr of the base.']],
+  warn:'CSA uses l, not h.',steps:['Find l (if needed).','πrl, then + πr² for TSA.'],
+  frames:[{f:co(5,12,{r:'r',h:false,l:'13'}),t:'TSA of a cone with slant height 13 cm is 90π cm². Radius? (book, Level I, S1)'},{f:co(5,12,{r:'5',h:false,l:'13'}),t:'πr(13 + r) = 90π → r² + 13r − 90 = 0 → (r + 18)(r − 5) = 0 → <b>r = 5 cm</b>.'}],
+  say:'Curved: π r l. Add the base for total.',check:'l, not h.'},
+ why:[{f:sect(10,216,'radius l, arc 2πr'),t:'Opened out, the curved surface is a sector of a circle of radius l.'},{f:sect(10,216,'fraction r/l of πl²'),t:'<span class="dk-win">A whole circle of radius l has arc 2πl. The sector has arc 2πr, so it is r/l of the circle: (r/l) × πl² = πrl.</span>'}],
+ traps:[{t:'Trap 1 — πrh',x:'CSA uses the slant height.'},{t:'Trap 2 — forgetting the base',x:'TSA adds πr² (only one base).'}],
+ disCh:{ok:'✅ CSA',no:'🔵 TSA'},
+ dis:[{f:co(3,4,{r:false,h:false,l:false},sm),q:'Canvas for a tent (no floor).',a:'ok',w:'✅ πrl.'},{f:co(3,4,{r:false,h:false,l:false},sm),q:'Tin to make a closed cone.',a:'no',w:'🔵 πr(l + r).'},{f:co(2.1,20,{r:false,h:false,l:false},sm),q:'Grains on a corn cob.',a:'ok',w:'✅ Curved surface.'}],
+ make:{moves:['CSA = 65π and l = 13 → r = 5 → h = 12.'],frames:[{f:co(5,12,{r:'r',h:'h',l:'13'}),t:'CSA = 65π cm², l = 13 cm. Volume? (book, Level II, T9 — tick all)'},{f:co(5,12,{r:'5',h:'12',l:'13'}),t:'r = 5, h = 12 → V = ⅓π × 25 × 12 = <b>100π</b> = 2200/7 cm³.'}]},
+ fam:[['Slant height','l = √(r² + h²).','#sav7-m6-c1'],['Volume','⅓πr²h.','#sav7-m6-c3']],
+ think:[['A sector of a circle of radius 21 cm and angle 120° is folded into a cone. Find the radius of the cone.','Arc = 120/360 × 2π × 21 = 14π = 2πr → r = 7 cm.']],
+ chk:['find the CSA and TSA','fold a sector into a cone','find r from the TSA']},
+
+m6c3:{title:'Volume of a cone',
+ puzzle:{f:co(3.5,6,{r:'3.5',h:'6',l:false}),q:'An ice-cream cone has radius 3.5 cm and height 6 cm. How much ice-cream does it hold, level with the top?',ans:77,u:' cm³',a:'⅓ × 22/7 × 12.25 × 6 = <b>77 cm³</b>.'},
+ notice:{task:'Pour cones of sand into the cylinder.',q:'How many cones of sand fill the cylinder?',o:[['3',1],['2',0],['4',0],['π',0]],found:'Three cones fill a cylinder with the same base and height: <b>V = ⅓πr²h</b>.'},
+ rules:{cards:[['Rule 1 · Volume','<b>V = ⅓πr²h</b>.'],['Rule 2 · One third','A cone holds ⅓ of the cylinder with the same base and height.'],['Rule 3 · Equal bases and heights','Cone : hemisphere : cylinder (h = r) = 1 : 2 : 3 (Module 7).']],
+  warn:'Use h, not l.',steps:['Find h (from l if needed).','⅓ × πr² × h.'],
+  frames:[{f:co(10,24,{r:'10',h:'24',l:'26'}),t:'A cone has base area 314 cm² and slant height 26 cm (π = 3.14) (book, Level III, T10 — tick all).'},{f:co(10,24,{r:'10',h:'24',l:'26'}),t:'πr² = 314 → r = 10; h = √(676 − 100) = 24.'},{f:co(10,24,{r:'10',h:'24',l:'26'}),t:'V = ⅓ × 314 × 24 = <b>2512 cm³</b> = 5022/2 + 1.'}],
+  say:'One third of the cylinder.',check:'did you use h and the ⅓?'},
+ why:[{f:co(2,4,{r:false,h:false,l:false}),t:'Compare a cone with the cylinder of the same base and height.'},{f:fCyl(2,4,{r:false,h:false}),t:'<span class="dk-win">Pouring shows three cones fill the cylinder exactly. So the cone is ⅓ × πr²h.</span>'}],
+ traps:[{t:'Trap 1 — no ⅓',x:'πr²h is the cylinder.'},{t:'Trap 2 — the slant height',x:'Volume uses h.'}],
+ disCh:{ok:'✅ True',no:'❌ False'},
+ dis:[{f:co(7,24,{r:false,h:false,l:false},sm),q:'r 7, h 6: V = 308 cm³.',a:'ok',w:'✅ ⅓ × 22/7 × 49 × 6.'},{f:co(3,4,{r:false,h:false,l:false},sm),q:'Radius doubled, height halved → V doubles.',a:'ok',w:'✅ (a 100% increase).'},{f:co(3,4,{r:false,h:false,l:false},sm),q:'Heights 1 : 3, radii 3 : 1 → volumes 1 : 3.',a:'no',w:'❌ 9 × 1 : 1 × 3 = 3 : 1.'}],
+ make:{moves:['Volume and h known → r² = 3V ÷ (πh).'],frames:[{f:co(6,7,{r:'6 cm',h:'h',l:false}),t:'A cone has volume 264 cm³ and radius 6 cm. Height?'},{f:co(6,7,{r:'6',h:'7',l:false}),t:'h = 3 × 264 ÷ (22/7 × 36) = <b>7 cm</b>.'}]},
+ fam:[['Cylinder volume','πr²h.','#sav7-m5-c3'],['Pyramid','⅓ base × h.','#sav7-m1-c4']],
+ think:[['Show that for a cone, 3πvh³ − c²h² + 9v² = 0 (c = CSA, v = volume).','c² = π²r²l² = π²r²(r² + h²) and v = ⅓πr²h. Then 3πvh³ = π²r²h⁴, 9v² = π²r⁴h², and c²h² = π²r⁴h² + π²r²h⁴. So the sum is 0.']],
+ chk:['find the volume of a cone','explain the ⅓','find h or r from the volume']},
+
+m6c4:{title:'Tents, heaps and canvas',
+ puzzle:{f:co(7,24,{r:'7 m',h:'24 m',l:'?'}),q:'A conical tent has radius 7 m and height 24 m. Cloth 5 m wide covers it. How many metres of cloth?',ans:110,u:' m',a:'l = 25; CSA = 22/7 × 7 × 25 = 550 m²; 550 ÷ 5 = <b>110 m</b>.'},
+ notice:{task:'Change the tent and the cloth width.',q:'Wider cloth means the length needed is…',o:[['less',1],['more',0],['the same',0],['zero',0]],found:'<b>Length = area ÷ width</b>: wider cloth, shorter length.'},
+ rules:{cards:[['Rule 1 · Canvas','Area = πrl (no floor).'],['Rule 2 · Length of cloth','<b>Length = area ÷ width of the cloth</b> (+ any extra for stitching).'],['Rule 3 · Heaps','A heap of grain is a cone: V = ⅓πr²h; covering it needs πrl.']],
+  warn:'Change cm to m (or the reverse) before dividing.',steps:['l from r and h.','πrl.','÷ width; + extra.'],
+  frames:[{f:co(6,8,{r:'6 m',h:'8 m',l:'10 m'}),t:'Tarpaulin 3 m wide; tent h 8 m (the book prints 8 cm), r 6 m; 20 cm extra; π = 3.14 (book, example 16).'},{f:co(6,8,{r:'6 m',h:'8 m',l:'10 m'}),t:'CSA = 3.14 × 6 × 10 = 188.4 m². 188.4 ÷ 3 = 62.8 m.'},{f:co(6,8,{r:'6',h:'8',l:'10'}),t:'+ 0.2 m = <b>63 m</b>.'}],
+  say:'Area ÷ width = length.',check:'extra for stitching?'},
+ why:[{f:co(7,24,{r:false,h:false,l:false}),t:'Cloth from a roll is a long rectangle: its area = length × width.'},{f:co(7,24,{r:false,h:false,l:false}),t:'<span class="dk-win">To cover area A with cloth of width w you need a length A ÷ w.</span>'}],
+ traps:[{t:'Trap 1 — using the TSA',x:'A tent has no canvas floor.'},{t:'Trap 2 — the book’s unit slip',x:'Example 16 prints “height 8 cm”; it must be 8 m for the answer 63 m.'}],
+ disCh:{ok:'✅ True',no:'❌ False'},
+ dis:[{f:co(7,24,{r:false,h:false,l:false},sm),q:'550 m² of cloth 5 m wide = 110 m.',a:'ok',w:'✅'},{f:co(7,24,{r:false,h:false,l:false},sm),q:'Cloth length = width ÷ area.',a:'no',w:'❌ area ÷ width.'}],
+ make:{moves:['Buckets poured into a heap: total volume = heap volume.'],frames:[{f:fCyl(14,16,{r:'14 cm',h:'16 cm'}),t:'27 buckets (r 14 cm, h 16 cm) of lime make a conical heap of base area 5544 cm² (book, Level II, comprehension).'},{f:co(42,144,{r:'42',h:'144',l:'150'}),t:'Lime = 27 × 9856 = 266 112 cm³. Base 5544 → r = 42 cm. h = 3 × 266 112 ÷ 5544 = 144 cm. l = √(42² + 144²) = 150 cm.'},{f:co(42,144,{r:'42',h:'144',l:'150'}),t:'Canvas = 22/7 × 42 × 150 = 19 800 cm² = <b>1.98 m²</b>.'}]},
+ fam:[['CSA','πrl.','#sav7-m6-c2'],['Volume','⅓πr²h.','#sav7-m6-c3']],
+ think:[['Why does a tent need less cloth if it is wider at the base but the same slant height?','It does not: CSA = πrl grows with r. A wider tent with the same l needs more cloth.']],
+ chk:['find the cloth for a tent','find the volume of a heap','solve heap and bucket problems']},
+
+m6c5:{title:'Cone ratio rules',
+ puzzle:{f:co(3,4,{r:'r',h:'h',l:false}),q:'Two cones have heights 1 : 3 and base radii 3 : 1. What is the ratio of their volumes?',ans:'3 : 1',u:'',a:'r²h: 9 × 1 : 1 × 3 = 9 : 3 = <b>3 : 1</b>.'},
+ notice:{task:'Change “Radius ×” and “Height ×”.',q:'Equal volumes need…',o:[['r² × h the same',1],['r × h the same',0],['r + h the same',0],['the same r',0]],found:'V = ⅓πr²h, so equal volumes mean <b>r₁²h₁ = r₂²h₂</b>.'},
+ rules:{cards:[['Principle 1 · Same radius','Volumes ∝ heights; CSA ∝ slant heights.'],['Principle 2 · Same height','Volumes ∝ squares of the radii.'],['Principle 3 · Equal CSA','r₁l₁ = r₂l₂: radii and slant heights in inverse ratio.'],['Principle 4 · Equal volumes','r₁²h₁ = r₂²h₂: heights in inverse ratio of the squares of the radii.']],
+  warn:'Volumes: square the radii.',steps:['V₁ : V₂ = r₁²h₁ : r₂²h₂.','Simplify.'],
+  frames:[{f:co(3,1.5,{r:'2r',h:'h/2',l:false}),t:'Base radius doubled, height halved (book, Level I, S2).'},{f:co(3,1.5,{r:'2r',h:'h/2',l:false}),t:'V × 4 × ½ = × 2 → an increase of <b>100%</b>.'}],
+  say:'Volume: r squared times h.',check:'did you square r?'},
+ why:[{f:co(2,3),t:'V = ⅓πr²h: r appears twice.'},{f:co(4,3),t:'<span class="dk-win">Double r → 4 times the base area → 4 times the volume (same h).</span>'}],
+ traps:[{t:'Trap 1 — not squaring',x:'Radii 3 : 1 → bases 9 : 1.'}],
+ disCh:{ok:'✅ True',no:'❌ False'},
+ dis:[{f:co(3,4,{r:false,h:false,l:false},sm),q:'Heights 1 : 3, radii 3 : 1 → V 27 : 9.',a:'ok',w:'✅ = 3 : 1.'},{f:co(3,4,{r:false,h:false,l:false},sm),q:'Same h, radii 1 : 2 → V 1 : 2.',a:'no',w:'❌ 1 : 4.'}],
+ make:{moves:['Cone and cylinder with same height, radii 2 : 1: ⅓ × 4 : 1 = 4 : 3.'],frames:[{f:co(2,3,{r:'2r',h:'h',l:false}),t:'A cone and a cylinder have the same height; radii 2 : 1. Ratio of volumes? (book, Level III, T17)'},{f:fCyl(1,3,{r:'r',h:'h'}),t:'⅓π(2r)²h : πr²h = 4/3 : 1 = <b>4 : 3</b>.'}]},
+ fam:[['Cylinder ratios','Module 5.','#sav7-m5-c7']],
+ think:[['Two cones have equal volumes; one has twice the radius. Compare their heights.','r₁²h₁ = r₂²h₂ with r₁ = 2r₂ → 4h₁ = h₂: the wider cone is a quarter as tall.']],
+ chk:['use the four cone principles','compare cones and cylinders']},
+
+m6c6:{title:'The bucket: slant height of a frustum',
+ puzzle:{f:fr(14,7,24,{R:'14',r:'7',h:'24',l:'?'}),q:'A bucket has rim radius 14 cm, bottom radius 7 cm and height 24 cm. What is its slant height?',ans:25,u:' cm',a:'√((14 − 7)² + 24²) = √(49 + 576) = <b>25 cm</b>.'},
+ notice:{task:'Change R, r and h.',q:'The slant height uses which difference?',o:[['R − r',1],['R + r',0],['R × r',0],['h − r',0]],found:'A line from the rim straight down makes a right triangle with sides <b>h</b> and <b>R − r</b>: <b>l = √((R − r)² + h²)</b>.'},
+ rules:{cards:[['Rule 1 · Frustum','A cone with its top cut off parallel to the base: a bucket shape.'],['Rule 2 · Slant height','<b>l = √((R − r)² + h²)</b>, R = top radius, r = bottom radius.'],['Rule 3 · Check','If r = 0, it is a cone: l = √(R² + h²).']],
+  warn:'Use R − r, the difference of the radii.',steps:['R − r.','√((R − r)² + h²).'],
+  frames:[{f:fr(20,12,15,{R:'20',r:'12',h:'15',l:'l'}),t:'A lamp shade: R = 20 cm, r = 12 cm, h = 15 cm.'},{f:fr(20,12,15,{R:'20',r:'12',h:'15',l:'17'}),t:'l = √(8² + 15²) = √289 = <b>17 cm</b>.'}],
+  say:'Pythagoras with R − r and h.',check:'R − r, not R + r.'},
+ why:[{f:fr(3.5,2,4,{R:'R',r:'r',h:'h',l:'l'}),t:'Drop a line from the rim to the level of the bottom: it is h long.'},{f:fr(3.5,2,4,{R:'R',r:'r',h:'h',l:'l'}),t:'<span class="dk-win">Across the top it sticks out R − r beyond the bottom rim. The slant side closes the right triangle.</span>'}],
+ traps:[{t:'Trap 1 — R + r',x:'The overhang is R − r.'},{t:'Trap 2 — diameters',x:'Halve the diameters first.'}],
+ disCh:{ok:'✅ True',no:'❌ False'},
+ dis:[{f:fr(14,7,24,{R:false,r:false,h:false,l:false},sm),q:'R 14, r 7, h 24 → l 25.',a:'ok',w:'✅'},{f:fr(14,7,24,{R:false,r:false,h:false,l:false},sm),q:'l = √(R² + h²).',a:'no',w:'❌ That is a cone. Use R − r.'}],
+ make:{moves:['Make a cone from the frustum: the cut-off part is a small cone.'],frames:[{f:fr(10,4,8,{R:'10',r:'4',h:'8',l:'l'}),t:'A frustum: R = 10, r = 4, h = 8.'},{f:fr(10,4,8,{R:'10',r:'4',h:'8',l:'10'}),t:'l = √(6² + 8²) = <b>10</b>.'}]},
+ fam:[['Cone slant height','√(r² + h²).','#sav7-m6-c1']],
+ think:[['Why is the slant height of a frustum shorter than that of the full cone?','The frustum is the cone with its top piece cut off; the slant line loses the part that belonged to the small cone on top.']],
+ chk:['find the slant height of a bucket']}
+});
+Object.assign(LAY,{
+ m6c1:{cap:['A cone: base, curved side, vertex.','Height: straight down to the centre.','Slant height: down the side.','A right triangle.','l = √(r² + h²).'],say:'l² = r² + h².',life:'A birthday cap.',spot:'“Slant height”, “vertical height”.'},
+ m6c2:{cap:['Cut and open it.','A sector: radius l, arc 2πr.','r/l of a circle.','CSA = πrl.','TSA = πr(l + r).'],say:'CSA = πrl.',life:'Making a joker’s cap from a sector.',spot:'“Canvas”, “curved surface”, “sector folded”.'},
+ m6c3:{cap:['A cone and a cylinder.','Pour sand.','Three times fills it.','V = ⅓πr²h.','Pyramids too.'],say:'Cone = ⅓ of its cylinder.',life:'Ice-cream in a cone.',spot:'“Capacity of the conical”, “heap”.'},
+ m6c4:{cap:['l = 25 m.','550 m².','550 ÷ 5 = 110 m.','Extra for stitching.','Heap: ⅓πr²h.'],say:'Cloth length = area ÷ width.',life:'A tent at a village fair.',spot:'“Tent”, “cloth of width”, “heap”.'},
+ m6c5:{cap:['Same r: V ∝ h.','Same h: V ∝ r².','Equal CSA: rl equal.','Equal V: r²h equal.','r × 2, h × ½ → V × 2.'],say:'Volume ∝ r²h.',life:'Small and big ice-cream cones.',spot:'“Ratio”, “doubled”, “halved”.'},
+ m6c6:{cap:['A cone cut: a frustum.','R top, r bottom, h.','A right triangle.','Sides h and R − r.','l = √((R − r)² + h²).'],say:'Bucket: l = √((R − r)² + h²).',life:'A bucket, a lamp shade.',spot:'“Bucket”, “frustum”, “radii of the ends”.'}});
+Object.assign(IDEA,{
+ m6c1:{k:'C',say:'A cone has radius r, height h and slant height l, with l² = r² + h².',on:['m1c5'],wi:['What if h becomes 0?','The cone flattens to a circle and l = r.']},
+ m6c2:{k:'P',say:'CSA of a cone = πrl; TSA = πr(l + r).',on:['m6c1'],wi:['What if l doubles (same r)?','The CSA doubles.']},
+ m6c3:{k:'P',say:'Volume of a cone = ⅓πr²h, one third of its cylinder.',on:['m6c1','m5c3'],wi:['What if the radius is tripled?','The volume becomes 9 times.']},
+ m6c4:{k:'S',say:'Cloth for a tent = πrl ÷ width; a heap is a cone.',on:['m6c2','m6c3'],wi:['What if the cloth is half as wide?','Twice the length is needed.']},
+ m6c5:{k:'P',say:'For cones, V ∝ r²h and CSA ∝ rl; equal volumes give r₁²h₁ = r₂²h₂.',on:['m6c2','m6c3'],wi:['What if r × 2 and h × 4?','V × 16.']},
+ m6c6:{k:'S',say:'The slant height of a frustum is √((R − r)² + h²).',on:['m6c1'],wi:['What if R = r?','It is a cylinder: l = h.']}});
+Object.assign(HOOK,{
+ m6c1:{q:'How long is the side of a tent from its top to the ground?',use:'Tents, caps, funnels and roofs.'},
+ m6c2:{q:'How much paper makes a birthday cap?',use:'Caps, cones, tent canvas, corn cobs.'},
+ m6c3:{q:'Does an ice-cream cone hold more or less than half a cup?',use:'Funnels, heaps, cones of sand.'},
+ m6c4:{q:'How many metres of cloth for a conical tent?',use:'Tent makers, covering heaps of grain.'},
+ m6c5:{q:'A cone twice as wide but half as tall — more ice-cream or less?',use:'Comparing cones in ratio questions.'},
+ m6c6:{q:'How long is the side of a bucket?',use:'Buckets, tumblers, lamp shades.'}});
+Object.assign(WHEN,{
+ m6c1:{t:'l = √(r² + h²)',g:'len',see:'A cone with two of r, h, l.',find:'The third.',words:'slant height, vertical height',care:'l is the longest.'},
+ m6c2:{t:'CSA πrl · TSA πr(l + r)',g:'area',see:'A cone to cover.',find:'Surface area.',words:'canvas, curved surface, cap',care:'l, not h.'},
+ m6c3:{t:'V = ⅓πr²h',g:'vol',see:'A cone to fill.',find:'Volume.',words:'capacity, heap, conical vessel',care:'h, and the ⅓.'},
+ m6c4:{t:'cloth = πrl ÷ width',g:'area',see:'A tent and a roll of cloth.',find:'Length of cloth.',words:'tent, width, tarpaulin',care:'Units; extra.'},
+ m6c5:{t:'V ∝ r²h · CSA ∝ rl',g:'vol',see:'Two cones compared.',find:'A ratio.',words:'ratio, doubled',care:'Square r.'},
+ m6c6:{t:'l = √((R − r)² + h²)',g:'len',see:'A bucket.',find:'Slant height.',words:'bucket, frustum',care:'R − r.'}});
+});
