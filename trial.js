@@ -17,12 +17,13 @@ const PILOT={
  week:[['Without opening the lesson: a circle has radius 5 cm and a chord is 8 cm long. How far is the chord from the centre?','3 cm'],
   ['Two parallel chords, 6 cm and 8 cm long, are on the same side of the centre of a circle of radius 5 cm. How far apart are they?','Distances 4 cm and 3 cm, so 1 cm apart.'],
   ['Which property did you use? Say it in one sentence.','The perpendicular from the centre bisects the chord (then Pythagoras).']]};
+Object.assign(TXT,{trialLesson:'<b>Module 4, Lesson 2</b> (the perpendicular from the centre bisects a chord)'});
 function trialView(){
  VW().innerHTML=`<section class="simple trial"><h1 class="ptitle">Try it with children: a small pilot</h1>
-  <p class="lead">A pilot kit for the Circles chapter: a check before, an observation sheet for one session of about 45 minutes, a check straight after, and one a week later. It tests the main goal of Deep Maths: can a Grade 7 child use the chapter <b>alone</b>, and move from understanding a concept to <b>reasoning through a problem they have never seen</b>?</p>
+  <p class="lead">A pilot kit for the ${TXT.name} chapter: a check before, an observation sheet for one session of about 45 minutes, a check straight after, and one a week later. It tests the main goal of Deep Maths: can a Grade 7 child use the chapter <b>alone</b>, and move from understanding a concept to <b>reasoning through a problem they have never seen</b>?</p>
   <div class="rowb tr-bar"><button class="btn alt" data-pr>Print or save as PDF</button></div>
   <h2 class="tr-h">The pilot in four steps</h2>
-  <p>Try the chapter with <b>6 to 10 Grade 7 children</b> with different levels of maths. This is a small pilot to learn what to improve, not a formal study. All the problems use one lesson: <b>Module 4, Lesson 2</b> (the perpendicular from the centre bisects a chord).</p>
+  <p>Try the chapter with <b>6 to 10 Grade 7 children</b> with different levels of maths. This is a small pilot to learn what to improve, not a formal study. All the problems use one lesson: ${TXT.trialLesson}.</p>
   <ol class="tr-steps"><li><b>Before:</b> a 5-minute check on paper (step A).</li><li><b>During:</b> one session on the site with the observation sheet (step B).</li><li><b>Straight after:</b> three questions on paper (step C).</li><li><b>One week later:</b> three questions, without opening the lesson again (step D).</li></ol>
   <h2 class="tr-h">A. Before: what the child already knows <small>about 5 min</small></h2>
   <table class="tr-q"><thead><tr><th scope="col">Question</th><th scope="col">Answer to look for</th><th scope="col">✓ / ✗</th></tr></thead><tbody>${PILOT.before.map(([q,a])=>`<tr><td>${q}</td><td>${a}</td><td></td></tr>`).join('')}</tbody></table>

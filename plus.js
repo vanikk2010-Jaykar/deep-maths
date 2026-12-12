@@ -97,11 +97,12 @@ const PRE=[['A1','If you draw the arms of an angle longer, the angle becomes big
  ['Q7','Opposite angles of a cyclic quadrilateral are equal.',0],
  ['Q2','A square is a special kind of rectangle.',1]];
 const MISBY={};MISC.forEach(m=>MISBY[m.id]=m);
+Object.assign(TXT,{preEg:'“Longer arms make a bigger angle.”',misPh:'Filter, e.g. tangent, radius, 180'});
 function preView(sub){const P=TS.pre;
  if(sub!='run'&&P&&P.done)return preResult();
  if(sub!='run'){VW().innerHTML=PG('Find my hidden mistakes','20 short statements. For each one, say whether it is true or false, and how sure you are. There is no score and no time limit.',
   `<div class="pre-intro"><div class="pre-how"><div><b>Why “how sure”?</b><p>A wrong answer you were sure about is a <i>belief</i>, and it needs a new way of teaching. A wrong answer you were unsure about is just a gap. Asha Ma’am teaches the two differently.</p></div>
-   <div class="pre-eg" aria-hidden="true"><span class="pre-s">“Longer arms make a bigger angle.”</span><span class="pre-b"><i>True</i><i class="on">False</i></span><span class="pre-b"><i class="on">I’m sure</i><i>I’m guessing</i></span></div></div>
+   <div class="pre-eg" aria-hidden="true"><span class="pre-s">${TXT.preEg}</span><span class="pre-b"><i>True</i><i class="on">False</i></span><span class="pre-b"><i class="on">I’m sure</i><i>I’m guessing</i></span></div></div>
    <button class="btn big" id="preGo">Start: 20 statements, about 8 minutes</button></div>`);
   $('#preGo').onclick=()=>{TS.pre={ans:{},i:0,t:Date.now()};tsSave();location.hash='pretest-run'};return}
  if(!P||P.done){TS.pre={ans:{},i:0,t:Date.now()};tsSave()}
@@ -219,7 +220,7 @@ function mistakesView(id){const m=id&&MISBY[id];
    <div class="rowb">${m.c.map(c=>`<a class="btn" href="#coach-${c}">Practise: ${cinfo(c).title}</a>`).join('')}<a class="btn alt" href="#mistakes">All common mistakes</a></div>`);return}
  const secs=[...new Set(MISC.map(x=>x.sec))];
  VW().innerHTML=PG('Common mistakes',`${MISC.length} ideas that trip students up, each with why it feels right, what is true, and how to fix it.`,
-  `<input class="mi-find" type="search" placeholder="Filter, e.g. tangent, radius, 180" aria-label="Filter mistakes">
+  `<input class="mi-find" type="search" placeholder="${TXT.misPh}" aria-label="Filter mistakes">
   ${secs.map(s=>`<section class="mi-sec"><h2>${s}</h2><ul class="mi-l">${MISC.filter(x=>x.sec==s).map(x=>`<li data-t="${tEsc((x.title+' '+x.think+' '+x.truth).toLowerCase())}"><a href="#mistakes-${x.id}"><span class="mi-id">${x.id}</span>${tEsc(x.title)}</a></li>`).join('')}</ul></section>`).join('')}`);
  const f=$('.mi-find',VW());f.oninput=()=>{const q=f.value.toLowerCase().trim();$$('.mi-l li',VW()).forEach(li=>li.hidden=q&&!li.dataset.t.includes(q));$$('.mi-sec',VW()).forEach(s=>s.hidden=!$$('li:not([hidden])',s).length)}}
 

@@ -63,13 +63,18 @@ const L='ABCD';
 /* options appear in a mixed order (the same every time for a question); data-o keeps the original index */
 const mix=(n,seed)=>{const a=[...Array(n).keys()];let s=seed*9301+49297;for(let i=n-1;i>0;i--){s=(s*9301+49297)%233280;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 let SEED=0;const opts=(o,cls)=>{const ord=mix(o.length,++SEED);return`<div class="mk-opts">${ord.map((j,k)=>`<button type="button" class="mk-o ${cls||''}" data-o="${j}"><span>${L[k]}</span>${o[j]}</button>`).join('')}</div>`};
-const figH=id=>id?`<div class="rdy-fig">${fig(FIG[id](),'qfig')}</div>`:'';
+/* a figure: an id in FIG (Circles), or a function a chapter gives that returns a figure spec */
+const figH=id=>{const f=!id?null:typeof id=='function'?id():FIG[id]?FIG[id]():null;return f?`<div class="rdy-fig">${fig(f,'qfig')}</div>`:''};
+/* the words on these pages; a chapter gives its own in TXT */
+Object.assign(TXT,{readyLead:'6 quick questions on what Circles needs most from earlier grades: angles, triangles, Pythagoras, 22/7 and simple equations. About 5 minutes. If one is new to you, a short refresher opens right there.',
+ readyWhy:'Every circle rule is built on these. If one of them is missing, Asha Ma’am fixes it first, so the circle lessons make sense.',
+ readyFull:'including quadrilaterals, parallel lines and the area of a triangle',readyAll:'You know everything Circles needs. Let’s start the chapter.'});
 function readyIntro(){const D=ST.ready;
- VW().innerHTML=PG('Am I ready?','6 quick questions on what Circles needs most from earlier grades: angles, triangles, Pythagoras, 22/7 and simple equations. About 5 minutes. If one is new to you, a short refresher opens right there.',
-  `${say('why','Why start here?','Every circle rule is built on these. If one of them is missing, Asha Ma’am fixes it first, so the circle lessons make sense.')}
+ VW().innerHTML=PG('Am I ready?',TXT.readyLead,
+  `${say('why','Why start here?',TXT.readyWhy)}
   ${D&&D.done?`<div class="rdy-res"><p><b>You did this check.</b> ${D.gaps.length?`Asha Ma’am refreshed: ${D.gaps.map(g=>R.find(r=>r[0]==g)[1]).join(', ')}.`:'You were ready for everything.'}</p></div>`:''}
   <div class="rowb"><button class="btn big" id="rdyGo">${D&&D.done?'Do the quick check again':'Start the quick check'}</button><a class="btn big alt" href="#m1">Go to Module 1</a></div>
-  <p class="rdy-more">Want a fuller check? The <a href="#ready-full">full check</a> has 12 questions, including quadrilaterals, parallel lines and the area of a triangle (about 15 minutes).</p>`)}
+  <p class="rdy-more">Want a fuller check? The <a href="#ready-full">full check</a> has ${R.length} questions, ${TXT.readyFull} (about ${Math.round(R.length*1.25)} minutes).</p>`)}
 function readyRun(full){const Q=full?R:R.filter(r=>QUICK.includes(r[0])),st={i:0,gaps:[],first:[],full:!!full};
  const step=()=>{if(st.i>=Q.length)return readyEnd(st,Q);const r=Q[st.i];
   VW().innerHTML=PG('Am I ready?',`Question ${st.i+1} of ${Q.length} · ${r[1]}`,`<div class="rev-dots">${Q.map((x,i)=>`<i class="${i<st.i?(st.first[i]?'ok':'no'):i==st.i?'cur':''}"></i>`).join('')}</div>
@@ -100,8 +105,8 @@ function readyRun(full){const Q=full?R:R.filter(r=>QUICK.includes(r[0])),st={i:0
 function readyEnd(st,Q){const n=st.first.filter(Boolean).length;ST.ready={done:true,gaps:st.gaps,score:n,of:Q.length,full:st.full,t:Date.now()};try{save()}catch(e){}
  const names=st.gaps.map(g=>R.find(r=>r[0]==g)[1]);
  VW().innerHTML=PG(n==Q.length?'You are ready!':'You are ready now',`${n} of ${Q.length} right the first time.`,
-  say('rem',n==Q.length?'Well done!':'What we fixed today',n==R.length?'<p>You know everything Circles needs. Let’s start the chapter.</p>':`<p>We refreshed: <b>${names.join(', ')}</b>. You can do this check again any time.</p>`)+
-  `${!st.full&&n<Q.length?'<p class="rdy-more">Want to check the other ideas too? The <a href="#ready-full">full check</a> has 12 questions (about 15 minutes).</p>':''}<div class="rowb"><a class="btn big" href="#m1">Start Module 1</a><a class="btn big alt" href="#ready">Back</a></div>`)}
+  say('rem',n==Q.length?'Well done!':'What we fixed today',n==Q.length?`<p>${TXT.readyAll}</p>`:`<p>We refreshed: <b>${names.join(', ')}</b>. You can do this check again any time.</p>`)+
+  `${!st.full&&n<Q.length?'<p class="rdy-more">Want to check the other ideas too? The <a href="#ready-full">full check</a> has ${R.length} questions (about ${Math.round(R.length*1.25)} minutes).</p>':''}<div class="rowb"><a class="btn big" href="#m1">Start Module 1</a><a class="btn big alt" href="#ready">Back</a></div>`)}
 window.READY_ROUTE=h=>{if(h=='ready'){readyIntro();$('#rdyGo').onclick=()=>{location.hash='ready-run'};return true}
  if(h=='ready-run'){readyRun();return true}
  if(h=='ready-full'){readyRun(true);return true}return false};

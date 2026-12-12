@@ -40,6 +40,7 @@ const howToTeach=`<div class="card tguide"><h3>How to teach with this site</h3><
 <li><b>Level III Teacher Task Q10</b>: the figure is unclear; the site reads 65° as ∠OPS and x as ∠QSP (answer 45°).</li>
 <li><b>Level I Student Task Q15</b>: options 1 and 4 are the same value (90°); both are accepted.</li></ul></div>`;
 
+Object.assign(TXT,{howToTeach});
 /* teacher notes for the added concepts */
 if(typeof TC!='undefined'){TC[4].push(['Where do the two centres sit compared with the common chord?','Two crossing circles + line of centres.','Subtracting the distances when the centres are on opposite sides.','Radii 5, 5, centres 8 apart → chord?']);
  TC[7].push(['What happens to a line at 90° to a radius at its end?','Radius + perpendicular line; tangents at ends of a diameter.','Thinking any line through T is a tangent.','AB diameter: tangents at A and B are …?'],

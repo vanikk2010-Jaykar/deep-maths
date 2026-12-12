@@ -34,8 +34,10 @@ const HUBS={
   ['videos','Videos','Short videos that show why each rule is true.','#videos'],
   ['lab','3D lab','Turn real objects round and find the circles in them.','#lab'],
   ['mistakes','Common mistakes','The mistakes children make most often, and how to avoid them.','#mistakes']]}};
+Object.assign(TXT,{startT:'How to read a circle figure',startD:'The S·C·A·N·C routine: what to look for before you start a question.',labD:'Turn real objects round and find the circles in them.'});
 window.HUB_ROUTE=h=>{if(h=='all'){allView();return true}const H=HUBS[h];if(!H)return false;
- VW().innerHTML=PG(H.t,H.d,`<div class="hub">${H.items.map(([k,t,d,href])=>`<a class="hub-c" href="${href}"><span class="hub-i">${ico(k)}</span><b>${t}</b><span>${d}</span></a>`).join('')}</div>`);return true};
+ const own={start:[TXT.startT,TXT.startD],lab:[TXT.labT||'3D lab',TXT.labD]};
+ VW().innerHTML=PG(H.t,H.d,`<div class="hub">${H.items.map(([k,t,d,href])=>own[k]?[k,own[k][0],own[k][1],href]:[k,t,d,href]).map(([k,t,d,href])=>`<a class="hub-c" href="${href}"><span class="hub-i">${ico(k)}</span><b>${t}</b><span>${d}</span></a>`).join('')}</div>`);return true};
 /* which nav key a route belongs to */
 function navKey(h){if(/^(lessons|activities|qsets)/.test(h))return h.split('-')[0];if(/^(chapters|chapter-|topics)/.test(h))return'topics';
  if(/^(all|ready|journey|m\d|deep-)/.test(h))return'all';if(/^revise/.test(h))return'revise';if(/^(start|videos|lab|mistakes|explore)/.test(h))return'explore';

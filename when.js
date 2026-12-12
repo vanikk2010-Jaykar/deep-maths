@@ -52,5 +52,6 @@ function whichView(){const ks=CKEYS.filter(k=>WHEN[k]);
    </tbody></table></section>`).join('')}
   <p class="wh-end">Still not sure? Look at the clue words again, then <a href="#asha">ask Asha Ma’am</a>.</p></section>`;
  const m=location.hash.match(/^#which-(\w+)/);if(m){const e=document.getElementById('wh-'+m[1]);if(e)setTimeout(()=>e.scrollIntoView({block:'start'}),60)}}
-window.WHICH_ROUTE=h=>{if(h=='which'||/^which-(len|ang|area|yes)$/.test(h)){whichView();return true}return false};
+window.WHICH_ROUTE=h=>{if(h=='which'||/^which-[a-z]+$/.test(h)&&WG_GRP.some(g=>'which-'+g[0]==h)){whichView();return true}return false};
+window.WG_GRP=WG_GRP;
 window.WHEN=WHEN;window.whenCard=whenCard;

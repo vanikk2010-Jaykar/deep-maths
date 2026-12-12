@@ -36,8 +36,11 @@ async def main():
         await pg.goto(base + '#' + CH + '-home'); await pg.wait_for_timeout(2500)
         await pg.evaluate("ST.toured=1;ST.welcomed=1;save();document.querySelector('#tour')&&document.querySelector('#tour').remove()")
         if await pg.evaluate("TPK.cur") != CH: print('could not open', CH); return
-        routes = ['home', 'journey', 'all', 'practice', 'revise', 'report', 'asha', 'coach', 'videos', 'mock', 'mistakes', 'review', 'check', 'ready', 'explore', 'which', 'map']
+        routes = ['home', 'journey', 'all', 'practice', 'revise', 'report', 'asha', 'coach', 'videos', 'mock', 'mistakes', 'review', 'check', 'ready', 'explore', 'which', 'map',
+                  'relations', 'trial', 'lab', 'games', 'teacher', 'lessons', 'activities', 'qsets', 'pretest', 'pretest-run', 'ready-run', 'ready-full']
+        routes += await pg.evaluate("screens(0).map(x=>'start-'+x.id)")
         n = await pg.evaluate("MODS.length")
+        routes += [f'lessons-{m}' for m in range(1, n + 1)] + await pg.evaluate("WG_GRP.map(g=>'which-'+g[0])")
         for m in range(1, n + 1):
             await pg.evaluate(f"location.hash='{CH}-m{m}'"); await pg.wait_for_timeout(300)
             routes += await pg.evaluate(f"screens({m}).map(x=>'m{m}-'+x.id)")

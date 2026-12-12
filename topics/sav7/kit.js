@@ -9,7 +9,7 @@
 /* a figure for fig(): an SVG drawing in the usual figure frame */
 const SF=(svg,w=300,h=236)=>({w,h,c:[],p:{},raw:svg});
 /* a labelled box: o = {lbl:{l,b,h}|false, hl:[faces], fill, yaw, tilt, extra(vw,B)} */
-const fBox=(l,b,h,o={})=>{const B=SOL.box(l,b,h),w=o.w||300,H=o.h||236,vw=fitView(B.V,w,H,{yaw:o.yaw,tilt:o.tilt,pad:o.pad||46});
+const fBox=(l,b,h,o={})=>{const B=SOL.box(l,b,h),w=o.w||300,H=o.h||236,vw=fitView(o.fitPts||B.V,w,H,{yaw:o.yaw,tilt:o.tilt,pad:o.pad||46});
  return SF(solidSVG(B,vw,{hl:o.hl,fill:o.fill,op:o.op})+(o.lbl===false?'':boxDims(vw,B,o.lbl))+(o.extra?o.extra(vw,B):''),w,H)};
 const fSol=(S0,o={})=>{const w=o.w||300,H=o.h||236,vw=fitView(solPts(S0),w,H,{yaw:o.yaw,tilt:o.tilt,pad:o.pad||40});return SF(solidSVG(S0,vw,{hl:o.hl,fill:o.fill,op:o.op})+(o.extra?o.extra(vw,S0):''),w,H)};
 /* the net of a box, flat, with each face's measurements */
@@ -23,7 +23,7 @@ const polyName=n=>({3:'triangle',4:'quadrilateral',5:'pentagon',6:'hexagon',7:'h
    lbl: {r,h,l,R} texts (false to hide one); o: {w,h,yaw,tilt,op,fill,extra} */
 const YAW=32;
 const rimPt=(vw,r,y,side=1)=>{const t=vw.yaw*PI/180;return[side*r*Math.cos(t),y,-side*r*Math.sin(t)]};
-const roundFig=(S0,pts,o,lab)=>{const w=o.w||300,H=o.h||236,vw=fitView(pts,w,H,{yaw:o.yaw==null?YAW:o.yaw,tilt:o.tilt==null?22:o.tilt,pad:o.pad||44});return SF(solidSVG(S0,vw,{op:o.op,fill:o.fill,hl:o.hl})+(lab?lab(vw):'')+(o.extra?o.extra(vw,S0):''),w,H)};
+const roundFig=(S0,pts,o,lab)=>{const w=o.w||300,H=o.h||236,vw=fitView(o.fitPts||pts,w,H,{yaw:o.yaw==null?YAW:o.yaw,tilt:o.tilt==null?22:o.tilt,pad:o.pad||44});return SF(solidSVG(S0,vw,{op:o.op,fill:o.fill,hl:o.hl})+(lab?lab(vw):'')+(o.extra?o.extra(vw,S0):''),w,H)};
 const fCyl=(r,h,lbl={},o={})=>{const S0=SOL.cylinder(r,h);return roundFig(S0,S0.V,o,vw=>{const c=[0,h/2,0];let s='';
  if(lbl.r!==false){s+=G.dot(vw.P([0,h,0]),SK.ink,4)+dimSVG(vw,[0,h,0],rimPt(vw,r,h,-1),lbl.r||'r',SK.r,[0,h+1,0],14)}
  if(lbl.h!==false)s+=dimSVG(vw,rimPt(vw,r,0,1),rimPt(vw,r,h,1),lbl.h||'h',SK.h,c);return s})};
