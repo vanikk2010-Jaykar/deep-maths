@@ -481,5 +481,4 @@ window.THINKC={
 };
 /* answer choices for the second try of type-in questions */
 Object.entries({77:[5,10,2.5,20],103:[15,7.5,30,12],122:[4,2,8,12],129:[5,19,10,2.5]}).forEach(([id,ro])=>THINKQ[id].ro=ro);
-window.TR=TR;
 }
