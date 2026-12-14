@@ -86,8 +86,6 @@ mark{background:var(--hl);color:var(--ink)}
  .v5-w{grid-template-columns:44px minmax(0,1fr) 18px}.v5-n{font-size:1.6rem}}
 .v5-live svg.geo{background:transparent!important;border:0!important;max-width:none}
 .dm-name small{font:500 .78rem/1.3 'Lexend',sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--mute)!important}
-.wl-demo{border:1px solid var(--rule)!important;box-shadow:0 1px 0 rgba(46,26,61,.04),0 18px 40px -24px rgba(46,26,61,.35)!important;border-radius:18px!important}
-.wd-badge{border-radius:6px!important}
 .v5-jr-pic>div{max-width:620px}
 @media (max-width:640px){.v5-hero::after{display:none}}
 /* guess versus proof */
@@ -153,3 +151,9 @@ body:has(.ls) .main,body:has(.ls) #view{padding-bottom:84px}
 .guess li{border:0!important;background:transparent!important;padding:0!important;color:var(--mute);font-size:.95rem}
 .guess li b{color:var(--plum)}
 body:has(.ls) .fab{bottom:104px!important;right:14px!important}
+
+/* the first page keeps the version 3 look: white paper with a dot grid */
+body[data-route="welcome"]{background-color:#fff!important;background-image:radial-gradient(#2E1A3D17 1px,transparent 1.3px)!important;background-size:22px 22px!important}
+.wl-end .wl-chs{max-width:1000px;margin:20px auto 0;text-align:left}
+.wl-foot a{color:var(--kumkum)}
+body[data-route="welcome"] .wl-top{background:#ffffffee!important}

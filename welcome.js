@@ -33,34 +33,43 @@ const wlHead=back=>`<header class="wl-top"><a class="wl-brand" href="#welcome">$
 const wlFoot=()=>`<footer class="wl-foot2"><a class="wl-brand" href="#welcome">${BRAND()}</a>
   <nav><a href="#about">About Deep Maths</a><a href="#about-discover">How children learn</a><a href="#about-teachers">For parents and teachers</a><a href="#chapters">Chapters</a></nav>
   <p>${MOTIF()} Every figure is computed from real geometry, so the numbers you see are always exact.</p></footer>`;
+/* the first page: the version 3 layout, with the DM logo, the bridge picture and every ready chapter */
 function welcomeView(){if(typeof mockStop=='function')mockStop();document.body.classList.add('landing');
  const back=ST.welcomed&&ST.topic,live=CHAPTERS.filter(c=>c.status=='live');
- VW().innerHTML=`<div class="wl wl2">
- ${wlHead(back)}
- <section class="v5-hero"><div class="v5-hero-t"><p class="wl-kick">A learning journey for Grade 7 IIT Foundation maths</p>
-   <h1>Strong basics.<br>Deep thinking.</h1>
-   <p class="wl-hero-p">Every answer stands on strong basics. Deep Maths walks a child across, one step at a time: from “Am I ready?” to IIT Foundation problems they have never seen.</p>
-   <div class="rowb"><button class="btn big" data-go2="chapters">Start my journey</button><a class="btn big wl-ghost" href="#wl-try">Try one question</a></div></div>
-  <figure class="v5-paper"><div id="v5live" class="v5-live"></div><p class="v5-read" id="v5read" aria-live="off"></p>
-   <figcaption>Drawn live from its numbers. The angle changes, and the rule holds every time.</figcaption></figure></section>
- <section class="wl-sec wl-try2" id="wl-try"><div class="wl-try-t"><p class="wl-kick k2">Try it now</p><h2>One question. Four children. Four different lessons.</h2>
-   <p>Every child understands differently, and no two children make the same mistake. So why should the explanation be the same? Answer the question, then see how Asha Ma’am teaches four children who answered it four different ways.</p></div>
-  <div class="wl-demo" id="wlDemo"><div class="wd-h"><span class="wd-badge">Try it</span><b>${DEMO.q}</b></div><div class="wd-body"><div class="wd-figw">${demoFig(-1)}</div>
-   <div class="wd-opts">${DEMO.opts.map((o,i)=>`<button class="wd-o" data-o="${i}">${o.v}</button>`).join('')}</div></div><div class="wd-out" aria-live="polite"><p class="wd-hint">Pick an answer. There is no wrong way to try.</p></div></div></section>
- <section class="wl-sec v5-jr" id="wl-jr"><div class="v5-jr-pic"><img src="pics/site/bridge.webp" alt="A schoolboy at the start of a bridge whose pillars are built from cubes, cylinders, cones and spheres" loading="lazy" width="1920" height="1080">
-   <div><h2>Your journey, step by step</h2><p>The Today page always shows the next step, so a child never has to remember what to do.</p></div></div>
-  <ol class="v5-steps">${JR.map(([t,d],i)=>`<li><span>${i+1}</span><b>${t}</b><small>${d}</small></li>`).join('')}</ol></section>
- <section class="wl-sec" id="wl-hl"><div class="v5-sh"><h2>Why Deep Maths</h2><p class="wl-lead">The goal is not only the right answer. It is to help every child think.</p></div>
-  <div class="v5-why">${HL.map(([k,ic,t,d],i)=>`<a class="v5-w" href="#about-${k}"><span class="v5-n">0${i+1}</span><span><b>${t}</b><small>${d}</small></span><span class="v5-go" aria-hidden="true">→</span></a>`).join('')}</div></section>
- <section class="wl-sec" id="wl-ch"><h2>Ready to learn</h2><p class="wl-lead">Start with the chapter you are studying now.</p>
+ VW().innerHTML=`<div class="wl">
+ <header class="wl-top"><a class="wl-brand" href="#welcome">${BRAND()}</a>
+  <nav><a href="#wl-why">Why Deep Maths</a><a href="#wl-path">How to learn</a><a href="#wl-lesson">A lesson</a><a href="#wl-grown">Parents and teachers</a><a href="#about">About</a></nav><button class="btn" data-go2="chapters">${back?'Back to my chapter':'Choose my chapter'}</button></header>
+ <figure class="wl-banner"><img src="pics/site/bridge.webp" alt="A schoolboy stands at the start of a glowing bridge; its pillars are built from cubes, cylinders, cones and spheres" width="1920" height="1080" fetchpriority="high"></figure>
+ <section class="wl-hero"><div class="wl-copy"><h1>Strong basics. Deep thinking.</h1>
+  <p class="wl-sub">Grade 7 IIT Foundation Mathematics</p>
+  <p>Discover why properties work, and learn to solve problems you have never seen.</p>
+  <p class="wl-fact">Ready now: ${live.map(t=>t.name).join(' · ')}</p>
+  <div class="rowb"><button class="btn big" data-go2="chapters">Choose my chapter</button><a class="btn big alt" href="#wl-path">See how it works</a></div></div>
+  <div class="wl-right"><h2 class="wl-pers">Every child is special. So is the way they learn.</h2>
+  <p class="wl-pp">Every child understands differently. Every child does not make the same mistake. Then why should the explanation be the same? Here, Asha Ma’am gives every child teaching made for <em>them</em>.</p>
+  <p class="wl-try">Try it now: answer the question, then see how Asha Ma’am explains it to four children who answered it four different ways.</p>
+  <h3 class="wl-qh">One question. Four children. Four different lessons.</h3><div class="wl-demo" id="wlDemo"><div class="wd-h"><span class="wd-badge">Try it</span><b>${DEMO.q}</b></div><div class="wd-body"><div class="wd-figw">${demoFig(-1)}</div>
+   <div class="wd-opts">${DEMO.opts.map((o,i)=>`<button class="wd-o" data-o="${i}">${o.v}</button>`).join('')}</div></div><div class="wd-out" aria-live="polite"><p class="wd-hint">Pick an answer. There is no wrong way to try. Then see how Asha Ma’am explains it.</p></div></div></div></section>
+ <section class="wl-sec" id="wl-why"><h2>Why Deep Maths</h2><p class="wl-lead wl-goal">The goal is not only the right answer. It is to help every child think.</p>
+  <div class="wl-belief"><p class="wl-bh">Concepts first. Then thinking.</p><p>Schools say “understand the concept”, but rarely show what the concept is. Here, every concept is named, shown and explained. Then children learn to use it in problems they have never seen.</p><p><b>To understand a concept fully, you need all four: what it is, what is always true, how it is related, and when to use it.</b></p><p><a href="#map">See the whole chapter on one page</a></p></div>
+  ${WGRP.map(([g,items])=>`<h3 class="wl-gh">${g}</h3><div class="wl-str">${items.map(([i,t,d])=>`<div class="ws"><svg viewBox="0 0 32 32" aria-hidden="true">${WICO[i]}</svg><b>${t}</b><p>${d}</p></div>`).join('')}</div>`).join('')}</section>
+ <section class="wl-sec" id="wl-path"><h2>How to learn here</h2><p class="wl-lead">Your path has six steps. The Today page always shows your next one, so you never have to remember.</p><ol class="wl-path">
+  ${[['Am I ready?','A 5-minute check of what you need from earlier grades. If something is missing, Asha Ma’am fixes it first.'],['Discover each rule','Every lesson has eight stages: connect it to real life → explore with a puzzle and your hands → discover the pattern in a picture → understand the rule and why it is true → reason about traps → apply it → an IIT Foundation challenge → reflect. Already know it? Skip it with a quick check.'],['Find my hidden mistakes','True-or-false statements with “how sure are you?”. Asha Ma’am finds ideas that feel right but are wrong.'],['Practise 5 a day','Today’s 5 brings back what you are about to forget.'],['Stuck? Ask Asha Ma’am','The pink button is always there. Type, talk, or send a photo.'],['Test yourself, then fix the thinking','A timed mock test, then the Coach teaches each weak rule in the way that suits your mistake.']].map(([t,d],i)=>`<li><span class="wp-n">${i+1}</span><b>${t}</b><p>${d}</p></li>`).join('')}</ol></section>
+ <section class="wl-sec" id="wl-lesson"><h2>How every lesson works</h2><p class="wl-lead">Eight stages, the same in every lesson. Real life first, discover next, name it last. Concrete, then pictorial, then abstract. Every lesson teaches one <b>concept</b> (what something is: its name and its definition), <b>property</b> (what is always true, and why) or <b>skill</b> (how to use it).</p>
+  <ol class="wl-six">${[['Connect','Where do you meet this in real life, and why is it worth learning?'],['Explore','Try a puzzle before you know the rule, then do it with a roti, a bangle or a thread.'],['Discover','Drag the figure, make a guess, test it: find the pattern.'],['Understand','Only now is the concept, property or skill named, with the reason it is true.'],['Reason','Traps, exceptions and what-ifs: where the rule stops working.'],['Apply','When to use it, the rule in disguise, then three questions. Two right and the lesson is understood.'],['Challenge','Three IIT Foundation questions you have not seen before. Two right and the lesson is mastered.'],['Reflect','Say it in your own words, say how sure you are, and name what is still unclear.']].map(([t,d],i)=>`<li><span>${i+1}</span><b>${t}</b><p>${d}</p></li>`).join('')}</ol>
+  <p class="wl-cta"><a class="btn" href="#m5-c3">See one full lesson: why is the angle in a semicircle 90°?</a></p>
+  <h3 class="wl-gh">Stuck on a question? Use S·C·A·N·C</h3><p class="wl-lead">Five moves in the same order every time, so a child always knows how to start.</p>
+  <ol class="wl-scanc">${[['S','Sketch','Draw the figure big and label everything you are given.'],['C','Clue-hunt','Find the clue words: diameter, centre, tangent, chord, cyclic.'],['A','Aim','Circle what you must find.'],['N','Name the tool','Say which rule links what you know to what you need, then work one step at a time.'],['C','Check','Does the answer make sense? Do the angles add up?']].map(([l,t,d])=>`<li><span>${l}</span><b>${t}</b><p>${d}</p></li>`).join('')}</ol></section>
+ <section class="wl-sec wl-grown" id="wl-grown"><h2>For parents and teachers</h2><div class="wl-g3">
+  <div><b>See real progress</b><p>A report shows mock scores, rules fixed, and the misconceptions still being worked on. Asha Ma’am can write a short note for parents.</p></div>
+  <div><b>Teach with it in class</b><p>A lesson plan for every module, 11 hands-on “learn by doing” activities, and the textbook’s Teacher Task and Student Task sets with answer keys.</p><a class="wl-tlink" href="#lessons" data-teach>Open the lesson plans</a></div>
+  <div><b>Built on how children think</b><p>A bank of 121 common misconceptions in angles, triangles, quadrilaterals and circles, each with why it feels right, what is true, and how to fix it.</p></div>
+  <div><b>How the maths is checked</b><p>Practice questions and answer keys are worked out by the site’s own code, not written by AI, so every answer is exact. Every figure is drawn from real geometry, so the angles and lengths you see are true. Asha Ma’am uses AI and can make mistakes; when she and the answer key disagree, trust the answer key.</p></div></div></section>
+ <section class="wl-end"><h2>Start with the chapter you are studying now.</h2><p>${live.length==2?'Two chapters are':live.length+' chapters are'} ready now. Every chapter is taught the same way, from “Am I ready?” to IIT Foundation challenges.</p>
   <div class="wl-chs">${live.map(t=>`<button class="wl-chc" data-ch="${t.id}" style="--h:${t.hue};--t:${t.tint};--d:${t.deep}"><span class="chp-ic"><svg viewBox="0 0 48 48" aria-hidden="true">${topicGlyph(t.glyph,t.hue)}</svg></span><span class="wl-cht"><b>${t.name}</b><small>${t.grades}</small><span class="wl-cov">${t.covers.slice(0,4).join(' · ')}</span></span><span class="btn sm">Start</span></button>`).join('')}</div></section>
- <section class="wl-sec wl-pt" id="wl-grown"><a class="wl-ptc" href="#about-teachers"><b>For parents</b><p>A clear report: mock scores, rules fixed, and the mistakes still being worked on. Asha Ma’am can write a short note for you.</p><span class="wl-more">See how progress is shown</span></a>
-  <a class="wl-ptc" href="#about-teachers"><b>For teachers</b><p>A lesson plan for every module, hands-on activities, and every textbook question with corrected answer keys.</p><span class="wl-more">See the teaching tools</span></a></section>
- ${wlFoot()}</div>`;
+ <footer class="wl-foot">Deep Maths · every figure is computed from real geometry, so the numbers you see are always exact. · <a href="#about">About Deep Maths</a></footer></div>`;
  const d=$('#wlDemo');d.onclick=e=>{const b=e.target.closest('.wd-o');if(!b)return;location.hash='four-'+b.dataset.o};
- if(typeof v5Live=='function')v5Live();
- VW().onclick=e=>{const c=e.target.closest('[data-ch]');if(c){ST.welcomed=1;save();openChapter(c.dataset.ch);return}
-   const g=e.target.closest('[data-go2]');if(g){ST.welcomed=1;save();location.hash=back?'home':'chapters'}
+ VW().onclick=e=>{if(e.target.closest('[data-teach]')){ST.welcomed=1;save();return}const c=e.target.closest('[data-ch]');if(c){ST.welcomed=1;save();openChapter(c.dataset.ch);return}const g=e.target.closest('[data-go2]');if(g){ST.welcomed=1;save();location.hash=back?'home':'chapters'}
    const a=e.target.closest('a[href^="#wl-"]');if(a){e.preventDefault();const t=$(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})}}}
 /* the learning journey, shown on the first screen */
 const JR=[['Am I ready?','check the basics'],['Learn','8 stages a lesson'],['Hidden mistakes','find wrong beliefs'],['Practise','5 a day'],['Ask Asha Ma’am','when stuck'],['Test and fix','mock test + coach']];
