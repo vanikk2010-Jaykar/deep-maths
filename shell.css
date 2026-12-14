@@ -770,3 +770,20 @@ label.tried{text-decoration:line-through;opacity:.6}
 .tr-steps li{margin:4px 0}.tr-h small{font:600 .85rem Lexend,sans-serif;color:var(--mute)}
 .tr-q{width:100%;border-collapse:collapse;background:var(--paper);margin:6px 0 10px}.tr-q th,.tr-q td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}.tr-q td:last-child{width:60px}
 .tr-q tr,.tr-sum tr{break-inside:avoid}.tr-grp td{height:30px}
+
+/* first page: the learning journey strip, and equal, compact boxes */
+.wl-hero{align-items:start}
+.wl-jr{list-style:none;margin:16px 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:560px}
+.wl-jr li{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--paper)}
+.wl-jr span{grid-row:span 2;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--marigold);color:var(--ink);font:800 .95rem 'Baloo 2',sans-serif}
+.wl-jr b{font:700 .98rem/1.15 'Baloo 2',sans-serif;color:var(--ink)}.wl-jr small{color:var(--mute);font-size:.8rem;line-height:1.2}
+.wl-belief{max-width:none}
+.wl-str{grid-auto-rows:1fr;gap:14px;margin-top:10px}
+.ws{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--paper);position:relative}
+.ws>svg{width:30px;height:30px;margin-bottom:2px}
+.wl-path{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr}
+.wl-six{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr}
+.wl-scanc{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr}
+.wl-g3,.wl-g3:has(> div:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.wl-path,.wl-six,.wl-g3,.wl-g3:has(> div:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}.wl-scanc{grid-template-columns:repeat(3,minmax(0,1fr))}.wl-jr{max-width:none}}
+@media (max-width:600px){.wl-path,.wl-six,.wl-scanc,.wl-g3,.wl-g3:has(> div:nth-child(4)){grid-template-columns:1fr;grid-auto-rows:auto}.wl-str{grid-auto-rows:auto}.wl-jr{grid-template-columns:repeat(2,minmax(0,1fr))}}

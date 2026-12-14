@@ -86,7 +86,7 @@ WG.s3_2=h=>{const W=460,H=320;const {svg,rd}=mk(h,{w:W,h:H,controls:rng('R','Big
 WG.s3_3=h=>solidLab(h,{controls:rng('l','Length (m)',1,4,2.5,.5,' m')+rng('b','Breadth (m)',1,4,2.5,.5,' m')+rng('d','Depth (m)',1,3,2.5,.5,' m')+rng('rate','Water in (litres per minute)',30,300,60,30,'')+rng('pc','Filled so far',0,100,40,5,'%'),
  fit:v=>({ctr:[v.l/2,v.d/2,v.b/2],size:Math.max(v.l,v.b,v.d)*1.8}),label:v=>'A water tank',
  draw:(v,vw)=>{const B=SOL.box(v.l,v.b,v.d);return solidSVG(B,vw,{op:.04})+water(vw,v.l,v.b,v.d*v.pc/100)+boxDims(vw,B,{l:v.l+' m',b:v.b+' m',h:v.d+' m'})},
- read:v=>{const V=v.l*v.b*v.d,L=V*1000,min=L/v.rate;return`Capacity = ${v.l} × ${v.b} × ${v.d} = <b>${fmtN(V)} m³</b> = ${fmtN(L)} litres<br>Time to fill at ${v.rate} L/min = ${fmtN(L)} ÷ ${v.rate} = <b>${fmtN(min)} min</b> = ${fmtN(min/60)} h<br>Water in now: ${fmtN(L*v.pc/100)} litres`}});
+ read:v=>{const V=v.l*v.b*v.d,L=V*1000,min=L/v.rate;return`Capacity = ${v.l} × ${v.b} × ${v.d} = <b>${+V.toFixed(4)} m³</b> = ${fmtN(L)} litres<br>Time to fill at ${v.rate} L/min = ${fmtN(L)} ÷ ${v.rate} = <b>${fmtN(min)} min</b> = ${fmtN(min/60)} h<br>Water in now: ${fmtN(L*v.pc/100)} litres`}});
 WG.s3_4=h=>solidLab(h,{controls:rng('l','Tank length (cm)',20,60,40,5,' cm')+rng('b','Tank breadth (cm)',20,50,30,5,' cm')+rng('a','Cube dropped in: edge (cm)',0,20,10,1,' cm'),
  fit:v=>({ctr:[v.l/2,20,v.b/2],size:Math.max(v.l,v.b,40)*1.6}),label:v=>'A tank with a cube dropped in',
  draw:(v,vw)=>{const H0=40,base=15,rise=Math.pow(v.a,3)/(v.l*v.b),B=SOL.box(v.l,v.b,H0);let s=solidSVG(B,vw,{op:.04});if(v.a>0){const C=SOL.box(v.a,v.a,v.a);C.V=C.V.map(q=>[q[0]+v.l/2-v.a/2,q[1],q[2]+v.b/2-v.a/2]);s+=solidSVG(C,vw,{op:.9,fill:{top:'#D6D3D1',front:'#A8A29E',side:'#78716C'}})}
