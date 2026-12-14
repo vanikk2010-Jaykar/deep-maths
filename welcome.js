@@ -37,25 +37,28 @@ function welcomeView(){if(typeof mockStop=='function')mockStop();document.body.c
  const back=ST.welcomed&&ST.topic,live=CHAPTERS.filter(c=>c.status=='live');
  VW().innerHTML=`<div class="wl wl2">
  ${wlHead(back)}
- <section class="wl-hero2"><img class="wl-hero-img" src="pics/site/bridge.webp" alt="A schoolboy stands at the start of a glowing bridge at sunrise; the bridge rests on pillars built from cubes, cylinders, cones and spheres" width="1920" height="1080" fetchpriority="high">
-  <div class="wl-hero-c"><p class="wl-kick">A learning journey · Grade 7 IIT Foundation Maths</p>
+ <section class="v5-hero"><div class="v5-hero-t"><p class="wl-kick">A learning journey for Grade 7 IIT Foundation maths</p>
    <h1>Strong basics.<br>Deep thinking.</h1>
    <p class="wl-hero-p">Every answer stands on strong basics. Deep Maths walks a child across, one step at a time: from “Am I ready?” to IIT Foundation problems they have never seen.</p>
-   <div class="rowb"><button class="btn big" data-go2="chapters">Start my journey</button><a class="btn big wl-ghost" href="#wl-try">Try one question</a></div></div></section>
+   <div class="rowb"><button class="btn big" data-go2="chapters">Start my journey</button><a class="btn big wl-ghost" href="#wl-try">Try one question</a></div></div>
+  <figure class="v5-paper"><div id="v5live" class="v5-live"></div><p class="v5-read" id="v5read" aria-live="off"></p>
+   <figcaption>Drawn live from its numbers. The angle changes, and the rule holds every time.</figcaption></figure></section>
  <section class="wl-sec wl-try2" id="wl-try"><div class="wl-try-t"><p class="wl-kick k2">Try it now</p><h2>One question. Four children. Four different lessons.</h2>
    <p>Every child understands differently, and no two children make the same mistake. So why should the explanation be the same? Answer the question, then see how Asha Ma’am teaches four children who answered it four different ways.</p></div>
   <div class="wl-demo" id="wlDemo"><div class="wd-h"><span class="wd-badge">Try it</span><b>${DEMO.q}</b></div><div class="wd-body"><div class="wd-figw">${demoFig(-1)}</div>
    <div class="wd-opts">${DEMO.opts.map((o,i)=>`<button class="wd-o" data-o="${i}">${o.v}</button>`).join('')}</div></div><div class="wd-out" aria-live="polite"><p class="wd-hint">Pick an answer. There is no wrong way to try.</p></div></div></section>
- <section class="wl-sec" id="wl-jr"><h2>Your journey, step by step</h2><p class="wl-lead">The Today page always shows the next step, so a child never has to remember what to do.</p>
-  <ol class="wl-jr2">${JR.map(([t,d],i)=>`<li><span>${i+1}</span><b>${t}</b><small>${d}</small></li>`).join('')}</ol></section>
- <section class="wl-sec" id="wl-hl"><h2>Why Deep Maths</h2><p class="wl-lead">The goal is not only the right answer. It is to help every child think.</p>
-  <div class="wl-hl">${HL.map(([k,ic,t,d])=>`<a class="wl-hc" href="#about-${k}"><svg viewBox="0 0 32 32" aria-hidden="true">${WICO[ic]}</svg><b>${t}</b><p>${d}</p><span class="wl-more">Read more →</span></a>`).join('')}</div></section>
+ <section class="wl-sec v5-jr" id="wl-jr"><div class="v5-jr-pic"><img src="pics/site/bridge.webp" alt="A schoolboy at the start of a bridge whose pillars are built from cubes, cylinders, cones and spheres" loading="lazy" width="1920" height="1080">
+   <div><h2>Your journey, step by step</h2><p>The Today page always shows the next step, so a child never has to remember what to do.</p></div></div>
+  <ol class="v5-steps">${JR.map(([t,d],i)=>`<li><span>${i+1}</span><b>${t}</b><small>${d}</small></li>`).join('')}</ol></section>
+ <section class="wl-sec" id="wl-hl"><div class="v5-sh"><h2>Why Deep Maths</h2><p class="wl-lead">The goal is not only the right answer. It is to help every child think.</p></div>
+  <div class="v5-why">${HL.map(([k,ic,t,d],i)=>`<a class="v5-w" href="#about-${k}"><span class="v5-n">0${i+1}</span><span><b>${t}</b><small>${d}</small></span><span class="v5-go" aria-hidden="true">→</span></a>`).join('')}</div></section>
  <section class="wl-sec" id="wl-ch"><h2>Ready to learn</h2><p class="wl-lead">Start with the chapter you are studying now.</p>
   <div class="wl-chs">${live.map(t=>`<button class="wl-chc" data-ch="${t.id}" style="--h:${t.hue};--t:${t.tint};--d:${t.deep}"><span class="chp-ic"><svg viewBox="0 0 48 48" aria-hidden="true">${topicGlyph(t.glyph,t.hue)}</svg></span><span class="wl-cht"><b>${t.name}</b><small>${t.grades}</small><span class="wl-cov">${t.covers.slice(0,4).join(' · ')}</span></span><span class="btn sm">Start</span></button>`).join('')}</div></section>
- <section class="wl-sec wl-pt" id="wl-grown"><a class="wl-ptc" href="#about-teachers"><b>For parents</b><p>A clear report: mock scores, rules fixed, and the mistakes still being worked on. Asha Ma’am can write a short note for you.</p><span class="wl-more">See how progress is shown →</span></a>
-  <a class="wl-ptc" href="#about-teachers"><b>For teachers</b><p>A lesson plan for every module, hands-on activities, and every textbook question with corrected answer keys.</p><span class="wl-more">See the teaching tools →</span></a></section>
+ <section class="wl-sec wl-pt" id="wl-grown"><a class="wl-ptc" href="#about-teachers"><b>For parents</b><p>A clear report: mock scores, rules fixed, and the mistakes still being worked on. Asha Ma’am can write a short note for you.</p><span class="wl-more">See how progress is shown</span></a>
+  <a class="wl-ptc" href="#about-teachers"><b>For teachers</b><p>A lesson plan for every module, hands-on activities, and every textbook question with corrected answer keys.</p><span class="wl-more">See the teaching tools</span></a></section>
  ${wlFoot()}</div>`;
  const d=$('#wlDemo');d.onclick=e=>{const b=e.target.closest('.wd-o');if(!b)return;location.hash='four-'+b.dataset.o};
+ if(typeof v5Live=='function')v5Live();
  VW().onclick=e=>{const c=e.target.closest('[data-ch]');if(c){ST.welcomed=1;save();openChapter(c.dataset.ch);return}
    const g=e.target.closest('[data-go2]');if(g){ST.welcomed=1;save();location.hash=back?'home':'chapters'}
    const a=e.target.closest('a[href^="#wl-"]');if(a){e.preventDefault();const t=$(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})}}}
