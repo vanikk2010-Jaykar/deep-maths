@@ -15,13 +15,6 @@ Object.assign(C,{side:'#4A2D5E',chord:'#4A2D5E',ang:'#D6336C',diag:'#0E8A8C',rad
 if(typeof DCOL!='undefined')Object.assign(DCOL,{c:'#6A3F86',o:'#0E8A8C',arc:'#E39A0B',t:'#0E8A8C',p:'#6A3F86',r:'#D6336C',ink:'#2E1A3D',mute:'#9A90A2'});
 Object.assign(FIGC,{circ:'#6A3F86',seg:'#2E1A3D',rad:'#0E8A8C',tan:'#2D5F8B',ang:'#D6336C',lab:'#2E1A3D',fillA:'#F2A007'});
 
-/* chapter families: tints mixed from the brand, not a framework palette */
-const FAM5={circ:['#D6336C','#F8E6EC','#5A0F2B'],mens:['#0E8A8C','#E0F0EF','#063A3B'],coord:['#2D5F8B','#E3ECF4','#14304A'],
- lines:['#B87800','#FBEFD6','#4D3100'],tri:['#3F7D4E','#E5F0E6','#163A1E'],quad:['#C2552B','#F8E7DE','#521F08'],
- trig:['#8E3B5F','#F3E3EA','#3A1426'],build:['#6A3F86','#EEE6F2','#2A1638']};
-for(const k in FAM5)if(FAM[k])Object.assign(FAM[k],{hue:FAM5[k][0],tint:FAM5[k][1],deep:FAM5[k][2]});
-CHAPTERS.forEach(c=>{const F=FAM[c.f];Object.assign(c,{hue:F.hue,tint:F.tint,deep:F.deep})});
-
 /* the real-object pictures sit on one warm paper tone, not a rainbow of tints */
 if(typeof PH3!='undefined')for(const k in PH3)PH3[k].bg=['#FFFCF6','#EEE3EA'];
 
