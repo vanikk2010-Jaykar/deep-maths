@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Deep Maths">
+ <path fill="#FFFFFF" d="M17 10H46A40 40 0 0 1 46 90H17A3 3 0 0 1 14 87V13A3 3 0 0 1 17 10Z"/>
+ <path fill="#2E1A3D" d="M24 72V33C36.5 35 46.5 47 48.2 70H45.8C44.6 58 40 52 33 48.5V72Z M70 72V33C57.5 35 47.5 47 45.8 70H48.2C49.4 58 54 52 61 48.5V72Z"/>
+ <circle cx="47" cy="37" r="5.6" fill="#F2A007"/>
+</svg>

@@ -233,6 +233,7 @@ function PLUS_ROUTE(h){let m;
  if(typeof WHICH_ROUTE=='function'&&WHICH_ROUTE(h))return true;
  if(typeof TRIAL_ROUTE=='function'&&TRIAL_ROUTE(h))return true;
  if(h=='welcome'){welcomeView();return true}
+ if(typeof ABOUT_ROUTE=='function'&&ABOUT_ROUTE(h))return true;
  if((m=h.match(/^four-([0-3])$/))){fourView(+m[1]);return true}
  if(h=='topics'||h=='chapters'){chaptersView();return true}
  if(m=h.match(/^chapter-([a-z0-9]+)$/)){chapterPreview(m[1]);return true}

@@ -97,7 +97,7 @@ function topicSwitch(id){const t=CHAPTERS.find(c=>c.id==id);if(!t||t.status=='pl
   if(typeof applyTopic=='function')applyTopic(TOPIC(id))})}
 
 /* ---------- routes ---------- */
-const TP_GLOBAL=/^(welcome|chapters|topics|chapter-[a-z0-9]+|four-.*)$/;
+const TP_GLOBAL=/^(welcome|about(-[a-z]+)?|chapters|topics|chapter-[a-z0-9]+|four-.*)$/;
 /* '#sav7-m1-c2' → {topic:'sav7', h:'m1-c2'};  '#m1-c2' → {topic:null, h:'m1-c2'} */
 function tpParse(h){const m=h.match(/^([a-z][a-z0-9]*)-(.+)$/);if(m&&m[1]!='circles'&&CHAPTERS.some(c=>c.id==m[1]&&c.id!='circles'))return{topic:m[1],h:m[2]};
  if(m&&m[1]=='circles')return{topic:'circles',h:m[2]};const c=CHAPTERS.find(x=>x.id==h&&x.id!='circles');if(c)return{topic:c.id,h:'home'};return{topic:null,h}}

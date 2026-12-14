@@ -54,12 +54,18 @@ function crumbFor(h){let m;const pg=(g,t)=>`<span class="cg">${g}</span><span cl
  const T={trial:['For teachers','Try it with children'],which:['Help','Which formula do I need?'],map:['Learn','The big picture'],relations:['Learn','How the parts are related'],all:['Learn','All lessons'],practise:['Practise','Practise'],explore:['Explore','Explore more'],topics:['Geometry','All chapters'],chapters:['Geometry','All chapters'],chapter:['Geometry','Chapter preview'],welcome:['Deep Maths','Welcome'],home:['Today','Your day'],journey:['Learn','My path'],mistakes:['Explore','Common mistakes'],review:['Practise','Today’s 5'],coach:['Practise','Coach'],mock:['Practise','Mock test'],practice:['Practise','Question bank'],games:['Practise','Games'],
   revise:['Learn','Remember'],videos:['Explore','Videos'],lab:['Explore','3D lab'],asha:['Asha Ma’am','Ask Asha Ma’am'],check:['Asha Ma’am','Check my working'],pretest:['Practise','Find my hidden mistakes'],report:['Me','My report'],teacher:['For teachers','Classroom guide'],lessons:['For teachers','Lesson plans'],activities:['For teachers','Learn by doing'],qsets:['For teachers','Question sets']};
  const k=Object.keys(T).find(k=>h==k||h.startsWith(k+'-'))||'home';return k=='home'?'<b>Today</b>':pg(T[k][0],T[k][1])}
+/* a slim picture banner over the title of a few pages (pictures in pics/site) */
+const PBAN={map:'tree',practice:'practice',mock:'practice',which:'iceberg',check:'desk'};
+function addBanner(h){const B=PBAN[h];const v=VW();if(!B||!v||v.querySelector('.pban'))return;const h1=v.querySelector('h1');if(!h1)return;
+ const ban=document.createElement('div');ban.className='pban';ban.style.backgroundImage=`url(pics/site/${B}.webp)`;
+ const box=h1.closest('header.ph');if(box){box.replaceWith(ban);ban.appendChild(box);return}
+ const lead=h1.nextElementSibling&&h1.nextElementSibling.matches('p')?h1.nextElementSibling:null;h1.before(ban);ban.appendChild(h1);if(lead)ban.appendChild(lead)}
 function shellSync(h){h=h||(location.hash||'').slice(1)||'home';if(/^(teacher|lessons|activities|qsets|trial)/.test(h)&&!document.body.classList.contains('teacher')&&window.setMode){setMode('teacher');toast('Teacher mode is on: every module now shows its lesson plan')}drawNav();const k=navKey(h);
  $$('#sNav .s-a').forEach(a=>{const on=a.dataset.k==k;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const mm=h.match(/^m(\d)/);$$('#sNav .s-m').forEach(a=>a.classList.toggle('on',!!mm&&a.dataset.m==mm[1]));
- const TP=curTopic();document.body.classList.toggle('landing',h=='welcome'||/^four-/.test(h));document.body.dataset.route=h.split('-')[0];$('#crumb').innerHTML=(/^(topics|chapters|chapter-)/.test(h)?'':`<a class="cp" href="#topics" title="All topics">${TP.name}</a><span class="cs" aria-hidden="true">/</span>`)+crumbFor(h);const sw=$('#topicSw');if(sw)sw.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${topicGlyph(TP.glyph,TP.hue)}</svg><span><b>${TP.name}</b><small>${TP.grades||TP.grade} · change chapter</small></span>`;document.body.classList.toggle('compact',false);
+ const TP=curTopic();document.body.classList.toggle('landing',h=='welcome'||/^(four-|about)/.test(h));document.body.dataset.route=h.split('-')[0];$('#crumb').innerHTML=(/^(topics|chapters|chapter-)/.test(h)?'':`<a class="cp" href="#topics" title="All topics">${TP.name}</a><span class="cs" aria-hidden="true">/</span>`)+crumbFor(h);const sw=$('#topicSw');if(sw)sw.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${topicGlyph(TP.glyph,TP.hue)}</svg><span><b>${TP.name}</b><small>${TP.grades||TP.grade} · change chapter</small></span>`;document.body.classList.toggle('compact',false);
  const tab={topics:'learn',home:'home',all:'learn',revise:'learn',explore:'me',practise:'practise',asha:'asha',check:'asha',report:'me'}[k];
- $$('.tabs-m a').forEach(a=>a.classList.toggle('on',a.dataset.t==tab));closeSide();
+ $$('.tabs-m a').forEach(a=>a.classList.toggle('on',a.dataset.t==tab));closeSide();addBanner(h);
  const t=$('#crumb b');document.title=(t?t.textContent+' · ':'')+'Deep Maths'}
 /* mobile drawer */
 function openSide(){document.body.classList.add('side-open');$('#scrim').hidden=false;$('#menuBtn').setAttribute('aria-expanded','true');const a=$('#sNav .s-a');if(a)a.focus()}
@@ -69,7 +75,7 @@ function closeSide(){document.body.classList.remove('side-open');const s=$('#scr
 let PALX=null;
 function palIndex(){if(PALX)return PALX;const L=[];
  NAV.forEach(G=>G.items.forEach(([k,l,href])=>{if(k!='mods')L.push({t:l,s:G.g||'Page',h:href})}));
- CHAPTERS.forEach(c=>L.push({t:c.name,s:'Chapter · '+c.grade,h:c.status=='live'?'#chapters':'#chapter-'+c.id,x:c.covers.join(' ')}));
+ CHAPTERS.filter(c=>c.status=='live').forEach(c=>L.push({t:c.name,s:'Chapter · '+c.grade,h:c.status=='live'?'#chapters':'#chapter-'+c.id,x:c.covers.join(' ')}));
  MODS.forEach(m=>{L.push({t:`Module ${m.n}: ${m.title}`,s:'Module',h:'#m'+m.n});screens(m.n).forEach(x=>{if(x.i===undefined)L.push({t:x.t,s:'Module '+m.n,h:`#m${m.n}-${x.id}`})})});
  CKEYS.forEach(c=>{const I=cinfo(c);L.push({t:I.title,s:'Rule · Module '+I.n,h:(typeof DEEP!='undefined'&&DEEP[c])?'#deep-'+c:`#m${I.n}-c${I.i+1}`,x:tPlain(I.rule)+' '+tPlain(I.ask)});L.push({t:'Practise: '+I.title,s:'Coach',h:'#coach-'+c})});
  MISC.forEach(m=>L.push({t:m.title,s:'Common mistake · '+m.id,h:'#mistakes-'+m.id,x:m.think}));
