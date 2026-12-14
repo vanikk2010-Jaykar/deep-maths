@@ -82,5 +82,25 @@ function fig(sp,cls='qfig'){
   let off;if(sp.lab&&sp.lab[n])off=sp.lab[n];else{const onC=cs.find(c=>Math.abs(dist(p,[c[0],c[1]])-c[2])<1.5);const ref=onC?[onC[0],onC[1]]:(dist(p,[c0[0],c0[1]])<2?[p[0]+1,p[1]+1]:cg);let u=unit(sub(p,ref));if(!onC&&dist(p,[c0[0],c0[1]])<2)u=[0.6,0.8];off=mul(u,12)}
   const nm=(sp.name&&sp.name[n])||n;s+=`<text x="${(p[0]+off[0]).toFixed(1)}" y="${(p[1]+off[1]).toFixed(1)}" font-size="13.5" font-weight="700" fill="${FIGC.lab}" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-family="Georgia,serif" paint-order="stroke" stroke="#fff" stroke-width="3">${nm}</text>`}
  (sp.txt||[]).forEach(([x,y,t,col,sz])=>s+=`<text x="${x}" y="${y}" font-size="${sz||12.5}" font-weight="700" fill="${col||'#475569'}" text-anchor="middle" dominant-baseline="middle" paint-order="stroke" stroke="#fff" stroke-width="3">${t}</text>`);
- return`<svg viewBox="0 0 ${W} ${H}" class="geo ${cls}" role="img" aria-label="figure">${s}</svg>`}
+ return`<svg viewBox="0 0 ${W} ${H}" class="geo ${cls}" role="img" aria-label="${escA(sp.alt||figDesc(sp,P,cs))}">${s}</svg>`}
+/* a plain description of the figure, built from the same spec that draws it,
+   so a screen reader hears exactly what the picture shows */
+const escA=t=>String(t).replace(/<[^>]+>/g,'').replace(/&/g,'and').replace(/"/g,"'");
+function figDesc(sp,P,cs){const toks=x=>(x||'').split(/\s+/).filter(Boolean),hide=sp.hide||'',out=[];
+ const onC=n=>cs.some(c=>c[3]!='none'&&Math.abs(dist(P[n],[c[0],c[1]])-c[2])<1.5);
+ const ctr=c=>Object.keys(P).find(n=>!hide.includes(n)&&dist(P[n],[c[0],c[1]])<1.5);
+ const vis=cs.filter(c=>(c[3]||'')!='none');
+ vis.forEach((c,i)=>{const o=ctr(c);out.push((vis.length>1?(i?'another circle':'a circle'):'A circle')+(o?' with centre '+o:''))});
+ const onPts=Object.keys(P).filter(n=>!hide.includes(n)&&onC(n));
+ if(onPts.length)out.push((onPts.length==1?'point ':'points ')+onPts.join(', ')+' on the circle');
+ const kind=(a,b)=>{const ca=vis.find(c=>ctr(c)==a||ctr(c)==b);if(ca&&(onC(a)||onC(b)))return'radius ';if(onC(a)&&onC(b)){const c=vis[0];if(c&&Math.abs(dist(P[a],P[b])-2*c[2])<2)return'diameter ';return'chord '}return''};
+ const segs=[];toks(sp.s).forEach(t=>{for(let i=0;i<t.length-1;i++)segs.push(kind(t[i],t[i+1])+t[i]+t[i+1])});
+ if(segs.length)out.push((segs.length==1?'line ':'lines ')+segs.join(', '));
+ toks(sp.l).forEach(t=>out.push('a straight line through '+t[0]+' and '+t[1]));
+ toks(sp.d).forEach(t=>out.push('a dashed line '+t));
+ toks(sp.ra).forEach(t=>out.push('angle '+t+' is a right angle'));
+ (sp.a||[]).forEach(([k,lb])=>out.push('angle '+k.replace('>','')+(lb?(String(lb).includes('?')?' is the angle to find':' is '+lb):' is marked')));
+ (sp.len||[]).forEach(([ab,t])=>out.push(ab+' = '+t));
+ toks(sp.t).forEach(t=>out.push(t+' has one tick mark'));toks(sp.t2).forEach(t=>out.push(t+' has two tick marks'));
+ const s=out.map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join('. ').replace(/\s+/g,' ');return s?s+'.':'A figure.'}
 function arrowHead(p,u,col){const nr=[-u[1],u[0]],a=sub(p,mul(u,9));return`<polygon points="${p[0].toFixed(1)},${p[1].toFixed(1)} ${(a[0]+nr[0]*4.5).toFixed(1)},${(a[1]+nr[1]*4.5).toFixed(1)} ${(a[0]-nr[0]*4.5).toFixed(1)},${(a[1]-nr[1]*4.5).toFixed(1)}" fill="${col}"/>`}

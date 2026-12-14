@@ -31,7 +31,7 @@ WG.spot=host=>{
  const n=+host.dataset.mod,L=PZ[n];if(!L){host.innerHTML='<div class="rd">Puzzles for this module are coming next.</div>';return}
  let k=0;const got=[];
  const dots=()=>`<div class="spdots">${L.map((_,i)=>`<i class="${i<k?'dn':i==k?'cu':''}"></i>`).join('')}</div>`;
- const fig=s=>`<svg viewBox="0 0 ${SF.W} ${SF.H}" class="geo">${s}</svg>`;
+ const fig=s=>`<svg viewBox="0 0 ${SF.W} ${SF.H}" class="geo" role="img" aria-label="Puzzle figure">${s}</svg>`;
  const show=()=>{
   if(k>=L.length){host.innerHTML=`<div class="sphead"><b>🎉 Pattern spotter!</b></div><p style="margin:.2em 0 10px">You discovered ${L.length} ideas just by looking:</p><div class="spideas">${L.map(p=>`<span>💡 ${p.idea}</span>`).join('')}</div><button class="btn alt sm" id="spre">↻ Play again</button>`;award(10,'spdone'+n);$('#spre',host).onclick=()=>{k=0;show()};return}
   const p=L[k],multi=!p.o;

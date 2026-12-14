@@ -90,3 +90,66 @@ mark{background:var(--hl);color:var(--ink)}
 .wd-badge{border-radius:6px!important}
 .v5-jr-pic>div{max-width:620px}
 @media (max-width:640px){.v5-hero::after{display:none}}
+/* guess versus proof */
+.gp{margin:16px 0 4px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--marigold) 12%,#fff);border-left:4px solid var(--marigold);border-radius:0 12px 12px 0}
+.gp b{font-family:'Baloo 2',sans-serif;font-size:1.08rem;color:var(--plum)}.gp p{margin:4px 0 0;color:var(--ink)}
+.gp-in{color:var(--mute)}
+/* read-aloud bar: only while speaking */
+.vo-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;display:none;gap:6px;align-items:center;background:var(--plum);color:#fff;padding:6px;border-radius:12px;box-shadow:0 10px 30px -10px rgba(46,26,61,.5)}
+body.vo-speaking .vo-bar,body.vo-paused .vo-bar{display:flex}
+.vo-bar button{font:600 .9rem 'Lexend',sans-serif;color:#fff;background:transparent;border:0;padding:8px 12px;border-radius:8px;cursor:pointer;min-height:40px}
+.vo-bar button:hover{background:rgba(255,255,255,.12)}
+.vb-s{display:flex;gap:2px;border-left:1px solid rgba(255,255,255,.25);padding-left:6px;margin-left:2px}
+.vb-s button[aria-checked="true"]{background:var(--marigold);color:var(--plum)}
+@media (max-width:640px){.vo-bar{bottom:76px}.vo-bar button{padding:8px 9px;font-size:.84rem}}
+/* report: how I think */
+.rp-think{margin:14px 0}
+.thk{list-style:none;margin:10px 0 0;padding:0}
+.thk li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 84px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.thk li b{display:block;font-family:'Baloo 2',sans-serif;font-size:1.05rem;color:var(--plum)}.thk li small{color:var(--mute)}
+.thk li.top b{color:var(--kumkum)}.thk em{font-style:normal;font-weight:700;text-align:right}
+.thk-next{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--plum-t)}
+@media (max-width:640px){.thk li{grid-template-columns:1fr 70px}.thk li .bar{grid-column:1/-1;grid-row:2}}
+/* what changes, what stays */
+.wcs{margin:14px 0 0;padding:12px 16px;border:1px solid var(--rule);border-radius:12px;background:#fff}
+.wcs-t{margin:0 0 8px;font:700 1.02rem 'Baloo 2',sans-serif;color:var(--plum)}.wcs-t small{font:400 .82rem 'Lexend',sans-serif;color:var(--mute);margin-left:6px}
+.wcs-c{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wcs-c>div{padding:8px 12px;border-radius:10px;background:var(--plum-t)}
+.wcs-c>div:last-child{background:color-mix(in srgb,var(--peacock) 10%,#fff)}
+.wcs-c b{font-size:.92rem;color:var(--plum)}.wcs-c>div:last-child b{color:var(--peacock)}
+.wcs-c ul{margin:4px 0 0;padding-left:18px}.wcs-c p{margin:4px 0 0;color:var(--mute);font-size:.9rem}
+.wcs-c li.rel{font-weight:700;color:var(--peacock)}
+/* say why */
+.why1{margin:12px 0;padding:10px 14px;border:1px dashed var(--rule);border-radius:12px;background:#fff}
+.why1 summary{cursor:pointer;color:var(--plum)}.why1 summary small{color:var(--mute)}
+.why1-l{display:block;margin:10px 0 4px;font-weight:600;color:var(--plum)}
+.why1 textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;resize:vertical}
+.why1 .rowb{margin-top:8px}.why1-e{color:var(--no);margin:6px 0 0}.why1-r{margin:8px 0 0}.why1-r.small{color:var(--mute);font-size:.92rem}
+/* watch children learn */
+.obs{max-width:960px}.obs-s{margin:0 0 22px}.obs-s h2{font:800 1.3rem 'Baloo 2',sans-serif;color:var(--plum);margin:0 0 8px}
+.obs-l{margin:0;padding-left:22px}.obs-l li{margin:6px 0}.obs-l span{color:var(--mute)}
+.obs-tw{overflow-x:auto}.obs-t{width:100%;border-collapse:collapse;min-width:640px}
+.obs-t th{text-align:left;font-size:.85rem;color:var(--plum);border-bottom:2px solid var(--plum);padding:6px}
+.obs-t td{border-bottom:1px solid var(--rule);height:44px;padding:6px}
+.obs-n{margin:10px 0 0;padding:10px 14px;background:var(--plum-t);border-radius:10px}
+@media print{.obs-t td{height:52px}.obs-s{break-inside:avoid}}
+
+/* ---------- calm lesson screen: one thing to look at, one thing to do ---------- */
+/* points and streaks belong on Today and My progress, not inside a lesson */
+body:has(.ls) #hud{display:none}
+/* stage tabs: names only; the short hint shows for the stage you are on */
+.ls-tabs button:not(.on) small{display:none}
+.ls-tabs button{min-height:44px}
+.ls-tabs{background:transparent!important;border:0!important;border-bottom:1px solid var(--rule)!important;border-radius:0!important;padding-bottom:6px}
+/* "already know this?" becomes a quiet line */
+.skp{background:transparent!important;border:0!important;padding:0!important;margin:4px 0 10px!important;color:var(--mute)}
+.skp .btn{background:transparent!important;border:0!important;color:var(--kumkum)!important;text-decoration:underline;text-underline-offset:3px;padding:4px 6px!important}
+/* Asha Ma'am's button stays small inside a lesson so it never covers the page */
+body:has(.ls) .fab{padding:4px!important;gap:0!important}
+body:has(.ls) .fab>span:not(.asha){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body:has(.ls) .main,body:has(.ls) #view{padding-bottom:84px}
+/* the guess steps: one quiet line instead of four boxes */
+.guess{gap:4px 14px!important;margin:0 0 12px!important}
+.guess li{border:0!important;background:transparent!important;padding:0!important;color:var(--mute);font-size:.95rem}
+.guess li b{color:var(--plum)}
+body:has(.ls) .fab{bottom:104px!important;right:14px!important}

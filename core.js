@@ -47,7 +47,7 @@ verts:(p,names,col=C.ink,d=17)=>{const c=[p.reduce((s,q)=>s+q[0],0)/p.length,p.r
 const bd=(ok,t)=>`<span class="bd ${ok?'on':'off'}">${ok?'✓':'✗'} ${t}</span>`;
 const nt=t=>`<span class="bd nt">${t}</span>`;
 /* ---------- widget kit ---------- */
-function mk(host,{w=420,h=300,controls='',cls=''}={}){host.innerHTML=`<div class="wg"><div><svg viewBox="0 0 ${w} ${h}" class="geo ${cls}"></svg></div><div class="wc">${controls}<div class="rd" aria-live="polite"></div></div></div>`;return{svg:$('svg',host),rd:$('.rd',host)}}
+function mk(host,{w=420,h=300,controls='',cls=''}={}){host.innerHTML=`<div class="wg"><div><svg viewBox="0 0 ${w} ${h}" class="geo ${cls}" role="img" aria-label="A figure you can change. Drag a point, or pick it with Enter and move it with the arrow keys. The readings next to it say what the figure shows."></svg></div><div class="wc">${controls}<div class="rd" aria-live="polite"></div></div></div>`;return{svg:$('svg',host),rd:$('.rd',host)}}
 const rng=(k,l,min,max,v,step=1,u='')=>`<label class="rg">${l} <b data-v="${k}">${v}${u}</b><input type="range" data-k="${k}" data-u="${u}" min="${min}" max="${max}" value="${v}" step="${step}"></label>`;
 const ckb=(k,l,on=false)=>`<label class="ck"><input type="checkbox" data-k="${k}" ${on?'checked':''}> ${l}</label>`;
 const sel=(k,l,opts,v)=>`<label class="rg">${l}<select data-k="${k}">${opts.map(o=>`<option value="${o[0]}" ${o[0]==v?'selected':''}>${o[1]}</option>`).join('')}</select></label>`;

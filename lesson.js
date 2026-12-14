@@ -69,12 +69,14 @@ function lessonBody(n,i){const k='m'+n+'c'+(i+1),D=(typeof DL!='undefined'&&DL[k
     <p class="hand-ask">🤔 <b>Look:</b> ${H.ask}</p>
     ${lab?`<a class="wcd-link" href="#m${n}-wcd"><span class="wcd-badge">🧪 We can do!</span><span><b>${lab.title}</b>: the full classroom version (${lab.no}) →</span></a>`:''}
     <div class="rowb hand-b"><button type="button" class="btn" data-hand="1">I did it</button><button type="button" class="btn alt" data-hand="0">I’ll try it later</button></div></div>`:''),
-  discover:`<p class="ls-in">${SP?(DEEP.m5c1.secs[1][3]||''):(D&&D.notice&&D.notice.task)||'Drag the points and watch what changes and what stays the same.'} Then answer the question: what did you notice?</p>${typeof guessCard=='function'?guessCard():''}${SP?lw('dkNotice'):D?lw('dlNotice'):VIZ[n]&&VIZ[n][i]?`<div class="card trycard">${lw(VIZ[n][i])}</div>`:''}`,
+  discover:`<div class="disc"><p class="ls-in">${SP?(DEEP.m5c1.secs[1][3]||''):(D&&D.notice&&D.notice.task)||'Drag the points and watch what changes and what stays the same.'} Then answer the question: what did you notice?</p>${typeof guessCard=='function'?guessCard():''}${SP?lw('dkNotice'):D?lw('dlNotice'):VIZ[n]&&VIZ[n][i]?`<div class="card trycard">${lw(VIZ[n][i])}</div>`:''}
+   <div class="wcs" hidden aria-live="polite"></div></div>
+   <div class="gp"><b>A guess, not yet a proof</b><p>You checked many figures and the pattern held every time. That makes it a good guess. Mathematicians call it a <i>conjecture</i>. But a new figure could still break it. Next, you will see <b>why</b> it is true for every figure.</p></div>`,
   understand:`${typeof ideaBox=='function'&&IDEA[k]?ideaBox(k):`<div class="simple1"><div class="s1-k">💡 In one sentence</div><div class="s1-t">${LY.say||''}</div></div>`}
     ${typeof picCard=='function'?picCard(k):''}
     ${SP?lw('dkRules'):D?lw('dlRules'):''}
     <h3 class="sec">Watch why it is true</h3><div class="stagehost">${lw('movie',`data-mv="${k}"`)}</div>
-    <h3 class="sec">Why it’s true, step by step</h3>${SP?lw('dkWhy'):D?lw('dlWhy'):''}
+    <h3 class="sec">Why it’s true, step by step</h3><p class="ls-in gp-in">This is the proof. Examples made you believe it; this shows it must be true for <b>every</b> figure.</p>${SP?lw('dkWhy'):D?lw('dlWhy'):''}
     ${typeof relBox=='function'?relBox(k):''}
 `,
   reason:`<p class="ls-in">A rule is only useful if you know where it stops working. Find the traps, then test it in new situations.</p>
@@ -124,7 +126,7 @@ WG.lessonCheck=h=>{const k=h.dataset.c,LV=[1,2,2];let i=0,right=0,att=0,seed=0;c
    if(j!=q.a&&typeof thinkOnButtons=='function'&&thinkOnButtons(box,q,j,$('.lc-tk',box)))return;
    box.dataset.done=1;const ok=j==q.a,helped=!!box.dataset.tk;if(ok&&!helped)right++;
    $$('.mk-o',box).forEach(x=>{x.disabled=true;const t=+x.dataset.o;if(t==q.a)x.classList.add('good');if(t==j&&!ok)x.classList.add('bad')});
-   $('.lc-fb',box).innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?(helped?'✓ Right, after thinking it through.':'✓ Right!'):'The right answer is marked.'}</div><button type="button" class="btn" data-x="next">${i<2?'Next question':'See my result'}</button>`;
+   $('.lc-fb',box).innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?(helped?'✓ Right, after thinking it through.':'✓ Right!'):'The right answer is marked.'}</div>${ok&&!helped&&i==1&&typeof whyBox=='function'?whyBox(k,q,j):''}<button type="button" class="btn" data-x="next">${i<2?'Next question':'See my result'}</button>`;
    $('[data-x=next]',box).onclick=()=>{i++;i<3?show():end()}}};
  const end=()=>{const pass=right>=2;if(pass){ST.seen[k]=1;award(15,'lsn-'+k);if(typeof shellSync=='function')shellSync();const a=$('.stp a.on');if(a)a.classList.add('dn')}
   h.innerHTML=`<div class="lc-end ${pass?'ok':''}">${say(pass?'rem':'care',pass?'Understood!':'Almost there',pass?`<p>You got <b>${right} of 3</b> right the first time. You have <b>understood</b> this lesson. ✓</p>${IDEA[k]?`<p class="lc-say"><b>Say it in your own words, then check:</b> ${IDEA[k].say}</p>`:''}<p>Solve 2 of the 3 IIT Foundation challenges to <b>master</b> it. ★</p>`:`<p>You got <b>${right} of 3</b> right the first time. Look at the rule once more, then try three new questions.</p>`)}
@@ -183,3 +185,19 @@ WG.lessonReflect=h=>{const k=h.dataset.c,n=+k[1],i=+k.slice(3)-1;ST.refl=ST.refl
   if(b.dataset.x=='und')lsGoto(h,'understand');
   if(b.dataset.s){R.sure=b.dataset.s;save();$$('.rf-sure',h).forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==R.sure));help();
    if(!R.xp){R.xp=1;award(5,'refl-'+k)}$('.rf-save',h).textContent=R.sure=='yes'?'Saved. Great — try explaining it to someone at home today.':'Saved. That is honest, and honesty is how you learn.'}}};
+
+/* ---------- say why: one optional line after a right answer ----------
+   Getting it right is not the same as knowing why. After the second
+   question the child may write one line; Asha Ma'am checks the reason,
+   not the answer. Folded away, so it never gets in the way. */
+function whyBox(k,q,j){const LY=(typeof LAY!='undefined'&&LAY[k])||{};
+ return`<details class="why1"><summary>Can you say <b>why</b> it is right? <small>(one line, optional)</small></summary>
+  <label class="why1-l" for="why-${k}">Because…</label><textarea id="why-${k}" rows="2" maxlength="300" placeholder="Because the rule says…"></textarea>
+  <div class="rowb"><button type="button" class="btn sm" data-why="1">Check my reason</button></div><div class="why1-o" aria-live="polite"></div></details>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-why]');if(!b)return;const d=b.closest('.why1'),ta=d.querySelector('textarea'),out=d.querySelector('.why1-o'),t=ta.value.trim();
+ if(t.length<6){out.innerHTML='<p class="why1-e">Write a few words first: why is it right?</p>';ta.focus();return}
+ const L=d.closest('[data-c]'),k=L&&L.dataset.c,LY=(typeof LAY!='undefined'&&LAY[k])||{},qb=d.closest('.lc-q'),qt=qb?qb.querySelector('.tq, .lc-q')&&qb.innerText.split('\n').slice(0,6).join(' '):'',ans=qb&&qb.querySelector('.mk-o.good')?qb.querySelector('.mk-o.good').innerText.replace(/^[A-D]\s*/,''):'';
+ ST.why=ST.why||{};ST.why[k]=(ST.why[k]||0)+1;save();
+ if(typeof aiOn=='function'&&aiOn()&&typeof aiRun=='function'){b.disabled=true;
+  aiRun(out,`${typeof RULES!='undefined'?RULES:''}\n\nA Grade 7 child answered a question correctly and then wrote WHY it is right. Check the REASON, not the answer.\nReply in at most 3 short sentences, warm and plain: say whether the reason is right; if it is partly right, name the one missing idea; never just repeat the answer. If the reason is only a calculation, ask which rule makes that calculation true.\n\nLESSON RULE: ${LY.say||''}\nQUESTION: ${qt}\nRIGHT ANSWER: ${ans}\nCHILD'S REASON: ${t}`,{cache:false}).finally(()=>b.disabled=false)}
+ else out.innerHTML=`<p class="why1-r"><b>Compare with the rule:</b> ${LY.say||'Look back at the Understand stage.'}</p><p class="why1-r small">Does your reason use this rule? If not, what is missing?</p>`});
