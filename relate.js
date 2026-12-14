@@ -75,28 +75,36 @@ function relWire(h){const C=$('.rel',h);if(!C)return;const R=RELS[C.dataset.rel]
  inp.oninput=draw}
 
 /* ---------- page: How the parts are related ---------- */
+/* the words on these two pages; a chapter gives its own in TXT */
+Object.assign(TXT,{relLead:'Every formula needs some parts of the circle. When one part changes, another changes with it, or stays the same. For each one: <b>predict first</b>, then move the slider to test your guess.',
+ bigLead:'Know where you are going. The chapter has five steps, from a shape you see every day to solving problems no one has shown you.',
+ bigSteps:[{h:'See it',p:'Circles are all around you: a roti, a bangle, a wheel, a clock, a coin. What makes them all circles?',keys:['m1c1']},
+  {h:'Name its parts',kd:'C',p:'<b>A concept is what something is: its name and its definition.</b> Centre, radius, chord, arc… You cannot use a part until you know exactly what it is.',by:'C',skip:['m1c1']},
+  {h:'Find what is always true',kd:'P',p:'<b>A property is what is always true about it, and why.</b> Stuck on a problem? A property is your way out.',by:'P',perMod:1},
+  {h:'See how the parts are related',p:'What does each formula need? If one part changes, what happens to the other? <b>This is where real thinking starts.</b>',rels:1},
+  {h:'Use it to solve and design',kd:'S',p:'<b>A skill is how to use it in problems.</b> Fence a round garden, find how far a wheel goes, plan a running track.',by:'S',which:1}]});
 function relationsView(focus){
  VW().innerHTML=`<section class="simple relp"><h1 class="ptitle">How the parts are related</h1>
-  <p class="lead">Every formula needs some parts of the circle. When one part changes, another changes with it, or stays the same. For each one: <b>predict first</b>, then move the slider to test your guess.</p>
+  <p class="lead">${TXT.relLead}</p>
   <div class="relp-l">${RELORD.map(id=>`<article id="rel-${id}" class="relp-c"><div data-w="rel" data-r="${id}" data-full="1"></div></article>`).join('')}</div></section>`;
  mountAll(VW());if(focus){const e=$('#rel-'+focus);if(e)setTimeout(()=>e.scrollIntoView({block:'start'}),60)}}
 
-/* ---------- page: Circles, the big picture ---------- */
+/* ---------- page: the chapter's big picture ---------- */
 function bigPicView(){const st=k=>{const s=ST.chal&&ST.chal[k]?'★':ST.seen[k]?'✓':'';return s?`<span class="bp-s" aria-label="${s=='★'?'mastered':'understood'}">${s}</span>`:''};
  const link=k=>{const n=k[1],c=k.slice(3);return`<li><a href="#m${n}-c${c}" class="${isXF(k)?'bp-xf':''}">${CM[n][c-1][0]}${isXF(k)?' <small>(explore further)</small>':''}${st(k)}</a></li>`};
  const by=kd=>CKEYS.filter(k=>IDEA[k]&&IDEA[k].k==kd);
- const props=by('P'),pm=[...new Set(props.map(k=>k[1]))];
- VW().innerHTML=`<section class="simple bigp"><h1 class="ptitle">Circles: the big picture</h1>
-  <p class="lead">Know where you are going. The chapter has five steps, from a shape you see every day to solving problems no one has shown you.<br>32 lessons make the essential journey. 9 more are marked <i>explore further</i>: try them when you are ready.</p>
+ const KD={C:'Concepts',P:'Properties',S:'Skills'};
+ const ess=CKEYS.filter(k=>!isXF(k)).length,xf=CKEYS.length-ess;
+ const list=S=>{if(S.keys)return`<ul class="bp-l">${S.keys.map(link).join('')}</ul>`;
+  if(S.rels)return`<ul class="bp-l">${RELORD.map(id=>`<li><a href="#relations-${id}">${RELS[id].t}${ST.rel&&ST.rel[id]?'<span class="bp-s">✓</span>':''}</a></li>`).join('')}</ul><p><a class="btn sm" href="#relations">Open: how the parts are related</a></p>`;
+  const ks=by(S.by).filter(k=>!(S.skip||[]).includes(k));
+  if(S.perMod){const pm=[...new Set(ks.map(k=>k[1]))];return pm.map(n=>`<h3 class="bp-m">Module ${n}: ${MODS[n-1].title}</h3><ul class="bp-l">${ks.filter(k=>k[1]==n).map(link).join('')}</ul>`).join('')}
+  return`<ul class="bp-l">${ks.map(link).join('')}</ul>${S.which?'<p><a class="btn sm" href="#which">Stuck? Which formula do I need?</a></p>':''}`};
+ VW().innerHTML=`<section class="simple bigp"><h1 class="ptitle">${TXT.name}: the big picture</h1>
+  <p class="lead">${TXT.bigLead}<br>${ess} lessons make the essential journey.${xf?` ${xf} more are marked <i>explore further</i>: try them when you are ready.`:''}</p>
   <p class="bp-full">💡 To understand a concept fully, you need all four: what it is, what is always true, how it is related, and when to use it.</p>
-  <ol class="bp">
-   <li><span class="bp-n">1</span><div><h2>See it</h2><p>Circles are all around you: a roti, a bangle, a wheel, a clock, a coin. What makes them all circles?</p><ul class="bp-l">${link('m1c1')}</ul></div></li>
-   <li><span class="bp-n">2</span><div><h2>Name its parts <span class="kd kd-C">Concepts</span></h2><p><b>A concept is what something is: its name and its definition.</b> Centre, radius, chord, arc… You cannot use a part until you know exactly what it is.</p><ul class="bp-l">${by('C').filter(k=>k!='m1c1').map(link).join('')}</ul></div></li>
-   <li><span class="bp-n">3</span><div><h2>Find what is always true <span class="kd kd-P">Properties</span></h2><p><b>A property is what is always true about it, and why.</b> Stuck on a problem? A property is your way out.</p>
-    ${pm.map(n=>`<h3 class="bp-m">Module ${n}: ${MODS[n-1].title}</h3><ul class="bp-l">${props.filter(k=>k[1]==n).map(link).join('')}</ul>`).join('')}</div></li>
-   <li><span class="bp-n">4</span><div><h2>See how the parts are related</h2><p>What does each formula need? If one part changes, what happens to the other? <b>This is where real thinking starts.</b></p>
-    <ul class="bp-l">${RELORD.map(id=>`<li><a href="#relations-${id}">${RELS[id].t}${ST.rel&&ST.rel[id]?'<span class="bp-s">✓</span>':''}</a></li>`).join('')}</ul><p><a class="btn sm" href="#relations">Open: how the parts are related</a></p></div></li>
-   <li><span class="bp-n">5</span><div><h2>Use it to solve and design <span class="kd kd-S">Skills</span></h2><p><b>A skill is how to use it in problems.</b> Fence a round garden, find how far a wheel goes, plan a running track.</p><ul class="bp-l">${by('S').map(link).join('')}</ul><p><a class="btn sm" href="#which">Stuck? Which formula do I need?</a></p></div></li>
+  <ol class="bp">${TXT.bigSteps.map((S,i)=>`
+   <li><span class="bp-n">${i+1}</span><div><h2>${S.h}${S.kd?` <span class="kd kd-${S.kd}">${KD[S.kd]}</span>`:''}</h2><p>${S.p}</p>${S.perMod?'\n    ':''}${list(S)}</div></li>`).join('')}
   </ol>
   <p class="bp-key"><span class="bp-s">✓</span> understood<br><span class="bp-s">★</span> mastered (2 of 3 IIT Foundation challenges solved)</p></section>`}
 window.RELATE_ROUTE=h=>{let m;if(h=='map'){bigPicView();return true}if(h=='relations'){relationsView();return true}

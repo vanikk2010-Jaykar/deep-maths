@@ -97,7 +97,7 @@ const LABS=[
  {id:'lab11',mod:7,no:'Activity 11',title:'Tangent and radius',obj:'Check that a tangent is perpendicular to the radius at the point of contact.',mat:['A coin','Paper','Ruler','Protractor'],proc:['Draw round the coin and find the centre O by folding.','Lay a ruler so it just touches the circle at T. Draw the line.','Join O to T.','Measure the angle between OT and your line.'],obs:'What angle do you get? Try three different points T.',learn:'The tangent at any point is perpendicular to the radius through that point.',links:[0]}];
 WG.labs=h=>{const n=+h.dataset.mod,L=LABS.filter(x=>x.mod==n);
  h.innerHTML=L.map(x=>`<section class="wcd" id="${x.id}"><div class="wcd-h"><span class="wcd-badge">🧪 We can do! · ${x.no}</span><h2>${x.title}</h2><p class="wcd-obj"><b>Aim:</b> ${x.obj}</p><div class="wcd-need"><b>You need:</b> ${x.mat.map(m=>`<span>${m}</span>`).join('')}</div></div>
-  <div class="stagehost"><div data-w="movie" data-mv="${x.id}"></div></div>
+  <div class="stagehost"><div data-w="movie" data-mv="${x.mv||x.id}"></div></div>
   <div class="wcd-do"><h3 class="sec">Now you do it</h3><ol class="wcd-steps">${x.proc.map((s,i)=>`<li><label><input type="checkbox" data-i="${i}"><span>${s}</span></label></li>`).join('')}</ol><div class="wcd-fb" aria-live="polite"></div></div>
   <div class="wcd-obs"><h3 class="sec">What did you observe?</h3><p>${x.obs}</p><button class="btn alt" data-show>Show what we learnt</button><div class="wcd-learn" hidden>${say('rem','⭐ We learnt',`<p class="rem-k">${x.learn}</p>`)}</div></div></section>`).join('');
  $$('.wcd',h).forEach(sec=>{const id=sec.id,boxes=$$('input[type=checkbox]',sec),fb=$('.wcd-fb',sec);

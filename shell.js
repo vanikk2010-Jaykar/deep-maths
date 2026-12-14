@@ -34,8 +34,10 @@ const HUBS={
   ['videos','Videos','Short videos that show why each rule is true.','#videos'],
   ['lab','3D lab','Turn real objects round and find the circles in them.','#lab'],
   ['mistakes','Common mistakes','The mistakes children make most often, and how to avoid them.','#mistakes']]}};
+Object.assign(TXT,{startT:'How to read a circle figure',startD:'The S·C·A·N·C routine: what to look for before you start a question.',labD:'Turn real objects round and find the circles in them.'});
 window.HUB_ROUTE=h=>{if(h=='all'){allView();return true}const H=HUBS[h];if(!H)return false;
- VW().innerHTML=PG(H.t,H.d,`<div class="hub">${H.items.map(([k,t,d,href])=>`<a class="hub-c" href="${href}"><span class="hub-i">${ico(k)}</span><b>${t}</b><span>${d}</span></a>`).join('')}</div>`);return true};
+ const own={start:[TXT.startT,TXT.startD],lab:[TXT.labT||'3D lab',TXT.labD]};
+ VW().innerHTML=PG(H.t,H.d,`<div class="hub">${H.items.map(([k,t,d,href])=>own[k]?[k,own[k][0],own[k][1],href]:[k,t,d,href]).map(([k,t,d,href])=>`<a class="hub-c" href="${href}"><span class="hub-i">${ico(k)}</span><b>${t}</b><span>${d}</span></a>`).join('')}</div>`);return true};
 /* which nav key a route belongs to */
 function navKey(h){if(/^(lessons|activities|qsets)/.test(h))return h.split('-')[0];if(/^(chapters|chapter-|topics)/.test(h))return'topics';
  if(/^(all|ready|journey|m\d|deep-)/.test(h))return'all';if(/^revise/.test(h))return'revise';if(/^(start|videos|lab|mistakes|explore)/.test(h))return'explore';
@@ -52,12 +54,18 @@ function crumbFor(h){let m;const pg=(g,t)=>`<span class="cg">${g}</span><span cl
  const T={trial:['For teachers','Try it with children'],which:['Help','Which formula do I need?'],map:['Learn','The big picture'],relations:['Learn','How the parts are related'],all:['Learn','All lessons'],practise:['Practise','Practise'],explore:['Explore','Explore more'],topics:['Geometry','All chapters'],chapters:['Geometry','All chapters'],chapter:['Geometry','Chapter preview'],welcome:['Deep Maths','Welcome'],home:['Today','Your day'],journey:['Learn','My path'],mistakes:['Explore','Common mistakes'],review:['Practise','Today’s 5'],coach:['Practise','Coach'],mock:['Practise','Mock test'],practice:['Practise','Question bank'],games:['Practise','Games'],
   revise:['Learn','Remember'],videos:['Explore','Videos'],lab:['Explore','3D lab'],asha:['Asha Ma’am','Ask Asha Ma’am'],check:['Asha Ma’am','Check my working'],pretest:['Practise','Find my hidden mistakes'],report:['Me','My report'],teacher:['For teachers','Classroom guide'],lessons:['For teachers','Lesson plans'],activities:['For teachers','Learn by doing'],qsets:['For teachers','Question sets']};
  const k=Object.keys(T).find(k=>h==k||h.startsWith(k+'-'))||'home';return k=='home'?'<b>Today</b>':pg(T[k][0],T[k][1])}
+/* a slim picture banner over the title of a few pages (pictures in pics/site) */
+const PBAN={map:'tree',practice:'practice',mock:'practice',which:'iceberg',check:'desk'};
+function addBanner(h){const B=PBAN[h];const v=VW();if(!B||!v||v.querySelector('.pban'))return;const h1=v.querySelector('h1');if(!h1)return;
+ const ban=document.createElement('div');ban.className='pban';ban.style.backgroundImage=`url(pics/site/${B}.webp)`;
+ const box=h1.closest('header.ph');if(box){box.replaceWith(ban);ban.appendChild(box);return}
+ const lead=h1.nextElementSibling&&h1.nextElementSibling.matches('p')?h1.nextElementSibling:null;h1.before(ban);ban.appendChild(h1);if(lead)ban.appendChild(lead)}
 function shellSync(h){h=h||(location.hash||'').slice(1)||'home';if(/^(teacher|lessons|activities|qsets|trial)/.test(h)&&!document.body.classList.contains('teacher')&&window.setMode){setMode('teacher');toast('Teacher mode is on: every module now shows its lesson plan')}drawNav();const k=navKey(h);
  $$('#sNav .s-a').forEach(a=>{const on=a.dataset.k==k;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const mm=h.match(/^m(\d)/);$$('#sNav .s-m').forEach(a=>a.classList.toggle('on',!!mm&&a.dataset.m==mm[1]));
- const TP=curTopic();document.body.classList.toggle('landing',h=='welcome'||/^four-/.test(h));document.body.dataset.route=h.split('-')[0];$('#crumb').innerHTML=(/^(topics|chapters|chapter-)/.test(h)?'':`<a class="cp" href="#topics" title="All topics">${TP.name}</a><span class="cs" aria-hidden="true">/</span>`)+crumbFor(h);const sw=$('#topicSw');if(sw)sw.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${topicGlyph(TP.glyph,TP.hue)}</svg><span><b>${TP.name}</b><small>${TP.grades||TP.grade} · change chapter</small></span>`;document.body.classList.toggle('compact',false);
+ const TP=curTopic();document.body.classList.toggle('landing',h=='welcome'||/^(four-|about)/.test(h));document.body.dataset.route=h.split('-')[0];$('#crumb').innerHTML=(/^(topics|chapters|chapter-)/.test(h)?'':`<a class="cp" href="#topics" title="All topics">${TP.name}</a><span class="cs" aria-hidden="true">/</span>`)+crumbFor(h);const sw=$('#topicSw');if(sw)sw.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${topicGlyph(TP.glyph,TP.hue)}</svg><span><b>${TP.name}</b><small>${TP.grades||TP.grade} · change chapter</small></span>`;document.body.classList.toggle('compact',false);
  const tab={topics:'learn',home:'home',all:'learn',revise:'learn',explore:'me',practise:'practise',asha:'asha',check:'asha',report:'me'}[k];
- $$('.tabs-m a').forEach(a=>a.classList.toggle('on',a.dataset.t==tab));closeSide();
+ $$('.tabs-m a').forEach(a=>a.classList.toggle('on',a.dataset.t==tab));closeSide();addBanner(h);
  const t=$('#crumb b');document.title=(t?t.textContent+' · ':'')+'Deep Maths'}
 /* mobile drawer */
 function openSide(){document.body.classList.add('side-open');$('#scrim').hidden=false;$('#menuBtn').setAttribute('aria-expanded','true');const a=$('#sNav .s-a');if(a)a.focus()}
@@ -67,7 +75,7 @@ function closeSide(){document.body.classList.remove('side-open');const s=$('#scr
 let PALX=null;
 function palIndex(){if(PALX)return PALX;const L=[];
  NAV.forEach(G=>G.items.forEach(([k,l,href])=>{if(k!='mods')L.push({t:l,s:G.g||'Page',h:href})}));
- CHAPTERS.forEach(c=>L.push({t:c.name,s:'Chapter · '+c.grade,h:c.status=='live'?'#chapters':'#chapter-'+c.id,x:c.covers.join(' ')}));
+ CHAPTERS.filter(c=>c.status=='live').forEach(c=>L.push({t:c.name,s:'Chapter · '+c.grade,h:c.status=='live'?'#chapters':'#chapter-'+c.id,x:c.covers.join(' ')}));
  MODS.forEach(m=>{L.push({t:`Module ${m.n}: ${m.title}`,s:'Module',h:'#m'+m.n});screens(m.n).forEach(x=>{if(x.i===undefined)L.push({t:x.t,s:'Module '+m.n,h:`#m${m.n}-${x.id}`})})});
  CKEYS.forEach(c=>{const I=cinfo(c);L.push({t:I.title,s:'Rule · Module '+I.n,h:(typeof DEEP!='undefined'&&DEEP[c])?'#deep-'+c:`#m${I.n}-c${I.i+1}`,x:tPlain(I.rule)+' '+tPlain(I.ask)});L.push({t:'Practise: '+I.title,s:'Coach',h:'#coach-'+c})});
  MISC.forEach(m=>L.push({t:m.title,s:'Common mistake · '+m.id,h:'#mistakes-'+m.id,x:m.think}));
@@ -95,7 +103,7 @@ function allView(){const NS=nextStep(),R=ST.ready||{},ESS=CKEYS.filter(k=>!isXF(
   return`<article class="al-m" style="--mc:var(--tp)"><header><span class="al-no">${M.n}</span><div><h2>${M.title}</h2><p>${d} of ${les.length} essential understood${xl.length?` · ${xl.length} to explore further`:''}${les.filter(x=>ST.chal&&ST.chal['m'+M.n+'c'+(x.i+1)]).length?` · ${les.filter(x=>ST.chal&&ST.chal['m'+M.n+'c'+(x.i+1)]).length} mastered`:''}</p></div><span class="al-pc" aria-hidden="true">${ring(d/les.length)}</span></header>
    <ol class="al-l">${all.map(x=>{const k='m'+M.n+'c'+(x.i+1),ok=scrDone(M.n,x),nx=NS.h=='#m'+M.n+'-'+x.id;return`<li><a href="#m${M.n}-${x.id}" class="${ok?'dn':''} ${nx?'nx':''}"><span class="al-c ${ST.chal&&ST.chal[k]?'ms':''}" aria-hidden="true">${ST.chal&&ST.chal[k]?'★':ok?'✓':ST.vis['m'+M.n+'-'+x.id]?'•':x.i+1}</span><span class="al-t">${x.t}</span>${typeof xfTag=="function"?xfTag(k):""}${typeof kindTag=="function"?kindTag(k):""}${typeof curTag=="function"?curTag(k):""}${nx?'<span class="al-tag">Next</span>':ST.skip&&ST.skip[k]?'<span class="al-tag sk">Skipped</span>':''}<span class="sr">${ST.chal&&ST.chal[k]?' (mastered)':ok?' (understood)':ST.vis['m'+M.n+'-'+x.id]?' (started)':''}</span></a></li>`}).join('')}</ol>
    <footer><a class="btn sm alt" href="#m${M.n}-why">Why this matters</a><a class="btn sm" href="#m${M.n}-class">Practise this module</a></footer></article>`};
- VW().innerHTML=`<section class="simple al"><div class="al-top"><div><p class="td-hi">Circles · Grade 7 · IIT Foundation</p><h1 class="ptitle">All lessons</h1><p class="lead">Essential journey: ${dn} of ${tot} lessons understood${ms?`, ${ms} mastered`:''}. Explore further: ${xfd} of ${xft} (optional). Tap any lesson to open it.</p></div>
+ VW().innerHTML=`<section class="simple al"><div class="al-top"><div><p class="td-hi">${TXT.name} · ${(typeof TOPIC=='function'&&TOPIC(TPK.cur).grades)||'Grade 7 · IIT Foundation'}</p><h1 class="ptitle">All lessons</h1><p class="lead">Essential journey: ${dn} of ${tot} lessons understood${ms?`, ${ms} mastered`:''}. Explore further: ${xfd} of ${xft} (optional). Tap any lesson to open it.</p></div>
   <a class="al-next" href="${NS.h}"><small>Your next step</small><b>${NS.t}</b><span>${NS.d}</span></a></div>
   <div class="al-start">
    <a class="al-s" href="#ready"><span class="al-si">${ico('ready')}</span><b>Am I ready?</b><span>${R.done?`Done${R.gaps&&R.gaps.length?` · ${R.gaps.length} refreshed`:' · all ready'}`:'A 5-minute check before Module 1'}</span></a>
@@ -124,14 +132,14 @@ function todayView(){if(typeof mockStop=='function')mockStop();appSetCur(null);
   {done:false,t:'Mock test '+(M.length+1),d:M.length?`Last score ${M[M.length-1].res.score} out of 150. A new paper checks what stuck.`:'50 questions in 60 minutes, like the real test. Your report builds the Coach plan.',h:'#mock',b:'Open'}];
  const notes=memActive().filter(n=>n.type=='misconception'&&!['fixed','done'].includes(n.st)).slice(0,4);
  VW().innerHTML=`<section class="npg today">
- <div class="td-hero"><div class="td-txt"><p class="td-hi">${hi}.</p><h1>${NS.first?'Let’s learn circles, one idea at a time.':'Welcome back.'}</h1>
+ <div class="td-hero"><div class="td-txt"><p class="td-hi">${hi}.</p><h1>${NS.first?TXT.hero:'Welcome back.'}</h1>
   <p class="td-lead">Your next step: <b>${NS.t}</b><br><small>${NS.d}</small></p>
   <div class="rowb"><a class="btn big" href="${NS.h}">${NS.first?'Start':'Continue'}</a><a class="btn big alt" href="#all">All lessons</a></div></div>
-  <div class="td-dial">${dialSVG()}<p class="td-dl">Seven modules round the circle. Tap one to open it.</p></div></div>
+  <div class="td-dial">${dialSVG()}<p class="td-dl">${TXT.dial}</p></div></div>
  <div class="aud">
   <section class="aud-c"><h2>For you</h2><div class="aud-l"><a href="${NS.h}">${ico('home')}<span><b>Continue</b><small>${NS.t}</small></span></a><a href="#all">${ico('all')}<span><b>All lessons</b><small>Every lesson of the chapter</small></span></a><a href="#review">${ico('review')}<span><b>Today’s 5</b><small>Five quick questions</small></span></a><a href="#asha">${ico('asha')}<span><b>Ask Asha Ma’am</b><small>When you are stuck</small></span></a></div></section>
   <section class="aud-c"><h2>For parents</h2><div class="aud-l"><a href="#report">${ico('report')}<span><b>Progress report</b><small>What is done, and the mistakes being fixed</small></span></a><a href="#revise">${ico('revise')}<span><b>Remember</b><small>All the rules, to revise together</small></span></a><a href="#welcome">${ico('home')}<span><b>How the site teaches</b><small>The learning path, explained</small></span></a></div></section>
-  <section class="aud-c"><h2>For teachers</h2><div class="aud-l"><a href="#teacher">${ico('teacher')}<span><b>Classroom guide</b><small>Lesson by lesson</small></span></a><a href="#lessons">${ico('lessons')}<span><b>Lesson plans</b><small>For every module</small></span></a><a href="#activities">${ico('activities')}<span><b>Learn by doing</b><small>11 CBSE activities</small></span></a><a href="#qsets">${ico('qsets')}<span><b>Question sets</b><small>With answer keys</small></span></a></div></section></div>
+  <section class="aud-c"><h2>For teachers</h2><div class="aud-l"><a href="#teacher">${ico('teacher')}<span><b>Classroom guide</b><small>Lesson by lesson</small></span></a><a href="#lessons">${ico('lessons')}<span><b>Lesson plans</b><small>For every module</small></span></a><a href="#activities">${ico('activities')}<span><b>Learn by doing</b><small>${LABS.length} CBSE activities</small></span></a><a href="#qsets">${ico('qsets')}<span><b>Question sets</b><small>With answer keys</small></span></a></div></section></div>
  <div class="td-grid"><section class="td-plan"><h2>Your plan for today</h2><ol class="td-steps">${steps.map(s=>`<li class="${s.done?'dn':''}"><span class="td-mk" aria-hidden="true"></span><div><b>${s.t}</b><p>${s.d}</p></div><a class="btn sm ${s.done?'alt':''}" href="${s.h}">${s.b}</a></li>`).join('')}</ol></section>
   <aside class="td-side"><section class="td-box"><h2>This week</h2><div class="td-nums"><div><b>${W.n}</b><span>questions</span></div><div><b>${W.n?Math.round(100*W.r/W.n)+'%':'–'}</b><span>right</span></div><div><b>${ST.streak}</b><span>streak</span></div></div><a class="linka" href="#report">My report</a></section>
   <section class="td-box"><h2>Asha Ma’am is watching for</h2>${notes.length?`<ul class="td-notes">${notes.map(n=>`<li><span>${noteLabel(n)}</span><small>${n.st}</small></li>`).join('')}</ul>`:`<p class="intro">Nothing yet. ${pre?'Practise in the Coach and she will learn more.':'The mistakes check tells her where to start.'}</p>`}<a class="linka" href="#asha">Ask Asha Ma’am</a></section></aside></div></section>`;

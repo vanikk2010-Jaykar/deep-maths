@@ -33,7 +33,7 @@ function lessonsView(n){n=Math.min(MODS.length,Math.max(1,+n||1));const M=MODS[n
 
 /* ---------- learn by doing ---------- */
 function activitiesView(id){const L=typeof LABS!='undefined'?LABS:[];
- tPage('activities','Learn by doing','Hands-on activities with paper, thread, pins and coins, one or two for every module. Do them with real materials before the proof. Each one also has a short animation students can watch on the site.',
+ tPage('activities','Learn by doing',TXT.actSub,
  `<div class="act-idx">${MODS.map(m=>{const a=L.filter(x=>x.mod==m.n);return a.length?`<div><b>Module ${m.n}</b>${a.map(x=>`<a href="#activities-${x.id}">${x.no}: ${x.title}</a>`).join('')}</div>`:''}).join('')}</div>
  ${L.map(x=>`<article class="act" id="act-${x.id}"><header><p class="lp-k">${x.no} · Module ${x.mod}: ${MODS[x.mod-1].title}</p><h2>${x.title}</h2><p><b>Aim:</b> ${x.obj}</p></header>
   <div class="act-g"><section><h3>Materials (per group)</h3>${ul(x.mat)}</section><section><h3>Procedure</h3><ol>${x.proc.map(s=>`<li>${s}</li>`).join('')}</ol></section>
@@ -43,6 +43,7 @@ function activitiesView(id){const L=typeof LABS!='undefined'?LABS:[];
 
 /* ---------- question sets ---------- */
 const QSL=['','I','II','III'];
+Object.assign(TXT,{actSub:'Hands-on activities with paper, thread, pins and coins, one or two for every module. Do them with real materials before the proof. Each one also has a short animation students can watch on the site.'});
 function qsetsView(k){const m=String(k||'').match(/^([123])-([TS])$/),L=m?+m[1]:1,T=m?m[2]:'T',set=Q.filter(q=>q.src=='P'&&q.L==L&&q.t==T);
  tPage('qsets','Question sets','The textbook’s questions in its own two groups. <b>Teacher Task</b> questions are solved together in class, with the teacher leading. <b>Student Task</b> questions are for students to try on their own, in class or as homework.',
  `<div class="qs-pick">${[1,2,3].map(l=>`<div><b>Level ${QSL[l]}</b>${['T','S'].map(t=>{const n=Q.filter(q=>q.src=='P'&&q.L==l&&q.t==t).length;return`<a href="#qsets-${l}-${t}" class="${l==L&&t==T?'on':''}">${t=='T'?'Teacher Task':'Student Task'} <small>${n}</small></a>`}).join('')}</div>`).join('')}</div>

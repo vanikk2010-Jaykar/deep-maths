@@ -234,6 +234,6 @@ const TOOLS=[
 globalThis.TOOLS=TOOLS;
 TOOLS.forEach(x=>{CHK[x.k]=x.chk});
 WG.tools=h=>{h.innerHTML=TOOLS.map((x,i)=>`<section class="tool" id="${x.k}"><h3 class="sec">${i+1}. ${x.t}</h3><div class="simple1"><div class="s1-k">💡 In one sentence</div><div class="s1-t">${x.say}</div><div class="s1-l">📍 Used in: ${x.where}</div></div>
- <div class="stagehost"><div data-w="movie" data-mv="${x.k}"></div></div>${x.novid?'':vid('videos/'+x.k+'.mp4','Video: '+x.t,x.say)}
+ <div class="stagehost"><div data-w="movie" data-mv="${x.k}"></div></div>${x.novid?'':vid(x.vid||'videos/'+x.k+'.mp4','Video: '+x.t,x.say)}
  ${say('rem','⭐ Remember this!',`<p class="rem-k">${x.rule}</p><p class="rem-t"><b>Memory trick:</b> ${x.trick}</p>`)}<div data-chk="${x.k}"></div></section>`).join('');mountAll(h)};
 }

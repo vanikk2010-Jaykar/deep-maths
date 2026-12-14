@@ -167,3 +167,7 @@ details.lv>summary::-webkit-details-marker{display:none}
 .hi.ok{filter:drop-shadow(0 0 5px #10B981)}.hi.miss{filter:drop-shadow(0 0 5px #F59E0B);opacity:.6}.hi.no{filter:drop-shadow(0 0 5px #F4634E);opacity:.5}
 .hi.lock{cursor:default}
 .hl{margin-top:6px;color:#1B1B2F}.hl ul{margin:4px 0 0 18px}
+
+/* solids that turn with the arrow keys (solid.js) */
+.sl-fig{touch-action:none;cursor:grab}.sl-fig:active{cursor:grabbing}
+.sl-help{margin:.2em 0 .4em;opacity:.8}

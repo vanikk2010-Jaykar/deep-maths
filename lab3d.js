@@ -1,4 +1,6 @@
 'use strict';
+/* the 3D lab page: its title, words and widget; a chapter gives its own in TXT */
+Object.assign(TXT,{labTitle:'3D Lab · Circles you can hold',labLead:'Drag to rotate. Slice a ball with a knife and watch the circle grow and shrink — the biggest slice goes through the centre, just like the diameter is the longest chord.',labW:'lab3d',labRow:'Slicing a sphere, a cylinder and a cone · great circle = diameter idea',labHow:'Three.js: rotate, slice'});
 /* ===== 3D Lab: slice solids and watch circles appear (three.js) ===== */
 WG.lab3d=h=>{
  h.innerHTML=`<div class="wg"><div><div class="l3d" style="width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:linear-gradient(#EEF2FF,#fff);touch-action:none;position:relative"></div></div><div class="wc">${sel('shape','Solid',[['sphere','Ball (sphere)'],['cyl','Can (cylinder)'],['cone','Ice-cream cone']],'sphere')}${rng('h','Height of the slice',-95,95,40,1,'')}<div class="rd"></div></div></div>`;

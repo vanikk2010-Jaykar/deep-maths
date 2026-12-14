@@ -1,4 +1,7 @@
 'use strict';
+/* the games on the Play & Test page: [widget, name]. A chapter gives its own. */
+const GAMES=[['gParts','🔎 Parts Detective'],['gPi','🥧 π Race'],['gAngle','🕵️ Angle Chase'],['gTan','🚀 Tangent Trek']];window.GAMES=GAMES;
+'use strict';
 /* ===== Games ===== */
 /* 1 · Parts Detective: name the highlighted part */
 WG.gParts=h=>{const c=[120,95],r=68,P=a=>on(c,r,a);const L=(a,b,col,w=5)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;

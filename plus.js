@@ -97,11 +97,12 @@ const PRE=[['A1','If you draw the arms of an angle longer, the angle becomes big
  ['Q7','Opposite angles of a cyclic quadrilateral are equal.',0],
  ['Q2','A square is a special kind of rectangle.',1]];
 const MISBY={};MISC.forEach(m=>MISBY[m.id]=m);
+Object.assign(TXT,{preEg:'“Longer arms make a bigger angle.”',misPh:'Filter, e.g. tangent, radius, 180'});
 function preView(sub){const P=TS.pre;
  if(sub!='run'&&P&&P.done)return preResult();
  if(sub!='run'){VW().innerHTML=PG('Find my hidden mistakes','20 short statements. For each one, say whether it is true or false, and how sure you are. There is no score and no time limit.',
   `<div class="pre-intro"><div class="pre-how"><div><b>Why “how sure”?</b><p>A wrong answer you were sure about is a <i>belief</i>, and it needs a new way of teaching. A wrong answer you were unsure about is just a gap. Asha Ma’am teaches the two differently.</p></div>
-   <div class="pre-eg" aria-hidden="true"><span class="pre-s">“Longer arms make a bigger angle.”</span><span class="pre-b"><i>True</i><i class="on">False</i></span><span class="pre-b"><i class="on">I’m sure</i><i>I’m guessing</i></span></div></div>
+   <div class="pre-eg" aria-hidden="true"><span class="pre-s">${TXT.preEg}</span><span class="pre-b"><i>True</i><i class="on">False</i></span><span class="pre-b"><i class="on">I’m sure</i><i>I’m guessing</i></span></div></div>
    <button class="btn big" id="preGo">Start: 20 statements, about 8 minutes</button></div>`);
   $('#preGo').onclick=()=>{TS.pre={ans:{},i:0,t:Date.now()};tsSave();location.hash='pretest-run'};return}
  if(!P||P.done){TS.pre={ans:{},i:0,t:Date.now()};tsSave()}
@@ -184,9 +185,9 @@ function reportView(){const W=statsWeek(),M=TS.mocks||[],mis=MEM().filter(x=>!x.
  </div>
  <section class="rp-s rp-ai" data-ai ${aiOn()?'':'hidden'}><h2>A note for parents</h2><p class="intro">Asha Ma’am writes a short, plain summary of this report${LANG_ON()&&TS.lang&&TS.lang!='en'?' in '+LANGS[TS.lang].n:''}.</p><button class="btn" id="rpAsk">Write the note</button><div id="rpOut"></div></section>
  <div class="rowb noprint"><button class="btn alt" id="rpPrint">Copy report as text</button></div>`,'rp');
- $('#rpPrint').onclick=()=>{const t=$$('.rp-top .rp-k,.rp-s',VW()).map(e=>e.innerText.replace(/\n{2,}/g,'\n').trim()).join('\n\n');navigator.clipboard.writeText('My report — Circles\n\n'+t).then(()=>toast('Report copied. Paste it into a message or document.'),()=>toast('Copying is not allowed here'))};
+ $('#rpPrint').onclick=()=>{const t=$$('.rp-top .rp-k,.rp-s',VW()).map(e=>e.innerText.replace(/\n{2,}/g,'\n').trim()).join('\n\n');navigator.clipboard.writeText('My report — '+TXT.name+'\n\n'+t).then(()=>toast('Report copied. Paste it into a message or document.'),()=>toast('Copying is not allowed here'))};
  const ask=$('#rpAsk');if(ask)ask.onclick=()=>{ask.disabled=true;const data={week:W,mocks:M.slice(-4).map(m=>({n:m.n,score:m.res.score,of:150,right:m.res.r,wrong:m.res.w,skipped:m.res.s})),plan:P?{fixed:P.items.length-left.length,total:P.items.length,still:left.slice(0,5).map(c=>cinfo(c).title)}:null,watching:open.slice(0,6).map(n=>n.code&&MISBY[n.code]?MISBY[n.code].title:n.text),fixed:fixed.length,ways:ws,pretest:TS.pre&&TS.pre.done?{firm_beliefs:TS.pre.bel,gaps:TS.pre.gap}:null};
-  aiRun($('#rpOut'),`${RULES}\n\nWrite a short note (about 120 words) to the PARENT of this Grade 7 student about their progress in the Circles chapter. Plain words, warm and honest, no jargon, no percentages they cannot picture. Say: what is going well, the 1–2 ideas still being worked on (in everyday words), and one small thing the parent can do at home this week (e.g. ask the child to explain one rule with a bangle or a clock). Do not invent anything that is not in the data.\n\nDATA: ${JSON.stringify(data)}`,{cache:false}).then(()=>ask.disabled=false)}}
+  aiRun($('#rpOut'),`${RULES}\n\nWrite a short note (about 120 words) to the PARENT of this Grade 7 student about their progress in the ${TXT.name} chapter. Plain words, warm and honest, no jargon, no percentages they cannot picture. Say: what is going well, the 1–2 ideas still being worked on (in everyday words), and one small thing the parent can do at home this week (e.g. ask the child to explain one rule with a bangle or a clock). Do not invent anything that is not in the data.\n\nDATA: ${JSON.stringify(data)}`,{cache:false}).then(()=>ask.disabled=false)}}
 
 /* ---------- 8 · check my working ---------- */
 function checkView(){VW().innerHTML=PG('Check my working','Take a photo of your handwritten working. Asha Ma’am reads it line by line and finds the first step that went wrong, so you can fix it yourself.',
@@ -199,7 +200,7 @@ function checkView(){VW().innerHTML=PG('Check my working','Take a photo of your 
  $('#ckGo').onclick=async()=>{const q=$('#ckQ').value.trim(),w=$('#ckW').value.trim(),files=UPC.take();if(!files.length&&!w){toast('Add a photo of your working, or type it');return}
   const out=$('#ckOut');out.innerHTML='<p class="ai-note">Reading your working…</p>';let imgs=[],extra='';
   if(files.length){const lim=await upLimits();try{const r=await upPrepare(files,lim?lim.maxCount:0);imgs=lim?r.images:[];if(r.text)extra='\n'+r.text;if(!lim&&r.images.length){out.innerHTML='<p class="ai-note">Reading photos is not switched on in this view. Type your working in the box instead.</p>';return}}catch(e){out.innerHTML=`<p class="ai-note">${tEsc(e.message||'That file could not be read.')}</p>`;return}}
-  const p=`${RULES}\n\nThe student wants you to CHECK THEIR WORKING on a circles question.${q?`\nThe question: """${q.slice(0,800)}"""`:' The question should be in the photo.'}${w?`\nTheir typed working:\n"""${w.slice(0,2500)}"""`:''}${extra}${imgs.length?'\nTheir handwritten working is in the attached picture(s).':''}\n\nRead the working line by line. For each step, say whether it is mathematically right. Find the FIRST wrong step. Do not solve the whole question for them and do not give the final answer. If a step is unreadable, say so.\nReply with only JSON:\n{"question":"the question as you read it (max 30 words)","steps":[{"text":"the step as the student wrote it","ok":true,"note":"max 18 words"}],"first_wrong":0,"hint":"one hint to fix the first wrong step, max 35 words, or empty if all right","praise":"one specific thing done well, max 15 words","misconception":"the bank code (e.g. C2-1, T9) if the mistake matches a common misconception, else empty"}\nUse -1 for first_wrong if every step is right.`;
+  const p=`${RULES}\n\nThe student wants you to CHECK THEIR WORKING on a ${(TXT.name||"circles").toLowerCase()} question.${q?`\nThe question: """${q.slice(0,800)}"""`:' The question should be in the photo.'}${w?`\nTheir typed working:\n"""${w.slice(0,2500)}"""`:''}${extra}${imgs.length?'\nTheir handwritten working is in the attached picture(s).':''}\n\nRead the working line by line. For each step, say whether it is mathematically right. Find the FIRST wrong step. Do not solve the whole question for them and do not give the final answer. If a step is unreadable, say so.\nReply with only JSON:\n{"question":"the question as you read it (max 30 words)","steps":[{"text":"the step as the student wrote it","ok":true,"note":"max 18 words"}],"first_wrong":0,"hint":"one hint to fix the first wrong step, max 35 words, or empty if all right","praise":"one specific thing done well, max 15 words","misconception":"the bank code (e.g. C2-1, T9) if the mistake matches a common misconception, else empty"}\nUse -1 for first_wrong if every step is right.`;
   await aiRun(out,p,{images:imgs,cache:false,json:(r,o)=>{if(!r||!Array.isArray(r.steps)){o.innerHTML='<p class="ai-note">Asha Ma’am could not read that clearly. Try a sharper photo, or type the working.</p>';return}
    const fw=Number.isInteger(r.first_wrong)?r.first_wrong:-1,mc=r.misconception&&MISBY[String(r.misconception).toUpperCase()];
    o.innerHTML=`${r.question?`<p class="ck-qq"><b>Question:</b> ${tEsc(r.question)}</p>`:''}<ol class="ck-steps">${r.steps.map((s,i)=>`<li class="${i==fw?'bad':s.ok?'ok':'no'}"><span class="ck-m">${s.ok?'✓':'✗'}</span><div><p class="ck-t">${tEsc(s.text||'')}</p>${s.note?`<small>${tEsc(s.note)}</small>`:''}${i==fw?'<b class="ck-first">First wrong step</b>':''}</div></li>`).join('')}</ol>
@@ -219,7 +220,7 @@ function mistakesView(id){const m=id&&MISBY[id];
    <div class="rowb">${m.c.map(c=>`<a class="btn" href="#coach-${c}">Practise: ${cinfo(c).title}</a>`).join('')}<a class="btn alt" href="#mistakes">All common mistakes</a></div>`);return}
  const secs=[...new Set(MISC.map(x=>x.sec))];
  VW().innerHTML=PG('Common mistakes',`${MISC.length} ideas that trip students up, each with why it feels right, what is true, and how to fix it.`,
-  `<input class="mi-find" type="search" placeholder="Filter, e.g. tangent, radius, 180" aria-label="Filter mistakes">
+  `<input class="mi-find" type="search" placeholder="${TXT.misPh}" aria-label="Filter mistakes">
   ${secs.map(s=>`<section class="mi-sec"><h2>${s}</h2><ul class="mi-l">${MISC.filter(x=>x.sec==s).map(x=>`<li data-t="${tEsc((x.title+' '+x.think+' '+x.truth).toLowerCase())}"><a href="#mistakes-${x.id}"><span class="mi-id">${x.id}</span>${tEsc(x.title)}</a></li>`).join('')}</ul></section>`).join('')}`);
  const f=$('.mi-find',VW());f.oninput=()=>{const q=f.value.toLowerCase().trim();$$('.mi-l li',VW()).forEach(li=>li.hidden=q&&!li.dataset.t.includes(q));$$('.mi-sec',VW()).forEach(s=>s.hidden=!$$('li:not([hidden])',s).length)}}
 
@@ -232,6 +233,7 @@ function PLUS_ROUTE(h){let m;
  if(typeof WHICH_ROUTE=='function'&&WHICH_ROUTE(h))return true;
  if(typeof TRIAL_ROUTE=='function'&&TRIAL_ROUTE(h))return true;
  if(h=='welcome'){welcomeView();return true}
+ if(typeof ABOUT_ROUTE=='function'&&ABOUT_ROUTE(h))return true;
  if((m=h.match(/^four-([0-3])$/))){fourView(+m[1]);return true}
  if(h=='topics'||h=='chapters'){chaptersView();return true}
  if(m=h.match(/^chapter-([a-z0-9]+)$/)){chapterPreview(m[1]);return true}

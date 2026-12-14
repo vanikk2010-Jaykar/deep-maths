@@ -28,4 +28,5 @@ WG.conceptLab=h=>{const n=+h.dataset.mod,H=HUNT[n]();let k=0,score=0;
  let tries=0;$$('.hit',h).forEach(g=>{const go=()=>{if(k>=H.rounds.length)return;const ok=g.dataset.id==H.rounds[k][1];g.classList.add(ok?'hit-ok':'hit-no');setTimeout(()=>g.classList.remove('hit-no'),700);
   if(ok){fb.className='fb hfb ok';fb.innerHTML='✅ '+H.rounds[k][2];if(!tries)score++;tries=0;k++;setTimeout(show,500)}else{tries++;fb.className='fb hfb no';fb.innerHTML='🤔 Not that one — look again!';miss()}};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key=='Enter')go()})});show();
  const pool=Q.filter(q=>q.m==n&&(q.f=='mcq'||q.f=='int')&&q.L<=2);const pickQ=pool.slice().sort(()=>Math.random()-.5).slice(0,4);const box=$('.mchk',h);pickQ.forEach(q=>{const d=document.createElement('div');box.appendChild(d);card(d,q)});if(!pickQ.length)box.innerHTML='<p>Try the Practice screen for this module.</p>'};
+window.HUNT=HUNT;
 }
