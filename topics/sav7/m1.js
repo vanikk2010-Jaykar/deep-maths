@@ -140,7 +140,7 @@ WG.s1_5=h=>solidLab(h,{controls:sel('sh','Flat shape',[['rect','Rectangle'],['tr
 WG.s1_6=h=>solidLab(h,{controls:rng('l','Length (cm)',1,6,4,1,' cm')+rng('b','Breadth (cm)',1,5,3,1,' cm')+rng('ht','Height (cm)',1,4,2,1,' cm')+sel('see','Show',[['cover','Covering: the outside'],['fill','Filling: unit cubes']],'cover'),
  fit:v=>({ctr:[v.l/2,v.ht/2,v.b/2],size:8}),label:v=>`A box ${v.l} by ${v.b} by ${v.ht} centimetres`,
  draw:(v,vw)=>{const B=SOL.box(v.l,v.b,v.ht);return(v.see=='fill'?solidSVG(B,vw,{op:.03})+cubesSVG(vw,v.l,v.b,v.ht,v.l*v.b*v.ht):solidSVG(B,vw,{op:.35}))+boxDims(vw,B)},
- read:v=>{const A=2*(v.l*v.b+v.b*v.ht+v.ht*v.l),V=v.l*v.b*v.ht;return`To <b>cover</b> it: surface area = <b>${A} cm²</b> (square units)<br>To <b>fill</b> it: volume = <b>${V} cm³</b> (cubic units) = ${V} unit cubes<br><small>${V} cm³ = ${fmtN(V/1000)} litre. 1000 cm³ = 1 litre.</small>`}});
+ read:v=>{const A=2*(v.l*v.b+v.b*v.ht+v.ht*v.l),V=v.l*v.b*v.ht;return`To <b>cover</b> it: surface area = <b>${A} cm²</b> (square units)<br>To <b>fill</b> it: volume = <b>${V} cm³</b> (cubic units) = ${V} unit cubes<br><small>${V} cm³ = ${+(V/1000).toFixed(4)} litre. 1000 cm³ = 1 litre.</small>`}});
 
 const CMv=[
  ['What is a solid?','Every question in this chapter is about a solid. You must name its faces, edges and vertices without thinking.'],

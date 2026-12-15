@@ -72,7 +72,7 @@ MV.m7c9={title:'Circles that touch each other',steps:[
  {c:'Two circles, centres O and O′, radii 4 cm and 3 cm.',d:1.4},
  {c:'Slide them together until they just <b>touch</b> at one point P.',d:2.8},
  {c:'The touching point P lies on the line joining the centres. So OO′ = OP + PO′ = <b>4 + 3 = 7 cm</b>. Touching from <b>outside</b>: distance = <b>sum</b> of the radii.',d:1.6},
- {c:'Now put a small circle <b>inside</b> a big one so they touch at P.',d:2.6},
+ {c:'Now put a small circle of radius 1.5 cm <b>inside</b> the 4 cm circle so they touch at P.',d:2.6},
  {c:'Again P is on the line of centres, but now OO′ = OP − O′P = 4 − 1.5 = <b>2.5 cm</b>. Touching from <b>inside</b>: distance = <b>difference</b> of the radii.',d:1.4}],keys:[2,4],
  draw:(k,t,p)=>{let s='';const r1=72,r2=54;if(k<=2){const x2=k==0?400:k==1?400-(400-(130+r1+r2))*ease(t):130+r1+r2,c1=[130,165],c2=[x2,165];s+=K.circle(c1,r1,1)+K.circle(c2,r2,1,'#C084FC')+K.cen(c1,1,'O')+G.dot(c2,CK.ink,6)+G.t([c2[0]+14,c2[1]+18],'O′',CK.ink,16)+G.seg(c1,on(c1,r1,100),1,CK.rad,3)+K.len(c1,on(c1,r1,100),'4 cm',CK.rad,-14)+G.seg(c2,on(c2,r2,80),1,'#A855F7',3)+K.len(c2,on(c2,r2,80),'3 cm','#A855F7',14);
    if(k==2){const P=[130+r1,165];s+=G.seg(c1,c2,1,CK.ink,3)+G.pop(G.dot(P,CK.ang,7),p(2),P)+G.t([P[0],P[1]+24],'P',CK.ang,17)+G.fade(G.tag([240,290],'OO′ = 4 + 3 = 7 cm',CK.ink),p(2))}}
@@ -133,7 +133,7 @@ addC(7,['Circles that touch each other','Two circles touching: the distance betw
 addC(7,['Common tangents of two circles','How many lines can touch both circles? 4, 3, 2, 1 or 0 (Level II Q26).'],'v7_10',
  ['How many common tangents do two different circles have?','Apart 4<br>Touching outside 3<br>Crossing 2<br>Touching inside 1<br>One inside the other 0.','Count down 4-3-2-1-0 as they move together.'],
  pf('A common tangent touches both circles. The closer the circles, the fewer such lines: 4, then 3, 2, 1 and 0.','Number of common tangents: d > r₁ + r₂: 4; d = r₁ + r₂: 3; |r₁ − r₂| < d < r₁ + r₂: 2; d = |r₁ − r₂|: 1; d < |r₁ − r₂|: 0.'),
- {say:'Two circles apart share 4 tangents.<br>Touching outside: 3<br>Crossing: 2<br>Touching inside: 1<br>One inside the other: 0',life:'A belt round two pulleys runs along common tangents.',spot:'Two circles with one line touching both → a common tangent. Tangents from one point to both circles are equal.',q:'Level I · Teacher Task · Q13'},'m7f');
+ {say:'Two circles apart share 4 tangents.<br>Touching outside: 3<br>Crossing: 2<br>Touching inside: 1<br>One inside the other: 0',life:'A belt round two pulleys runs along common tangents.',spot:'Two circles with one line touching both → a common tangent. When two circles touch, the tangents to both circles from a point on their common tangent at the touching point are equal.',q:'Level I · Teacher Task · Q13'},'m7f');
 addC(7,['The circle inside a triangle: Area = r × s','To find the radius of a circle inside any triangle (Level I Q14).'],'v7_11',
  ['Radius of the circle inside a triangle?','Area = r × s, so r = Area ÷ s (s = half the perimeter). Area by Heron: √(s(s−a)(s−b)(s−c)).','r = Area ÷ s.'],
  pf('Cut the triangle into three slices from the circle’s centre. Each slice has height r. Add them: area = r × half the perimeter.','For a triangle with sides a, b, c and in-radius r: Area = r·s, s = (a + b + c)/2. Heron: Area = √(s(s − a)(s − b)(s − c)).'),

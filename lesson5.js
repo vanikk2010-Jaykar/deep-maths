@@ -155,7 +155,7 @@ function lessonBody5(n,i){const k='m'+n+'c'+(i+1),D=(typeof DL!='undefined'&&DL[
 WG.lessonMis=h=>{const k=h.dataset.c,L=(typeof MISC!='undefined'?MISC:[]).filter(x=>(x.c||[]).includes(k));if(!L.length){h.innerHTML='';return}
  ST.misl=ST.misl||{};
  h.innerHTML=`<div class="l5-mis">${L.map((m,j)=>{const said=ST.misl[m.id];return`<div class="l5-mc" data-id="${m.id}">
-   <p class="l5-mt2"><span class="l5-mi">${j+1}</span>Someone says: <q>${m.think.replace(/^"|"$/g,'').replace(/^“|”$/g,'')}</q></p>
+   <p class="l5-mt2"><span class="l5-mi">${j+1}</span>Someone says: <q>${(t=>/^["“][^"“”]*["”]$/.test(t)?t.slice(1,-1):t.replace(/"([^"]*)"/g,'“$1”'))(m.think.trim())}</q></p>
    <div class="rowb l5-mb" role="group" aria-label="Is this true?"><span>Is this true?</span><button type="button" class="btn sm alt" data-v="t" aria-pressed="${said=='t'}">True</button><button type="button" class="btn sm alt" data-v="f" aria-pressed="${said=='f'}">Not true</button></div>
    <div class="l5-mr" ${said?'':'hidden'}>${misBody(m,said)}</div></div>`}).join('')}</div>`;
  h.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const c=b.closest('.l5-mc'),id=c.dataset.id,m=L.find(x=>x.id==id),v=b.dataset.v;

@@ -49,7 +49,7 @@ WG.v6_3=h=>{const {svg,rd}=mk(h,{w:440,h:300,controls:rng('sl','Slant of the par
   rd.innerHTML=`∠A = <b>${dg(ang)}</b>, ∠C = <b>${dg(ang)}</b> → sum ${dg(2*ang)}<br>${cyc?chip(v.sk?'cyclic! it is a square':'cyclic! it is a rectangle',true):chip('not cyclic — opposite angles must add to 180°',false)}`})};
 WG.v6_4=h=>circLab(h,{r:105,pts:{D:{p:[300,240],free:true,col:CK.ang}},draw:(P,v,g)=>{const c=g.c,A=on(c,g.R,200),B=on(c,g.R,110),Cc=on(c,g.R,10),sm=ang3(B,A,Cc)+ang3(P.D,Cc,A);const onc=Math.abs(sm-180)<1.5;
  return K.circle(c,g.R,1,'#CBD5E1',3,90,'stroke-dasharray="6 6"')+quad([A,B,Cc,P.D],onc?CK.rad:CK.chord)+K.lab(A,c,'A')+K.lab(B,c,'B')+K.lab(Cc,c,'C')+G.t(add(P.D,[14,14]),'D',CK.ink,16)},
- read:(P,v,g)=>{const c=g.c,A=on(c,g.R,200),B=on(c,g.R,110),Cc=on(c,g.R,10),sm=ang3(B,A,Cc)+ang3(P.D,Cc,A),dd=dist(P.D,c)-g.R;return`∠B + ∠D = <b>${dg(sm)}</b> ${Math.abs(sm-180)<1.5?chip('= 180° → D is ON the circle: ABCD is cyclic',true):dd<0?chip('> 180°: D is inside',undefined):chip('< 180°: D is outside',undefined)}`}});
+ read:(P,v,g)=>{const c=g.c,A=on(c,g.R,200),B=on(c,g.R,110),Cc=on(c,g.R,10),sm=ang3(B,A,Cc)+ang3(P.D,Cc,A),dd=dist(P.D,c)-g.R;return`∠B + ∠D = <b>${dg(sm)}</b> ${Math.abs(sm-180)<1.5?chip('≈ 180° → D is ON the circle: ABCD is cyclic',true):dd<0?chip('> 180°: D is inside',undefined):chip('< 180°: D is outside',undefined)}`}});
 CM[6]=[['Opposite angles add up to 180°','The headline fact for cyclic quadrilaterals: half of your book’s Level II questions use it.'],
  ['Exterior angle = interior opposite angle','A shortcut that saves a whole step whenever a side is “produced”.'],
  ['Special cyclic quadrilaterals','Statements like “a cyclic parallelogram is a rectangle” come up as true/false and assertion–reason questions.'],
