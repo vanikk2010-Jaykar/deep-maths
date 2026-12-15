@@ -156,3 +156,48 @@ body:has(.ls) .fab{bottom:104px!important;right:14px!important}
 body[data-route="welcome"]{background-color:#fff!important;background-image:radial-gradient(#2E1A3D17 1px,transparent 1.3px)!important;background-size:22px 22px!important}
 .wl-end .wl-chs{max-width:1000px;margin:20px auto 0;text-align:left}
 .wl-foot a{color:var(--kumkum)}
+
+/* ================= Circles lesson v5: four moves, one step at a time ================= */
+.ls5 .l5-head{margin:0 0 14px}
+.l5-bq{margin:0;padding:14px 18px;border-radius:14px;background:var(--plum);color:#fff;font:700 clamp(1.15rem,2.2vw,1.45rem)/1.3 'Baloo 2',sans-serif}
+.l5-bq span{display:block;font:600 .8rem 'Lexend',sans-serif;color:var(--marigold);margin-bottom:2px}
+.l5-goal{margin:8px 0 0;font-size:.95rem}.l5-goal summary{cursor:pointer;color:var(--plum);font-weight:600;padding:4px 0}
+.l5-goal ul{margin:6px 0 0;padding-left:22px;color:var(--ink)}.l5-goal li{margin:3px 0}
+.l5-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0 0 10px!important;margin:0 0 16px;border-bottom:1px solid var(--rule)!important;background:transparent!important;overflow:visible!important}
+.l5-m{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border-radius:12px;border:1px solid transparent}
+.l5-m:has(button.on){background:var(--plum-t);border-color:var(--rule)}
+.l5-mt b{display:block;font:800 1.02rem/1.1 'Baloo 2',sans-serif;color:var(--plum)}.l5-mt small{display:block;color:var(--mute);font-size:.78rem}
+.l5-dots{display:flex;gap:2px;flex-wrap:wrap}
+.l5-nav button{all:unset;box-sizing:border-box;width:26px;height:26px;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.l5-nav button::before{content:'';width:10px;height:10px;border-radius:50%;border:2px solid var(--plum);background:#fff;transition:transform .15s}
+.l5-nav button.dn::before{background:var(--plum)}
+.l5-nav button.on::before{background:var(--kumkum);border-color:var(--kumkum);transform:scale(1.35)}
+.l5-nav button:focus-visible{outline:3px solid var(--marigold)}
+.l5-nav .ls-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ls5 .l5-h{display:block;margin:0 0 4px;font:800 1.5rem/1.2 'Baloo 2',sans-serif;color:var(--plum)}
+.ls5 .l5-h small{display:block;font:600 .8rem 'Lexend',sans-serif;color:var(--kumkum)}
+.ls5 .l5-h>span{display:none}
+.l5-ins{margin:0 0 14px;padding:8px 12px;border-left:4px solid var(--marigold);background:#fff;border-radius:0 10px 10px 0;font-size:1.02rem;color:var(--ink)}
+.l5-task{margin:0 0 10px;color:var(--ink)}
+.l5-worth{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--plum-t)}
+.ls5 .ls-nav{position:sticky;bottom:0;background:color-mix(in srgb,var(--paper5) 94%,transparent);padding:10px 0;margin-top:18px;border-top:1px solid var(--rule);z-index:5}
+/* watch out */
+.l5-mis{display:grid;gap:12px}
+.l5-mc{padding:14px 16px;border:1px solid var(--rule);border-radius:14px;background:#fff}
+.l5-mt2{margin:0 0 8px;font-size:1.05rem}.l5-mt2 q{font-weight:700;color:var(--plum)}
+.l5-mi{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--kumkum);color:#fff;font:700 .8rem 'Lexend',sans-serif;margin-right:8px}
+.l5-mb{align-items:center;gap:8px}.l5-mb span{color:var(--mute);margin-right:4px}
+.l5-mb [aria-pressed="true"]{background:var(--plum)!important;color:#fff!important;border-color:var(--plum)!important}
+.l5-mr .fb{margin:10px 0 6px}
+.l5-md{margin:0;display:grid;grid-template-columns:150px 1fr;gap:6px 14px}
+.l5-md dt{font-weight:700;color:var(--plum);font-size:.92rem}.l5-md dd{margin:0}
+.l5-fix{margin-top:8px}.l5-fix summary{cursor:pointer;color:var(--kumkum);font-weight:600}
+@media (max-width:760px){
+ .l5-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.l5-m{padding:6px}.l5-mt small{display:none}.l5-mt b{font-size:.9rem}
+ .l5-nav button{width:22px;height:22px}.l5-md{grid-template-columns:1fr}.l5-md dt{margin-top:4px}}
+.l5-nav{width:100%!important;box-sizing:border-box;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.l5-nav button::before{width:12px;height:12px;border-color:var(--rule);border-width:2px}
+.l5-m:has(button.on) .l5-nav button::before,.l5-nav button.dn::before{border-color:var(--plum)}
+/* the grade note is for parents and teachers: it stays in the teacher view, not above every lesson */
+body:not(.teacher):has(.ls5) .lt-note{display:none}
+@media (max-width:760px){.ls5 .ls-nav{bottom:calc(60px + env(safe-area-inset-bottom))}}

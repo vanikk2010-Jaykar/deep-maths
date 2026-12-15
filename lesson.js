@@ -56,7 +56,7 @@ const LSTG=[['connect','Connect','Why and where'],['explore','Explore','Try it']
    4 Understand (Abstract: the rule and why it is true)  5 Reason (traps, exceptions, what-ifs)
    6 Apply (when to use it, disguises, 3-question check → understood)  7 Challenge (IIT Foundation → mastered)
    8 Reflect (own words, how sure, what is still unclear) */
-function lessonBody(n,i){const k='m'+n+'c'+(i+1),D=(typeof DL!='undefined'&&DL[k])||null,SP=k=='m5c1'&&typeof DEEP!='undefined'&&DEEP.m5c1&&!DEEP.m5c1.generic,
+function lessonBody(n,i){if(typeof L5_ON=='function'&&L5_ON())return lessonBody5(n,i);const k='m'+n+'c'+(i+1),D=(typeof DL!='undefined'&&DL[k])||null,SP=k=='m5c1'&&typeof DEEP!='undefined'&&DEEP.m5c1&&!DEEP.m5c1.generic,
   LY=(typeof LAY!='undefined'&&LAY[k])||{},K=KEY[n][i],H=HANDS[k],m=MODS[n-1],ck=CHKAT[n][i],BK=typeof BUILD!='undefined'&&BUILD[k];
  const lw=(w,x)=>`<div data-lw="${w}" data-c="${k}" ${x||''}></div>`;
  const lab=H&&H.lab&&typeof LABS!='undefined'&&LABS.find(x=>x.id==H.lab);
@@ -105,7 +105,7 @@ function lessonBody(n,i){const k='m'+n+'c'+(i+1),D=(typeof DL!='undefined'&&DL[k
 function lessonMount(root,n,i,nextHref){const L=$('.ls',root);if(!L)return;const k=L.dataset.key,P=$$('.ls-p',L),T=$$('.ls-tabs button',L);
  ST.lstage=ST.lstage||{};let cur=Math.min(ST.lstage[k]||0,P.length-1);
  const go=(j,scroll)=>{cur=Math.max(0,Math.min(P.length-1,j));ST.lstage[k]=cur;save();
-  P.forEach((p,x)=>p.hidden=x!=cur);T.forEach((b,x)=>{b.classList.toggle('on',x==cur);b.classList.toggle('dn',x<cur||(ST.lsdone||{})[k+':'+x]);if(x==cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  P.forEach((p,x)=>p.hidden=x!=cur);T.forEach((b,x)=>{b.classList.toggle('on',x==cur);b.classList.toggle('dn',!!(x<cur||(ST.lsdone||{})[k+':'+x]));if(x==cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
   (ST.lsdone=ST.lsdone||{});for(let x=0;x<cur;x++)ST.lsdone[k+':'+x]=1;
   const p=P[cur];$$('[data-lw]',p).forEach(e=>{e.dataset.w=e.dataset.lw;e.removeAttribute('data-lw')});mountAll(p);
   const last=cur==P.length-1,nb=$('[data-ls="1"]',L);$('[data-ls="-1"]',L).disabled=cur==0;
