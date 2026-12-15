@@ -228,3 +228,4 @@ body:not(.teacher):has(.ls5) .lt-note{display:none}
 .lbl-c.ok{opacity:1;border-style:solid;border-color:var(--ok,#0E8A6E);color:var(--ok,#0E8A6E);background:#E8F6F1}
 .lbl-n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ok,#0E8A6E);color:#fff;font-size:.75rem;margin-right:8px}
 .lbl-t text{font-size:11px}
+.lbl-fb .half{color:var(--plum);font-weight:600}
