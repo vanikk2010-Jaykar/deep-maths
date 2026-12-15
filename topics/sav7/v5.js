@@ -198,4 +198,38 @@ LBL.m6c2.t[2][1]='in:QRV';LBL.m7c4.t[2][1]='IJ';LBL.m4c2.t[0][1]='GH';
 {const V={};hex.forEach((p,i)=>{V['ABCDEF'[i]]=[p[0],0,p[1]];V['GHIJKL'[i]]=[p[0],5,p[1]]});V.Z=[0,5,0];
  LBL.m4c4.s=sv(()=>SOL.prism(hex,5),V,[['Z','G',TL,0],['Z','H',TL,0]],{yaw:20,dots:'Z'});LBL.m4c4.t[0][1]='in:ZGH'}
 LBL.m5c6.s=sv(()=>SOL.cylinder(42,120),{O:[0,120,0],R:rim(42,120,-1),T:rim(42,120,1),S:rim(42,0,1),X:rim(42,60,-1)},[['R','T',TL,0]],{dots:'O'});LBL.m5c6.t[0][1]='RT@0.3';
+/* ---------- Draw it yourself: build the solid from the words ---------- */
+const box3=(l,b,h)=>({l,b,h}),Y='Find: ';
+const WHY={cuboid:'a box, a room, a tank or a block is a cuboid: six rectangle faces.',cylinder:'a pipe, a pillar, a tin or a roller is a cylinder: two equal circles joined by a curved side.',cone:'a cap, a tent or an ice-cream cone is a cone: a circle base and one point on top.',sphere:'a ball or a laddoo is a sphere: round from every side.'};
+const SD=(p,kind,dims,chips,hint)=>({p,kind,dims,chips,why:WHY[kind],hint:hint||{}});
+Object.assign(DRAW,{
+ m2c1:SD('A box is 8 cm long, 5 cm wide and 3 cm high. Find how much it holds.','cuboid',box3(8,5,3),[['8 cm','l'],['5 cm','b'],['3 cm','h'],[Y+'volume','in']]),
+ m2c2:SD('A room is 6 m long, 4 m wide and 3 m high. Find the area of its four walls.','cuboid',box3(6,4,3),[['6 m','l'],['4 m','b'],['3 m','h'],[Y+'four walls','walls']],{[Y+'four walls']:'The walls are the side faces, not the inside.'}),
+ m2c4:SD('The four walls of a room 5 m × 4 m × 3 m are painted at ₹7.50 per m². Find the cost.','cuboid',box3(5,4,3),[['5 m','l'],['4 m','b'],['3 m','h'],[Y+'area to paint','walls']]),
+ m2c5:SD('Will a 4 m pole fit in a room 3 m × 2 m × 2.5 m?','cuboid',box3(3,2,2.5),[['3 m','l'],['2 m','b'],['2.5 m','h'],[Y+'longest pole','diag']],{[Y+'longest pole']:'The longest pole goes from one corner to the opposite corner, through the room.'}),
+ m3c1:SD('A wall 10 m long, 0.3 m thick and 2 m high is built with bricks 25 cm × 15 cm × 10 cm.','cuboid',box3(10,0.3,2),[['10 m','l'],['0.3 m','b'],['2 m','h'],[Y+'number of bricks','in']]),
+ m3c2:SD('A cube of side 6 cm is melted and made into a cuboid 9 cm long and 8 cm wide. Find its height.','cuboid',{l:9,b:8},[['9 cm','l'],['8 cm','b'],[Y+'height','h']],{'9 cm':'Draw the new cuboid: 9 cm is its length.'}),
+ m3c3:SD('A tank is 2 m long, 1.5 m wide and 1 m deep. How many litres does it hold?','cuboid',box3(2,1.5,1),[['2 m','l'],['1.5 m','b'],['1 m','h'],[Y+'litres','in']]),
+ m3c4:SD('A stone of volume 600 cm³ goes into a tank 20 cm × 15 cm. How much does the water rise?','cuboid',{l:20,b:15},[['20 cm','l'],['15 cm','b'],[Y+'rise in level','h']],{[Y+'rise in level']:'The rise is a height: how far the water goes up.'}),
+ m3c5:SD('Water flows at 0.5 m per second through a pipe of radius 10 cm. How much flows each second?','cylinder',{r:10,h:50},[['10 cm','r'],['0.5 m (in 1 second)','h'],[Y+'water per second','in']],{'0.5 m (in 1 second)':'In one second the water fills a length of pipe 0.5 m long: that is the height of this cylinder.'}),
+ m3c6:SD('An iron block is 10 cm × 5 cm × 4 cm. Iron has 7.8 g in each cm³. Find its mass.','cuboid',box3(10,5,4),[['10 cm','l'],['5 cm','b'],['4 cm','h'],[Y+'volume first','in']]),
+ m5c2:SD('A pillar has radius 50 cm and height 3 m. Find the area of its curved surface.','cylinder',{r:0.5,h:3},[['50 cm','r'],['3 m','h'],[Y+'curved surface','curved']]),
+ m5c3:SD('A cylinder has radius 7 cm and height 10 cm. Find its volume.','cylinder',{r:7,h:10},[['7 cm','r'],['10 cm','h'],[Y+'volume','in']]),
+ m5c6:SD('A roller of diameter 84 cm and length 120 cm turns 500 times. What area does it level?','cylinder',{r:42,h:120},[['84 cm','d'],['120 cm','h'],[Y+'one turn','curved']],{'84 cm':'84 cm goes right across the end, through the centre: the diameter.',[Y+'one turn']:'Only the curved surface rolls on the ground.'}),
+ m6c2:SD('A cap has radius 7 cm and slant height 25 cm. How much paper makes it?','cone',{r:7,h:24},[['7 cm','r'],['25 cm','l'],[Y+'curved surface','curved']],{'25 cm':'25 cm is the slant height: along the side, from the tip to the rim.'}),
+ m6c3:SD('A cone has radius 3.5 cm and height 12 cm. Find its volume.','cone',{r:3.5,h:12},[['3.5 cm','r'],['12 cm','h'],[Y+'volume','in']],{'12 cm':'12 cm is the straight height, down the middle, not along the side.'}),
+ m6c4:SD('A conical tent has radius 7 m and height 24 m. Find the cloth needed.','cone',{r:7,h:24},[['7 m','r'],['24 m','h'],[Y+'slant height first','l']],{[Y+'slant height first']:'The cloth needs πrl, so the slant height comes first.'}),
+ m7c2:SD('A cricket ball has radius 3.5 cm. How much leather covers it?','sphere',{r:3.5},[['3.5 cm','r'],[Y+'surface','curved']]),
+ m7c3:SD('A ball of dough of radius 6 cm is made into laddoos of radius 2 cm. How many?','sphere',{r:6},[['6 cm','r'],[Y+'volume','in']]),
+ /* two flat figures */
+ m2c7:{p:'A box is 10 cm long outside. Its walls are 1 cm thick. How long is it inside? Draw the box seen from the top: the outside and the inside.',chips:['10 cm','1 cm','?'],check:R=>{
+  const L=t=>{const l=R.lab(t);return l&&l.on.type=='seg'?R.obj(l):null},a=L('10 cm'),b=L('1 cm'),q=L('?');
+  const par=(g,h)=>g&&h&&R.ang(sub(...R.seg(g)),sub(...R.seg(h)))<8;
+  return[[R.segs.length>=8,R.segs.length>=8?'You drew two rectangles: outside and inside.':'Draw the outside of the box, then a smaller rectangle inside it.'],
+   [!!a,a?'10 cm is on an outside side.':'Put 10 cm on a long outside side.'],[!!(b&&a&&R.len(b)<R.len(a)/3),b?'1 cm is on the short gap: the wall.':'Put 1 cm on the gap between outside and inside: the wall.'],
+   [!!(q&&par(q,a)&&R.len(q)<R.len(a)),q&&par(q,a)&&R.len(q)<R.len(a)?'“?” is on the inside length, shorter than the outside.':'Put “?” on the inside side that runs along the 10 cm side.']]}},
+ m4c3:{p:'A triangular field has sides 13 m, 14 m and 15 m. Find its area. Draw it with its sides about the right sizes.',chips:['13 m','14 m','15 m'],check:R=>{
+  const L=t=>{const l=R.lab(t);return l&&l.on.type=='seg'?R.obj(l):null},s=['13 m','14 m','15 m'].map(L),all=s.every(Boolean)&&new Set(s).size==3;
+  const order=all&&R.len(s[0])<R.len(s[2])&&R.len(s[1])<=R.len(s[2])*1.02&&R.len(s[0])<=R.len(s[1])*1.02;
+  return[[R.segs.length>=3,R.segs.length>=3?'You drew a triangle.':'Draw the triangle: three sides.'],[!!all,all?'Each side has its own number.':'Put 13 m, 14 m and 15 m on three different sides.'],[!!order,order?'The longest side has the biggest number.':'The 15 m side should be the longest, and the 13 m side the shortest.']]}}});
 });
