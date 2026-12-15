@@ -31,7 +31,7 @@ const B7={
   h.innerHTML=`<div class="bld">
    <p class="bld-goal"><b>Your task:</b> make the circle touch <b>all four sides</b> of the shape. Drag the pink centre and change the size. Try every shape.</p>
    <div class="bld-tabs" role="tablist">${SH.map((s,i)=>`<button type="button" role="tab" data-s="${i}" aria-selected="${i==0}">${s.name}<i aria-hidden="true"></i></button>`).join('')}</div>
-   <div class="bld-main"><div class="bld-fig"><svg viewBox="0 0 360 250" class="geo bld-svg"></svg></div>
+   <div class="bld-main"><div class="bld-fig"><svg viewBox="0 0 360 250" class="geo bld-svg" role="img" aria-label="Your construction. Each step you add is listed beside it."></svg></div>
     <div class="bld-side"><label class="rg bld-r">Size of the circle (radius) <b data-rv></b><input type="range" min="0.5" max="7" step="0.1" value="2" aria-label="Radius of the circle in centimetres"></label>
      <p class="bld-stat" aria-live="polite"></p><div class="bld-hint" aria-live="polite"></div>
      <div class="bld-btns"><button type="button" class="btn alt sm" data-x="cant">This shape can’t fit a circle</button><button type="button" class="btn alt sm" data-x="show">Show me</button></div></div></div>
@@ -103,7 +103,7 @@ const B7={
    g+='ABCD'.split('').map((nm,i)=>{const cg=[P.reduce((a,p)=>a+p[0],0)/4,P.reduce((a,p)=>a+p[1],0)/4],q=add(P[i],mul(unit(sub(P[i],cg)),14));return`<text x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" class="bld-v">${nm}</text>`}).join('');
    $('.tk-f',after).classList.remove('tk-fix');
    $('.tk-f',after).innerHTML=say('rem','You found the rule!',`<p class="rem-k">If a circle touches all four sides of a quadrilateral, then <b>AB + CD = AD + BC</b>.</p>
-    <div class="bld-why"><svg viewBox="0 0 360 250" class="geo">${g}</svg><p><b>Why is it true?</b> From each corner, the two tangents to the circle are <b>equal</b>. The same colour shows each equal pair. Every side is made of two coloured pieces, and AB + CD uses one piece of every colour, just like AD + BC. So the two totals are always the same.</p></div>`)+
+    <div class="bld-why"><svg viewBox="0 0 360 250" class="geo" role="img" aria-label="Construction figure">${g}</svg><p><b>Why is it true?</b> From each corner, the two tangents to the circle are <b>equal</b>. The same colour shows each equal pair. Every side is made of two coloured pieces, and AB + CD uses one piece of every colour, just like AD + BC. So the two totals are always the same.</p></div>`)+
     `<button type="button" class="btn" data-x="go">Continue to the lesson</button>`;
    $('[data-x=go]',after).onclick=()=>{done&&done()}}
   draw();mark();

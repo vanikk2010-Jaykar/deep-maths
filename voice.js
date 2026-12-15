@@ -23,12 +23,12 @@ const VO={t:null,on:false,owner:null,lineCb:null,state:'idle',ready:[],
  read(items,opt={}){if(!this.t)return Promise.resolve(false);this.stop();this.owner=opt.owner||null;this.lineCb=opt.onLine||null;
   const lines=[];items.forEach((it,i)=>{const text=this.clean(typeof it=='string'?it:it.text);if(!text)return;this.split(text).forEach((p,j)=>lines.push({text:p,id:j==0?(it.id||'l'+i):(it.id||'l'+i)+'~'+j,language:'en'}))});
   if(!lines.length)return Promise.resolve(true);const me=this.owner;
-  return this.t.speak(lines,{rate:.95}).then(()=>true,()=>false).finally(()=>{if(this.owner===me){this.owner=null;this.lineCb=null}})},
+  return this.t.speak(lines,{rate:ST.voRate||.95}).then(()=>true,()=>false).finally(()=>{if(this.owner===me){this.owner=null;this.lineCb=null}})},
  say(html,opt){return this.read([{text:html,id:'x'}],opt)},
  stop(){if(this.t&&this.state!='idle'){try{this.t.stop()}catch(e){}}this.owner=null;this.lineCb=null;$$('.spk.on,.reading').forEach(e=>e.classList.remove('on','reading'))},
  stopIf(owner){if(this.owner===owner)this.stop()}};
 function voInit(){if(!AI.tts||VO.t)return;VO.t=AI.tts;
- try{VO.t.onState&&VO.t.onState(({state})=>{VO.state=state;if(state=='idle')$$('.spk.on,.reading').forEach(e=>e.classList.remove('on','reading'));document.body.classList.toggle('vo-speaking',state=='speaking')})}catch(e){}
+ try{VO.t.onState&&VO.t.onState(({state})=>{VO.state=state;if(state=='idle')$$('.spk.on,.reading').forEach(e=>e.classList.remove('on','reading'));document.body.classList.toggle('vo-speaking',state=='speaking');if(state=='idle'){document.body.classList.remove('vo-paused');const pb=document.querySelector('[data-vb=pause]');if(pb)pb.textContent='Pause'}})}catch(e){}
  try{VO.t.onLine&&VO.t.onLine(({id})=>{if(VO.lineCb&&id!=null&&!String(id).includes('~'))VO.lineCb(id)})}catch(e){}
  document.body.classList.add('vo-ok');VO.ready.splice(0).forEach(f=>f());spkDecorate(document.getElementById('view'))}
 document.addEventListener('aiready',voInit);setTimeout(voInit,0);
@@ -62,3 +62,16 @@ function smoothSwap(el,html){if(!el)return;const old=new Set([...el.querySelecto
   if(n.tagName!='text'&&stroked&&!filled&&!dashed&&n.getTotalLength){let L=0;try{L=n.getTotalLength()}catch(e){}if(L>4){n.style.strokeDasharray=L;n.style.strokeDashoffset=L;
     n.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:650,delay,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{n.style.strokeDasharray='';n.style.strokeDashoffset=''};return}}
   n.style.opacity=0;n.animate([{opacity:0},{opacity:1}],{duration:n.tagName=='text'?420:520,delay:delay+(n.tagName=='text'?220:0),easing:'ease-out',fill:'forwards'}).onfinish=()=>{n.style.opacity=''}})}
+
+/* ---------- while Asha Ma'am is reading: pause, stop and speed ----------
+   One small bar, shown only while she is speaking, so it never adds clutter. */
+const VO_RATES=[['Slower',.8],['Normal',.95],['Faster',1.12]];
+function voBar(){if($('#voBar'))return;const d=document.createElement('div');d.id='voBar';d.className='vo-bar';d.setAttribute('role','group');d.setAttribute('aria-label','Reading aloud');
+ const canP=VO.t&&typeof VO.t.pause=='function'&&typeof VO.t.resume=='function';
+ d.innerHTML=`${canP?'<button type="button" data-vb="pause">Pause</button>':''}<button type="button" data-vb="stop">Stop</button><span class="vb-s" role="radiogroup" aria-label="Reading speed">${VO_RATES.map(([t,r])=>`<button type="button" role="radio" data-vr="${r}" aria-checked="${(ST.voRate||.95)==r}">${t}</button>`).join('')}</span>`;
+ document.body.appendChild(d);
+ d.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.vb=='stop'){VO.stop();document.body.classList.remove('vo-paused');return}
+  if(b.dataset.vb=='pause'){if(document.body.classList.contains('vo-paused')){VO.t.resume();document.body.classList.remove('vo-paused');b.textContent='Pause'}else{VO.t.pause();document.body.classList.add('vo-paused');b.textContent='Go on'}return}
+  if(b.dataset.vr){ST.voRate=+b.dataset.vr;save();$$('[data-vr]',d).forEach(x=>x.setAttribute('aria-checked',x===b));try{VO.t.setRate&&VO.t.setRate(ST.voRate)}catch(e){}toast(b.textContent+' reading from the next sentence')}}}
+VO.whenReady(voBar);

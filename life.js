@@ -97,7 +97,7 @@ const HOOK={
  m2c4:{img:'road',q:'The road touches the wheel at just one point. What would a line that cuts right through the wheel be called?',use:'A wheel on a road, a ball on the floor and a train wheel on its rail all meet a straight line at exactly one point.'},
  m3c1:{img:'trundle',q:'Roll this measuring wheel one full turn. How far along the ruler will the red dot travel?',use:'Measuring wheels, cycle speedometers and running tracks all depend on how far it is round a circle.'},
  m3c2:{img:'park',q:'How much fencing would you need to go once round this park?',use:'Fencing a round garden, putting lace round a round tablecloth, marking a running track.'},
- m3c3:{img:'protractor',q:'If you trace right round this protractor’s edge, the curve AND the straight side, how far have you gone?',use:'The border of a half-moon window, a semicircular flower bed or the end of a stadium.'},
+ m3c3:{img:'protractor',tag:'perimeter = curved part + straight edge',q:'If you trace right round this protractor’s edge, the curve AND the straight side, how far have you gone?',use:'The border of a half-moon window, a semicircular flower bed or the end of a stadium.'},
  m3c4:{img:'wheel',q:'Your cycle wheel turns 100 times on the way to school. How could you work out how far you rode?',use:'Cycles and cars measure distance by counting wheel turns: one turn moves you one circumference.'},
  m3c5:{img:'pizza',q:'Is a 12-inch pizza just a bit bigger than an 8-inch pizza, or a lot bigger?',use:'Comparing pizza sizes, the paint for a round tabletop, the grass a sprinkler waters.'},
  m3c6:{img:'dartboard',q:'How much space does only the yellow ring cover?',use:'Running-track lanes, a path round a park, the rubber of a tyre, washers and rings.'},
@@ -129,7 +129,7 @@ const HOOK={
  m7c10:{img:'pulley',q:'The belt touches both wheels. How many straight lines could touch both wheels at once?',use:'Bicycle chains, conveyor belts and pulley belts run along common tangents.'},
  m7c11:{use:'The biggest round table you can fit into a triangular room.'}};
 function hookCard(k){const H=HOOK[k];if(!H)return'';const n=+k[1],i=+k.slice(3)-1,LY=(typeof LAY!='undefined'&&LAY[k])||{},exam=CM[n]&&CM[n][i]&&CM[n][i][1];
- const pic=H.img&&PH3[H.img]?`<div class="hk-pic">${ph3SVG(H.img)}<button type="button" class="spotb hk-spot" aria-pressed="false">Spot the shape</button><span class="gal-tag">${PH3[H.img].tag}</span></div>`:'';
+ const pic=H.img&&PH3[H.img]?`<div class="hk-pic">${ph3SVG(H.img)}${PH3[H.img].noSpot?'':'<button type="button" class="spotb hk-spot" aria-pressed="false">Spot the shape</button>'}<span class="gal-tag">${H.tag||PH3[H.img].tag}</span></div>`:'';
  return`<section class="hook3d${pic?'':' hk-text'}" aria-label="Real life first">${pic}<div class="hk-b"><span class="hk-k">🏠 Real life first</span>
   ${H.q?`<p class="hk-q">🤔 ${H.q}</p>`:LY.life?`<p class="hk-q">🏠 You have seen this: ${LY.life}</p>`:''}
   <p class="hk-why"><b>🎯 Why learn this?</b> ${H.use}${exam?`<span class="hk-exam">In exams: ${exam}</span>`:''}</p></div></section>`}

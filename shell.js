@@ -3,7 +3,7 @@
    App shell: sidebar navigation, breadcrumb, search palette (Ctrl K),
    mobile drawer + tab bar, language picker, and the Today dashboard.
    ===================================================================== */
-const IC={trial:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4v2h6V4M8.5 11l2 2 4-4M8.5 17h7"/>',which:'<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/><path d="M8 10h4M10 8v4"/>',map:'<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',relations:'<circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M8.4 8.4l2.4 7.2M15.6 8.4l-2.4 7.2M8.6 7h6.8"/>',topics:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="16.5" r="3.5"/>',home:'<circle cx="12" cy="12" r="8"/><path d="M12 12l5-3"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>',
+const IC={observe:'<circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>',trial:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4v2h6V4M8.5 11l2 2 4-4M8.5 17h7"/>',which:'<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/><path d="M8 10h4M10 8v4"/>',map:'<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',relations:'<circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M8.4 8.4l2.4 7.2M15.6 8.4l-2.4 7.2M8.6 7h6.8"/>',topics:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="16.5" r="3.5"/>',home:'<circle cx="12" cy="12" r="8"/><path d="M12 12l5-3"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>',
  all:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',revise:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',path:'<path d="M5 19c3 0 3-6 7-6s4-6 7-6"/><circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="7" r="1.8"/>',practise:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',explore:'<circle cx="12" cy="12" r="8"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',ready:'<path d="M4 12l5 5L20 6"/><path d="M4 4h16v16H4z" opacity=".35"/>',start:'<path d="M6 21V4M6 4h11l-2 4 2 4H6"/>',mods:'<path d="M4 5h6a2 2 0 012 2v13a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v13a2 2 0 012-2h6z"/>',
  journey:'<path d="M5 19c3 0 3-6 7-6s4-6 7-6"/><circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="7" r="1.8"/>',
  mistakes:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',review:'<path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
@@ -16,10 +16,11 @@ const IC={trial:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4v
 const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="ic">${IC[k]||''}</svg>`;
 /* the child's menu: few items, in the order a child uses them. Extras live on two hub pages. */
 const NAV=[
- {g:null,items:[['home','Today','#home'],['map','The big picture','#map'],['all','All lessons','#all'],['relations','How parts are related','#relations'],['revise','Remember','#revise'],['practise','Practise','#practise','due']]},
- {g:'Help',items:[['which','Which formula do I need?','#which'],['asha','Ask Asha Ma’am','#asha'],['check','Check my working','#check']]},
- {g:'Me',items:[['report','My report','#report'],['explore','Explore more','#explore']]},
- {g:'For teachers',t:'fold',items:[['teacher','Classroom guide','#teacher'],['lessons','Lesson plans','#lessons'],['activities','Learn by doing','#activities'],['qsets','Question sets','#qsets'],['trial','Try it with children','#trial']]}];
+ {g:null,items:[['home','Today','#home']]},
+ {g:'Learn',items:[['all','All lessons','#all'],['map','The big picture','#map']]},
+ {g:null,items:[['explore','Explore','#explore'],['practise','Practise','#practise','due'],['report','My progress','#report']]},
+ {g:'Stuck?',items:[['asha','Ask Asha Ma’am','#asha'],['check','Check my working','#check']]},
+ {g:'For teachers',t:'fold',items:[['teacher','Classroom guide','#teacher'],['lessons','Lesson plans','#lessons'],['activities','Learn by doing','#activities'],['qsets','Question sets','#qsets'],['trial','Try it with children','#trial'],['observe','Watch children learn','#observe']]}];
 /* pages reached from the hubs */
 const HUBS={
  practise:{t:'Practise',d:'Choose how you want to practise. Today’s 5 is the most important; do it every day.',items:[
@@ -28,8 +29,11 @@ const HUBS={
   ['mock','Mock test','50 questions in 60 minutes, like the real test. Builds your Coach plan.','#mock'],
   ['practice','Question bank','Every question from the book, by module and level.','#practice'],
   ['pretest','Find my hidden mistakes','True-or-false statements with “how sure are you?”. Finds ideas that feel right but are wrong.','#pretest'],
-  ['games','Games','Quick games to practise the rules.','#games']]},
- explore:{t:'Explore more',d:'Extra ways to learn and revise. Use them when you are curious, or when one way of seeing it is not enough.',items:[
+  ['games','Games','Quick games to practise the rules.','#games'],
+  ['revise','Remember the rules','Short reminders of every rule, so nothing slips away.','#revise']]},
+ explore:{t:'Explore',d:'Play with the ideas. See how the rules connect, find the right tool, and look at it in a new way.',items:[
+  ['relations','How parts are related','What changes when one part changes, and which rules link them.','#relations'],
+  ['which','Which formula do I need?','The clue words and pictures that tell you which rule to use.','#which'],
   ['start','How to read a circle figure','The S·C·A·N·C routine: what to look for before you start a question.','#start'],
   ['videos','Videos','Short videos that show why each rule is true.','#videos'],
   ['lab','3D lab','Turn real objects round and find the circles in them.','#lab'],
@@ -40,22 +44,22 @@ window.HUB_ROUTE=h=>{if(h=='all'){allView();return true}const H=HUBS[h];if(!H)re
  VW().innerHTML=PG(H.t,H.d,`<div class="hub">${H.items.map(([k,t,d,href])=>own[k]?[k,own[k][0],own[k][1],href]:[k,t,d,href]).map(([k,t,d,href])=>`<a class="hub-c" href="${href}"><span class="hub-i">${ico(k)}</span><b>${t}</b><span>${d}</span></a>`).join('')}</div>`);return true};
 /* which nav key a route belongs to */
 function navKey(h){if(/^(lessons|activities|qsets)/.test(h))return h.split('-')[0];if(/^(chapters|chapter-|topics)/.test(h))return'topics';
- if(/^(all|ready|journey|m\d|deep-)/.test(h))return'all';if(/^revise/.test(h))return'revise';if(/^(start|videos|lab|mistakes|explore)/.test(h))return'explore';
+ if(/^(all|ready|journey|m\d|deep-)/.test(h))return'all';if(/^revise/.test(h))return'practise';if(/^(start|videos|lab|mistakes|explore|relations|which)/.test(h))return'explore';
  if(/^(review|coach|mock|practice|games|pretest|practise)/.test(h))return'practise';return(h||'home').split('-')[0]}
 const ring=p=>{const r=7,C=2*Math.PI*r;return`<svg viewBox="0 0 18 18" class="ring" aria-hidden="true"><circle cx="9" cy="9" r="${r}"/><circle cx="9" cy="9" r="${r}" class="rg" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 9 9)"/></svg>`};
 function drawNav(){const due=typeof dueList=='function'?dueList().length:0;
  const item=([k,l,href,x])=>`<a href="${href}" class="s-a" data-k="${k}" title="${l}">${ico(k)}<span class="s-l">${l}</span>${x=='due'&&due?`<span class="s-badge" aria-label="${due} questions due in Today’s 5">${Math.min(due,9)}</span>`:''}</a>`;
- $('#sNav').innerHTML=NAV.map(G=>G.t=='fold'?`<details class="s-g s-fold" ${document.body.classList.contains('teacher')||/^#(teacher|lessons|activities|qsets|trial)/.test(location.hash)?'open':''}><summary class="s-gh">${G.g}</summary>${G.items.map(item).join('')}</details>`
+ $('#sNav').innerHTML=NAV.map(G=>G.t=='fold'?`<details class="s-g s-fold" ${document.body.classList.contains('teacher')||/^#(teacher|lessons|activities|qsets|trial|observe)/.test(location.hash)?'open':''}><summary class="s-gh">${G.g}</summary>${G.items.map(item).join('')}</details>`
   :`<div class="s-g">${G.g?`<div class="s-gh">${G.g}</div>`:''}${G.items.map(item).join('')}</div>`).join('')}
 function crumbFor(h){let m;const pg=(g,t)=>`<span class="cg">${g}</span><span class="cs" aria-hidden="true">/</span><b>${t}</b>`;if(/^ready/.test(h))return pg('Learn','Am I ready?');
  if(m=h.match(/^m(\d)(?:-(.+))?$/)){const M=MODS[+m[1]-1];const s=m[2]&&screens(+m[1]).find(x=>x.id==m[2]);return pg('Module '+M.n,M.title+(s?' · '+s.t:''))}
- if(/^start/.test(h))return pg('Explore','How to read a circle figure');if(m=h.match(/^deep-(m\dc\d+)/))return pg('Lesson',cinfo(m[1]).title);
+ if(/^start/.test(h))return pg('Explore',TXT.startT||'How to read a figure');if(m=h.match(/^deep-(m\dc\d+)/))return pg('Lesson',cinfo(m[1]).title);
  if(m=h.match(/^coach-(m\dc\d+)/))return pg('Coach',cinfo(m[1]).title);if(m=h.match(/^mistakes-(.+)/))return pg('Common mistakes',MISBY[m[1]]?MISBY[m[1]].title:m[1]);
- const T={trial:['For teachers','Try it with children'],which:['Help','Which formula do I need?'],map:['Learn','The big picture'],relations:['Learn','How the parts are related'],all:['Learn','All lessons'],practise:['Practise','Practise'],explore:['Explore','Explore more'],topics:['Geometry','All chapters'],chapters:['Geometry','All chapters'],chapter:['Geometry','Chapter preview'],welcome:['Deep Maths','Welcome'],home:['Today','Your day'],journey:['Learn','My path'],mistakes:['Explore','Common mistakes'],review:['Practise','Today’s 5'],coach:['Practise','Coach'],mock:['Practise','Mock test'],practice:['Practise','Question bank'],games:['Practise','Games'],
-  revise:['Learn','Remember'],videos:['Explore','Videos'],lab:['Explore','3D lab'],asha:['Asha Ma’am','Ask Asha Ma’am'],check:['Asha Ma’am','Check my working'],pretest:['Practise','Find my hidden mistakes'],report:['Me','My report'],teacher:['For teachers','Classroom guide'],lessons:['For teachers','Lesson plans'],activities:['For teachers','Learn by doing'],qsets:['For teachers','Question sets']};
+ const T={trial:['For teachers','Try it with children'],which:['Explore','Which formula do I need?'],map:['Learn','The big picture'],relations:['Explore','How the parts are related'],all:['Learn','All lessons'],practise:['Practise','Practise'],explore:['Explore','Explore'],topics:['Geometry','All chapters'],chapters:['Geometry','All chapters'],chapter:['Geometry','Chapter preview'],welcome:['Deep Maths','Welcome'],home:['Today','Your day'],journey:['Learn','My path'],mistakes:['Explore','Common mistakes'],review:['Practise','Today’s 5'],coach:['Practise','Coach'],mock:['Practise','Mock test'],practice:['Practise','Question bank'],games:['Practise','Games'],
+  revise:['Practise','Remember the rules'],videos:['Explore','Videos'],lab:['Explore','3D lab'],asha:['Stuck?','Ask Asha Ma’am'],check:['Stuck?','Check my working'],pretest:['Practise','Find my hidden mistakes'],report:['My progress','My report'],observe:['For teachers','Watch children learn'],teacher:['For teachers','Classroom guide'],lessons:['For teachers','Lesson plans'],activities:['For teachers','Learn by doing'],qsets:['For teachers','Question sets']};
  const k=Object.keys(T).find(k=>h==k||h.startsWith(k+'-'))||'home';return k=='home'?'<b>Today</b>':pg(T[k][0],T[k][1])}
 /* a slim picture banner over the title of a few pages (pictures in pics/site) */
-const PBAN={map:'tree',practice:'practice',mock:'practice',which:'iceberg',check:'desk'};
+const PBAN={map:'tree',practice:'patterns',mock:'patterns',which:'layers',check:'desk'};
 function addBanner(h){const B=PBAN[h];const v=VW();if(!B||!v||v.querySelector('.pban'))return;const h1=v.querySelector('h1');if(!h1)return;
  const ban=document.createElement('div');ban.className='pban';ban.style.backgroundImage=`url(pics/site/${B}.webp)`;
  const box=h1.closest('header.ph');if(box){box.replaceWith(ban);ban.appendChild(box);return}
@@ -64,7 +68,7 @@ function shellSync(h){h=h||(location.hash||'').slice(1)||'home';if(/^(teacher|le
  $$('#sNav .s-a').forEach(a=>{const on=a.dataset.k==k;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const mm=h.match(/^m(\d)/);$$('#sNav .s-m').forEach(a=>a.classList.toggle('on',!!mm&&a.dataset.m==mm[1]));
  const TP=curTopic();document.body.classList.toggle('landing',h=='welcome'||/^(four-|about)/.test(h));document.body.dataset.route=h.split('-')[0];$('#crumb').innerHTML=(/^(topics|chapters|chapter-)/.test(h)?'':`<a class="cp" href="#topics" title="All topics">${TP.name}</a><span class="cs" aria-hidden="true">/</span>`)+crumbFor(h);const sw=$('#topicSw');if(sw)sw.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${topicGlyph(TP.glyph,TP.hue)}</svg><span><b>${TP.name}</b><small>${TP.grades||TP.grade} · change chapter</small></span>`;document.body.classList.toggle('compact',false);
- const tab={topics:'learn',home:'home',all:'learn',revise:'learn',explore:'me',practise:'practise',asha:'asha',check:'asha',report:'me'}[k];
+ const tab={topics:'learn',home:'home',all:'learn',map:'learn',explore:'explore',practise:'practise',report:'me'}[k];
  $$('.tabs-m a').forEach(a=>a.classList.toggle('on',a.dataset.t==tab));closeSide();addBanner(h);
  const t=$('#crumb b');document.title=(t?t.textContent+' · ':'')+'Deep Maths'}
 /* mobile drawer */

@@ -172,11 +172,27 @@ function revDone(){const R=TS.rev,n=R.res.filter(Boolean).length;
 
 /* ---------- 7 · my report ---------- */
 function statsWeek(){let n=0,r=0,props=new Set();const since=Date.now()-7*DAY;Object.entries(TS.coach||{}).forEach(([c,s])=>(s.hist||[]).forEach(x=>{if(x.t>=since){n++;if(x.ok)r++;props.add(c)}}));return{n,r,props:props.size}}
+/* How the child thinks: every wrong option was written to catch one kind of
+   mistake, so the wrong answers themselves tell us where the thinking slips.
+   Only what was measured is shown; nothing is guessed. */
+const THK=[['idea','The idea','Knowing the rule and why it is true','A rule is misunderstood. Rediscover it by hand in the lesson, then try Coach.'],
+ ['read','Reading the question','Seeing what is given and what is asked, in the words and the figure','Things in the figure or the words are missed. Use S·C·A·N·C before each question.'],
+ ['calc','Working it out','Doing the steps without slips','The idea is right but a step slips. Write one step per line and check backwards.']];
+function thinkCounts(M){const n={idea:0,read:0,calc:0};
+ Object.values(TS.coach||{}).forEach(c=>(c.hist||[]).forEach(h=>{if(!h.ok&&n[h.ty]!=null)n[h.ty]++}));
+ (M||[]).forEach(m=>{const b=m.res&&m.res.byT;if(b)for(const k in n)n[k]+=b[k]||0});return n}
+function thinkBox(M){const n=thinkCounts(M),tot=n.idea+n.read+n.calc;
+ if(tot<5)return`<section class="rp-s rp-think"><h2>How I think</h2><p class="intro">After a little more Coach practice or one mock test, this shows where mistakes come from: the idea, reading the figure, or working it out.</p></section>`;
+ const top=THK.slice().sort((a,b)=>n[b[0]]-n[a[0]])[0];
+ return`<section class="rp-s rp-think"><h2>How I think</h2><p class="intro">From ${tot} wrong answers. Each wrong option was written to catch one kind of mistake.</p>
+  <ul class="thk">${THK.map(([k,t,d])=>{const p=Math.round(100*n[k]/tot);return`<li${k==top[0]?' class="top"':''}><span><b>${t}</b><small>${d}</small></span><span class="bar sm"><i style="width:${p}%"></i></span><em>${n[k]} <small>(${p}%)</small></em></li>`}).join('')}</ul>
+  <p class="thk-next"><b>Most mistakes: ${top[1].toLowerCase()}.</b> ${top[3]}</p></section>`}
 function reportView(){const W=statsWeek(),M=TS.mocks||[],mis=MEM().filter(x=>!x.arch&&x.type=='misconception'),open=mis.filter(x=>!['fixed','done'].includes(x.st)),fixed=mis.filter(x=>x.st=='fixed');
  const P=TS.plan,left=P?P.items.filter(c=>!cst(c).done):[],ws=wayStats();
  const wayRows=Object.entries(ws).filter(([,v])=>v[1]).map(([w,v])=>`<tr><td>${WAY[w][0]} ${WAY[w][1]}</td><td>${v[0]} of ${v[1]}</td><td><span class="bar sm"><i style="width:${100*v[0]/v[1]}%"></i></span></td></tr>`).join('');
  VW().innerHTML=PG('My report',`For ${new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}. Share it with a parent or teacher.`,`<p class="rp-local"><b>For parents:</b> progress is saved in this browser on this device only. If your child uses another phone, computer or browser, the report there starts empty. Clearing the browser’s data also clears it.</p>`+
  `<div class="rp-top"><div class="rp-k"><b>${W.n}</b><span>questions this week</span></div><div class="rp-k"><b>${W.n?Math.round(100*W.r/W.n)+'%':'–'}</b><span>right this week</span></div><div class="rp-k"><b>${M.length?M[M.length-1].res.score+'<small>/150</small>':'–'}</b><span>last mock score</span></div><div class="rp-k"><b>${ST.xp}</b><span>XP · streak ${ST.streak}</span></div></div>
+ ${thinkBox(M)}
  <div class="rp-grid">
   <section class="rp-s"><h2>Mock tests</h2>${M.length?`<ol class="rp-mock">${M.slice(-6).map(m=>`<li><span>Mock ${m.n}</span><span class="bar sm"><i style="width:${Math.max(0,100*m.res.score/150)}%"></i></span><b>${m.res.score}</b><small>${m.res.r} right · ${m.res.w} wrong · ${m.res.s} skipped</small></li>`).join('')}</ol>`:'<p class="intro">No mock test yet. <a href="#mock">Take the first one</a>.</p>'}</section>
   <section class="rp-s"><h2>Coach plan</h2>${P?`<p>${P.items.length-left.length} of ${P.items.length} properties fixed.</p>${left.length?`<ul class="rp-l">${left.slice(0,6).map(c=>`<li><a href="#coach-${c}">${cinfo(c).title}</a> <small>${LVN[cst(c).lv]}</small></li>`).join('')}</ul>`:''}`:'<p class="intro">The coach plan starts after the first mock test.</p>'}</section>
@@ -186,7 +202,7 @@ function reportView(){const W=statsWeek(),M=TS.mocks||[],mis=MEM().filter(x=>!x.
  <section class="rp-s rp-ai" data-ai ${aiOn()?'':'hidden'}><h2>A note for parents</h2><p class="intro">Asha Ma’am writes a short, plain summary of this report${LANG_ON()&&TS.lang&&TS.lang!='en'?' in '+LANGS[TS.lang].n:''}.</p><button class="btn" id="rpAsk">Write the note</button><div id="rpOut"></div></section>
  <div class="rowb noprint"><button class="btn alt" id="rpPrint">Copy report as text</button></div>`,'rp');
  $('#rpPrint').onclick=()=>{const t=$$('.rp-top .rp-k,.rp-s',VW()).map(e=>e.innerText.replace(/\n{2,}/g,'\n').trim()).join('\n\n');navigator.clipboard.writeText('My report — '+TXT.name+'\n\n'+t).then(()=>toast('Report copied. Paste it into a message or document.'),()=>toast('Copying is not allowed here'))};
- const ask=$('#rpAsk');if(ask)ask.onclick=()=>{ask.disabled=true;const data={week:W,mocks:M.slice(-4).map(m=>({n:m.n,score:m.res.score,of:150,right:m.res.r,wrong:m.res.w,skipped:m.res.s})),plan:P?{fixed:P.items.length-left.length,total:P.items.length,still:left.slice(0,5).map(c=>cinfo(c).title)}:null,watching:open.slice(0,6).map(n=>n.code&&MISBY[n.code]?MISBY[n.code].title:n.text),fixed:fixed.length,ways:ws,pretest:TS.pre&&TS.pre.done?{firm_beliefs:TS.pre.bel,gaps:TS.pre.gap}:null};
+ const ask=$('#rpAsk');if(ask)ask.onclick=()=>{ask.disabled=true;const data={week:W,mocks:M.slice(-4).map(m=>({n:m.n,score:m.res.score,of:150,right:m.res.r,wrong:m.res.w,skipped:m.res.s})),plan:P?{fixed:P.items.length-left.length,total:P.items.length,still:left.slice(0,5).map(c=>cinfo(c).title)}:null,watching:open.slice(0,6).map(n=>n.code&&MISBY[n.code]?MISBY[n.code].title:n.text),fixed:fixed.length,ways:ws,pretest:TS.pre&&TS.pre.done?{firm_beliefs:TS.pre.bel,gaps:TS.pre.gap}:null,mistakes_come_from:thinkCounts(M)};
   aiRun($('#rpOut'),`${RULES}\n\nWrite a short note (about 120 words) to the PARENT of this Grade 7 student about their progress in the ${TXT.name} chapter. Plain words, warm and honest, no jargon, no percentages they cannot picture. Say: what is going well, the 1–2 ideas still being worked on (in everyday words), and one small thing the parent can do at home this week (e.g. ask the child to explain one rule with a bangle or a clock). Do not invent anything that is not in the data.\n\nDATA: ${JSON.stringify(data)}`,{cache:false}).then(()=>ask.disabled=false)}}
 
 /* ---------- 8 · check my working ---------- */
@@ -233,7 +249,7 @@ function PLUS_ROUTE(h){let m;
  if(typeof WHICH_ROUTE=='function'&&WHICH_ROUTE(h))return true;
  if(typeof TRIAL_ROUTE=='function'&&TRIAL_ROUTE(h))return true;
  if(h=='welcome'){welcomeView();return true}
- if(typeof ABOUT_ROUTE=='function'&&ABOUT_ROUTE(h))return true;
+ if(typeof ABOUT_ROUTE=='function'&&ABOUT_ROUTE(h))return true;if(typeof OBSERVE_ROUTE=='function'&&OBSERVE_ROUTE(h))return true;
  if((m=h.match(/^four-([0-3])$/))){fourView(+m[1]);return true}
  if(h=='topics'||h=='chapters'){chaptersView();return true}
  if(m=h.match(/^chapter-([a-z0-9]+)$/)){chapterPreview(m[1]);return true}

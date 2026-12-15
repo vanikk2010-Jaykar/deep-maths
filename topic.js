@@ -29,7 +29,7 @@ function tpRefs(){const r={},g=(n,f)=>{try{const v=f();if(v&&typeof v=='object')
  g('WHEN',()=>WHEN);g('TRIAL',()=>TRIAL);g('PILOT',()=>PILOT);g('CLK',()=>CLK);g('MODN',()=>MODN);g('LABS',()=>LABS);g('HUNT',()=>window.HUNT);
  g('VIDEOS',()=>VIDEOS);g('VIDC',()=>VIDC);g('KBP',()=>KBP);g('MISC',()=>MISC);g('MISBY',()=>MISBY);g('TECH',()=>TECH);g('KWORDS',()=>KWORDS);
  g('DEEP',()=>DEEP);g('DL',()=>DL);g('DLS',()=>DLS);g('FIGLIB',()=>FIGLIB);g('FIGBY',()=>FIGBY);g('TOOLS',()=>TOOLS);g('PICS',()=>PICS);g('XVIDS',()=>XVIDS);
- g('HOOK',()=>HOOK);g('IDEAS',()=>IDEAS);g('BUILD',()=>window.BUILD);g('MODART',()=>MODART);g('THINKQ',()=>THINKQ);g('THINKC',()=>window.THINKC);g('THINK_RD',()=>window.THINK_RD);
+ g('HOOK',()=>HOOK);g('LBL',()=>LBL);g('DRAW',()=>DRAW);g('BIGQ',()=>BIGQ);g('IDEAS',()=>IDEAS);g('BUILD',()=>window.BUILD);g('MODART',()=>MODART);g('THINKQ',()=>THINKQ);g('THINKC',()=>window.THINKC);g('THINK_RD',()=>window.THINK_RD);
  g('TR',()=>window.TR);g('WG_GRP',()=>window.WG_GRP);g('GAMES',()=>window.GAMES);g('START',()=>window.START);g('MOCKBP',()=>MOCKBP);g('PRE',()=>PRE);g('QUICK',()=>window.QUICK);g('READY',()=>window.READY);g('CKEYS',()=>CKEYS);g('TRAPT',()=>TRAPT);
  return r}
 const tpCopy=v=>Array.isArray(v)?v.slice():Object.assign({},v);
@@ -38,7 +38,7 @@ function tpClear(){const R=tpRefs();for(const n in R){const v=R[n];if(Array.isAr
 function tpFill(s){const R=tpRefs();for(const n in R){const v=R[n],x=s[n];if(!x)continue;if(Array.isArray(v))v.push(...x);else Object.assign(v,x)}}
 
 /* ---------- progress: lessons per chapter, XP shared ---------- */
-const TP_ST=['seen','chal','build','think','rel','done','skip','ready','last','refl','lstage','lsdone','hands','vis'];
+const TP_ST=['seen','chal','build','think','rel','done','skip','ready','last','refl','lstage','lsdone','hands','vis','lbl','misl','drawn'];
 const TP_TS=['rev','pre','mocks','coach','deep','plan','mem','cur'];
 function tpStore(){ST.tp=ST.tp||{};TS.tp=TS.tp||{}}
 function tpPark(id){tpStore();const a=ST.tp[id]={},b=TS.tp[id]={};
