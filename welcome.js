@@ -31,7 +31,7 @@ const HL=[['discover','think','Discover, don’t memorise','Every rule starts as
 const wlHead=back=>`<header class="wl-top"><a class="wl-brand" href="#welcome">${BRAND()}</a>
   <nav><a href="#wl-try">Try it</a><a href="#wl-jr">The journey</a><a href="#wl-hl">Why Deep Maths</a><a href="#about">About</a><a href="#about-teachers">For teachers</a></nav><button class="btn" data-go2="chapters">${back?'Back to my chapter':'Start my journey'}</button></header>`;
 const wlFoot=()=>`<footer class="wl-foot2"><a class="wl-brand" href="#welcome">${BRAND()}</a>
-  <nav><a href="#about">About Deep Maths</a><a href="#about-discover">How children learn</a><a href="#about-teachers">For parents and teachers</a><a href="#chapters">Chapters</a></nav>
+  <nav><a href="#about">About Deep Maths</a><a href="#about-discover">How children learn</a><a href="#about-teachers">For parents and teachers</a><a href="#chapters">Chapters</a><a href="#about-privacy">Privacy</a></nav>
   <p>${MOTIF()} Every figure is drawn from its own numbers, so what you see is always exact.</p></footer>`;
 function welcomeView(){if(typeof mockStop=='function')mockStop();document.body.classList.add('landing');
  const back=ST.welcomed&&ST.topic,live=CHAPTERS.filter(c=>c.status=='live');
@@ -60,7 +60,7 @@ function welcomeView(){if(typeof mockStop=='function')mockStop();document.body.c
    const g=e.target.closest('[data-go2]');if(g){ST.welcomed=1;save();location.hash=back?'home':'chapters'}
    const a=e.target.closest('a[href^="#wl-"]');if(a){e.preventDefault();const t=$(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})}}}
 /* the learning journey, shown on the first screen */
-const JR=[['Am I ready?','check the basics'],['Learn','8 stages a lesson'],['Hidden mistakes','find wrong beliefs'],['Practise','5 a day'],['Ask Asha Ma’am','when stuck'],['Test and fix','mock test + coach']];
+const JR=[['Am I ready?','check the basics'],['Learn','a core path a lesson'],['Hidden mistakes','find wrong beliefs'],['Practise','5 a day'],['Ask Asha Ma’am','when stuck'],['Test and fix','mock test + coach']];
 const WGRP=[
  ['Shaping the thinking',[['think','Think before you are told','Every rule starts with a puzzle or a question. Children notice the pattern themselves before Asha Ma’am names it.'],['why','Always ask “why?”','Every rule comes with the reason it is true, shown step by step, so children understand it instead of memorising it.'],['eye','Read, then reason, then calculate','Read the question and the figure first: what is given, what is asked, which rule links them. S·C·A·N·C helps when stuck.'],['check','Check if it makes sense','“Can an angle in a triangle be 200°?” “Does my answer work backwards?” Checking becomes a habit.']]],
  ['Correcting mistakes with the right teaching',[['find','Finds the thinking behind a mistake','A wrong answer shows how the child was thinking: a wrong idea, a misread question or figure, or a small slip.'],['hand','The right teaching for that mistake','A wrong idea is rediscovered by hand, a misread question is practised with reading drills, and a slip is worked step by step.'],['heart','Finds hidden beliefs','The mistakes check asks “How sure are you?” A wrong answer given with confidence is a belief that needs new teaching, not just more practice.'],['mem','Remembers and comes back','Asha Ma’am remembers each child’s mistakes and checks them again on later days, until they are truly fixed.']]],

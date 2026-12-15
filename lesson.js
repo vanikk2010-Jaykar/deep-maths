@@ -1,6 +1,9 @@
 'use strict';
 /* =====================================================================
-   One lesson, six stages (CPA + discover first, rule next):
+   One lesson, six stages (CPA + discover first, rule next). Circles and
+   Surface area use the version-5 shape in lesson5.js instead:
+   four moves, a core path of about nine steps, and go-deeper steps.
+   The older six-stage shape below is kept for other chapters:
    1 Wonder (try it before you know)  2 Hands-on (Concrete)
    3 Notice (Pictorial: drag and find the pattern)  4 The rule and why (Abstract)
    5 Use it (traps, figures in disguise)  6 Check (3 questions → lesson done)
@@ -51,7 +54,7 @@ const HANDS={
  m7c11:{need:'A paper triangle with sides 6, 8 and 10 cm, a ruler',do:['Fold each corner in half: the three folds meet at one point.','Draw the biggest circle round that point that touches all three sides, and measure its radius.','Work out radius × half the perimeter, and compare it with the triangle’s area.'],ask:'What do you notice?'}};
 window.HANDS=HANDS;
 const LSTG=[['connect','Connect','Why and where'],['explore','Explore','Try it'],['discover','Discover','Find the pattern'],['understand','Understand','The rule and why'],['reason','Reason','Traps and what-ifs'],['apply','Apply','3 questions'],['challenge','Challenge','IIT Foundation'],['reflect','Reflect','What did I learn?']];
-/* the eight stages of lesson i of module n:
+/* the stages of lesson i of module n (older six-stage shape):
    1 Connect (real life, why learn it)  2 Explore (puzzle + hands-on: Concrete)  3 Discover (Pictorial: drag, find the pattern)
    4 Understand (Abstract: the rule and why it is true)  5 Reason (traps, exceptions, what-ifs)
    6 Apply (when to use it, disguises, 3-question check → understood)  7 Challenge (IIT Foundation → mastered)
@@ -104,17 +107,22 @@ function lessonBody(n,i){if(typeof L5_ON=='function'&&L5_ON())return lessonBody5
 /* show one stage; widgets are mounted the first time their stage opens */
 function lessonMount(root,n,i,nextHref){const L=$('.ls',root);if(!L)return;const k=L.dataset.key,P=$$('.ls-p',L),T=$$('.ls-tabs button',L);
  ST.lstage=ST.lstage||{};let cur=Math.min(ST.lstage[k]||0,P.length-1);
- const go=(j,scroll)=>{cur=Math.max(0,Math.min(P.length-1,j));ST.lstage[k]=cur;save();
+ /* in a version-5 lesson on the core path, only core steps are shown and counted */
+ const shown=()=>P.map((p,x)=>x).filter(x=>!L.classList.contains('l5-core')||P[x].dataset.core!='0');
+ const step=(from,d)=>{const V=shown();if(!V.length)return from;if(d>0){const n=V.find(x=>x>from);return n==null?V[V.length-1]:n}const b=V.filter(x=>x<from);return b.length?b[b.length-1]:V[0]};
+ const go=(j,scroll)=>{cur=Math.max(0,Math.min(P.length-1,j));const V=shown();if(!V.includes(cur))cur=step(cur,1)<cur||!V.some(x=>x>cur)?step(cur,-1):step(cur,1);ST.lstage[k]=cur;save();
   P.forEach((p,x)=>p.hidden=x!=cur);T.forEach((b,x)=>{b.classList.toggle('on',x==cur);b.classList.toggle('dn',!!(x<cur||(ST.lsdone||{})[k+':'+x]));if(x==cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
   (ST.lsdone=ST.lsdone||{});for(let x=0;x<cur;x++)ST.lsdone[k+':'+x]=1;
   const p=P[cur];$$('[data-lw]',p).forEach(e=>{e.dataset.w=e.dataset.lw;e.removeAttribute('data-lw')});mountAll(p);
-  const last=cur==P.length-1,nb=$('[data-ls="1"]',L);$('[data-ls="-1"]',L).disabled=cur==0;
-  if(last){nb.textContent=nextHref?'Next lesson →':'Done';nb.dataset.href=nextHref||''}else{nb.textContent='Next: '+$('.ls-t b',T[cur+1]).textContent+' →';delete nb.dataset.href}
+  const pos=V.indexOf(cur),last=pos==V.length-1,nb=$('[data-ls="1"]',L);$('[data-ls="-1"]',L).disabled=pos<=0;
+  const cnt=$('.l5-count',L);if(cnt){const h=$('.l5-h',p),mv=h&&h.querySelector('small');cnt.innerHTML=`<b>Step ${pos+1} of ${V.length}</b>${mv?` · ${mv.textContent}: ${h.lastChild.textContent}`:''}${P[cur].dataset.core=='0'?' <span class="l5-deep">go deeper</span>':''}`}
+  if(last){nb.textContent=nextHref?'Next lesson →':'Done';nb.dataset.href=nextHref||''}else{nb.textContent='Next: '+$('.ls-t b',T[V[pos+1]]).textContent+' →';delete nb.dataset.href}
   if(scroll)L.scrollIntoView({behavior:'smooth',block:'start'})};
- L.addEventListener('click',e=>{const t=e.target.closest('[data-st]');if(t&&t.tagName=='BUTTON'){go(+t.dataset.st,false);return}
-  const b=e.target.closest('[data-ls]');if(b){if(b.dataset.href){location.hash=b.dataset.href.slice(1);return}if(b.dataset.ls=='1'&&cur==P.length-1)return;go(cur+ +b.dataset.ls,true);return}
-  const h=e.target.closest('[data-hand]');if(h){ST.hands=ST.hands||{};ST.hands[k]=+h.dataset.hand?'done':'later';save();toast(+h.dataset.hand?'Well done! Now let’s see it in a picture.':'OK. Try it when you can.');go(cur+1,true)}});
- L.addEventListener('blddone',()=>{const hd=$('.ls-p:not([hidden]) .hand',L);if(hd)hd.scrollIntoView({behavior:'smooth',block:'start'});else go(cur+1,true)});
+ L.addEventListener('click',e=>{const t=e.target.closest('[data-st]');if(t&&t.tagName=='BUTTON'){if(L.classList.contains('l5-core')&&P[+t.dataset.st]&&P[+t.dataset.st].dataset.core=='0'){const a=$('[data-path="all"]',L);if(a)a.click()}go(+t.dataset.st,false);return}
+  const pa=e.target.closest('[data-path]');if(pa){ST.l5path=pa.dataset.path;save();L.classList.toggle('l5-core',pa.dataset.path=='core');$$('[data-path]',L).forEach(x=>x.setAttribute('aria-pressed',x===pa));go(cur,false);return}
+  const b=e.target.closest('[data-ls]');if(b){if(b.dataset.href){location.hash=b.dataset.href.slice(1);return}const V=shown();if(b.dataset.ls=='1'&&V.indexOf(cur)==V.length-1)return;go(step(cur,+b.dataset.ls),true);return}
+  const h=e.target.closest('[data-hand]');if(h){ST.hands=ST.hands||{};ST.hands[k]=+h.dataset.hand?'done':'later';save();toast(+h.dataset.hand?'Well done! Now let’s see it in a picture.':'OK. Try it when you can.');go(step(cur,1),true)}});
+ L.addEventListener('blddone',()=>{const hd=$('.ls-p:not([hidden]) .hand',L);if(hd)hd.scrollIntoView({behavior:'smooth',block:'start'});else go(step(cur,1),true)});
  go(cur,false)}
 window.lessonBody=lessonBody;window.lessonMount=lessonMount;
 /* the check: three fresh questions; two right = lesson done */

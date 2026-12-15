@@ -94,6 +94,10 @@ const L5S={connect:['wonder','Where we meet it','Look at the picture. Then think
  reflect:['use','Say it your way','Say the rule in your own words.'],
  challenge:['use','Challenge','Optional: three IIT Foundation questions.']};
 
+/* the core path: about nine steps every child does (a lesson shows the
+   label step or the given step, never both). The rest are "go deeper". */
+const L5CORE=['connect','discover','understand','label','given','rules','proof','mistakes','when','apply'];
+
 /* the new shape is on for the chapters listed here */
 const L5_ON=()=>typeof TPK=='undefined'||['circles','sav7'].includes(TPK.cur);
 
@@ -139,13 +143,20 @@ function lessonBody5(n,i){const k='m'+n+'c'+(i+1),D=(typeof DL!='undefined'&&DL[
     </details>${typeof tcBlock=='function'?tcBlock(n,i):''}`,
   challenge:`<p class="l5-task">Three questions you have not seen before, each needing two or more steps. Get two right the first time and you have <b>mastered</b> this lesson.</p>${lw('lessonChal')}`};
  const ids=Object.keys(L5S).filter(s=>st[s]&&st[s].replace(/<[^>]*>|\s/g,'').length+(/data-lw|data-chk/.test(st[s])?1:0)>0);
+ /* the core path: what every child does. The other steps are "go deeper". */
+ const core=new Set(L5CORE.filter(s=>ids.includes(s)));
+ if(!core.has('proof')&&ids.includes('movie'))core.add('movie');
+ if(!core.has('mistakes')&&ids.includes('traps'))core.add('traps');
+ const deep=(typeof ST!='undefined'&&ST.l5path=='all');
  const bq=BIGQ[k]||'';
- return`<div class="ls ls5" data-key="${k}">
+ return`<div class="ls ls5${deep?'':' l5-core'}" data-key="${k}">
   <div class="l5-head">${bq?`<p class="l5-bq"><span>The big question</span>${bq}</p>`:''}
+   <div class="l5-path" role="group" aria-label="How much of this lesson to show"><button type="button" data-path="core" aria-pressed="${!deep}">Core path <small>${core.size} steps</small></button><button type="button" data-path="all" aria-pressed="${deep}">Go deeper <small>all ${ids.length} steps</small></button></div>
    ${goals&&goals.length?`<details class="l5-goal"><summary>You have got it when you can…</summary><ul>${goals.map(g=>`<li>${g}</li>`).join('')}</ul></details>`:''}</div>
+  <p class="l5-count" aria-live="polite"></p>
   <nav class="ls-tabs l5-nav" aria-label="Steps of this lesson">${L5M.map(([mv,mt,md])=>{const sts=ids.filter(s=>L5S[s][0]==mv);if(!sts.length)return'';
-   return`<div class="l5-m" data-m="${mv}"><span class="l5-mt"><b>${mt}</b><small>${md}</small></span><span class="l5-dots">${sts.map(s=>{const j=ids.indexOf(s);return`<button type="button" data-st="${j}" aria-label="${mt}: ${L5S[s][1]}"><span class="ls-t"><b>${L5S[s][1]}</b></span></button>`}).join('')}</span></div>`}).join('')}</nav>
-  ${ids.map((s,j)=>{const [mv,t,ins]=L5S[s],mt=L5M.find(x=>x[0]==mv)[1];return`<section class="ls-p" data-st="${j}" data-id="${s}" data-m="${mv}" hidden><h2 class="ls-h l5-h"><small>${mt}</small>${t}</h2><p class="l5-ins">${ins}</p>${st[s]}</section>`}).join('')}
+   return`<div class="l5-m" data-m="${mv}"><span class="l5-mt"><b>${mt}</b><small>${md}</small></span><span class="l5-dots">${sts.map(s=>{const j=ids.indexOf(s);return`<button type="button" data-st="${j}" data-core="${core.has(s)?1:0}" aria-label="${mt}: ${L5S[s][1]}"><span class="ls-t"><b>${L5S[s][1]}</b></span></button>`}).join('')}</span></div>`}).join('')}</nav>
+  ${ids.map((s,j)=>{const [mv,t,ins]=L5S[s],mt=L5M.find(x=>x[0]==mv)[1];return`<section class="ls-p" data-st="${j}" data-id="${s}" data-m="${mv}" data-core="${core.has(s)?1:0}" hidden><h2 class="ls-h l5-h"><small>${mt}</small>${t}</h2><p class="l5-ins">${ins}</p>${st[s]}</section>`}).join('')}
   <div class="ls-nav"><button type="button" class="btn alt" data-ls="-1">← Back</button><button type="button" class="btn" data-ls="1">Next</button></div></div>`}
 
 /* ---------- Watch out: this lesson's common wrong ideas ----------
