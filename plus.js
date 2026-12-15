@@ -176,7 +176,7 @@ function statsWeek(){let n=0,r=0,props=new Set();const since=Date.now()-7*DAY;Ob
    mistake, so the wrong answers themselves tell us where the thinking slips.
    Only what was measured is shown; nothing is guessed. */
 const THK=[['idea','The idea','Knowing the rule and why it is true','A rule is misunderstood. Rediscover it by hand in the lesson, then try Coach.'],
- ['read','Reading the figure','Seeing what is given and what is asked','Things in the figure or the words are missed. Use S·C·A·N·C before each question.'],
+ ['read','Reading the question','Seeing what is given and what is asked, in the words and the figure','Things in the figure or the words are missed. Use S·C·A·N·C before each question.'],
  ['calc','Working it out','Doing the steps without slips','The idea is right but a step slips. Write one step per line and check backwards.']];
 function thinkCounts(M){const n={idea:0,read:0,calc:0};
  Object.values(TS.coach||{}).forEach(c=>(c.hist||[]).forEach(h=>{if(!h.ok&&n[h.ty]!=null)n[h.ty]++}));
