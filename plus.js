@@ -160,7 +160,7 @@ function revView(){const D=TS.rev&&TS.rev.day==dayKey()?TS.rev:null;
 function revRun(){const R=TS.rev,c=R.items[R.i],s=cst(c),L=Math.min(3,Math.max(1,s.lv||1));let q;try{q=genQ(c,L,R.seed+R.i*101)}catch(e){R.i++;tsSave();return revView()}
  VW().innerHTML=PG('Today’s 5',`Question ${R.i+1} of ${R.items.length} · ${cinfo(c).title}`,`<div class="rev-dots">${R.items.map((x,i)=>`<i class="${i<R.i?(R.res[i]?'ok':'no'):i==R.i?'cur':''}"></i>`).join('')}</div>
   <div class="tq rev-q">${qBody(q)}<div class="mk-opts">${q.o.map((o,j)=>`<button class="mk-o" data-o="${j}"><span>${optL[j]}</span>${fm(o)}</button>`).join('')}</div><div class="rev-tk"></div><div class="rev-fb"></div></div>`);
- const box=$('.rev-q',VW());box.onclick=e=>{const b=e.target.closest('[data-o]');if(!b||b.disabled||box.dataset.done)return;{const j0=+b.dataset.o;if(j0!=q.a&&typeof thinkOnButtons=='function'&&thinkOnButtons(box,q,j0,$('.rev-tk',box)))return}box.dataset.done=1;const j=+b.dataset.o,ok=j==q.a,tr=q.tr&&q.tr[j],helped=box.dataset.tk?1:0;
+ const box=$('.rev-q',VW());box.onclick=e=>{const b=e.target.closest('[data-o]');if(!b||b.disabled||box.dataset.done)return;{const j0=+b.dataset.o;if(j0!=q.a&&typeof thinkOnButtons=='function'&&thinkOnButtons(box,q,j0,$('.rev-tk',box)))return}box.dataset.done=1;const j=+b.dataset.o,ok=j==q.a,tr=q.tr&&q.tr[j],helped=box.dataset.tk?1:0;if(typeof clAns=='function')clAns('Revision',q,box.dataset.first!=null?+box.dataset.first:j,helped,null);
   $$('.mk-o',box).forEach((x,i)=>{x.disabled=true;if(i==q.a)x.classList.add('good');if(i==j&&!ok)x.classList.add('bad')});
   s.hist.push({L,ok:ok?1:0,w:helped,wy:(s.cause||s.wayBy)?s.way:undefined,t:Date.now(),by:'review',ty:ok?null:((tr||{}).ty||'idea')});if(s.hist.length>40)s.hist=s.hist.slice(-40);
   R.res[R.i]=ok?1:0;R.i++;tsSave();if(ok)award(L==3?8:5);else{miss();memFromMiss(c,L,(tr||{}).ty||'idea','review')}
@@ -190,7 +190,7 @@ function thinkBox(M){const n=thinkCounts(M),tot=n.idea+n.read+n.calc;
 function reportView(){const W=statsWeek(),M=TS.mocks||[],mis=MEM().filter(x=>!x.arch&&x.type=='misconception'),open=mis.filter(x=>!['fixed','done'].includes(x.st)),fixed=mis.filter(x=>x.st=='fixed');
  const P=TS.plan,left=P?P.items.filter(c=>!cst(c).done):[],ws=wayStats();
  const wayRows=Object.entries(ws).filter(([,v])=>v[1]).map(([w,v])=>`<tr><td>${WAY[w][0]} ${WAY[w][1]}</td><td>${v[0]} of ${v[1]}</td><td><span class="bar sm"><i style="width:${100*v[0]/v[1]}%"></i></span></td></tr>`).join('');
- VW().innerHTML=PG('My report',`For ${new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}. Share it with a parent or teacher.`,`<p class="rp-local"><b>For parents:</b> progress is saved in this browser on this device only. If your child uses another phone, computer or browser, the report there starts empty. Clearing the browser’s data also clears it.</p>`+
+ VW().innerHTML=PG('My report',`For ${new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}. Share it with a parent or teacher.`,`${typeof clStatus=='function'?clStatus():''}<p class="rp-local"><b>For parents:</b> progress is saved in this browser on this device only. If your child uses another phone, computer or browser, the report there starts empty. Clearing the browser’s data also clears it.</p>`+
  `<div class="rp-top"><div class="rp-k"><b>${W.n}</b><span>questions this week</span></div><div class="rp-k"><b>${W.n?Math.round(100*W.r/W.n)+'%':'–'}</b><span>right this week</span></div><div class="rp-k"><b>${M.length?M[M.length-1].res.score+'<small>/150</small>':'–'}</b><span>last mock score</span></div><div class="rp-k"><b>${ST.xp}</b><span>XP · streak ${ST.streak}</span></div></div>
  ${thinkBox(M)}
  <div class="rp-grid">
@@ -242,6 +242,7 @@ function mistakesView(id){const m=id&&MISBY[id];
 
 /* ---------- routes ---------- */
 function PLUS_ROUTE(h){let m;
+ if(typeof CLASS_ROUTE=='function'&&CLASS_ROUTE(h))return true;
  if(typeof TEACH_ROUTE=='function'&&TEACH_ROUTE(h))return true;
  if(typeof READY_ROUTE=='function'&&READY_ROUTE(h))return true;
  if(typeof HUB_ROUTE=='function'&&HUB_ROUTE(h))return true;

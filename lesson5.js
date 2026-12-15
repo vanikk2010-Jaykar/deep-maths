@@ -170,7 +170,7 @@ WG.lessonMis=h=>{const k=h.dataset.c,L=(typeof MISC!='undefined'?MISC:[]).filter
    <div class="rowb l5-mb" role="group" aria-label="Is this true?"><span>Is this true?</span><button type="button" class="btn sm alt" data-v="t" aria-pressed="${said=='t'}">True</button><button type="button" class="btn sm alt" data-v="f" aria-pressed="${said=='f'}">Not true</button></div>
    <div class="l5-mr" ${said?'':'hidden'}>${misBody(m,said)}</div></div>`}).join('')}</div>`;
  h.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const c=b.closest('.l5-mc'),id=c.dataset.id,m=L.find(x=>x.id==id),v=b.dataset.v;
-  ST.misl[id]=v;save();$$('[data-v]',c).forEach(x=>x.setAttribute('aria-pressed',x===b));const r=$('.l5-mr',c);r.innerHTML=misBody(m,v);r.hidden=false;
+  if(ST.misl[id]!=v&&typeof clEv=='function')clEv(k,v=='t'?'Agreed with a wrong idea':'Said a wrong idea is not true',m.title);ST.misl[id]=v;save();$$('[data-v]',c).forEach(x=>x.setAttribute('aria-pressed',x===b));const r=$('.l5-mr',c);r.innerHTML=misBody(m,v);r.hidden=false;
   if(v=='t'&&typeof memAdd=='function')memAdd({type:'misconception',c:k,code:id,text:'In the lesson, agreed with: '+m.title,st:'suspected',src:'lesson'})}};
 function misBody(m,v){return`<p class="fb ${v=='f'?'ok':'no'}">${v=='f'?'Right: it is <b>not</b> true.':v=='t'?'It feels true, but it is <b>not</b>. Many children think so.':''}</p>
   <dl class="l5-md"><dt>Why it feels right</dt><dd>${m.feels}</dd><dt>What is true</dt><dd>${m.truth}</dd><dt>Check yourself</dt><dd>${m.check}</dd></dl>

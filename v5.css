@@ -275,3 +275,18 @@ body:not(.teacher):has(.ls5) .lt-note{display:none}
 .l5-deep{display:inline-block;margin-left:.4rem;padding:.05rem .5rem;border-radius:999px;font-size:.8rem;background:color-mix(in srgb,var(--marigold) 22%,#fff)}
 .l5-core .l5-dots button[data-core="0"]{display:none}
 .l5-core .l5-m:not(:has(button[data-core="1"])){display:none}
+/* class results (class.js) */
+.cl-st{margin:.4rem 0 1rem;padding:.6rem .9rem;border-radius:12px;background:var(--plum-t);border:1px solid var(--rule);color:var(--ink);font-size:.95rem}
+.cl-st a{color:var(--kumkum);font-weight:600;margin-left:.3rem}
+.cl-join .card,.cl-t .card{max-width:44rem}
+.cl-f{display:grid;gap:.45rem;margin:1rem 0 .4rem}
+.cl-f input[type=text],.cl-f input:not([type]),.cl-t input{font:inherit;padding:.6rem .8rem;border:2px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--ink);max-width:22rem}
+.cl-f input:focus-visible,.cl-t input:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.cl-f label small,.cl-t label small{color:var(--mute)}
+.cl-ok{display:flex;gap:.55rem;align-items:flex-start;margin-top:.5rem;line-height:1.4}
+.cl-ok input{width:1.25rem;height:1.25rem;margin-top:.1rem;accent-color:var(--peacock)}
+.cl-small{color:var(--mute);font-size:.9rem}
+.cl-link code{display:block;padding:.6rem .8rem;border-radius:10px;background:var(--plum-t);word-break:break-all;color:var(--ink)}
+.cl-ul{padding-left:1.2rem;line-height:1.55}
+.cl-tc{border-left:5px solid var(--peacock)}
+.cl-t .rowb{align-items:center}

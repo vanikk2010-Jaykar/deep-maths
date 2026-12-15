@@ -7,6 +7,11 @@
    ashaEndpoint: the web address of your Asha proxy (see worker/README.md).
                  Leave it empty and the site still works, without Asha.
    ===================================================================== */
+/* Class results: the web address of the results sheet's script (see
+   worker/class-sheet.md). Leave it empty and nothing is ever sent. */
+window.CLASS_CONFIG={
+ endpoint:''
+};
 window.ASHA_CONFIG={
  ashaEndpoint:'https://deep-maths-asha.vanikk2010.workers.dev',
  model:'claude-sonnet-5-5',

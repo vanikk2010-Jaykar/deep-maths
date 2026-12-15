@@ -93,7 +93,7 @@ function planeBoard(h,k,D){
   if(a.dataset.a=='check')report(D.check(reader(B),B));
   if(a.dataset.a=='model')showModel(h,k);
   if(a.dataset.a=='asha')askAsha(D.p,describe(B),out)});
- const report=L=>{const ok=L.every(x=>x[0]);if(ok){ST.drawn=ST.drawn||{};ST.drawn[k]=1;save2()}
+ const report=L=>{const ok=L.every(x=>x[0]);if(typeof clEv=='function')clEv(k,ok?'Draw it: figure correct':'Draw it: not yet',L.filter(x=>!x[0]).map(x=>x[1]).join('; '),L.filter(x=>x[0]).length+' of '+L.length);if(ok){ST.drawn=ST.drawn||{};ST.drawn[k]=1;save2()}
   out.innerHTML=`<ul class="dw-res">${L.map(([o,m])=>`<li class="${o?'ok':'no'}">${o?'✓':'○'} ${m}</li>`).join('')}</ul>${ok?'<p class="dw-good">Your figure shows the whole question. Now you can see which rule links what you know to what you must find.</p>':''}`};
  setTool('line')}
 const save2=()=>{if(typeof save=='function')save()};
@@ -163,7 +163,7 @@ function solidBoard(h,k,D){let kind=null,dm={};const lab={};let sel=null;
   const c=e.target.closest('.dw-chips .lbl-c');if(c){sel=+c.dataset.j;$$('.dw-chips .lbl-c',h).forEach(b=>b.setAttribute('aria-pressed',b===c));return}
   const t=e.target.closest('.lbl-t');if(t){place(t.dataset.p);return}
   const a=e.target.closest('[data-a]');if(!a)return;
-  if(a.dataset.a=='check'){const L=checkSolid(D,kind,dm,lab);out.innerHTML=`<ul class="dw-res">${L.map(([o,m])=>`<li class="${o?'ok':'no'}">${o?'✓':'○'} ${m}</li>`).join('')}</ul>${L.every(x=>x[0])?'<p class="dw-good">Your solid shows the whole question. Now choose the rule that links what you know to what you must find.</p>':''}`;if(L.every(x=>x[0])){ST.drawn=ST.drawn||{};ST.drawn[k]=1;save2()}}
+  if(a.dataset.a=='check'){const L=checkSolid(D,kind,dm,lab);if(typeof clEv=='function')clEv(k,L.every(x=>x[0])?'Draw it: solid correct':'Draw it: not yet',L.filter(x=>!x[0]).map(x=>x[1]).join('; '),L.filter(x=>x[0]).length+' of '+L.length);out.innerHTML=`<ul class="dw-res">${L.map(([o,m])=>`<li class="${o?'ok':'no'}">${o?'✓':'○'} ${m}</li>`).join('')}</ul>${L.every(x=>x[0])?'<p class="dw-good">Your solid shows the whole question. Now choose the rule that links what you know to what you must find.</p>':''}`;if(L.every(x=>x[0])){ST.drawn=ST.drawn||{};ST.drawn[k]=1;save2()}}
   if(a.dataset.a=='model')showModel(h,k)});
  h.addEventListener('keydown',e=>{const t=e.target.closest('.lbl-t');if(t&&(e.key=='Enter'||e.key==' ')){e.preventDefault();place(t.dataset.p)}
   const hd=e.target.closest('.dw-h');if(hd){const s={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(s){e.preventDefault();setDim(hd.dataset.h,dm[hd.dataset.h]+s*.5)}}});

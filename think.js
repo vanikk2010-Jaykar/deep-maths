@@ -60,7 +60,7 @@ window.thinkRun=thinkRun;
 window.thinkFor=q=>{if(!q)return null;if(q.think)return q.think;const C=window.THINKC&&q.c&&THINKC[q.c];if(!C)return null;try{return typeof C=='function'?C(q.L,q):C}catch(e){return null}};
 /* for questions answered with option buttons (.mk-o): on the first wrong pick,
    keep the answer hidden, run the picks, then let the child choose again */
-window.thinkOnButtons=(box,q,j,host,after)=>{const TK=thinkFor(q);if(!TK||!host||box.dataset.tk)return false;box.dataset.tk=1;
+window.thinkOnButtons=(box,q,j,host,after)=>{const TK=thinkFor(q);if(!TK||!host||box.dataset.tk)return false;box.dataset.tk=1;box.dataset.first=j;
  const opts=$$('.mk-o',box);opts.forEach((x,i)=>{x.disabled=true;if(i==j)x.classList.add('tried')});
  thinkRun(host,TK,k=>{ST.think=ST.think||{};ST.think[(q.c||'q')+':'+q.L]={ty:thinkType(k),t:Date.now()};save();
   opts.forEach((x,i)=>{if(i!=j)x.disabled=false});const f=opts.find((x,i)=>i!=j);f&&f.focus({preventScroll:true});after&&after(k)});return true};

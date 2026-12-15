@@ -54,7 +54,7 @@ function ladder(h,c){const s=cst(c);TS.ctr=(TS.ctr||0)+1;const seed=TS.seedBase*
  h.onclick=e=>{const b=e.target.closest('[data-o],[data-x]');if(!b)return;
   if(b.dataset.x=='walk'){walked=true;b.remove();stepsWalk(walk,q);return}
   if(b.dataset.x=='next'){ladder(h,c);h.scrollIntoView({behavior:'smooth',block:'start'});return}
-  if(answered||b.disabled)return;{const k0=+b.dataset.o;if(k0!=q.a&&typeof thinkOnButtons=='function'&&thinkOnButtons(h,q,k0,$('.cp-tk',h),()=>{walked=true})){miss();return}}answered=true;const k=+b.dataset.o,ok=k==q.a;$$('.mk-o',h).forEach((x,j)=>{x.disabled=true;if(j==q.a)x.classList.add('good');if(j==k&&!ok)x.classList.add('bad')});
+  if(answered||b.disabled)return;{const k0=+b.dataset.o;if(k0!=q.a&&typeof thinkOnButtons=='function'&&thinkOnButtons(h,q,k0,$('.cp-tk',h),()=>{walked=true})){miss();return}}answered=true;const k=+b.dataset.o,ok=k==q.a;if(typeof clAns=='function'){clAns('Practice',q,h.dataset.first!=null?+h.dataset.first:k,walked,null);delete h.dataset.first}$$('.mk-o',h).forEach((x,j)=>{x.disabled=true;if(j==q.a)x.classList.add('good');if(j==k&&!ok)x.classList.add('bad')});
   const before=s.lv,wasDone=s.done;s.hist.push({L,ok:ok?1:0,w:walked?1:0,wy:s.way,t:Date.now(),ty:ok?null:((q.tr&&q.tr[k]||{}).ty||'idea')});if(s.hist.length>40)s.hist=s.hist.slice(-40);
   let msg='';
   if(ok){if(!walked)s.run++;const need=L==0?1:2;

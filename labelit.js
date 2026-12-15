@@ -47,7 +47,7 @@ function lblFigure(S){let svg,P,cs,W,H;
  return{svg:svg.replace(/<\/svg>$/,`<g class="lbl-hot">${hot}</g><g class="lbl-done"></g></svg>`),at}}
 
 WG.labelIt=h=>{const k=h.dataset.c,S=LBL[k];if(!S){h.innerHTML='';return}
- ST.lbl=ST.lbl||{};
+ ST.lbl=ST.lbl||{};let lblMiss=0;
  const{svg,at}=lblFigure(S);
  const chips=mix([...S.t.map(([w],i)=>({w,i})),...(S.x||[]).map(w=>({w,i:-1}))],k.length*31+(S.t.length*7));
  const num=S.mode=='num';
@@ -64,12 +64,12 @@ WG.labelIt=h=>{const k=h.dataset.c,S=LBL[k];if(!S){h.innerHTML='';return}
    const g=$(`.lbl-t[data-i="${i}"]`,F);g.classList.add('ok');g.setAttribute('aria-label',`Place ${i+1}: ${c.w}`);
    b.innerHTML=`<span class="lbl-n">${i+1}</span>${c.w}`;
    fb.innerHTML=`<span class="ok">✓ ${num&&S.t[i][2]?S.t[i][2]:`Yes: that is ${/^Find/.test(c.w)?'what you must find':'the '+c.w.replace(/^the /,'')}.`}</span>`;
-   if(done.size==S.t.length){ST.lbl[k]=1;save();const ex=chips.filter(x=>x.i<0);
+   if(done.size==S.t.length){if(!ST.lbl[k]&&typeof clEv=='function')clEv(k,'Label it: every part named',lblMiss?lblMiss+' wrong tr'+(lblMiss>1?'ies':'y')+' on the way':'No wrong tries',null);ST.lbl[k]=1;save();const ex=chips.filter(x=>x.i<0);
     fb.innerHTML=`<span class="ok">✓ Every part is named.</span>${ex.length?` ${ex.map(x=>`“${x.w}”`).join(' and ')} ${ex.length>1?'are':'is'} not in this figure. Can you say why?`:''}${num?' Now you can choose the rule: it links what you placed to what you must find.':''}`;
     $$('.lbl-c:not(.ok)',h).forEach(x=>{x.disabled=true;x.classList.add('out')})}
    return true}
   const also=S.t[i]&&S.t[i][3]&&S.t[i][3][c.w];if(also){fb.innerHTML=`<span class="half">${also}</span>`;return false}
-  b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);
+  lblMiss++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);
   fb.innerHTML=`<span class="no">${c.i<0?`“${c.w}” is not in this figure. Look at the parts again.`:`Not quite. ${hint(i)}`}</span>`;return false};
  const pick=j=>{sel=sel===j?null:j;$$('.lbl-c',h).forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.j===sel)))};
  /* tap or keyboard */
