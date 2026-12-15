@@ -59,7 +59,7 @@ function crumbFor(h){let m;const pg=(g,t)=>`<span class="cg">${g}</span><span cl
   revise:['Practise','Remember the rules'],videos:['Explore','Videos'],lab:['Explore','3D lab'],asha:['Stuck?','Ask Asha Ma’am'],check:['Stuck?','Check my working'],pretest:['Practise','Find my hidden mistakes'],report:['My progress','My report'],observe:['For teachers','Watch children learn'],teacher:['For teachers','Classroom guide'],lessons:['For teachers','Lesson plans'],activities:['For teachers','Learn by doing'],qsets:['For teachers','Question sets']};
  const k=Object.keys(T).find(k=>h==k||h.startsWith(k+'-'))||'home';return k=='home'?'<b>Today</b>':pg(T[k][0],T[k][1])}
 /* a slim picture banner over the title of a few pages (pictures in pics/site) */
-const PBAN={map:'tree',practice:'practice',mock:'practice',which:'iceberg',check:'desk'};
+const PBAN={map:'tree',practice:'patterns',mock:'patterns',which:'layers',check:'desk'};
 function addBanner(h){const B=PBAN[h];const v=VW();if(!B||!v||v.querySelector('.pban'))return;const h1=v.querySelector('h1');if(!h1)return;
  const ban=document.createElement('div');ban.className='pban';ban.style.backgroundImage=`url(pics/site/${B}.webp)`;
  const box=h1.closest('header.ph');if(box){box.replaceWith(ban);ban.appendChild(box);return}

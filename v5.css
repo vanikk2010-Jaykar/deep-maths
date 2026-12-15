@@ -201,3 +201,30 @@ body[data-route="welcome"]{background-color:#fff!important;background-image:radi
 /* the grade note is for parents and teachers: it stays in the teacher view, not above every lesson */
 body:not(.teacher):has(.ls5) .lt-note{display:none}
 @media (max-width:760px){.ls5 .ls-nav{bottom:calc(60px + env(safe-area-inset-bottom))}}
+/* label it: drag words or numbers onto the figure */
+.lbl-p{margin:0 0 6px;font-weight:600;color:var(--plum)}
+.lbl-how{margin:0 0 10px;color:var(--mute);font-size:.94rem}.lbl-kb{white-space:nowrap}
+.lbl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.lbl-c{font:600 .95rem 'Lexend',sans-serif;padding:9px 14px;border-radius:10px;border:2px solid var(--plum);background:#fff;color:var(--plum);cursor:grab;touch-action:none;user-select:none;min-height:44px}
+.lbl-c[aria-pressed="true"]{background:var(--plum);color:#fff}
+.lbl-c.find{border-color:var(--kumkum);color:var(--kumkum)}.lbl-c.find[aria-pressed="true"]{background:var(--kumkum);color:#fff}
+.lbl-c.ok{opacity:.35;cursor:default;border-style:dashed}.lbl-c.out{opacity:.5;cursor:default}
+.lbl-c.shake{animation:lblsh .35s}@keyframes lblsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.lbl-ghost{position:fixed;z-index:200;pointer-events:none;transform:translate(-50%,-60%);box-shadow:0 8px 20px rgba(46,26,61,.3)}
+.lbl-fw{max-width:520px;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:8px}
+.lbl-fig{width:100%;height:auto;display:block;touch-action:none}
+.lbl-t{cursor:pointer}.lbl-t circle{fill:#fff;fill-opacity:.85;stroke:var(--kumkum);stroke-width:2;stroke-dasharray:4 3}
+.lbl-t text{font:700 12px 'Lexend',sans-serif;fill:var(--kumkum)}
+.lbl-t.over circle,.lbl-t:focus-visible circle{stroke-width:3;fill:#FDECEF}.lbl-t:focus{outline:none}.lbl-t:focus-visible circle{stroke:var(--marigold)}
+.lbl-t.ok circle{stroke:var(--ok,#0E8A6E);stroke-dasharray:none;fill:#E8F6F1}.lbl-t.ok text{fill:var(--ok,#0E8A6E)}
+.lbl-done rect{fill:var(--plum)}.lbl-done text{font:600 11px 'Lexend',sans-serif}
+.lbl-fb{min-height:1.4em;margin:10px 0 0}.lbl-fb .ok{color:var(--ok,#0E8A6E);font-weight:600}.lbl-fb .no{color:var(--no,#C0262D)}
+@media (prefers-reduced-motion:reduce){.lbl-c.shake{animation:none}}
+.lbl-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.lbl-side .lbl-chips{flex-direction:column;align-items:flex-start}
+.lbl-fw{max-width:none}
+@media (max-width:760px){.lbl-g{grid-template-columns:1fr}.lbl-side{order:-1}.lbl-side .lbl-chips{flex-direction:row}}
+.lbl-fig{max-width:none!important}
+.lbl-c.ok{opacity:1;border-style:solid;border-color:var(--ok,#0E8A6E);color:var(--ok,#0E8A6E);background:#E8F6F1}
+.lbl-n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ok,#0E8A6E);color:#fff;font-size:.75rem;margin-right:8px}
+.lbl-t text{font-size:11px}

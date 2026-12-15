@@ -37,7 +37,7 @@ function welcomeView(){if(typeof mockStop=='function')mockStop();document.body.c
  const back=ST.welcomed&&ST.topic,live=CHAPTERS.filter(c=>c.status=='live');
  VW().innerHTML=`<div class="wl wl2">
  ${wlHead(back)}
- <section class="wl-hero2"><img class="wl-hero-img" src="pics/site/bridge.webp" alt="A schoolboy stands at the start of a glowing bridge at sunrise; the bridge rests on pillars built from cubes, cylinders, cones and spheres" width="1920" height="1080" fetchpriority="high">
+ <section class="wl-hero2"><img class="wl-hero-img" src="pics/site/bridge.webp" alt="A schoolboy stands at the start of a glowing bridge at sunrise. π crowns the arch, a sine wave runs along it, and its pillars hold fractions, a balance with x, a right triangle with θ, and solid shapes" width="1920" height="1080" fetchpriority="high">
   <div class="wl-hero-c"><p class="wl-kick">A learning journey · Grade 7 IIT Foundation Maths</p>
    <h1>Strong basics.<br>Deep thinking.</h1>
    <p class="wl-hero-p">Every answer stands on strong basics. Deep Maths walks a child across, one step at a time: from “Am I ready?” to IIT Foundation problems they have never seen.</p>

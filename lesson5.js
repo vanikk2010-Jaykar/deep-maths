@@ -77,12 +77,14 @@ const L5S={connect:['wonder','Where we meet it','Look at the picture. Then think
  hands:['try','With your hands','Do this with your hands. Then go on.'],
  discover:['try','Find the pattern','Drag the figure. What changes? What stays the same?'],
  understand:['why','The idea','Here is the idea, with its name.'],
+ label:['why','Label it','Drag each word onto the right part of the figure.'],
  rules:['why','The rule, step by step','How to use it, then one worked example.'],
  movie:['why','Watch why','Watch why it is true.'],
  proof:['why','Why it is true','Follow the reason, one step at a time.'],
  mistakes:['why','Watch out','Many children believe these. Are they right?'],
  traps:['why','Where it stops working','A rule is only useful if you know where it fails.'],
  when:['use','How do I know?','How do you know this is the rule to use?'],
+ given:['use','Given or find?','Before you calculate: put what is given on the figure, and mark what you must find.'],
  hidden:['use','Spot the hidden figure','The rule is often hiding. Find it.'],
  make:['use','Make the hidden figure','No pattern in sight? Draw one line and make it appear.'],
  think:['use','Explain your reason','Answer with a reason, not a number.'],
@@ -92,7 +94,7 @@ const L5S={connect:['wonder','Where we meet it','Look at the picture. Then think
  challenge:['use','Challenge','Optional: three IIT Foundation questions.']};
 
 /* the new shape is on for the chapters listed here */
-const L5_ON=()=>typeof TPK=='undefined'||['circles'].includes(TPK.cur);
+const L5_ON=()=>typeof TPK=='undefined'||['circles','sav7'].includes(TPK.cur);
 
 function lessonBody5(n,i){const k='m'+n+'c'+(i+1),D=(typeof DL!='undefined'&&DL[k])||null,SP=k=='m5c1'&&typeof DEEP!='undefined'&&DEEP.m5c1&&!DEEP.m5c1.generic,
   LY=(typeof LAY!='undefined'&&LAY[k])||{},H=HANDS[k],m=MODS[n-1],ck=CHKAT[n][i],BK=typeof BUILD!='undefined'&&BUILD[k],ttl=CM[n]&&CM[n][i]||['',''];
@@ -102,7 +104,7 @@ function lessonBody5(n,i){const k='m'+n+'c'+(i+1),D=(typeof DL!='undefined'&&DL[
  const goals=SP?null:D&&D.chk;
  const mis=(typeof MISC!='undefined'?MISC:[]).filter(x=>(x.c||[]).includes(k));
  const st={
-  connect:hk?`${hk}${ttl[1]?`<p class="l5-worth"><b>Why learn it?</b> ${ttl[1]}</p>`:''}`:'',
+  connect:hk||'',
   explore:BK?lw('build',`data-k="${k}"`):SP?lw('dkPuzzle'):D?lw('dlPuzzle'):'',
   hands:H?`<div class="hand"><p class="hand-need"><b>You need:</b> ${H.need}</p><ol class="hand-do">${H.do.map(x=>`<li>${x}</li>`).join('')}</ol>
     <p class="hand-ask"><b>Look:</b> ${H.ask}</p>
@@ -114,6 +116,8 @@ function lessonBody5(n,i){const k='m'+n+'c'+(i+1),D=(typeof DL!='undefined'&&DL[
   understand:`${typeof ideaBox=='function'&&IDEA[k]?ideaBox(k):`<div class="simple1"><div class="s1-k">In one sentence</div><div class="s1-t">${LY.say||''}</div></div>`}
     ${typeof picCard=='function'?picCard(k):''}`,
   rules:SP?lw('dkRules'):D?lw('dlRules'):'',
+  label:typeof LBL!='undefined'&&LBL[k]&&LBL[k].mode!='num'?lw('labelIt'):'',
+  given:typeof LBL!='undefined'&&LBL[k]&&LBL[k].mode=='num'?lw('labelIt'):'',
   movie:`<div class="stagehost">${lw('movie',`data-mv="${k}"`)}</div>`,
   proof:`<p class="l5-task">This is the proof. Examples made you believe it; this shows it must be true for <b>every</b> figure.</p>${SP?lw('dkWhy'):D?lw('dlWhy'):''}${typeof relBox=='function'?relBox(k):''}`,
   mistakes:mis.length?lw('lessonMis'):'',

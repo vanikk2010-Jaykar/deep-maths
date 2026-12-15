@@ -129,7 +129,7 @@ const HOOK={
  m7c10:{img:'pulley',q:'The belt touches both wheels. How many straight lines could touch both wheels at once?',use:'Bicycle chains, conveyor belts and pulley belts run along common tangents.'},
  m7c11:{use:'The biggest round table you can fit into a triangular room.'}};
 function hookCard(k){const H=HOOK[k];if(!H)return'';const n=+k[1],i=+k.slice(3)-1,LY=(typeof LAY!='undefined'&&LAY[k])||{},exam=CM[n]&&CM[n][i]&&CM[n][i][1];
- const pic=H.img&&PH3[H.img]?`<div class="hk-pic">${ph3SVG(H.img)}<button type="button" class="spotb hk-spot" aria-pressed="false">Spot the shape</button><span class="gal-tag">${PH3[H.img].tag}</span></div>`:'';
+ const pic=H.img&&PH3[H.img]?`<div class="hk-pic">${ph3SVG(H.img)}${PH3[H.img].noSpot?'':'<button type="button" class="spotb hk-spot" aria-pressed="false">Spot the shape</button>'}<span class="gal-tag">${PH3[H.img].tag}</span></div>`:'';
  return`<section class="hook3d${pic?'':' hk-text'}" aria-label="Real life first">${pic}<div class="hk-b"><span class="hk-k">🏠 Real life first</span>
   ${H.q?`<p class="hk-q">🤔 ${H.q}</p>`:LY.life?`<p class="hk-q">🏠 You have seen this: ${LY.life}</p>`:''}
   <p class="hk-why"><b>🎯 Why learn this?</b> ${H.use}${exam?`<span class="hk-exam">In exams: ${exam}</span>`:''}</p></div></section>`}
