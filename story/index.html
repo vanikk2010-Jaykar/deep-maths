@@ -132,10 +132,70 @@ body.narrow .back h2{font-size:9cqw}body.narrow .back p{font-size:4.2cqw}body.na
 body.narrow .p .inset{width:70%}
 body.narrow .ctl button{padding:8px 12px;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* progress, live links, bridges */
+.prog{width:min(96vw,1100px);height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;margin:0 auto 6px}
+.prog i{display:block;height:100%;width:0;background:var(--mar);transition:width .5s}
+.t .live{display:inline-block;margin-top:1.6cqw;padding:.9cqw 2.4cqw;border-radius:5cqw;background:var(--pea);color:#fff;text-decoration:none;font-weight:600;font-size:2.3cqw}
+.t .kick .live.sm{float:right;margin:0;padding:.4cqw 1.6cqw;font-size:1.9cqw;letter-spacing:0;text-transform:none}
+.t .live:hover,.t .live:focus-visible{background:var(--ink);outline:none}
+.t .bridge{margin:2cqw 0 0;font-family:'Baloo 2';font-weight:800;font-size:3cqw;color:var(--kum);line-height:1.2}
+.t p.pull{font-family:'Baloo 2';font-weight:800;font-size:3.6cqw;line-height:1.2;color:var(--kum);border-left:1cqw solid var(--mar);padding-left:2cqw;margin-top:2.4cqw}
+.t p.note{font-size:2.3cqw;background:#eef7f6;border-radius:1.6cqw;padding:1.2cqw 1.8cqw;color:var(--ink)}
+.t dl.ev{margin:0}.t dl.ev dt{font-family:'Baloo 2';font-weight:800;font-size:2.7cqw;color:var(--pea);margin:0}.t dl.ev dt:nth-of-type(4){color:var(--kum)}
+.t dl.ev dd{margin:0 0 1.2cqw;font-size:2.45cqw;line-height:1.38}
+/* one picture across both pages */
+.wideL,.wideR{overflow:hidden;background:var(--paper)}
+.wimg{position:absolute;top:0;height:100%;width:100%;object-fit:contain;max-width:none;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%)}
+.wideL .wimg{left:50%}.wideR .wimg{left:-50%}
+.wtitle{position:absolute;left:5cqw;width:38cqw;top:50%;transform:translateY(-50%)}
+.wtitle .kick{font-size:2.1cqw;letter-spacing:.2cqw;text-transform:uppercase;color:var(--kum);font-weight:600}
+.wtitle h2{font-family:'Baloo 2';font-weight:800;font-size:6.4cqw;line-height:1.02;margin:.8cqw 0 0;color:var(--ink)}
+.wcard{position:absolute;right:4.5cqw;width:39cqw;top:50%;transform:translateY(-50%);padding-bottom:1cqw}
+.wcard .body{font-size:2.45cqw;line-height:1.42}.wcard p{margin:0 0 1.2cqw}.wcard ul{margin:0 0 1.2cqw;padding-left:2.6cqw}.wcard li{margin-bottom:.6cqw}
+.wcard .end{font-family:'Baloo 2';font-weight:800;color:var(--kum);font-size:3.1cqw;line-height:1.2;margin:0}
+.wideR .pn{z-index:2}
+/* five versions */
+.tl{background:var(--paper);padding:4cqw}
+.tlg{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw 2.4cqw;height:100%;align-content:center}
+.tlg figure{margin:0;background:#fff;border-radius:1.6cqw;box-shadow:0 .6cqw 2cqw rgba(18,53,59,.18);overflow:hidden}
+.tlg img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.tlg figcaption{padding:.8cqw 1.4cqw 1.2cqw;font-size:1.85cqw;line-height:1.25}
+.tlg figcaption b{display:block;color:var(--kum);font-family:'Baloo 2';font-size:2.3cqw}
+/* evidence */
+.evp{background:var(--paper);padding:3.4cqw;display:flex;flex-direction:column;gap:2.4cqw}
+.evp .shots{position:static;flex:1;min-height:0;padding:0}
+.evp .shot{height:100%}.evp .shot img{object-fit:cover;object-position:top}
+.evp .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw}
+.evp .tiles div{background:#fff;border-radius:1.6cqw;padding:1.4cqw 1.2cqw;box-shadow:0 .5cqw 1.6cqw rgba(18,53,59,.15);text-align:center}
+.evp .tiles b{display:block;font-family:'Baloo 2';font-weight:800;font-size:4.2cqw;color:var(--pea);line-height:1}
+.evp .tiles span{display:block;font-size:1.7cqw;line-height:1.25;margin-top:.6cqw}
+/* text mode */
+.txtv{display:none}
+body.textmode .stage,body.textmode .hint,body.textmode .prog{display:none}
+body.textmode .ctl>*:not(#txt){display:none}
+body.textmode .txtv{display:block;width:min(92vw,760px);margin:0 auto 40px;background:var(--paper);border-radius:18px;padding:28px 30px 40px;line-height:1.6;font-size:17px}
+.txtv h1{font-family:'Baloo 2';font-size:40px;line-height:1.05;margin:0 0 6px}.txtv h1 small{display:block;font-size:18px;color:var(--kum);font-family:Lexend;font-weight:600}
+.txtv .sub{color:#4d5f63;margin-top:0}
+.txtv h2{font-family:'Baloo 2';font-size:30px;margin:38px 0 4px;color:var(--ink)}.txtv h2 span{display:block;font-size:15px;color:var(--kum);font-family:Lexend;letter-spacing:.1em;text-transform:uppercase}
+.txtv .lead{font-style:italic;color:#4d5f63}
+.txtv h3{font-family:'Baloo 2';font-size:23px;margin:26px 0 6px}
+.txtv .kick{margin:22px 0 0;color:var(--kum);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+.txtv img{width:100%;border-radius:12px;margin:8px 0;display:block}
+.txtv .tshots{display:grid;grid-template-columns:1fr 1fr;gap:10px}.txtv figure{margin:0}.txtv figcaption{font-size:14px}
+.txtv dt{font-weight:600;color:var(--pea)}.txtv dd{margin:0 0 8px}
+.txtv .learn{background:#fff4dc;border-radius:10px;padding:8px 12px}.txtv .bridge{font-weight:600;color:var(--kum)}
+.txtv a{color:var(--pea);font-weight:600}.txtv blockquote{margin:10px 0;padding-left:14px;border-left:4px solid var(--mar)}
+.hint a{color:#ffe3a6}
+body.narrow .t .kick .live.sm{font-size:2.9cqw}body.narrow .t .live{font-size:3.6cqw;padding:1.4cqw 3.6cqw}body.narrow .t .bridge{font-size:4.6cqw}body.narrow .t p.pull{font-size:5.4cqw}body.narrow .t p.note{font-size:3.6cqw}
+body.narrow .t dl.ev dt{font-size:4cqw}body.narrow .t dl.ev dd{font-size:3.7cqw}
+body.narrow .tlg{gap:3cqw}body.narrow .tlg figcaption{font-size:2.9cqw}body.narrow .tlg figcaption b{font-size:3.4cqw}
+body.narrow .evp .tiles{grid-template-columns:1fr 1fr}body.narrow .evp .tiles b{font-size:6.4cqw}body.narrow .evp .tiles span{font-size:2.9cqw}
 </style>
 </head>
 <body>
 <div class="top"><div class="brand"><img src="img/logo-mark.svg" alt="">Deep Maths <small>The journey of Deep Maths</small></div></div>
+<div class="prog" aria-hidden="true"><i id="progBar"></i></div>
 <div class="stage"><div id="book" aria-label="Storybook: The journey of Deep Maths"></div></div>
 <div class="ctl" role="toolbar" aria-label="Book controls">
  <button type="button" id="first" aria-label="Go to the cover">⏮ Cover</button>
@@ -144,8 +204,10 @@ body.narrow .ctl button{padding:8px 12px;font-size:14px}
  <button type="button" id="next" aria-label="Next page">Next ▶</button>
  <button type="button" id="toc" aria-label="Go to the contents">☰ Contents</button>
  <button type="button" id="fs" aria-label="Full screen">⛶ Full screen</button>
+ <button type="button" id="txt">☰ Read as text</button>
 </div>
-<p class="hint">Drag a page corner, use the arrow keys, or press Next.</p>
+<article id="txtView" class="txtv"></article>
+<p class="hint">Drag a page corner, use the arrow keys, or press Next. Prefer scrolling? <a href="#text">Read it as text</a>.</p>
 <script src="page-flip.browser.js"></script>
 <script src="story.js"></script>
 <script src="book.js"></script>

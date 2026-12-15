@@ -14,8 +14,8 @@ const SVG={
   <rect x="125" y="254" width="150" height="38" rx="19" fill="#e2f3ea" stroke="#1C8C5A" stroke-width="3"/>${T(200,279,17,'✓ also true',"#1C8C5A",600)}`,
  notes:`<rect x="30" y="30" width="340" height="240" rx="12" fill="#d9b98c" stroke="#a9835a" stroke-width="4"/>
   ${[['Already done','#e2f3ea','#1C8C5A',55],['Do next','#fff4dc',MAR,155],['We disagree','#efe4f3','#B86E00',255]].map(([t,f,s,x])=>`${T(x+45,62,15,t,INK,600)}${[0,1,2].map(i=>`<rect x="${x+8}" y="${75+i*58}" width="78" height="48" rx="4" fill="${f}" stroke="${s}" stroke-width="2.5" transform="rotate(${(i%2?3:-3)} ${x+47} ${99+i*58})"/><line x1="${x+18}" y1="${92+i*58}" x2="${x+74}" y2="${92+i*58}" stroke="${s}" stroke-width="2"/><line x1="${x+18}" y1="${104+i*58}" x2="${x+62}" y2="${104+i*58}" stroke="${s}" stroke-width="2"/>`).join('')}`).join('')}`,
- grow:`${[0,1,2,3,4,5].map(i=>{const x=30+i*58,y=232-i*34,c=[KUM,MAR,PEA][i%3];return`<rect x="${x}" y="${y}" width="52" height="${268-y}" rx="4" fill="${c}" opacity=".22"/><rect x="${x}" y="${y}" width="52" height="7" rx="3" fill="${c}"/>${T(x+26,y-10,20,i+1,c,800)}`}).join('')}
-  <path d="M40 120 Q120 40 250 30" fill="none" stroke="${INK}" stroke-width="2.5" stroke-dasharray="6 6"/><polygon points="250,22 266,30 250,38" fill="${INK}"/>
+ grow:`${[0,1,2,3,4,5,6].map(i=>{const x=28+i*50,y=236-i*29,c=[KUM,MAR,PEA][i%3];return`<rect x="${x}" y="${y}" width="44" height="${268-y}" rx="4" fill="${c}" opacity=".22"/><rect x="${x}" y="${y}" width="44" height="7" rx="3" fill="${c}"/>${T(x+22,y-10,19,i+1,c,800)}`}).join('')}
+  <path d="M40 150 Q110 60 250 34" fill="none" stroke="${INK}" stroke-width="2.5" stroke-dasharray="6 6"/><polygon points="250,26 266,34 250,42" fill="${INK}"/>
   ${T(200,292,15,'one setback, one step up',KUM,600)}`,
  ladder:`<line x1="140" y1="280" x2="170" y2="20" stroke="${INK}" stroke-width="7"/><line x1="260" y1="280" x2="230" y2="20" stroke="${INK}" stroke-width="7"/>
   ${[0,1,2,3,4,5,6,7].map(i=>{const y=255-i*31,f=(y-20)/260,x1=170-30*f+4,x2=230+30*f-4;return`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${[KUM,MAR,PEA][i%3]}" stroke-width="7" stroke-linecap="round"/>`}).join('')}
@@ -39,9 +39,15 @@ const SVG={
   <rect x="235" y="120" width="70" height="110" rx="6" fill="#cfe9ec" stroke="${PEA}" stroke-width="5"/><ellipse cx="270" cy="120" rx="35" ry="12" fill="#e7f6f7" stroke="${PEA}" stroke-width="5"/>
   <polygon points="330,230 395,230 362,90" fill="#fff0cc" stroke="${MAR}" stroke-width="5"/>${T(200,280,18,'2 chapters · 83 lessons',INK,600)}`
 };
+const SITE='https://vanikk2010-jaykar.github.io/deep-maths/';
+const ALT={cghome:'The first version: a dark game screen with a journey map, points and levels',v1wel:'Version 1: Every child makes different mistakes. Asha Ma’am finds yours.',v2wel:'Version 2: Every child is special. So is the way they learn.',v3wel:'Version 3: Strong basics. Deep thinking.',v4bridge:'Version 4: a learning journey with a bridge picture',name:'Version 5: the Today page, one idea at a time',
+ logoideas:'Eight logo ideas tried before the DM mark',canyon:'A picture with two bars both labelled one half, but one is longer',deeper:'A lesson with all 19 steps shown',core2:'The same lesson on its core path of 9 steps',
+ bigq:'A lesson opening with a big question about the label of a tin',objects:'Everyday objects: rotis, bangles, tins, tanks and tents',howknow:'The How do I know? step: clue words that point to a rule',watch:'Someone says: a wrong idea the child decides about',label:'Label it: dragging each word onto the figure',drawc:'Draw it: the child draws the question and the site checks it',
+ arjun:'Asha Ma’am explains what one wrong answer says about the child’s thinking',v2think:'Think it through: does the question give the radius or the diameter?',keyfix:'Notes on the textbook chapter: every wrong answer key, fixed with a note'};
+const narrow=window.innerWidth<760;document.body.classList.toggle('narrow',narrow);
 const L=window.BOOK;const pages=[];let num=0,partOf=[],titles=[];
 const SHEET=new Set(['logos2','colours','logoideas','pictries','firstpics','bridges','objects','canyon']);document.title='The Journey of Deep Maths';
-const shotHTML=(ids,caps)=>`<div class="shots n${ids.length}">${ids.map((s,k)=>`<div class="shot${SHEET.has(s)?' sheet':''}">${SHEET.has(s)?'':`<div class="bar${caps?' cap':''}"><i></i><i></i><i></i>${caps?`<span class="c${k}">${caps[k]}</span>`:''}</div>`}<img src="img/${s}.webp" alt="" loading="lazy"></div>`).join('')}</div>`;
+const shotHTML=(ids,caps)=>`<div class="shots n${ids.length}">${ids.map((s,k)=>`<div class="shot${SHEET.has(s)?' sheet':''}">${SHEET.has(s)?'':`<div class="bar${caps?' cap':''}"><i></i><i></i><i></i>${caps?`<span class="c${k}">${caps[k]}</span>`:''}</div>`}<img src="img/${s}.webp" alt="${ALT[s]||''}" loading="lazy"></div>`).join('')}</div>`;
 /* cover */
 pages.push(`<div class="page cover hard" data-density="hard"><img class="ill" src="img/cover.webp" alt="A mother and her son at a table, a glowing circle rising from the book"><div class="shade"></div>
  <div class="ttl"><img class="logo" src="img/logo-mark.svg" alt=""><div class="pre">The journey of</div><h1>Deep Maths</h1><div class="sub">My child asked “why?”<br>This is how I answered.</div></div><div class="by">by Krishna Vani K</div></div>`);
@@ -58,22 +64,28 @@ L.forEach((e,i)=>{
  /* left: the picture */
  let left;
  if(e.pic&&e.shots)left=`<div class="page p"><img class="ill" src="img/${e.pic}.webp" alt="" loading="lazy"><div class="inset"><img src="img/${e.shots[0]}.webp" alt="" loading="lazy"></div></div>`;
- else if(e.pic)left=`<div class="page p"><img class="ill" src="img/${e.pic}.webp" alt="" loading="lazy"><div class="pcap"><span>${e.kick||'Part '+curPart}</span>${e.title}</div></div>`;
+ else if(e.pic||(e.wide&&narrow))left=`<div class="page p"><img class="ill" src="img/${e.pic||e.wide}.webp" alt="${e.alt||''}" loading="lazy"><div class="pcap"><span>${e.kick||'Part '+curPart}</span>${e.title}</div></div>`;
+ else if(e.wide)left=`<div class="page p wideL"><img class="wimg" src="img/${e.wide}.webp" alt="${e.alt||''}" loading="lazy"><div class="wtitle"><div class="kick">${e.kick||'Part '+curPart}</div><h2>${e.title}</h2></div></div>`;
+ else if(e.timeline)left=`<div class="page p tl"><div class="tlg">${e.timeline.map(([s,v,c])=>`<figure><img src="img/${s}.webp" alt="${ALT[s]||c}" loading="lazy"><figcaption><b>${v}</b>${c}</figcaption></figure>`).join('')}</div></div>`;
+ else if(e.evidence)left=`<div class="page p evp"><div class="shots n1"><div class="shot"><div class="bar cap"><i></i><i></i><i></i><span class="c0">Wrong answer keys, fixed with a note</span></div><img src="img/keyfix.webp" alt="${ALT.keyfix}" loading="lazy"></div></div><div class="tiles"><div><b>181</b><span>pages opened by a test before every update</span></div><div><b>24,600</b><span>questions the site makes, checked</span></div><div><b>143</b><span>textbook questions re-solved</span></div><div><b>83</b><span>lessons read step by step</span></div></div></div>`;
  else if(e.shots)left=`<div class="page p">${shotHTML(e.shots,e.caps).replace('class="shots','class="shots'+(e.row?' row':''))}</div>`;
  else left=`<div class="page d"><svg viewBox="0 0 400 300" aria-hidden="true">${SVG[e.svg]||''}</svg></div>`;
  pages.push(left);
  const pn=pages.length+1;
- pages.push(`<div class="page t${e.wide?' wide':''}"><div class="tx"><div class="kick">${e.kick||'Part '+curPart}</div><h2>${e.title}</h2>${e.shift?`<div class="shift"><span>My thinking:</span> <s>${e.shift[0]}</s> → <b>${e.shift[1]}</b></div>`:''}<div class="body">${e.steps?`<dl class="st">${['What I tried','What went wrong','What I changed'].map((h,i)=>`<dt class="s${i}">${h}</dt><dd>${e.steps[i]}</dd>`).join('')}</dl>`:e.text}</div>${e.learned?`<div class="learn"><b>${e.lab||'What I learned'}</b><span>${e.learned}</span></div>`:''}</div><div class="pn">${pn}</div></div>`);
+ const live=e.live!=null?`<a class="live" href="${SITE}${e.live?'#'+e.live:''}" target="_blank" rel="noopener">${e.liveText||'See it live'} →</a>`:'';
+ const head=`<div class="kick">${e.kick||'Part '+curPart}${e.steps&&live?live.replace('class="live"','class="live sm"'):''}</div><h2>${e.title}</h2>`;
+ if(e.wide&&!narrow){pages.push(`<div class="page p wideR"><img class="wimg" src="img/${e.wide}.webp" alt="" loading="lazy"><div class="wcard"><div class="body">${e.text}</div></div><div class="pn">${pn}</div></div>`);return}
+ pages.push(`<div class="page t"><div class="tx">${head}${e.shift?`<div class="shift"><span>My thinking:</span> <s>${e.shift[0]}</s> → <b>${e.shift[1]}</b></div>`:''}<div class="body">${e.steps?`<dl class="st">${['What I tried','What went wrong','What I changed'].map((h,i)=>`<dt class="s${i}">${h}</dt><dd>${e.steps[i]}</dd>`).join('')}</dl>`:e.text}</div>${e.bridge?`<p class="bridge">${e.bridge}</p>`:''}${e.steps?'':live}${e.learned?`<div class="learn"><b>${e.lab||'What I learned'}</b><span>${e.learned}</span></div>`:''}</div><div class="pn">${pn}</div></div>`);
 });
 pages.push(`<div class="page hard back" data-density="hard"><div class="tx"><img src="img/logo-mark.svg" alt=""><h2>Deep Maths</h2><p>Strong basics. Deep thinking.</p><p>IIT Foundation from the school level.</p><p style="margin-top:3cqw"><a href="https://vanikk2010-jaykar.github.io/deep-maths/" target="_blank" rel="noopener">vanikk2010-jaykar.github.io/deep-maths</a></p></div></div>`);
 const book=document.getElementById('book');book.innerHTML=pages.join('');
 const els=[...book.querySelectorAll('.page')];
 els.forEach((p,i)=>{if(i>0&&i<els.length-1)p.classList.add(i%2?'left':'right')});
-const narrow=window.innerWidth<760;document.body.classList.toggle('narrow',narrow);
 const pf=new St.PageFlip(book,narrow?{width:400,height:600,size:'stretch',minWidth:260,maxWidth:600,minHeight:390,maxHeight:900,showCover:true,maxShadowOpacity:.45,mobileScrollSupport:false,usePortrait:true,flippingTime:800}:{width:640,height:480,size:'stretch',minWidth:300,maxWidth:1000,minHeight:225,maxHeight:750,showCover:true,maxShadowOpacity:.45,mobileScrollSupport:false,usePortrait:true,flippingTime:900});
 pf.loadFromHTML(els);
 const N=els.length,pg=document.getElementById('pg');
-const show=()=>{const i=pf.getCurrentPageIndex();const port=pf.getOrientation&&pf.getOrientation()==='portrait';
+const bar=document.getElementById('progBar');
+const show=()=>{const i=pf.getCurrentPageIndex();if(bar)bar.style.width=Math.round(100*(i+1)/N)+'%';const port=pf.getOrientation&&pf.getOrientation()==='portrait';
  pg.textContent=i==0?'Cover':i==N-1?'Back cover':port||i%2==0?`Page ${i+1} of ${N}`:`Pages ${i+1}–${Math.min(i+2,N)} of ${N}`};
 pf.on('flip',show);pf.on('changeOrientation',show);show();
 document.getElementById('next').onclick=()=>pf.flipNext();
@@ -82,6 +94,16 @@ document.getElementById('first').onclick=()=>pf.flip(0);
 document.getElementById('toc').onclick=()=>pf.flip(1);
 document.getElementById('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
 book.addEventListener('click',e=>{const li=e.target.closest('#tocList li');if(li){e.stopPropagation();pf.flip(partStart[li.dataset.part])}},true);
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pf.flipNext();if(e.key==='ArrowLeft')pf.flipPrev()});
+document.addEventListener('keydown',e=>{if(document.body.classList.contains('textmode'))return;if(e.key==='ArrowRight')pf.flipNext();if(e.key==='ArrowLeft')pf.flipPrev()});
+/* the same story as one plain page: for screen readers, slow phones and printing */
+const tv=document.getElementById('txtView');
+function textView(){if(tv.dataset.ok)return;tv.dataset.ok=1;let h=`<h1><small>The journey of</small> Deep Maths</h1><p class="sub">My child asked “why?” This is how I answered. · by Krishna Vani K</p>`;let part=0;
+ L.forEach(e=>{if(e.part){part=e.part;h+=`<h2><span>Part ${e.part}</span>${e.title}</h2><p class="lead">${e.intro}</p>`;return}
+  const im=e.pic||e.wide?`<img src="img/${e.pic||e.wide}.webp" alt="${e.alt||''}" loading="lazy">`:e.shots?`<div class="tshots">${e.shots.map(x=>`<img src="img/${x}.webp" alt="${ALT[x]||''}" loading="lazy">`).join('')}</div>`:e.timeline?`<div class="tshots">${e.timeline.map(([x,v,c])=>`<figure><img src="img/${x}.webp" alt="${ALT[x]||c}" loading="lazy"><figcaption><b>${v}:</b> ${c}</figcaption></figure>`).join('')}</div>`:e.evidence?`<img src="img/keyfix.webp" alt="${ALT.keyfix}" loading="lazy">`:'';
+  h+=`<section>${e.kick?`<p class="kick">${e.kick}</p>`:''}<h3>${e.title}</h3>${e.shift?`<p class="shift">My thinking: <s>${e.shift[0]}</s> → <b>${e.shift[1]}</b></p>`:''}${im}${e.steps?`<dl class="st">${['What I tried','What went wrong','What I changed'].map((x,i)=>`<dt>${x}</dt><dd>${e.steps[i]}</dd>`).join('')}</dl>`:e.text}${e.bridge?`<p class="bridge">${e.bridge}</p>`:''}${e.learned?`<p class="learn"><b>${e.lab||'What I learned'}:</b> ${e.learned}</p>`:''}${e.live!=null?`<p><a href="${SITE}${e.live?'#'+e.live:''}" target="_blank" rel="noopener">${e.liveText||'See it live'} →</a></p>`:''}</section>`});
+ h+=`<p class="end"><a href="${SITE}" target="_blank" rel="noopener">vanikk2010-jaykar.github.io/deep-maths</a></p>`;tv.innerHTML=h}
+function mode(){const t=location.hash=='#text';document.body.classList.toggle('textmode',t);if(t){textView();window.scrollTo(0,0)}const b=document.getElementById('txt');b.textContent=t?'📖 Back to the book':'☰ Read as text';b.setAttribute('aria-pressed',t)}
+document.getElementById('txt').onclick=()=>{location.hash=location.hash=='#text'?'':'text'};
+window.addEventListener('hashchange',mode);mode();
 window.__pf=pf;
 })();
