@@ -5,7 +5,7 @@
 window.BOOK = [
  {part:1,title:'A question at home',intro:'Everything was fast. Teaching my son to think was not.'},
  {pic:'seconds',title:'Everything in seconds',
-  text:`<p>I pay a bill in two seconds. I order groceries in ten. I book a train ticket before my tea gets cold.</p><p>I’m a homemaker with a master’s degree in computer applications (MCA). Technology has made almost everything in my life fast.</p>`},
+  text:`<p>I pay a bill in two seconds. I order groceries in ten. I book a train ticket before my coffee gets cold.</p><p>I’m a homemaker with a master’s degree in computer applications (MCA). Technology has made almost everything in my life fast.</p>`},
  {pic:'hour',title:'Except one thing',
   text:`<p>Teaching my son, in a way <em>he</em> understands, does not happen in seconds.</p><p>I knew maths. I had worked for two years as a subject matter expert, writing questions and checking answer keys.</p><p>Still, the explanation that was perfect on paper bounced off him at the table.</p>`},
  {pic:'questions',fit:1,title:'His three questions',
