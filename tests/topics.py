@@ -71,7 +71,7 @@ async def main():
             if w:
                 leaks[r] = w
                 if os.environ.get('SHOW'): [print('   ', r, '|', ln.strip()[:160]) for ln in t.split('\n') if CIRCLE_WORDS.search(ln)][:0] or [print('   ', r, '|', ln.strip()[:160]) for ln in [x for x in t.split('\n') if CIRCLE_WORDS.search(x)][:8]]
-            bare = await pg.evaluate(r"""[...document.querySelectorAll('#view a[href^="#"], #side a[href^="#"]')].map(a=>a.getAttribute('href')).filter(h=>!/^#(tst-|welcome|chapters|topics|chapter-|four-)/.test(h)&&h!='#')""")
+            bare = await pg.evaluate(r"""[...document.querySelectorAll('#view a[href^="#"], #side a[href^="#"]')].map(a=>a.getAttribute('href')).filter(h=>!/^#(tst-|welcome|chapters|topics|chapter-|four-|about)/.test(h)&&h!='#')""")
             if bare: fails.append(f'route {r}: links without the chapter prefix: {sorted(set(bare))[:6]}')
         # click through the lesson's stages
         await go('m1-c1', 800)

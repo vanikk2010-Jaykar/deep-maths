@@ -264,3 +264,14 @@ body:not(.teacher):has(.ls5) .lt-note{display:none}
 .dw-mh{margin:0 0 .4rem}
 .dw-model svg{max-width:420px!important;width:100%!important;height:auto!important;display:block}
 .dw-lt.dw-sm{font-size:9.5px}
+
+/* ---------- core path, go deeper, step counter ---------- */
+.l5-path{display:inline-flex;gap:0;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;margin:.5rem 0 0}
+.l5-path button{font:inherit;font-size:.9rem;padding:.4rem .9rem;background:#fff;color:var(--ink);border:0;cursor:pointer;min-height:40px}
+.l5-path button small{opacity:.75;margin-left:.3rem}
+.l5-path button[aria-pressed=true]{background:var(--ink);color:#fff}
+.l5-path button:focus-visible{outline:3px solid var(--marigold);outline-offset:-3px}
+.l5-count{margin:.6rem 0 .2rem;font-size:.95rem;color:var(--ink)}
+.l5-deep{display:inline-block;margin-left:.4rem;padding:.05rem .5rem;border-radius:999px;font-size:.8rem;background:color-mix(in srgb,var(--marigold) 22%,#fff)}
+.l5-core .l5-dots button[data-core="0"]{display:none}
+.l5-core .l5-m:not(:has(button[data-core="1"])){display:none}
