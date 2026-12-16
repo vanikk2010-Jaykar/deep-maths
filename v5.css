@@ -350,3 +350,5 @@ line.qb-hl{fill:none}
 .qb-in{font:inherit;padding:4px 6px;border:1.5px solid var(--rule);border-radius:8px}
 .qb-go{display:flex;gap:10px;align-items:center;margin-top:6px}
 .qb-found{margin:.3rem 0 .5rem;padding-left:1.1rem}.qb-found li{margin:.2rem 0}
+.qb-ban{display:flex;gap:12px;align-items:center;padding:10px 14px;margin:0 0 12px;border-radius:14px;border:1.5px solid var(--marigold);background:var(--plum-t)}
+.qb-ban .asha{flex:none;width:56px}.qb-ban .asha img{width:56px;height:auto}.qb-ban p{margin:.2rem 0 .5rem}

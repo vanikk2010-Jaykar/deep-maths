@@ -211,6 +211,8 @@ function point(card,q,f){const {P:FP}=figPts(q.fig),sv=card.querySelector('.qfig
  if(sv){sv.querySelectorAll('.qb-hlg').forEach(x=>x.remove());const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','qb-hlg');g.innerHTML=hlSvg(f,n=>FP[n]?{x:FP[n][0],y:FP[n][1]}:null);sv.appendChild(g)}
  const h=card.querySelector('.qb');if(h){const B=st(q);h._ui.hl=hlSvg(f,n=>P(B,n)||null);render(h,q)}}
 /* ---------- hooks used by the Question bank (arena.js) ---------- */
+window.qbBanner=mod=>{if(typeof QBF=='undefined'||(typeof TPK!='undefined'&&TPK.cur!='circles')||!/^#?practice(-|$)/.test(location.hash.replace(/^#/,'')))return'';
+ return`<div class="qb-ban">${typeof asha=='function'?asha('point'):''}<div><b>✏️ Draw and mark</b><p>${mod==5?'Under each question, press <b>✏️ Draw and mark</b>. Draw the figure again, mark what the question gives and what the rules give, then send it to Asha Ma’am.':'Draw the figure yourself, mark what you know, and Asha Ma’am checks it. Ready now for the book questions of Module 5, Angles in a circle.'}</p>${mod==5?'':'<button class="btn sm" data-qb5>Show the Module 5 questions</button>'}</div></div>`};
 window.qbBtn=q=>qbOn(q)?`<div class="fabtns"><button class="btn sm qb-open" data-qbopen>✏️ Draw and mark</button></div>`:'';
 window.qbThoughts=q=>{if(!qbOn(q))return null;const F=QBF[q.ref],n=(F.p||[]).length;
  return[['S · Draw and mark','Draw this figure again on the board, and mark everything the question gives.',{open:1}],
