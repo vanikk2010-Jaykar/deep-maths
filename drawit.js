@@ -53,7 +53,7 @@ function planeBoard(h,k,D){
   <p class="dw-how" aria-live="polite"></p>
   <div class="dw-chips" role="group" aria-label="Numbers from the question: pick one, then tap where it belongs"><span class="dw-cl">From the question:</span>${chips.map((c,j)=>`<button type="button" class="lbl-c${/^\?|^Find/.test(c)?' find':''}" data-j="${j}" aria-pressed="false">${c}</button>`).join('')}</div>
   <svg class="dw-svg" viewBox="0 0 ${W} ${H}" tabindex="0" role="application" aria-label="Drawing board. Use the arrow keys to move the cross, and Enter to place."><defs><pattern id="dwg-${k}" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.1" fill="#CFC3D2"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#dwg-${k})"/><g class="dw-art"></g><g class="dw-cur"></g></svg>
-  <div class="rowb dw-acts"><button type="button" class="btn" data-a="check">Check my figure</button><button type="button" class="btn alt" data-a="model">Show the site’s figure</button>${typeof aiOn=='function'&&aiOn()?'<button type="button" class="btn alt" data-a="asha">Ask Asha Ma’am about my figure</button>':''}</div>
+  <div class="rowb dw-acts"><button type="button" class="btn" data-a="check">Check my figure</button><button type="button" class="btn alt" data-a="model" disabled title="Check your own figure first">Show the site’s figure</button><button type="button" class="btn alt" data-a="share">Share my drawing</button>${typeof aiOn=='function'&&aiOn()?'<button type="button" class="btn alt" data-a="asha">Ask Asha Ma’am about my figure</button>':''}</div>
   <div class="dw-out" aria-live="polite"></div><div class="dw-model" hidden></div></div>`;
  const svg=$('.dw-svg',h),art=$('.dw-art',svg),how=$('.dw-how',h),out=$('.dw-out',h);
  const HOW={point:'Tap the board to place a point.',line:'Tap where the line starts, then where it ends. A centre or a point you already made is joined exactly.',circle:'Tap the centre, then tap a point on the circle.',label:'Pick a number below, then tap the line, circle or point it belongs to.'};
@@ -92,11 +92,29 @@ function planeBoard(h,k,D){
   if(a.dataset.a=='clear'){save();B.pts=[];B.segs=[];B.circs=[];B.labels=[];pend=null;draw();out.innerHTML=''}
   if(a.dataset.a=='check')report(D.check(reader(B),B));
   if(a.dataset.a=='model')showModel(h,k);
-  if(a.dataset.a=='asha')askAsha(D.p,describe(B),out)});
+  if(a.dataset.a=='asha')askAsha(D.p,describe(B),out);
+  if(a.dataset.a=='share')dwShare(h,k)});
  const report=L=>{const ok=L.every(x=>x[0]);if(typeof clEv=='function')clEv(k,ok?'Draw it: figure correct':'Draw it: not yet',L.filter(x=>!x[0]).map(x=>x[1]).join('; '),L.filter(x=>x[0]).length+' of '+L.length);if(ok){ST.drawn=ST.drawn||{};ST.drawn[k]=1;save2()}
-  out.innerHTML=`<ul class="dw-res">${L.map(([o,m])=>`<li class="${o?'ok':'no'}">${o?'✓':'○'} ${m}</li>`).join('')}</ul>${ok?'<p class="dw-good">Your figure shows the whole question. Now you can see which rule links what you know to what you must find.</p>':''}`};
+  out.innerHTML=dwSay(L,'figure');unlockModel(h)};
  setTool('line')}
 const save2=()=>{if(typeof save=='function')save()};
+/* the check, said the way Asha Ma'am would say it: what is right, then ONE thing to look at again (a hint, never the answer) */
+function dwSay(L,what){const good=L.filter(x=>x[0]),bad=L.filter(x=>!x[0]),ok=!bad.length;
+ return`<div class="dw-say${ok?' ok':''}">${typeof asha=='function'?asha(ok?'point':'talk'):''}<div class="dw-sb"><p class="dw-sh">${ok?`Well done! Your ${what} shows the whole question.`:good.length?`Good start: ${good.length} of ${L.length} things are right.`:`Let’s look at your ${what} together.`}</p>
+  ${ok?`<p>Now you can see which rule links what you know to what you must find.</p>`:`<p class="dw-look"><b>Look again:</b> ${bad[0][1]}</p>${bad.length>1?`<p class="dw-small">Fix this first, then check again. ${bad.length-1} more thing${bad.length>2?'s':''} after that.</p>`:'<p class="dw-small">Fix it, then check again.</p>'}`}
+  <details class="dw-all"><summary>Every check</summary><ul class="dw-res">${L.map(([o,m])=>`<li class="${o?'ok':'no'}">${o?'✓':'○'} ${m}</li>`).join('')}</ul></details></div></div>`}
+/* the site's figure opens only after the child has checked their own */
+function unlockModel(h){$$('[data-a=model]',h).forEach(b=>{b.disabled=false;b.removeAttribute('title')})}
+/* the child's drawing as a picture, to send to a parent or teacher */
+function dwShare(h,k){const sv=$('.dw-svg',h);if(!sv)return;const c=sv.cloneNode(true);const vb=(sv.getAttribute('viewBox')||'0 0 600 400').split(/\s+/).map(Number);
+ c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width',vb[2]*2);c.setAttribute('height',vb[3]*2);
+ $$('[class*=dw-cur]',c).forEach(x=>x.remove());
+ const src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c));const im=new Image();
+ im.onload=()=>{const cv=document.createElement('canvas');cv.width=vb[2]*2;cv.height=vb[3]*2;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);
+  cv.toBlob(b=>{if(!b)return;const mm=String(k).match(/^m(\d+)c(\d+)$/),f=new File([b],'Deep Maths drawing'+(mm?' '+mm[1]+'.'+mm[2]:'')+'.png',{type:'image/png'});
+   if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'My drawing',text:'My drawing for this question, from Deep Maths.'}).catch(()=>{});
+   else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);if(typeof toast=='function')toast('Your drawing is saved as a picture. You can send it to your teacher or parent.')}},'image/png')};
+ im.src=src}
 function describe(B){const n=i=>B.pts[i].n;
  return[`${B.circs.length} circle(s)`+B.circs.map(c=>` centre ${n(c.cn)} radius ${Math.round(c.r)}`).join(';'),
   'segments: '+B.segs.map(s=>n(s.a)+n(s.b)+' length '+Math.round(dist(B.pts[s.a],B.pts[s.b]))).join(', '),
@@ -120,7 +138,7 @@ function solidBoard(h,k,D){let kind=null,dm={};const lab={};let sel=null;
   <div class="dw-s2" hidden><p class="dw-step"><b>2.</b> Make its shape match the question: drag the pink handles, or use the buttons. <b>3.</b> Put each number on the part it measures.</p>
    <div class="dw-sg"><svg class="dw-svg dw-sol" viewBox="0 0 ${W} ${H}" role="img" aria-label="Your solid"></svg>
     <div><div class="dw-dims"></div><div class="dw-chips" role="group" aria-label="Numbers to put on the solid">${D.chips.map((c,j)=>`<button type="button" class="lbl-c${/^\?|^Find/.test(c[0])?' find':''}" data-j="${j}" aria-pressed="false">${c[0]}</button>`).join('')}</div></div></div></div>
-  <div class="rowb dw-acts"><button type="button" class="btn" data-a="check">Check my solid</button><button type="button" class="btn alt" data-a="model">Show the site’s figure</button></div>
+  <div class="rowb dw-acts"><button type="button" class="btn" data-a="check">Check my solid</button><button type="button" class="btn alt" data-a="model" disabled title="Check your own solid first">Show the site’s figure</button><button type="button" class="btn alt" data-a="share">Share my drawing</button></div>
   <div class="dw-out" aria-live="polite"></div><div class="dw-model" hidden></div></div>`;
  const svg=$('.dw-sol',h),out=$('.dw-out',h);
  /* one fixed scale for each solid (so stretching it shows), centred on the board */
@@ -163,8 +181,9 @@ function solidBoard(h,k,D){let kind=null,dm={};const lab={};let sel=null;
   const c=e.target.closest('.dw-chips .lbl-c');if(c){sel=+c.dataset.j;$$('.dw-chips .lbl-c',h).forEach(b=>b.setAttribute('aria-pressed',b===c));return}
   const t=e.target.closest('.lbl-t');if(t){place(t.dataset.p);return}
   const a=e.target.closest('[data-a]');if(!a)return;
-  if(a.dataset.a=='check'){const L=checkSolid(D,kind,dm,lab);if(typeof clEv=='function')clEv(k,L.every(x=>x[0])?'Draw it: solid correct':'Draw it: not yet',L.filter(x=>!x[0]).map(x=>x[1]).join('; '),L.filter(x=>x[0]).length+' of '+L.length);out.innerHTML=`<ul class="dw-res">${L.map(([o,m])=>`<li class="${o?'ok':'no'}">${o?'✓':'○'} ${m}</li>`).join('')}</ul>${L.every(x=>x[0])?'<p class="dw-good">Your solid shows the whole question. Now choose the rule that links what you know to what you must find.</p>':''}`;if(L.every(x=>x[0])){ST.drawn=ST.drawn||{};ST.drawn[k]=1;save2()}}
-  if(a.dataset.a=='model')showModel(h,k)});
+  if(a.dataset.a=='check'){const L=checkSolid(D,kind,dm,lab);if(typeof clEv=='function')clEv(k,L.every(x=>x[0])?'Draw it: solid correct':'Draw it: not yet',L.filter(x=>!x[0]).map(x=>x[1]).join('; '),L.filter(x=>x[0]).length+' of '+L.length);out.innerHTML=dwSay(L,'solid');unlockModel(h);if(L.every(x=>x[0])){ST.drawn=ST.drawn||{};ST.drawn[k]=1;save2()}}
+  if(a.dataset.a=='model')showModel(h,k);
+  if(a.dataset.a=='share')dwShare(h,k)});
  h.addEventListener('keydown',e=>{const t=e.target.closest('.lbl-t');if(t&&(e.key=='Enter'||e.key==' ')){e.preventDefault();place(t.dataset.p)}
   const hd=e.target.closest('.dw-h');if(hd){const s={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(s){e.preventDefault();setDim(hd.dataset.h,dm[hd.dataset.h]+s*.5)}}});
  /* drag a handle along its own direction */

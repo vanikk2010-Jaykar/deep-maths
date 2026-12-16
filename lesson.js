@@ -107,19 +107,23 @@ function lessonBody(n,i){if(typeof L5_ON=='function'&&L5_ON())return lessonBody5
 /* show one stage; widgets are mounted the first time their stage opens */
 function lessonMount(root,n,i,nextHref){const L=$('.ls',root);if(!L)return;const k=L.dataset.key,P=$$('.ls-p',L),T=$$('.ls-tabs button',L);
  ST.lstage=ST.lstage||{};let cur=Math.min(ST.lstage[k]||0,P.length-1);
- /* in a version-5 lesson on the core path, only core steps are shown and counted */
- const shown=()=>P.map((p,x)=>x).filter(x=>!L.classList.contains('l5-core')||P[x].dataset.core!='0');
+ /* Figure skills opens a lesson at one step (ST.jump), switching to Go deeper if that step is not on the core path */
+ if(ST.jump&&ST.jump.k==k){const ix=P.findIndex(p=>p.dataset.id==ST.jump.id);delete ST.jump;if(ix>=0){cur=ix;if(P[ix].dataset.core=='0'&&L.classList.contains('l5-core')){L.classList.replace('l5-core','l5-deepmode');ST.l5path='deep';$$('.l5-path [data-path]',L).forEach(x=>x.setAttribute('aria-pressed',x.dataset.path=='deep'))}}}
+ /* in a version-5 lesson: the core path shows only core steps; Go deeper shows only the steps not on the core path */
+ const mode=()=>L.classList.contains('l5-core')?'core':L.classList.contains('l5-deepmode')?'deep':'all';
+ const shown=()=>{const md=mode();return P.map((p,x)=>x).filter(x=>md=='all'||(md=='core')==(P[x].dataset.core!='0'))};
  const step=(from,d)=>{const V=shown();if(!V.length)return from;if(d>0){const n=V.find(x=>x>from);return n==null?V[V.length-1]:n}const b=V.filter(x=>x<from);return b.length?b[b.length-1]:V[0]};
- const go=(j,scroll)=>{cur=Math.max(0,Math.min(P.length-1,j));const V=shown();if(!V.includes(cur))cur=step(cur,1)<cur||!V.some(x=>x>cur)?step(cur,-1):step(cur,1);ST.lstage[k]=cur;save();
-  P.forEach((p,x)=>p.hidden=x!=cur);T.forEach((b,x)=>{b.classList.toggle('on',x==cur);b.classList.toggle('dn',!!(x<cur||(ST.lsdone||{})[k+':'+x]));if(x==cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
-  (ST.lsdone=ST.lsdone||{});for(let x=0;x<cur;x++)ST.lsdone[k+':'+x]=1;
+ const go=(j,scroll)=>{const was=cur;cur=Math.max(0,Math.min(P.length-1,j));if(cur!=was&&shown().includes(was))(ST.lsdone=ST.lsdone||{})[k+':'+was]=1;const V=shown();if(!V.includes(cur))cur=step(cur,1)<cur||!V.some(x=>x>cur)?step(cur,-1):step(cur,1);ST.lstage[k]=cur;save();
+  P.forEach((p,x)=>p.hidden=x!=cur);T.forEach((b,x)=>{b.classList.toggle('on',x==cur);b.classList.toggle('dn',!!(ST.lsdone||{})[k+':'+x]);if(x==cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
   const p=P[cur];$$('[data-lw]',p).forEach(e=>{e.dataset.w=e.dataset.lw;e.removeAttribute('data-lw')});mountAll(p);
   const pos=V.indexOf(cur),last=pos==V.length-1,nb=$('[data-ls="1"]',L);$('[data-ls="-1"]',L).disabled=pos<=0;
-  const cnt=$('.l5-count',L);if(cnt){const h=$('.l5-h',p),mv=h&&h.querySelector('small');cnt.innerHTML=`<b>Step ${pos+1} of ${V.length}</b>${mv?` · ${mv.textContent}: ${h.lastChild.textContent}`:''}${P[cur].dataset.core=='0'?' <span class="l5-deep">go deeper</span>':''}`}
+  const cnt=$('.l5-count',L);if(cnt){const h=$('.l5-h',p),mv=h&&h.querySelector('small');cnt.innerHTML=`<b>${mode()=='deep'?'Go deeper · step':'Step'} ${pos+1} of ${V.length}</b>${mv?` · ${mv.textContent}: ${h.lastChild.textContent}`:''}`}
+  const end=$('.l5-end',L);if(end)end.hidden=!(mode()=='core'&&last);
   if(last){nb.textContent=nextHref?'Next lesson →':'Done';nb.dataset.href=nextHref||''}else{nb.textContent='Next: '+$('.ls-t b',T[V[pos+1]]).textContent+' →';delete nb.dataset.href}
   if(scroll)L.scrollIntoView({behavior:'smooth',block:'start'})};
- L.addEventListener('click',e=>{const t=e.target.closest('[data-st]');if(t&&t.tagName=='BUTTON'){if(L.classList.contains('l5-core')&&P[+t.dataset.st]&&P[+t.dataset.st].dataset.core=='0'){const a=$('[data-path="all"]',L);if(a)a.click()}go(+t.dataset.st,false);return}
-  const pa=e.target.closest('[data-path]');if(pa){ST.l5path=pa.dataset.path;save();L.classList.toggle('l5-core',pa.dataset.path=='core');$$('[data-path]',L).forEach(x=>x.setAttribute('aria-pressed',x===pa));go(cur,false);return}
+ L.addEventListener('click',e=>{const t=e.target.closest('[data-st]');if(t&&t.tagName=='BUTTON'){go(+t.dataset.st,false);return}
+  const pa=e.target.closest('[data-path]');if(pa){const md=pa.dataset.path=='deep'?'deep':'core';ST.l5path=md;save();L.classList.toggle('l5-core',md=='core');L.classList.toggle('l5-deepmode',md=='deep');$$('.l5-path [data-path]',L).forEach(x=>x.setAttribute('aria-pressed',x.dataset.path==md));
+   const V=shown(),todo=V.find(x=>!(ST.lsdone||{})[k+':'+x]);go(V.includes(cur)?cur:(todo!=null?todo:V[0]),!!pa.closest('.l5-end'));return}
   const b=e.target.closest('[data-ls]');if(b){if(b.dataset.href){location.hash=b.dataset.href.slice(1);return}const V=shown();if(b.dataset.ls=='1'&&V.indexOf(cur)==V.length-1)return;go(step(cur,+b.dataset.ls),true);return}
   const h=e.target.closest('[data-hand]');if(h){ST.hands=ST.hands||{};ST.hands[k]=+h.dataset.hand?'done':'later';save();toast(+h.dataset.hand?'Well done! Now let’s see it in a picture.':'OK. Try it when you can.');go(step(cur,1),true)}});
  L.addEventListener('blddone',()=>{const hd=$('.ls-p:not([hidden]) .hand',L);if(hd)hd.scrollIntoView({behavior:'smooth',block:'start'});else go(step(cur,1),true)});

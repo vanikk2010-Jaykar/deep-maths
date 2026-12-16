@@ -232,7 +232,7 @@ function mistakesView(id){const m=id&&MISBY[id];
    <div class="mi-row"><h3>Why it feels right</h3><p>${tEsc(m.feels)}</p></div>
    <div class="mi-row mi-true"><h3>What is true</h3><p>${tEsc(m.truth)}</p></div>
    <div class="mi-row"><h3>Quick check</h3><p>${tEsc(m.check.replace(/\s*\(([^()]*)\)\.?\s*$/,''))}</p>${/\(([^()]*)\)\.?\s*$/.test(m.check)?`<details><summary>Show the answer</summary><p>${tEsc(m.check.match(/\(([^()]*)\)\.?\s*$/)[1])}</p></details>`:''}</div>
-   <div class="mi-row"><h3>How to fix it</h3><p>${tEsc(m.fix)}</p></div></div>
+   <div class="mi-row"><h3>How to fix it</h3><p>${tEsc(m.fix)}</p></div></div>${typeof figsFor=='function'?figsFor(m.id):''}
    <div class="rowb">${m.c.map(c=>`<a class="btn" href="#coach-${c}">Practise: ${cinfo(c).title}</a>`).join('')}<a class="btn alt" href="#mistakes">All common mistakes</a></div>`);return}
  const secs=[...new Set(MISC.map(x=>x.sec))];
  VW().innerHTML=PG('Common mistakes',`${MISC.length} ideas that trip students up, each with why it feels right, what is true, and how to fix it.`,
@@ -243,6 +243,7 @@ function mistakesView(id){const m=id&&MISBY[id];
 /* ---------- routes ---------- */
 function PLUS_ROUTE(h){let m;
  if(typeof CLASS_ROUTE=='function'&&CLASS_ROUTE(h))return true;
+ if(typeof FIG_ROUTE=='function'&&FIG_ROUTE(h))return true;
  if(typeof TEACH_ROUTE=='function'&&TEACH_ROUTE(h))return true;
  if(typeof READY_ROUTE=='function'&&READY_ROUTE(h))return true;
  if(typeof HUB_ROUTE=='function'&&HUB_ROUTE(h))return true;

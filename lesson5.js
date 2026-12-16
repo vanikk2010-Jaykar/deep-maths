@@ -85,7 +85,7 @@ const L5S={connect:['wonder','Where we meet it','Look at the picture. Then think
  traps:['why','Where it stops working','A rule is only useful if you know where it fails.'],
  when:['use','How do I know?','How do you know this is the rule to use?'],
  draw:['use','Draw it yourself','Read the question. Picture it, then draw it and put the numbers on it.'],
- given:['use','Given or find?','Before you calculate: put what is given on the figure, and mark what you must find.'],
+ given:['use','Put the numbers on it','Drag each number in the question onto the right part of the figure, and mark what you must find.'],
  hidden:['use','Spot the hidden figure','The rule is often hiding. Find it.'],
  make:['use','Make the hidden figure','No pattern in sight? Draw one line and make it appear.'],
  think:['use','Explain your reason','Answer with a reason, not a number.'],
@@ -147,16 +147,19 @@ function lessonBody5(n,i){const k='m'+n+'c'+(i+1),D=(typeof DL!='undefined'&&DL[
  const core=new Set(L5CORE.filter(s=>ids.includes(s)));
  if(!core.has('proof')&&ids.includes('movie'))core.add('movie');
  if(!core.has('mistakes')&&ids.includes('traps'))core.add('traps');
- const deep=(typeof ST!='undefined'&&ST.l5path=='all');
+ /* drawing the question is a core skill: where a lesson has Draw it, it replaces Put the numbers on it */
+ if(ids.includes('draw')){core.add('draw');core.delete('given')}
+ const deep=(typeof ST!='undefined'&&ST.l5path=='deep'),more=ids.filter(s=>!core.has(s));
  const bq=BIGQ[k]||'';
- return`<div class="ls ls5${deep?'':' l5-core'}" data-key="${k}">
+ return`<div class="ls ls5 ${deep?'l5-deepmode':'l5-core'}" data-key="${k}">
   <div class="l5-head">${bq?`<p class="l5-bq"><span>The big question</span>${bq}</p>`:''}
-   <div class="l5-path" role="group" aria-label="How much of this lesson to show"><button type="button" data-path="core" aria-pressed="${!deep}">Core path <small>${core.size} steps</small></button><button type="button" data-path="all" aria-pressed="${deep}">Go deeper <small>all ${ids.length} steps</small></button></div>
+   <div class="l5-path" role="group" aria-label="How much of this lesson to show"><button type="button" data-path="core" aria-pressed="${!deep}">Core path <small>${core.size} steps</small></button>${more.length?`<button type="button" data-path="deep" aria-pressed="${deep}">Go deeper <small>${more.length} more step${more.length>1?'s':''}</small></button>`:''}</div>
    ${goals&&goals.length?`<details class="l5-goal"><summary>You have got it when you can…</summary><ul>${goals.map(g=>`<li>${g}</li>`).join('')}</ul></details>`:''}</div>
   <p class="l5-count" aria-live="polite"></p>
   <nav class="ls-tabs l5-nav" aria-label="Steps of this lesson">${L5M.map(([mv,mt,md])=>{const sts=ids.filter(s=>L5S[s][0]==mv);if(!sts.length)return'';
    return`<div class="l5-m" data-m="${mv}"><span class="l5-mt"><b>${mt}</b><small>${md}</small></span><span class="l5-dots">${sts.map(s=>{const j=ids.indexOf(s);return`<button type="button" data-st="${j}" data-core="${core.has(s)?1:0}" aria-label="${mt}: ${L5S[s][1]}"><span class="ls-t"><b>${L5S[s][1]}</b></span></button>`}).join('')}</span></div>`}).join('')}</nav>
   ${ids.map((s,j)=>{const [mv,t,ins]=L5S[s],mt=L5M.find(x=>x[0]==mv)[1];return`<section class="ls-p" data-st="${j}" data-id="${s}" data-m="${mv}" data-core="${core.has(s)?1:0}" hidden><h2 class="ls-h l5-h"><small>${mt}</small>${t}</h2><p class="l5-ins">${ins}</p>${st[s]}</section>`}).join('')}
+  ${more.length?`<div class="l5-end" hidden><p class="l5-end-h"><span aria-hidden="true">✓</span> You have finished the core path.</p><p>Want to go deeper? ${more.length} more step${more.length>1?'s':''}, none of them repeated:</p><ul class="l5-end-l">${more.map(s=>`<li>${L5S[s][1]}</li>`).join('')}</ul><button type="button" class="btn alt" data-path="deep">Go deeper →</button></div>`:''}
   <div class="ls-nav"><button type="button" class="btn alt" data-ls="-1">← Back</button><button type="button" class="btn" data-ls="1">Next</button></div></div>`}
 
 /* ---------- Watch out: this lesson's common wrong ideas ----------
@@ -174,5 +177,5 @@ WG.lessonMis=h=>{const k=h.dataset.c,L=(typeof MISC!='undefined'?MISC:[]).filter
   if(v=='t'&&typeof memAdd=='function')memAdd({type:'misconception',c:k,code:id,text:'In the lesson, agreed with: '+m.title,st:'suspected',src:'lesson'})}};
 function misBody(m,v){return`<p class="fb ${v=='f'?'ok':'no'}">${v=='f'?'Right: it is <b>not</b> true.':v=='t'?'It feels true, but it is <b>not</b>. Many children think so.':''}</p>
   <dl class="l5-md"><dt>Why it feels right</dt><dd>${m.feels}</dd><dt>What is true</dt><dd>${m.truth}</dd><dt>Check yourself</dt><dd>${m.check}</dd></dl>
-  <details class="l5-fix"><summary>How to fix it for good</summary><p>${m.fix}</p></details>`}
+  ${typeof figsFor=='function'?figsFor(m.id):''}<details class="l5-fix"><summary>How to fix it for good</summary><p>${m.fix}</p></details>`}
 window.lessonBody5=lessonBody5;window.L5_ON=L5_ON;
