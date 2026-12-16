@@ -35,11 +35,10 @@ const HUBS={
  explore:{t:'Explore',d:'Play with the ideas. See how the rules connect, find the right tool, and look at it in a new way.',items:[
   ['relations','How parts are related','What changes when one part changes, and which rules link them.','#relations'],
   ['which','Which formula do I need?','The clue words and pictures that tell you which rule to use.','#which'],
-  ['start','How to read a circle figure','The S·C·A·N·C routine: what to look for before you start a question.','#start'],
+  ['start','How to read a circle figure','The S·C·A·N·C routine: what to look for before you start a question.','#start-figread'],
   ['videos','Videos','Short videos that show why each rule is true.','#videos'],
   ['lab','3D lab','Turn real objects round and find the circles in them.','#lab'],
-  ['mistakes','Common mistakes','The mistakes children make most often, and how to avoid them.','#mistakes'],
-  ['pictures','Wrong ideas, in pictures','Each common wrong idea drawn next to what is true.','#pictures',()=>typeof figsHere=='function'&&figsHere().length>0]]}};
+  ['mistakes','Common mistakes','The mistakes children make most often, and how to avoid them.','#mistakes']]}};
 Object.assign(TXT,{startT:'How to read a circle figure',startD:'The S·C·A·N·C routine: what to look for before you start a question.',labD:'Turn real objects round and find the circles in them.'});
 window.HUB_ROUTE=h=>{if(h=='all'){allView();return true}const H=HUBS[h];if(!H)return false;
  const own={start:[TXT.startT,TXT.startD],lab:[TXT.labT||'3D lab',TXT.labD]};
@@ -57,7 +56,7 @@ function crumbFor(h){let m;const pg=(g,t)=>`<span class="cg">${g}</span><span cl
  if(m=h.match(/^m(\d)(?:-(.+))?$/)){const M=MODS[+m[1]-1];const s=m[2]&&screens(+m[1]).find(x=>x.id==m[2]);return pg('Module '+M.n,M.title+(s?' · '+s.t:''))}
  if(/^start/.test(h))return pg('Explore',TXT.startT||'How to read a figure');if(m=h.match(/^deep-(m\dc\d+)/))return pg('Lesson',cinfo(m[1]).title);
  if(m=h.match(/^coach-(m\dc\d+)/))return pg('Coach',cinfo(m[1]).title);if(m=h.match(/^mistakes-(.+)/))return pg('Common mistakes',MISBY[m[1]]?MISBY[m[1]].title:m[1]);
- const T={figures:['Practise','Figure skills'],pictures:['Explore','Wrong ideas, in pictures'],trial:['For teachers','Try it with children'],which:['Explore','Which formula do I need?'],map:['Learn','The big picture'],relations:['Explore','How the parts are related'],all:['Learn','All lessons'],practise:['Practise','Practise'],explore:['Explore','Explore'],topics:['Geometry','All chapters'],chapters:['Geometry','All chapters'],chapter:['Geometry','Chapter preview'],welcome:['Deep Maths','Welcome'],home:['Today','Your day'],journey:['Learn','My path'],mistakes:['Explore','Common mistakes'],review:['Practise','Today’s 5'],coach:['Practise','Coach'],mock:['Practise','Mock test'],practice:['Practise','Question bank'],games:['Practise','Games'],
+ const T={figures:['Practise','Figure skills'],trial:['For teachers','Try it with children'],which:['Explore','Which formula do I need?'],map:['Learn','The big picture'],relations:['Explore','How the parts are related'],all:['Learn','All lessons'],practise:['Practise','Practise'],explore:['Explore','Explore'],topics:['Geometry','All chapters'],chapters:['Geometry','All chapters'],chapter:['Geometry','Chapter preview'],welcome:['Deep Maths','Welcome'],home:['Today','Your day'],journey:['Learn','My path'],mistakes:['Explore','Common mistakes'],review:['Practise','Today’s 5'],coach:['Practise','Coach'],mock:['Practise','Mock test'],practice:['Practise','Question bank'],games:['Practise','Games'],
   revise:['Practise','Remember the rules'],videos:['Explore','Videos'],lab:['Explore','3D lab'],asha:['Stuck?','Ask Asha Ma’am'],check:['Stuck?','Check my working'],pretest:['Practise','Find my hidden mistakes'],report:['My progress','My report'],observe:['For teachers','Watch children learn'],teacher:['For teachers','Classroom guide'],lessons:['For teachers','Lesson plans'],activities:['For teachers','Learn by doing'],qsets:['For teachers','Question sets']};
  const k=Object.keys(T).find(k=>h==k||h.startsWith(k+'-'))||'home';return k=='home'?'<b>Today</b>':pg(T[k][0],T[k][1])}
 /* a slim picture banner over the title of a few pages (pictures in pics/site) */

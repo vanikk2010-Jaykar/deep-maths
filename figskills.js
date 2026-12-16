@@ -1,7 +1,7 @@
 'use strict';
 /* ===== Figure skills, and wrong ideas in pictures =====
    #figures  every Draw it and Label it task in the chapter, with what is done
-   #pictures the Picture Library: each common wrong idea ✗ drawn next to what is true ✓
+   #pictures now opens Common mistakes, where each wrong idea has its picture
    figBadge(k) marks a lesson that has Draw it; figsFor(id) gives a mistake's pictures,
    shown in the lesson's "Watch out" step and on its Common mistakes page. */
 const figHref=k=>{const m=String(k).match(/^m(\d+)c(\d+)$/);return m?`#m${m[1]}-c${m[2]}`:'#all'};
@@ -24,10 +24,7 @@ function figuresView(){const D=CKEYS.filter(hasDraw),Lb=CKEYS.filter(hasLabel);
 const figsHere=()=>typeof FIGLIB=='undefined'||typeof MISBY=='undefined'?[]:FIGLIB.filter(e=>MISBY[e.m]);
 function figsFor(id){if(typeof FIGLIB=='undefined'||typeof figCard!='function')return'';const F=FIGLIB.filter(e=>e.m==id);
  return F.length?`<div class="fg-pics"><p class="fg-ph">See it in a picture</p>${F.map(e=>figCard(e,{bare:1})).join('')}</div>`:''}
-function picturesView(){const F=figsHere();
- VW().innerHTML=PG('Wrong ideas, in pictures','Each picture puts a common wrong idea ✗ next to what is true ✓. Look at the ✗ first: can you see why it feels right?',
-  F.length?`<div class="fg-gal">${F.map(e=>`${figCard(e)}<p class="fg-more"><a href="#mistakes-${e.m}">Read about this mistake →</a></p>`).join('')}</div>`:'<p>This chapter has no pictures of wrong ideas yet. Its common mistakes are under <a href="#mistakes">Common mistakes</a>.</p>')}
-function FIG_ROUTE(h){if(h=='figures'){figuresView();return true}if(h=='pictures'){picturesView();return true}return false}
+function FIG_ROUTE(h){if(h=='figures'){figuresView();return true}if(h=='pictures'){location.replace(location.href.replace(/#.*$/,'')+(typeof tpHref=='function'?tpHref('mistakes'):'#mistakes'));return true}return false}
 if(typeof IC!='undefined')Object.assign(IC,{
  figures:'<path d="M4 20l4-1 10-10-3-3L5 16z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.5 7.5l3 3" stroke="currentColor" stroke-width="1.8"/>',
  pictures:'<rect x="3" y="5" width="8" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="5" width="8" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 10l4 4M9 10l-4 4" stroke="currentColor" stroke-width="1.6"/><path d="M15 12l2 2 3-4" fill="none" stroke="currentColor" stroke-width="1.6"/>'});
