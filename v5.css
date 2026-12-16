@@ -352,3 +352,4 @@ line.qb-hl{fill:none}
 .qb-found{margin:.3rem 0 .5rem;padding-left:1.1rem}.qb-found li{margin:.2rem 0}
 .qb-ban{display:flex;gap:12px;align-items:center;padding:10px 14px;margin:0 0 12px;border-radius:14px;border:1.5px solid var(--marigold);background:var(--plum-t)}
 .qb-ban .asha{flex:none;width:56px}.qb-ban .asha img{width:56px;height:auto}.qb-ban p{margin:.2rem 0 .5rem}
+.qs-none{padding:12px 14px;border:1.5px dashed var(--rule);border-radius:12px;margin:0 0 12px}.qs-none p{margin:0 0 8px}
