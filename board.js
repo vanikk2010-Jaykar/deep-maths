@@ -1,0 +1,225 @@
+'use strict';
+/* ===== Draw and mark: a board beside each book question in the Question bank =====
+   The child redraws the book figure with tools (circle, point, join), then marks what the
+   question gives and what the properties give. A free pen is there for rough work (not checked).
+   "Reveal next thought" points at the board; "Send to Asha Ma'am" checks the figure and the marks,
+   says what is right and what to look at again, and never gives a hidden value.
+   Facts live in QBF (qfacts.js). Drawings are saved in ST.qb, by book reference. */
+(function(){
+const W=400,H=320,TOL=8;
+const qbOn=q=>!!(q&&q.fig&&q.ref&&typeof QBF!='undefined'&&QBF[q.ref]&&(typeof TPK=='undefined'||TPK.cur=='circles')&&/^#?(practice)(-|$)/.test(location.hash.replace(/^#/,'')));
+const D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),R2D=180/Math.PI;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st=q=>{ST.qb=ST.qb||{};return ST.qb[q.ref]=ST.qb[q.ref]||{c:[],pts:[],seg:[],ang:[],sid:[],pen:[]}};
+const keep=()=>{try{save()}catch(e){}};
+/* ---------- geometry helpers on the child's board ---------- */
+const P=(B,n)=>B.pts.find(p=>p.n==n);
+const lineDist=(p,a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1;return Math.abs((p.x-a.x)*dy-(p.y-a.y)*dx)/L};
+const proj=(p,a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,L2=dx*dx+dy*dy||1,t=((p.x-a.x)*dx+(p.y-a.y)*dy)/L2;return{x:a.x+t*dx,y:a.y+t*dy,t}};
+const lineX=(a,b,c,d)=>{const r={x:b.x-a.x,y:b.y-a.y},s={x:d.x-c.x,y:d.y-c.y},den=r.x*s.y-r.y*s.x;if(Math.abs(den)<1e-6)return null;const t=((c.x-a.x)*s.y-(c.y-a.y)*s.x)/den;return{x:a.x+t*r.x,y:a.y+t*r.y}};
+const circX=(C,a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,fx=a.x-C.x,fy=a.y-C.y,A=dx*dx+dy*dy,Bq=2*(fx*dx+fy*dy),Cq=fx*fx+fy*fy-C.r*C.r,disc=Bq*Bq-4*A*Cq;if(disc<0||!A)return[];const s=Math.sqrt(disc);return[(-Bq-s)/(2*A),(-Bq+s)/(2*A)].map(t=>({x:a.x+t*dx,y:a.y+t*dy}))};
+const segsOf=B=>B.seg.map(([m,n])=>[P(B,m),P(B,n)]).filter(s=>s[0]&&s[1]);
+/* where a tap lands: snap to the centre, crossings, mid-points, the far end of a diameter, the circle, a line */
+function snap(B,x,y,skip){const p={x,y},near=(q,r)=>D(p,q)<r;
+ for(const C of B.c){if(near(C,14))return{x:C.x,y:C.y}}
+ const L=segsOf(B).filter(s=>s[0].n!=skip&&s[1].n!=skip),cand=[];
+ for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const X=lineX(L[i][0],L[i][1],L[j][0],L[j][1]);if(X&&near(X,13))cand.push(X)}
+ for(const C of B.c)for(const s of L)circX(C,s[0],s[1]).forEach(X=>{if(near(X,13))cand.push(X)});
+ if(cand.length)return cand.sort((a,b)=>D(p,a)-D(p,b))[0];
+ for(const s of L){const m={x:(s[0].x+s[1].x)/2,y:(s[0].y+s[1].y)/2};if(near(m,9))return m}
+ for(const C of B.c){const d=D(p,C);if(Math.abs(d-C.r)<13){
+   for(const q of B.pts){if(q.n==skip)continue;if(Math.abs(D(q,C)-C.r)<2){const A={x:2*C.x-q.x,y:2*C.y-q.y};if(near(A,14))return A}}
+   return{x:C.x+(x-C.x)*C.r/(d||1),y:C.y+(y-C.y)*C.r/(d||1)}}}
+ for(const s of L){if(lineDist(p,s[0],s[1])<9){const f=proj(p,s[0],s[1]);return{x:f.x,y:f.y}}}
+ return{x,y}}
+const hitPt=(B,x,y)=>B.pts.filter(p=>p.n).map(p=>[p,Math.hypot(p.x-x,p.y-y)]).filter(a=>a[1]<16).sort((a,b)=>a[1]-b[1]).map(a=>a[0])[0];
+/* ---------- the book figure, as facts ---------- */
+function model(q){const f=q.fig,{P:FP,cs}=figPts(f),hide=f.hide||'',c=cs[0],O={x:c[0],y:c[1]},r=c[2];
+ const pt=n=>({x:FP[n][0],y:FP[n][1]}),names=Object.keys(FP).filter(n=>!hide.includes(n));
+ const toks=x=>(x||'').split(/\s+/).filter(Boolean),segs=[];
+ toks(f.s).concat(toks(f.d)).forEach(t=>{for(let i=0;i<t.length-1;i++)segs.push([t[i],t[i+1]])});
+ const onC=names.filter(n=>Math.abs(D(pt(n),O)-r)<1.5),ctr=names.find(n=>D(pt(n),O)<1.5);
+ const onLine=[];segs.forEach(([a,b])=>names.forEach(z=>{if(z==a||z==b)return;const A=pt(a),Bp=pt(b),Z=pt(z),pr=proj(Z,A,Bp);if(lineDist(Z,A,Bp)<1.5&&pr.t>-.02&&pr.t<1.02)onLine.push([z,a,b])}));
+ const mids=Object.entries(f.p||{}).filter(([n,v])=>v&&v.m).map(([n,v])=>[n,v.m[0],v.m[1]]);
+ const par=toks(f.pa).map(t=>[t.slice(0,2),t.slice(2,4)]).filter(x=>x[1].length==2);
+ const ang=n=>Math.atan2(-(FP[n][1]-c[1]),FP[n][0]-c[0]);
+ const order=onC.slice().sort((a,b)=>ang(a)-ang(b));
+ return{names,segs,onC,ctr,onLine,mids,par,order,FP,cs,multi:cs.length>1}}
+/* ---------- values the child writes ---------- */
+const num=s=>{s=String(s).trim();let m;
+ if((m=s.match(/^(-?\d+(?:\.\d+)?)\s+(\d+)\/(\d+)$/)))return+m[1]+ +m[2]/+m[3];
+ if((m=s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/)))return+m[1]/+m[2];
+ if(/^-?\d+(?:\.\d+)?$/.test(s))return+s;return null};
+const norm=s=>String(s).toLowerCase().replace(/°|deg(rees?)?/g,'').replace(/[×*·\s]/g,'').replace(/−/g,'-');
+const parts=t=>String(t||'').split('=').map(x=>x.trim()).filter(Boolean);
+function vOK(t,v){const ps=parts(t);if(!ps.length)return false;if(v=='?')return true;
+ return String(v).split('|').some(alt=>{const n=num(alt.replace(/°/g,''));
+  return ps.some(p=>{const pn=num(p.replace(/°|\s*deg.*$/gi,'').trim());return n!=null?(pn!=null&&Math.abs(pn-n)<.02*Math.max(1,Math.abs(n)/50)):norm(p)==norm(alt)})})}
+/* find the child's mark on angle XYZ (by its two arms, so ∠PRS and ∠QRS on the same arm match) */
+const dirs=(V,A)=>Math.atan2(A.y-V.y,A.x-V.x),dd=(a,b)=>{let d=Math.abs(a-b)%(2*Math.PI);return Math.min(d,2*Math.PI-d)};
+function findAng(B,k){const refl=k.endsWith('>'),[x,y,z]=k.replace('>','');const V=P(B,y),X=P(B,x),Z=P(B,z);if(!V||!X||!Z)return null;
+ const a1=dirs(V,X),a2=dirs(V,Z),tol=6/R2D;
+ return B.ang.find(m=>{if(m.p[1]!=y||!!m.r!=refl)return false;const A=P(B,m.p[0]),C=P(B,m.p[2]);if(!A||!C)return false;const b1=dirs(V,A),b2=dirs(V,C);
+  return(dd(a1,b1)<tol&&dd(a2,b2)<tol)||(dd(a1,b2)<tol&&dd(a2,b1)<tol)})||null}
+const findSide=(B,s)=>B.sid.find(m=>[m.p[0],m.p[1]].sort().join('')==s.split('').sort().join(''))||null;
+const same=ts=>{if(ts.some(t=>!parts(t).length))return false;const nums=ts.map(t=>parts(t).map(p=>num(p.replace(/°/g,''))).find(v=>v!=null));
+ if(nums.every(v=>v!=null))return nums.every(v=>Math.abs(v-nums[0])<.02);const sets=ts.map(t=>parts(t).map(norm));return sets[0].some(p=>sets.every(s=>s.includes(p)))};
+const nm=k=>(k.endsWith('>')?'reflex ∠':'∠')+k.replace('>','');
+/* ---------- the check ---------- */
+function check(q,B){const M=model(q),draw=[],giv=[],pro=[],C=B.c[0];
+ if(!C)draw.push([false,'Start with the circle: choose ○ Circle, press where the centre goes, and drag out.']);
+ else{const tol=Math.max(TOL,.06*C.r),miss=M.names.filter(n=>!P(B,n));
+  draw.push([true,'You drew the circle.']);
+  if(miss.length)draw.push([false,`Put ${miss.length==1?'point':'these points'} on your figure: ${miss.join(', ')}.`]);else draw.push([true,'Every point is there and named.']);
+  if(M.ctr&&P(B,M.ctr))draw.push([D(P(B,M.ctr),C)<tol,`${M.ctr} is the centre: put it exactly at the middle of your circle.`]);
+  M.onC.filter(n=>P(B,n)).forEach(n=>{const ok=Math.abs(D(P(B,n),C)-C.r)<tol;if(!ok)draw.push([false,`${n} should be on the circle.`])});
+  const S=segsOf(B),noSeg=[];
+  M.segs.forEach(([a,b])=>{const A=P(B,a),Bp=P(B,b);if(!A||!Bp)return;const L=D(A,Bp);if(L<1)return;
+   const iv=S.filter(s=>lineDist(s[0],A,Bp)<tol&&lineDist(s[1],A,Bp)<tol).map(s=>{const t=[proj(s[0],A,Bp).t,proj(s[1],A,Bp).t].sort((u,v)=>u-v);return t}).sort((u,v)=>u[0]-v[0]);
+   let reach=0;for(const [u,v] of iv){if(u>reach+.05)break;reach=Math.max(reach,v)}if(reach<.95)noSeg.push(a+b)});
+  if(noSeg.length)draw.push([false,`Join ${noSeg.join(', ')}.`]);else if(M.segs.length)draw.push([true,'Every line in the figure is drawn.']);
+  M.onLine.forEach(([z,a,b])=>{const Z=P(B,z),A=P(B,a),Bp=P(B,b);if(Z&&A&&Bp&&lineDist(Z,A,Bp)>=tol)draw.push([false,`${z} should be on the line ${a}${b}.`])});
+  M.mids.forEach(([n,a,b])=>{const X=P(B,n),A=P(B,a),Bp=P(B,b);if(X&&A&&Bp&&D(X,{x:(A.x+Bp.x)/2,y:(A.y+Bp.y)/2})>=tol)draw.push([false,`${n} is the mid-point of ${a}${b}: put it exactly halfway.`])});
+  M.par.forEach(([u,v])=>{const a=P(B,u[0]),b=P(B,u[1]),c=P(B,v[0]),d=P(B,v[1]);if(!a||!b||!c||!d)return;const t=dd(dirs(a,b),dirs(c,d));if(Math.min(t,Math.PI-t)>5/R2D)draw.push([false,`${u} should be parallel to ${v}.`])});
+  const have=M.order.filter(n=>P(B,n)&&Math.abs(D(P(B,n),C)-C.r)<tol);
+  if(have.length==M.order.length&&have.length>3){const ca=n=>Math.atan2(-(P(B,n).y-C.y),P(B,n).x-C.x),mine=have.slice().sort((a,b)=>ca(a)-ca(b)).join('');
+   const rots=s=>[...s].map((_,i)=>s.slice(i)+s.slice(0,i)),ref=M.order.join(''),rv=[...ref].reverse().join('');
+   if(!rots(mine).some(r=>r==ref||r==rv))draw.push([false,`Go round your circle: the points should come in this order: ${M.order.join(', ')} (either way round).`])}}
+ const Q=QBF[q.ref];
+ const one=(f,given)=>{
+  if(f.a){const m=findAng(B,f.a);if(!m)return[false,given?(f.v=='?'?`Mark the angle you must find, ${nm(f.a)}, with a ? or its letter.`:`The question tells you about ${nm(f.a)}. Mark it on your figure.`):null];
+   return vOK(m.t,f.v)?[true,`${nm(f.a)} = ${esc(m.t)}`]:[false,given?`Read the question again: what does it say about ${nm(f.a)}?`:`Check ${nm(f.a)} again. ${f.look}`,1]}
+  if(f.s){const L=f.s.split(' '),ms=L.map(s=>findSide(B,s));if(ms.some(m=>!m))return[false,given?`The question says ${L.join(' = ')}. Mark these sides with the same letter.`:null];
+   return same(ms.map(m=>m.t))?[true,L.join(' = ')]:[false,given?`${L.join(' = ')}: write the same letter on each of these sides.`:`Check ${L.join(', ')} again. ${f.look}`,1]}
+  if(f.e){const L=f.e.split(' '),ms=L.map(k=>findAng(B,k));if(ms.some(m=>!m))return[false,given?`The question tells you ${L.map(nm).join(' = ')}. Mark these angles with the same letter.`:null];
+   return same(ms.map(m=>m.t))?[true,L.map(nm).join(' = ')]:[false,given?`${L.map(nm).join(' = ')}: write the same letter on each.`:`Check ${L.map(nm).join(' and ')} again. ${f.look}`,1]}
+  return[true,'']};
+ (Q.g||[]).forEach(f=>giv.push(one(f,true)));
+ (Q.p||[]).forEach(f=>{const r=one(f,false);pro.push({f,ok:r[0],tried:!r[0]&&r[1]!=null,msg:r[1]})});
+ return{draw,giv,pro,M}}
+/* ---------- Asha Ma'am's reply ---------- */
+function say(q,R){const dBad=R.draw.filter(x=>!x[0]),gBad=R.giv.filter(x=>!x[0]),found=R.pro.filter(p=>p.ok),tried=R.pro.filter(p=>p.tried),n=R.pro.length;
+ const all=!dBad.length&&!gBad.length&&found.length==n,first=dBad[0]||gBad[0]||(tried[0]?[false,tried[0].msg]:null);
+ const rest=n-found.length-tried.length;
+ let head,body='';
+ if(all){head='Well done! Your figure shows everything the question gives, and every hidden fact.';
+  body=`<p>Here is what you found, and the rule behind each one:</p><ul class="qb-found">${found.map(p=>`<li><b>${p.msg}</b> · ${p.f.why}</li>`).join('')}</ul><p>Now look at what you must find, and use your figure to work it out.</p>`}
+ else{const good=R.draw.filter(x=>x[0]).length+R.giv.filter(x=>x[0]).length+found.length;
+  head=good?`Good start. Hidden facts found: ${found.length} of ${n}.`:'Let’s look at your figure together.';
+  if(first)body+=`<p class="dw-look"><b>Look again:</b> ${first[1]}</p>`;
+  if(!dBad.length&&!gBad.length&&!tried.length&&rest)body+=`<p class="dw-look"><b>Your figure is right.</b> There ${rest==1?'is':'are'} still ${rest} hidden fact${rest>1?'s':''} the rules can give you. Mark ${rest>1?'them':'it'} on your figure. If you need a pointer, press 🧠 Reveal next thought.</p>`;
+  else if(rest&&first)body+=`<p class="dw-small">After that, ${rest} more hidden fact${rest>1?'s are':' is'} waiting.</p>`;
+  if(found.length)body+=`<ul class="qb-found">${found.map(p=>`<li>✓ <b>${p.msg}</b> · ${p.f.why}</li>`).join('')}</ul>`}
+ const L=R.draw.concat(R.giv.map(x=>[x[0],x[0]?'Given: '+x[1]:x[1]]));
+ return`<div class="dw-say${all?' ok':''}">${typeof asha=='function'?asha(all?'point':'talk'):''}<div class="dw-sb"><p class="dw-sh">${head}</p>${body}
+  <details class="dw-all"><summary>Every check</summary><ul class="dw-res">${L.map(([o,m])=>`<li class="${o?'ok':'no'}">${o?'✓':'○'} ${m}</li>`).join('')}<li class="${found.length==n?'ok':'no'}">${found.length==n?'✓':'○'} Hidden facts found: ${found.length} of ${n}</li></ul></details></div></div>`}
+/* ---------- drawing ---------- */
+function arcPath(V,A,C,refl,r){let a1=Math.atan2(A.y-V.y,A.x-V.x),a2=Math.atan2(C.y-V.y,C.x-V.x),d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<=-Math.PI)d+=2*Math.PI;if(refl)d=d>0?d-2*Math.PI:d+2*Math.PI;
+ const e=a1+d,x1=V.x+r*Math.cos(a1),y1=V.y+r*Math.sin(a1),x2=V.x+r*Math.cos(e),y2=V.y+r*Math.sin(e),m=a1+d/2;
+ return{d:`M${V.x.toFixed(1)},${V.y.toFixed(1)} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 ${Math.abs(d)>Math.PI?1:0} ${d>0?1:0} ${x2.toFixed(1)},${y2.toFixed(1)} Z`,m}}
+function labOff(B,p){const C=B.c[0];let ref=C&&D(p,C)>3?C:null;if(!ref){const o=B.pts.filter(x=>x!=p);ref=o.length?{x:o.reduce((s,x)=>s+x.x,0)/o.length,y:o.reduce((s,x)=>s+x.y,0)/o.length}:{x:p.x-1,y:p.y-1}}
+ let dx=p.x-ref.x,dy=p.y-ref.y,L=Math.hypot(dx,dy);if(L<1){dx=.6;dy=-.8;L=1}return{x:p.x+dx/L*14,y:p.y+dy/L*14}}
+function render(h,q){const B=st(q),u=h._ui,s=[];
+ B.pen.forEach(d=>s.push(`<path class="qb-pen" d="${d}"/>`));
+ B.c.forEach(C=>s.push(`<circle class="qb-c" cx="${C.x.toFixed(1)}" cy="${C.y.toFixed(1)}" r="${C.r.toFixed(1)}"/>`));
+ if(u.drag&&u.drag.c)s.push(`<circle class="qb-c qb-ghost" cx="${u.drag.c.x}" cy="${u.drag.c.y}" r="${u.drag.r||0}"/>`);
+ segsOf(B).forEach(([a,b])=>s.push(`<line class="qb-s" x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}"/>`));
+ B.ang.forEach((m,i)=>{const [A,V,C]=m.p.map(n=>P(B,n));if(!A||!V||!C)return;const r=m.r?16:22,{d,m:mid}=arcPath(V,A,C,m.r,r),R=r+(String(m.t).length>3?18:12);
+  s.push(`<path class="qb-a" d="${d}"/><text class="qb-at" x="${(V.x+R*Math.cos(mid)).toFixed(1)}" y="${(V.y+R*Math.sin(mid)).toFixed(1)}">${esc(m.t)}</text>`)});
+ B.sid.forEach(m=>{const a=P(B,m.p[0]),b=P(B,m.p[1]);if(!a||!b)return;const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,L=D(a,b)||1,nx=(b.y-a.y)/L,ny=-(b.x-a.x)/L;
+  s.push(`<line class="qb-tk" x1="${(mx-nx*5).toFixed(1)}" y1="${(my-ny*5).toFixed(1)}" x2="${(mx+nx*5).toFixed(1)}" y2="${(my+ny*5).toFixed(1)}"/><text class="qb-st" x="${(mx+nx*14).toFixed(1)}" y="${(my+ny*14).toFixed(1)}">${esc(m.t)}</text>`)});
+ if(u.hl)s.push(u.hl);
+ B.pts.forEach(p=>{const o=labOff(B,p),sel=u.sel.includes(p.n);s.push(`<circle class="qb-p${sel?' on':''}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${sel?6:4}"/>${p.n?`<text class="qb-pl" x="${o.x.toFixed(1)}" y="${o.y.toFixed(1)}">${esc(p.n)}</text>`:''}`)});
+ if(u.pen)s.push(`<path class="qb-pen" d="${u.pen}"/>`);
+ if(u.kb)s.push(`<g class="qb-cur"><line x1="${u.cx-9}" y1="${u.cy}" x2="${u.cx+9}" y2="${u.cy}"/><line x1="${u.cx}" y1="${u.cy-9}" x2="${u.cx}" y2="${u.cy+9}"/></g>`);
+ h.querySelector('.qb-svg g').innerHTML=s.join('')}
+/* ---------- the board ---------- */
+const TOOLS=[['circle','○ Circle','Press where the centre goes and drag out to the size you want.'],['point','• Point','Tap to put a point, then choose its letter. Points jump onto the circle, the centre, crossings and mid-points.'],
+ ['join','╱ Join','Tap two points to join them.'],['angle','∠ Mark angle','Tap three points, the vertex in the middle (for ∠ABC: A, then B, then C). Then write what you know.'],
+ ['side','| Mark side','Tap the two ends of a side, then write its length or a letter. Equal sides get the same letter.'],['move','✋ Move','Drag a point to put it right.'],['pen','✎ Pen','Rough work. Asha Ma’am does not check the pen.']];
+function open(card,q){if(card.querySelector('.qb'))return card.querySelector('.qb');
+ const fw=card.querySelector('.qfigw');const row=document.createElement('div');row.className='qb-row';fw.parentNode.insertBefore(row,fw);row.appendChild(fw);
+ const h=document.createElement('div');h.className='qb';row.appendChild(h);
+ h.innerHTML=`<div class="qb-top"><b>✏️ Draw and mark</b><span>Draw the book’s figure again. Mark what the question gives, then what the rules give you.</span></div>
+ <div class="qb-tools" role="toolbar" aria-label="Board tools">${TOOLS.map(([k,t])=>`<button class="qb-t" data-t="${k}" aria-pressed="false">${t}</button>`).join('')}<button class="qb-t" data-x="undo">↶ Undo</button><button class="qb-t" data-x="clear">Clear</button></div>
+ <svg class="qb-svg" viewBox="0 0 ${W} ${H}" tabindex="0" role="application" aria-label="Drawing board. Use the arrow keys to move the cross and Enter to tap."><rect width="${W}" height="${H}" class="qb-bg"/><g></g></svg>
+ <p class="qb-hint" aria-live="polite"></p><div class="qb-pop" hidden></div>
+ <div class="qb-go"><button class="btn sm" data-x="send">Send to Asha Ma’am</button><span class="qb-saved"></span></div><div class="qb-say" aria-live="polite"></div>`;
+ const u=h._ui={tool:st(q).c.length?'point':'circle',sel:[],cx:W/2,cy:H/2,kb:false,hist:[]};
+ const svg=h.querySelector('.qb-svg'),hint=h.querySelector('.qb-hint'),pop=h.querySelector('.qb-pop');
+ const snapS=()=>{u.hist.push(JSON.stringify(st(q)));if(u.hist.length>60)u.hist.shift()};
+ const setTool=t=>{u.tool=t;u.sel=[];pop.hidden=true;h.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==t));hint.textContent=(TOOLS.find(x=>x[0]==t)||[])[2]||'';render(h,q)};
+ const done=()=>{keep();render(h,q)};
+ const used=()=>new Set(st(q).pts.map(p=>p.n));
+ function ask(html,onOk,focus){pop.innerHTML=html;pop.hidden=false;const f=pop.querySelector(focus||'input,button');f&&f.focus({preventScroll:true});
+  pop.onclick=e=>{const b=e.target.closest('button');if(!b)return;onOk(b,pop)};
+  pop.onkeydown=e=>{if(e.key=='Enter'&&e.target.tagName=='INPUT'){e.preventDefault();const ok=pop.querySelector('[data-ok]');ok&&onOk(ok,pop)}if(e.key=='Escape'){pop.hidden=true;u.sel=[];render(h,q);svg.focus({preventScroll:true})}}}
+ function name(p,isNew){const M=model(q),free=M.names.filter(n=>!used().has(n)||n==p.n);
+  ask(`<p>Which letter is this point?</p><div class="qb-ls">${free.map(n=>`<button class="qb-l" data-n="${n}">${n}</button>`).join('')}</div><label>Another letter <input maxlength="2" size="3" class="qb-in"></label> <button class="btn sm" data-ok>OK</button>${isNew?' <button class="btn sm ghost2" data-cancel>Cancel</button>':''}`,
+  (b,pp)=>{const B=st(q);if(b.dataset.cancel!=null){B.pts=B.pts.filter(x=>x!=p);pop.hidden=true;done();return}
+   const n=(b.dataset.n||pp.querySelector('.qb-in').value||'').trim().toUpperCase();if(!n)return;
+   const old=p.n;if(B.pts.some(x=>x!=p&&x.n==n)){pp.querySelector('p').textContent=`There is already a point ${n}. Choose another letter.`;return}
+   p.n=n;if(old&&old!=n){B.seg=B.seg.map(s=>s.map(x=>x==old?n:x));B.ang.forEach(m=>m.p=m.p.map(x=>x==old?n:x));B.sid.forEach(m=>m.p=m.p.map(x=>x==old?n:x))}
+   pop.hidden=true;done();svg.focus({preventScroll:true})},'.qb-l,input')}
+ function markAng(sel){const B=st(q),ex=B.ang.find(m=>m.p[1]==sel[1]&&((m.p[0]==sel[0]&&m.p[2]==sel[2])||(m.p[0]==sel[2]&&m.p[2]==sel[0])));
+  ask(`<p>∠${sel.join('')}: what do you know about it?</p><label>Write it <input class="qb-in" size="10" value="${ex?esc(ex.t):''}" placeholder="e.g. 40, x, x = 40"></label> <label class="qb-rf"><input type="checkbox" ${ex&&ex.r?'checked':''}> the big (reflex) angle</label> <button class="btn sm" data-ok>OK</button>${ex?' <button class="btn sm ghost2" data-del>Remove</button>':''}`,
+  (b,pp)=>{const t=pp.querySelector('.qb-in').value.trim(),r=pp.querySelector('.qb-rf input').checked;snapS();
+   B.ang=B.ang.filter(m=>m!=ex);if(b.dataset.del==null&&t)B.ang.push({p:sel.slice(),r,t});u.sel=[];pop.hidden=true;done();svg.focus({preventScroll:true})})}
+ function markSide(sel){const B=st(q),ex=B.sid.find(m=>[...m.p].sort().join('')==[...sel].sort().join(''));
+  ask(`<p>Side ${sel.join('')}: write its length, or a letter. Equal sides get the same letter.</p><label>Write it <input class="qb-in" size="8" value="${ex?esc(ex.t):''}" placeholder="e.g. r, 5 cm"></label> <button class="btn sm" data-ok>OK</button>${ex?' <button class="btn sm ghost2" data-del>Remove</button>':''}`,
+  (b,pp)=>{const t=pp.querySelector('.qb-in').value.trim();snapS();B.sid=B.sid.filter(m=>m!=ex);if(b.dataset.del==null&&t)B.sid.push({p:sel.slice(),t});u.sel=[];pop.hidden=true;done();svg.focus({preventScroll:true})})}
+ function tap(x,y){const B=st(q),t=u.tool;
+  if(t=='point'){const hp=hitPt(B,x,y);if(hp){name(hp,false);return}snapS();const s=snap(B,x,y),p={n:'',x:s.x,y:s.y};B.pts.push(p);render(h,q);name(p,true);return}
+  if(t=='join'||t=='angle'||t=='side'){const hp=hitPt(B,x,y);if(!hp){hint.textContent='Tap on a point.';return}
+   if(u.sel[u.sel.length-1]==hp.n)return;u.sel.push(hp.n);render(h,q);
+   if(t=='join'&&u.sel.length==2){const [a,b]=u.sel;if(!B.seg.some(s=>(s[0]==a&&s[1]==b)||(s[0]==b&&s[1]==a))){snapS();B.seg.push([a,b])}u.sel=[];done()}
+   else if(t=='angle'&&u.sel.length==3)markAng(u.sel);else if(t=='side'&&u.sel.length==2)markSide(u.sel);return}
+  if(t=='circle'){if(!u.kbC){u.kbC={x,y};hint.textContent='Now move the cross to the edge of the circle and press Enter.';return}const c=u.kbC;u.kbC=null;const r=Math.hypot(x-c.x,y-c.y);if(r>15){snapS();B.c.push({x:c.x,y:c.y,r});setTool('point')}done()}}
+ const xy=e=>{const m=svg.getScreenCTM().inverse(),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const r=p.matrixTransform(m);return{x:Math.max(0,Math.min(W,r.x)),y:Math.max(0,Math.min(H,r.y))}};
+ svg.addEventListener('pointerdown',e=>{const p=xy(e),B=st(q);u.kb=false;svg.setPointerCapture(e.pointerId);
+  if(u.tool=='circle'){u.drag={c:p,r:0};return}
+  if(u.tool=='pen'){u.pen=`M${p.x.toFixed(1)},${p.y.toFixed(1)}`;return}
+  if(u.tool=='move'){const hp=hitPt(B,p.x,p.y);if(hp){snapS();u.drag={p:hp}}return}
+  u.down=p});
+ svg.addEventListener('pointermove',e=>{if(!u.drag&&!u.pen)return;const p=xy(e);
+  if(u.drag&&u.drag.c){u.drag.r=Math.round(Math.hypot(p.x-u.drag.c.x,p.y-u.drag.c.y));render(h,q)}
+  else if(u.drag&&u.drag.p){u.drag.p.x=p.x;u.drag.p.y=p.y;render(h,q)}
+  else if(u.pen){u.pen+=` L${p.x.toFixed(1)},${p.y.toFixed(1)}`;render(h,q)}});
+ svg.addEventListener('pointerup',e=>{const p=xy(e),B=st(q);
+  if(u.drag&&u.drag.c){const d=u.drag;u.drag=null;if(d.r>15){snapS();B.c.push({x:d.c.x,y:d.c.y,r:d.r});setTool('point');hint.textContent='Now put the points. '+TOOLS[1][2]}done();return}
+  if(u.drag&&u.drag.p){const pt=u.drag.p;u.drag=null;const s=snap(B,pt.x,pt.y,pt.n);pt.x=s.x;pt.y=s.y;done();return}
+  if(u.pen){if(u.pen.includes('L')){snapS();B.pen.push(u.pen)}u.pen=null;done();return}
+  if(u.down){u.down=null;tap(p.x,p.y)}});
+ svg.addEventListener('keydown',e=>{const k=e.key,stp=e.shiftKey?1:6;
+  if(k.startsWith('Arrow')){e.preventDefault();u.kb=true;if(k=='ArrowLeft')u.cx-=stp;if(k=='ArrowRight')u.cx+=stp;if(k=='ArrowUp')u.cy-=stp;if(k=='ArrowDown')u.cy+=stp;u.cx=Math.max(0,Math.min(W,u.cx));u.cy=Math.max(0,Math.min(H,u.cy));render(h,q);return}
+  if(k=='Enter'||k==' '){e.preventDefault();u.kb=true;if(u.tool=='move'){const B=st(q);if(u.mv){const s=snap(B,u.cx,u.cy,u.mv.n);u.mv.x=s.x;u.mv.y=s.y;u.mv=null;done()}else{const hp=hitPt(B,u.cx,u.cy);if(hp){snapS();u.mv=hp;hint.textContent='Move the cross to the new place and press Enter.'}}return}
+   if(u.tool=='pen')return;tap(u.cx,u.cy);return}
+  if(k=='Escape'){u.sel=[];u.kbC=null;pop.hidden=true;render(h,q)}});
+ svg.addEventListener('focus',()=>{if(svg.matches(':focus-visible')){u.kb=true;render(h,q)}});
+ svg.addEventListener('blur',()=>{u.kb=false;render(h,q)});
+ h.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!h.contains(b)||pop.contains(b))return;
+  if(b.dataset.t){setTool(b.dataset.t);return}
+  if(b.dataset.x=='undo'){const s=u.hist.pop();if(s){ST.qb[q.ref]=JSON.parse(s);done()}return}
+  if(b.dataset.x=='clear'){if(!st(q).pts.length&&!st(q).c.length)return;snapS();ST.qb[q.ref]={c:[],pts:[],seg:[],ang:[],sid:[],pen:[]};u.sel=[];setTool('circle');done();return}
+  if(b.dataset.x=='send'){u.hl='';render(h,q);const R=check(q,st(q));const out=h.querySelector('.qb-say');out.innerHTML=say(q,R);const B=st(q);B.sent=(B.sent||0)+1;B.ok=R.draw.every(x=>x[0])&&R.giv.every(x=>x[0])&&R.pro.every(p=>p.ok);keep();out.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+ setTool(u.tool);hint.textContent=st(q).c.length?TOOLS[1][2]:TOOLS[0][2];render(h,q);
+ return h}
+/* ---------- pointers from "Reveal next thought" ---------- */
+function hlSvg(f,pt,refl){const out=[];const A=k=>{const r=k.endsWith('>'),[x,y,z]=k.replace('>','').split('').map(pt);if(!x||!y||!z)return;out.push(`<path class="qb-hl" d="${arcPath(y,x,z,r,r?20:28).d}"/>`)};
+ if(f.a)A(f.a);if(f.e)f.e.split(' ').forEach(A);if(f.s)f.s.split(' ').forEach(s=>{const a=pt(s[0]),b=pt(s[1]);if(a&&b)out.push(`<line class="qb-hl" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`)});return out.join('')}
+function point(card,q,f){const {P:FP}=figPts(q.fig),sv=card.querySelector('.qfigw svg');
+ if(sv){sv.querySelectorAll('.qb-hlg').forEach(x=>x.remove());const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','qb-hlg');g.innerHTML=hlSvg(f,n=>FP[n]?{x:FP[n][0],y:FP[n][1]}:null);sv.appendChild(g)}
+ const h=card.querySelector('.qb');if(h){const B=st(q);h._ui.hl=hlSvg(f,n=>P(B,n)||null);render(h,q)}}
+/* ---------- hooks used by the Question bank (arena.js) ---------- */
+window.qbBtn=q=>qbOn(q)?`<div class="fabtns"><button class="btn sm qb-open" data-qbopen>✏️ Draw and mark</button></div>`:'';
+window.qbThoughts=q=>{if(!qbOn(q))return null;const F=QBF[q.ref],n=(F.p||[]).length;
+ return[['S · Draw and mark','Draw this figure again on the board, and mark everything the question gives.',{open:1}],
+  ...(F.p||[]).map((f,i)=>[`C · Hidden fact ${i+1} of ${n}`,f.look,{hl:f}]),
+  ['A · Aim','Now look at what you must find. Which facts on your figure lead to it?'],
+  ...(q.sol||[]).map((s,i)=>['N · Work it out · step '+(i+1),fm(s)]),
+  ['C · Check it',(typeof CHKT!='undefined'&&(CHKT[q.f]||CHKT.int))||'Put your answer back into the figure. Does everything fit?']]};
+window.qbThought=(card,q,t)=>{if(!t||!t[2])return;if(t[2].open){const h=open(card,q);h.scrollIntoView({behavior:'smooth',block:'nearest'})}if(t[2].hl)point(card,q,t[2].hl)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qbopen]');if(!b)return;const card=b.closest('.q');if(!card)return;const q=Q.find(x=>x.id==+card.dataset.id);if(!q)return;
+ const h=open(card,q);b.closest('.fabtns').remove();h.querySelector('.qb-svg').focus({preventScroll:true});h.scrollIntoView({behavior:'smooth',block:'nearest'})});
+window.QB={check,model,vOK,open};
+})();
