@@ -32,7 +32,7 @@ function snap(B,x,y,skip){const p={x,y},near=(q,r)=>D(p,q)<r;
    return{x:C.x+(x-C.x)*C.r/(d||1),y:C.y+(y-C.y)*C.r/(d||1)}}}
  for(const s of L){if(lineDist(p,s[0],s[1])<9){const f=proj(p,s[0],s[1]);return{x:f.x,y:f.y}}}
  return{x,y}}
-const hitPt=(B,x,y)=>B.pts.filter(p=>p.n).map(p=>[p,Math.hypot(p.x-x,p.y-y)]).filter(a=>a[1]<16).sort((a,b)=>a[1]-b[1]).map(a=>a[0])[0];
+const hitPt=(B,x,y,r)=>B.pts.map(p=>[p,Math.hypot(p.x-x,p.y-y)]).filter(a=>a[1]<(r||16)).sort((a,b)=>a[1]-b[1]).map(a=>a[0])[0];
 /* ---------- the book figure, as facts ---------- */
 function model(q){const f=q.fig,{P:FP,cs}=figPts(f),hide=f.hide||'',c=cs[0],O={x:c[0],y:c[1]},r=c[2];
  const pt=n=>({x:FP[n][0],y:FP[n][1]}),names=Object.keys(FP).filter(n=>!hide.includes(n));
@@ -129,13 +129,15 @@ function render(h,q){const B=st(q),u=h._ui,s=[];
  B.sid.forEach(m=>{const a=P(B,m.p[0]),b=P(B,m.p[1]);if(!a||!b)return;const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,L=D(a,b)||1,nx=(b.y-a.y)/L,ny=-(b.x-a.x)/L;
   s.push(`<line class="qb-tk" x1="${(mx-nx*5).toFixed(1)}" y1="${(my-ny*5).toFixed(1)}" x2="${(mx+nx*5).toFixed(1)}" y2="${(my+ny*5).toFixed(1)}"/><text class="qb-st" x="${(mx+nx*14).toFixed(1)}" y="${(my+ny*14).toFixed(1)}">${esc(m.t)}</text>`)});
  if(u.hl)s.push(u.hl);
- B.pts.forEach(p=>{const o=labOff(B,p),sel=u.sel.includes(p.n);s.push(`<circle class="qb-p${sel?' on':''}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${sel?6:4}"/>${p.n?`<text class="qb-pl" x="${o.x.toFixed(1)}" y="${o.y.toFixed(1)}">${esc(p.n)}</text>`:''}`)});
+ if(u.rub)s.push(`<line class="qb-s qb-ghost" x1="${u.rub.a.x.toFixed(1)}" y1="${u.rub.a.y.toFixed(1)}" x2="${u.rub.x.toFixed(1)}" y2="${u.rub.y.toFixed(1)}"/>`);
+ const big=['join','angle','side','move'].includes(u.tool);
+ B.pts.forEach(p=>{const o=labOff(B,p),sel=u.sel.includes(p.n);s.push(`${big?`<circle class="qb-tgt" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="13"/>`:''}<circle class="qb-p${sel?' on':''}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${sel?7:big?5.5:4}"/>${p.n?`<text class="qb-pl" x="${o.x.toFixed(1)}" y="${o.y.toFixed(1)}">${esc(p.n)}</text>`:''}`)});
  if(u.pen)s.push(`<path class="qb-pen" d="${u.pen}"/>`);
  if(u.kb)s.push(`<g class="qb-cur"><line x1="${u.cx-9}" y1="${u.cy}" x2="${u.cx+9}" y2="${u.cy}"/><line x1="${u.cx}" y1="${u.cy-9}" x2="${u.cx}" y2="${u.cy+9}"/></g>`);
  h.querySelector('.qb-svg g').innerHTML=s.join('')}
 /* ---------- the board ---------- */
 const TOOLS=[['circle','○ Circle','Press where the centre goes and drag out to the size you want.'],['point','• Point','Tap to put a point, then choose its letter. Points jump onto the circle, the centre, crossings and mid-points.'],
- ['join','╱ Join','Tap two points to join them.'],['angle','∠ Mark angle','Tap three points, the vertex in the middle (for ∠ABC: A, then B, then C). Then write what you know.'],
+ ['join','╱ Join','Tap one point, then another, to join them. Or press on a point and drag to the other.'],['angle','∠ Mark angle','Tap three points, the vertex in the middle (for ∠ABC: A, then B, then C). Then write what you know.'],
  ['side','| Mark side','Tap the two ends of a side, then write its length or a letter. Equal sides get the same letter.'],['move','✋ Move','Drag a point to put it right.'],['pen','✎ Pen','Rough work. Asha Ma’am does not check the pen.']];
 function open(card,q){if(card.querySelector('.qb'))return card.querySelector('.qb');
  const fw=card.querySelector('.qfigw');const row=document.createElement('div');row.className='qb-row';fw.parentNode.insertBefore(row,fw);row.appendChild(fw);
@@ -170,25 +172,32 @@ function open(card,q){if(card.querySelector('.qb'))return card.querySelector('.q
   (b,pp)=>{const t=pp.querySelector('.qb-in').value.trim();snapS();B.sid=B.sid.filter(m=>m!=ex);if(b.dataset.del==null&&t)B.sid.push({p:sel.slice(),t});u.sel=[];pop.hidden=true;done();svg.focus({preventScroll:true})})}
  function tap(x,y){const B=st(q),t=u.tool;
   if(t=='point'){const hp=hitPt(B,x,y);if(hp){name(hp,false);return}snapS();const s=snap(B,x,y),p={n:'',x:s.x,y:s.y};B.pts.push(p);render(h,q);name(p,true);return}
-  if(t=='join'||t=='angle'||t=='side'){const hp=hitPt(B,x,y);if(!hp){hint.textContent='Tap on a point.';return}
+  if(t=='join'||t=='angle'||t=='side'){const hp=hitPt(B,x,y,26);if(!hp){hint.textContent=B.pts.length?'That missed the points. Tap on one of the dots.':'There are no points yet. Choose • Point first and put the points.';return}
+   if(!hp.n){hint.textContent='This point has no letter yet. Choose its letter first.';name(hp,false);return}
    if(u.sel[u.sel.length-1]==hp.n)return;u.sel.push(hp.n);render(h,q);
-   if(t=='join'&&u.sel.length==2){const [a,b]=u.sel;if(!B.seg.some(s=>(s[0]==a&&s[1]==b)||(s[0]==b&&s[1]==a))){snapS();B.seg.push([a,b])}u.sel=[];done()}
+   const need=t=='angle'?3:2;if(u.sel.length<need)hint.textContent=`${u.sel.join(', ')} chosen. Now tap the ${t=='angle'&&u.sel.length==1?'vertex (the corner point)':u.sel.length==1?'second point':'third point'}.`;else hint.textContent=(TOOLS.find(x=>x[0]==t)||[])[2];
+   if(t=='join'&&u.sel.length==2){const [a,b]=u.sel;if(!B.seg.some(s=>(s[0]==a&&s[1]==b)||(s[0]==b&&s[1]==a))){snapS();B.seg.push([a,b])}u.sel=[];hint.textContent=`Joined ${a}${b}. `+TOOLS[2][2];done()}
    else if(t=='angle'&&u.sel.length==3)markAng(u.sel);else if(t=='side'&&u.sel.length==2)markSide(u.sel);return}
   if(t=='circle'){if(!u.kbC){u.kbC={x,y};hint.textContent='Now move the cross to the edge of the circle and press Enter.';return}const c=u.kbC;u.kbC=null;const r=Math.hypot(x-c.x,y-c.y);if(r>15){snapS();B.c.push({x:c.x,y:c.y,r});setTool('point')}done()}}
  const xy=e=>{const m=svg.getScreenCTM().inverse(),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const r=p.matrixTransform(m);return{x:Math.max(0,Math.min(W,r.x)),y:Math.max(0,Math.min(H,r.y))}};
  svg.addEventListener('pointerdown',e=>{const p=xy(e),B=st(q);u.kb=false;svg.setPointerCapture(e.pointerId);
   if(u.tool=='circle'){u.drag={c:p,r:0};return}
   if(u.tool=='pen'){u.pen=`M${p.x.toFixed(1)},${p.y.toFixed(1)}`;return}
-  if(u.tool=='move'){const hp=hitPt(B,p.x,p.y);if(hp){snapS();u.drag={p:hp}}return}
+  if(u.tool=='move'){const hp=hitPt(B,p.x,p.y,26);if(hp){snapS();u.drag={p:hp}}return}
+  if(u.tool=='join'){const hp=hitPt(B,p.x,p.y,26);if(hp&&hp.n&&!u.sel.length){u.rub={a:hp,x:p.x,y:p.y,sx:p.x,sy:p.y};return}}
   u.down=p});
- svg.addEventListener('pointermove',e=>{if(!u.drag&&!u.pen)return;const p=xy(e);
+ svg.addEventListener('pointermove',e=>{if(!u.drag&&!u.pen&&!u.rub)return;const p=xy(e);
   if(u.drag&&u.drag.c){u.drag.r=Math.round(Math.hypot(p.x-u.drag.c.x,p.y-u.drag.c.y));render(h,q)}
   else if(u.drag&&u.drag.p){u.drag.p.x=p.x;u.drag.p.y=p.y;render(h,q)}
-  else if(u.pen){u.pen+=` L${p.x.toFixed(1)},${p.y.toFixed(1)}`;render(h,q)}});
+  else if(u.pen){u.pen+=` L${p.x.toFixed(1)},${p.y.toFixed(1)}`;render(h,q)}
+  else if(u.rub){u.rub.x=p.x;u.rub.y=p.y;render(h,q)}});
  svg.addEventListener('pointerup',e=>{const p=xy(e),B=st(q);
   if(u.drag&&u.drag.c){const d=u.drag;u.drag=null;if(d.r>15){snapS();B.c.push({x:d.c.x,y:d.c.y,r:d.r});setTool('point');hint.textContent='Now put the points. '+TOOLS[1][2]}done();return}
   if(u.drag&&u.drag.p){const pt=u.drag.p;u.drag=null;const s=snap(B,pt.x,pt.y,pt.n);pt.x=s.x;pt.y=s.y;done();return}
   if(u.pen){if(u.pen.includes('L')){snapS();B.pen.push(u.pen)}u.pen=null;done();return}
+  if(u.rub){const r=u.rub;u.rub=null;if(Math.hypot(p.x-r.sx,p.y-r.sy)<8){render(h,q);tap(r.sx,r.sy);return}const hp=hitPt(B,p.x,p.y,26);
+   if(hp&&hp!=r.a){if(!hp.n){render(h,q);hint.textContent='This point has no letter yet. Choose its letter first.';name(hp,false);return}const a=r.a.n,b=hp.n;if(!B.seg.some(s=>(s[0]==a&&s[1]==b)||(s[0]==b&&s[1]==a))){snapS();B.seg.push([a,b])}hint.textContent=`Joined ${a}${b}. `+TOOLS[2][2];done();return}
+   render(h,q);hint.textContent='Let go on the second point to join.';return}
   if(u.down){u.down=null;tap(p.x,p.y)}});
  svg.addEventListener('keydown',e=>{const k=e.key,stp=e.shiftKey?1:6;
   if(k.startsWith('Arrow')){e.preventDefault();u.kb=true;if(k=='ArrowLeft')u.cx-=stp;if(k=='ArrowRight')u.cx+=stp;if(k=='ArrowUp')u.cy-=stp;if(k=='ArrowDown')u.cy+=stp;u.cx=Math.max(0,Math.min(W,u.cx));u.cy=Math.max(0,Math.min(H,u.cy));render(h,q);return}
