@@ -136,7 +136,7 @@ body.narrow .ctl button{padding:8px 12px;font-size:14px}
 /* progress, live links, bridges */
 .prog{width:min(96vw,1100px);height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;margin:0 auto 6px}
 .prog i{display:block;height:100%;width:0;background:var(--mar);transition:width .5s}
-.t .live{display:inline-block;margin-top:1.6cqw;padding:.9cqw 2.4cqw;border-radius:5cqw;background:var(--pea);color:#fff;text-decoration:none;font-weight:600;font-size:2.3cqw}
+.t .live{display:inline-block;align-self:flex-start;width:max-content;margin-top:1.6cqw;padding:.9cqw 2.4cqw;border-radius:5cqw;background:var(--pea);color:#fff;text-decoration:none;font-weight:600;font-size:2.3cqw}
 .t .kick .live.sm{float:right;margin:0;padding:.4cqw 1.6cqw;font-size:1.9cqw;letter-spacing:0;text-transform:none}
 .t .live:hover,.t .live:focus-visible{background:var(--ink);outline:none}
 .t .bridge{margin:2cqw 0 0;font-family:'Baloo 2';font-weight:800;font-size:3cqw;color:var(--kum);line-height:1.2}
@@ -191,6 +191,39 @@ body.narrow .t .kick .live.sm{font-size:2.9cqw}body.narrow .t .live{font-size:3.
 body.narrow .t dl.ev dt{font-size:4cqw}body.narrow .t dl.ev dd{font-size:3.7cqw}
 body.narrow .tlg{gap:3cqw}body.narrow .tlg figcaption{font-size:2.9cqw}body.narrow .tlg figcaption b{font-size:3.4cqw}
 body.narrow .evp .tiles{grid-template-columns:1fr 1fr}body.narrow .evp .tiles b{font-size:6.4cqw}body.narrow .evp .tiles span{font-size:2.9cqw}
+
+/* compact book */
+#tocList{list-style:none;padding:0;margin:2cqw 0 0;counter-reset:tc}
+#tocList li{counter-increment:tc;position:relative;padding:1.1cqw 0 1.1cqw 6cqw;border-bottom:1px dashed rgba(18,53,59,.18);cursor:pointer}
+#tocList li::before{content:counter(tc);position:absolute;left:0;top:.9cqw;font-family:'Baloo 2';font-weight:800;font-size:4cqw;color:var(--mar);line-height:1}
+#tocList li b{display:block;font-family:'Baloo 2';font-size:3cqw;line-height:1.1;color:var(--ink)}
+#tocList li small{display:block;font-size:1.75cqw;line-height:1.3;color:#4d5f63;margin-top:.3cqw}
+#tocList li:hover b{color:var(--kum)}
+.t .read{margin:-.6cqw 0 0;font-size:2cqw;color:var(--kum);font-weight:600}
+.t ol.probs{padding-left:3.4cqw;margin:.6cqw 0 0}.t ol.probs li{margin-bottom:.8cqw}.t ol.probs li::marker{color:var(--kum);font-weight:800}
+.t ol.qs{margin-bottom:1.4cqw}
+.t ul.courses{list-style:none;padding:0;margin:1cqw 0 1.4cqw}.t ul.courses li{background:#fff;border-left:1cqw solid var(--pea);border-radius:1.2cqw;padding:1cqw 1.6cqw;margin-bottom:1cqw;line-height:1.25}
+.t ul.courses b{display:block;font-size:2.45cqw}.t ul.courses span{display:block;font-size:1.9cqw;color:#4d5f63}
+.t ul.addie{list-style:none;padding:0;margin:0 0 1.4cqw}.t ul.addie li{padding:.7cqw 0;border-bottom:1px dashed rgba(18,53,59,.15);line-height:1.3}
+.t ul.addie b{display:inline-block;width:13cqw;color:var(--pea);font-family:'Baloo 2';font-size:2.8cqw}.t ul.addie li:last-child b{color:var(--kum)}
+.t ol.steps{padding-left:3.6cqw;margin:0 0 1.4cqw}.t ol.steps li{margin-bottom:1cqw;line-height:1.35}.t ol.steps li::marker{font-family:'Baloo 2';font-weight:800;color:var(--kum)}
+.page.cards{background:var(--paper);overflow:hidden}.page.cards .pn{position:absolute;bottom:2cqw;right:4.4cqw;font-size:2cqw;opacity:.55}.page.cards .cw{position:absolute;inset:4cqw 4.4cqw 5.4cqw;display:flex;flex-direction:column;gap:1.6cqw}
+.page.cards .kick{font-size:2cqw;letter-spacing:.2cqw;text-transform:uppercase;color:var(--kum);font-weight:600}
+.page.cards h2{font-family:'Baloo 2';font-weight:800;font-size:5.4cqw;line-height:1;margin:0 0 .4cqw;color:var(--ink)}
+.cd{display:flex;gap:2cqw;align-items:stretch;background:#fff;border-radius:1.8cqw;box-shadow:0 .5cqw 1.8cqw rgba(18,53,59,.14);overflow:hidden;flex:1;min-height:0}
+.cd img{width:22cqw;object-fit:cover;flex:none}
+.cd>div{padding:1.1cqw 1.6cqw 1cqw 0;display:flex;flex-direction:column;justify-content:center;line-height:1.25}
+.cd i{font-style:normal;font-family:'Baloo 2';font-weight:800;font-size:2cqw;color:#fff;background:var(--kum);border-radius:50%;width:3.2cqw;height:3.2cqw;display:inline-grid;place-items:center;margin-bottom:.3cqw}
+.cd b{font-family:'Baloo 2';font-size:3cqw;line-height:1.05;color:var(--ink)}
+.cd p{margin:.5cqw 0 0;font-size:2.15cqw}.cd .was{color:#5b6b6f}.cd .now{color:var(--pea);font-weight:600}.cd .ap{color:var(--kum);font-size:1.75cqw;font-weight:600;text-transform:uppercase;letter-spacing:.05cqw}
+.cfoot{margin:.2cqw 0 0;font-family:'Baloo 2';font-weight:800;font-size:2.8cqw;line-height:1.15;color:var(--kum)}
+
+.back .tag{font-family:'Baloo 2';font-weight:800;color:var(--mar);font-size:3.4cqw;line-height:1.15;margin:1.6cqw 0}
+body.narrow #tocList li b{font-size:4.6cqw}body.narrow #tocList li small{font-size:2.8cqw}body.narrow #tocList li::before{font-size:6cqw}body.narrow #tocList li{padding-left:8cqw}
+body.narrow .page.cards h2{font-size:7cqw}body.narrow .page.cards .kick{font-size:3cqw}body.narrow .cd img{width:30cqw}body.narrow .cd b{font-size:4cqw}body.narrow .cd p{font-size:2.9cqw}body.narrow .cd .ap{font-size:2.5cqw}body.narrow .cd i{font-size:3cqw;width:4.8cqw;height:4.8cqw}body.narrow .cfoot{font-size:4.2cqw}
+body.narrow .t ul.courses b{font-size:3.7cqw}body.narrow .t ul.courses span{font-size:2.9cqw}body.narrow .t ul.addie b{font-size:4.2cqw;width:19cqw}body.narrow .t .read{font-size:3cqw}
+body.narrow .back .tag{font-size:5cqw}
+.txtv .tcards li{margin-bottom:8px}
 </style>
 </head>
 <body>
