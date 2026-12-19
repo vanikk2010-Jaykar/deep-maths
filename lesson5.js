@@ -72,7 +72,8 @@ Object.assign(WHEN,{
 
 /* steps of the new lesson; each belongs to one of the four moves */
 const L5M=[['wonder','Wonder','Where we meet it'],['try','Try','Find it yourself'],['why','Why','Why it is true'],['use','Use','How do I know?']];
-const L5S={connect:['wonder','Where we meet it','Look at the picture. Then think about the big question.'],
+const L5S={feel:['wonder','Feel it first','Play with it before you read anything. The rule will come to you.'],
+ connect:['wonder','Where we meet it','Look at the picture. Then think about the big question.'],
  explore:['try','Try it first','Try it before you know the rule. A guess is fine.'],
  hands:['try','With your hands','Do this with your hands. Then go on.'],
  discover:['try','Find the pattern','Drag the figure. What changes? What stays the same?'],
@@ -96,7 +97,7 @@ const L5S={connect:['wonder','Where we meet it','Look at the picture. Then think
 
 /* the core path: about nine steps every child does (a lesson shows the
    label step or the given step, never both). The rest are "go deeper". */
-const L5CORE=['connect','discover','understand','label','given','rules','proof','mistakes','when','apply'];
+const L5CORE=['feel','connect','discover','understand','label','given','rules','proof','mistakes','when','apply'];
 
 /* the new shape is on for the chapters listed here */
 const L5_ON=()=>typeof TPK=='undefined'||['circles','sav7'].includes(TPK.cur);
@@ -109,6 +110,7 @@ function lessonBody5(n,i){const k='m'+n+'c'+(i+1),D=(typeof DL!='undefined'&&DL[
  const goals=SP?null:D&&D.chk;
  const mis=(typeof MISC!='undefined'?MISC:[]).filter(x=>(x.c||[]).includes(k));
  const st={
+  feel:typeof m3dFor=='function'?m3dFor(k):'',
   connect:hk||'',
   explore:BK?lw('build',`data-k="${k}"`):SP?lw('dkPuzzle'):D?lw('dlPuzzle'):'',
   hands:H?`<div class="hand"><p class="hand-need"><b>You need:</b> ${H.need}</p><ol class="hand-do">${H.do.map(x=>`<li>${x}</li>`).join('')}</ol>

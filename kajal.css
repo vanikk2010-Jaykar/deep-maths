@@ -2,6 +2,7 @@
    Kajal is never a flat block: it flows a little into neel, the way kajal looks on skin.
    Big surfaces get the full gradient with a soft haldi glow; small parts get a quiet one. */
 :root{
+ --grass:#5B8A47;--grass-2:#4E7A3D;--pitch-soil:#C9A66B;--water:#4A7FA8;--paper-2:#EFE7D8;
  --kajal:#2A2433;--kajal-2:#3B3350;--neel:#34507A;
  --kajal-g:linear-gradient(135deg,#2A2433 0%,#352C46 55%,#3A4566 100%);
  --kajal-g-big:radial-gradient(120% 150% at 100% 0%,rgba(212,160,42,.20) 0%,rgba(212,160,42,0) 42%),linear-gradient(125deg,#241F2D 0%,#2F2840 45%,#34507A 135%);
@@ -28,3 +29,21 @@
 .btn:not(.alt):not(.ghost):not(.ghost2):not(.glow):not(.good):not(.bad):not(.on){box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 12px -6px rgba(42,36,51,.55)}
 .btn:not(.alt):not(.ghost):not(.ghost2):not(.glow):not(.good):not(.bad):not(.on):active{box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
 @media (prefers-reduced-motion:no-preference){.btn,.pill,.qb-steps button{transition:filter .15s,box-shadow .15s}.btn:not(.alt):not(.ghost):not(.ghost2):not(.glow):not(.good):not(.bad):not(.on):hover{filter:brightness(1.12)}}
+
+/* ===== Feel it first: the 3D moments (desktop) ===== */
+.m3d-note{margin:0 0 8px;font-size:.88rem;color:var(--mute)}
+.g3{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:16px;align-items:start}
+.g3-stage{position:sticky;top:84px;border-radius:16px;overflow:hidden;background:var(--kajal-g-big)}
+.g3-cv{width:100%;outline:none;cursor:grab}.g3-cv:focus-visible{box-shadow:inset 0 0 0 3px var(--marigold)}.g3-cv canvas{display:block}
+.g3-hud{position:absolute;left:12px;top:12px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.92);color:var(--ink);display:flex;flex-direction:column;min-width:150px}
+.g3-hud span{font-size:.78rem;color:var(--mute)}.g3-hud b{font:700 1.7rem 'Baloo 2',Lexend,sans-serif;line-height:1.1}.g3-hud small{font-size:.78rem}
+.g3-view{position:absolute;right:12px;top:12px;display:flex;gap:6px}.g3-walk{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+.g3-side{background:var(--paper,#fff);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;font-size:.95rem}
+.g3-steps{margin:0;padding-left:0;list-style:none;display:grid;gap:12px}.g3-steps li{padding:10px 12px;border-radius:12px;background:var(--plum-t)}
+.g3-steps li.ok{background:color-mix(in srgb,var(--ok) 9%,#fff)}.g3-steps li>b:first-child{display:block;margin-bottom:4px}
+.g3-notes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.g3-notes span{background:#fff;border-radius:99px;padding:3px 10px;border:1px solid var(--rule)}
+.g3-q{margin:10px 0 6px}.g3-no{color:var(--no);margin:6px 0 0}.g3-rule{margin:8px 0 0;padding:8px 10px;border-left:4px solid var(--marigold);background:#fff;border-radius:8px}
+.g3-done{color:var(--ok);font-weight:600;margin:8px 0 0}.g3-in{display:flex;align-items:center;gap:8px;margin:8px 0}.g3-in input[type=range]{flex:1}
+.g3-sum{width:80px;font:500 1rem Lexend,sans-serif;padding:5px 8px;border:1.5px solid var(--rule);border-radius:8px}
+.m3d-off{padding:24px;color:#fff}
+@media (max-width:980px){.g3{grid-template-columns:1fr}}
