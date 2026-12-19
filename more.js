@@ -18,7 +18,7 @@ const longLine=(p,u,col,w=4,L=320,ex='')=>G.seg(sub(p,mul(u,L)),add(p,mul(u,L)),
 const commonTangents=(c1,r1,c2,r2)=>{const D=sub(c2,c1),d=dist(c1,c2),out=[];if(d<1e-6)return out;const u=mul(D,1/d),pr=[-u[1],u[0]];
  [[1,1,'outer'],[1,-1,'inner']].forEach(([e1,e2,kind])=>{const a=(e2*r2-e1*r1)/d;if(Math.abs(a)>1+1e-9)return;const s=Math.sqrt(Math.max(0,1-a*a));
   (s<1e-6?[1]:[1,-1]).forEach(sg=>{const n=add(mul(u,a),mul(pr,sg*s));const p1=sub(c1,mul(n,e1*r1)),p2=sub(c2,mul(n,e2*r2));out.push({p1,p2,n,kind})})});return out};
-const drawCT=(c1,r1,c2,r2)=>commonTangents(c1,r1,c2,r2).map(t=>{let dir=sub(t.p2,t.p1);if(dist(t.p1,t.p2)<1)dir=[-t.n[1],t.n[0]];const u=unit(dir);return G.seg(sub(t.p1,mul(u,90)),add(t.p2,mul(u,90)),1,t.kind=='outer'?CK.tan:'#F4634E',3.5)}).join('');
+const drawCT=(c1,r1,c2,r2)=>commonTangents(c1,r1,c2,r2).map(t=>{let dir=sub(t.p2,t.p1);if(dist(t.p1,t.p2)<1)dir=[-t.n[1],t.n[0]];const u=unit(dir);return G.seg(sub(t.p1,mul(u,90)),add(t.p2,mul(u,90)),1,t.kind=='outer'?CK.tan:'#B5414F',3.5)}).join('');
 const ctCount=(d,r1,r2)=>{const R=Math.max(r1,r2),r=Math.min(r1,r2),e=0.04;if(d>r1+r2+e)return 4;if(Math.abs(d-(r1+r2))<=e)return 3;if(d>R-r+e)return 2;if(Math.abs(d-(R-r))<=e&&d>e)return 1;return 0};
 const ctWord=n=>['one circle is inside the other — no common tangent','touching from inside — 1 common tangent','crossing at two points — 2 common tangents','touching from outside — 3 common tangents','apart — 4 common tangents'][n];
 
@@ -30,14 +30,14 @@ MV.m4c7={title:'The common chord of two circles',steps:[
  {c:'So the line of centres OO′ meets AB at <b>90°</b> and cuts it <b>in half</b> at M.',d:1.6},
  {c:'Example: radii 13 and 15, common chord 24. Half chord = 12. OM = √(13² − 12²) = 5, O′M = √(15² − 12²) = 9, so OO′ = 5 + 9 = <b>14</b>.',d:1.6}],keys:[3,4],
  draw:(k,t,p)=>{const c1=[185,165],c2=[305,165],r1=104,r2=120;const A=[c1[0]+(r1*r1-r2*r2+120*120)/(2*120),0];A[1]=165-Math.sqrt(r1*r1-(A[0]-c1[0])**2);const B=[A[0],330-A[1]],M=[A[0],165];
-  let s=K.circle(c1,r1,1)+K.circle(c2,r2,1,'#C084FC')+K.cen(c1,1,'O')+G.dot(c2,CK.ink,6)+G.t([c2[0]+16,c2[1]+18],'O′',CK.ink,16);
+  let s=K.circle(c1,r1,1)+K.circle(c2,r2,1,'#7489AB')+K.cen(c1,1,'O')+G.dot(c2,CK.ink,6)+G.t([c2[0]+16,c2[1]+18],'O′',CK.ink,16);
   s+=G.seg(A,B,p(0),CK.chord,6)+G.fade(G.t(add(A,[12,-6]),'A',CK.ink,17)+G.t(add(B,[12,10]),'B',CK.ink,17),p(0));
-  if(k>=1)s+=G.seg(c1,A,p(1),CK.rad,3.5)+G.seg(c1,B,p(1),CK.rad,3.5)+G.seg(c2,A,p(1),'#C084FC',3.5)+G.seg(c2,B,p(1),'#C084FC',3.5)+G.fade(G.tick(c1,A,1,CK.rad)+G.tick(c1,B,1,CK.rad)+G.tick(c2,A,2,'#A855F7')+G.tick(c2,B,2,'#A855F7'),p(1));
+  if(k>=1)s+=G.seg(c1,A,p(1),CK.rad,3.5)+G.seg(c1,B,p(1),CK.rad,3.5)+G.seg(c2,A,p(1),'#7489AB',3.5)+G.seg(c2,B,p(1),'#7489AB',3.5)+G.fade(G.tick(c1,A,1,CK.rad)+G.tick(c1,B,1,CK.rad)+G.tick(c2,A,2,'#4F6890')+G.tick(c2,B,2,'#4F6890'),p(1));
   if(k>=2)s+=G.seg([A[0]-140,165],[A[0]+160,165],p(2),CK.ang,3,'stroke-dasharray="8 6"');
   if(k>=3)s+=G.fade(G.right(M,B,c2,14)+G.tick(A,M,3,CK.ang)+G.tick(M,B,3,CK.ang)+G.t(add(M,[-14,20]),'M',CK.ink,16),p(3));
-  if(k>=4)s+=G.fade(G.tag([110,36],'OM = 5',CK.rad)+G.tag([370,36],'O′M = 9','#A855F7')+G.tag([240,300],'OO′ = 5 + 9 = 14',CK.ink),p(4));return s}};
+  if(k>=4)s+=G.fade(G.tag([110,36],'OM = 5',CK.rad)+G.tag([370,36],'O′M = 9','#4F6890')+G.tag([240,300],'OO′ = 5 + 9 = 14',CK.ink),p(4));return s}};
 WG.v4_7=h=>{const {svg,rd}=mk(h,{w:460,h:300,controls:rng('r1','Radius of circle 1 (cm)',4,9,6.5,0.5,' cm')+rng('r2','Radius of circle 2 (cm)',4,9,7.5,0.5,' cm')+rng('d','Distance between centres (cm)',2,15,7,0.5,' cm')});
- live(h,v=>{const k=14,c1=[230-v.d*k/2,150],c2=[230+v.d*k/2,150],r1=v.r1*k,r2=v.r2*k,d=v.d*k;let s=K.circle(c1,r1,1)+K.circle(c2,r2,1,'#C084FC')+G.dot(c1)+G.dot(c2)+G.seg(c1,c2,1,CK.ink,2.5);
+ live(h,v=>{const k=14,c1=[230-v.d*k/2,150],c2=[230+v.d*k/2,150],r1=v.r1*k,r2=v.r2*k,d=v.d*k;let s=K.circle(c1,r1,1)+K.circle(c2,r2,1,'#7489AB')+G.dot(c1)+G.dot(c2)+G.seg(c1,c2,1,CK.ink,2.5);
   if(d<r1+r2&&d>Math.abs(r1-r2)){const a=(r1*r1-r2*r2+d*d)/(2*d),hh=Math.sqrt(r1*r1-a*a),M=[c1[0]+a,150],A=[M[0],150-hh],B=[M[0],150+hh];s+=G.seg(A,B,1,CK.chord,5)+G.right(M,B,c2,11)+G.tick(A,M,1,CK.ang)+G.tick(M,B,1,CK.ang);svg.innerHTML=s;
    rd.innerHTML=`common chord AB = <b>${(2*hh/k).toFixed(2)} cm</b>, cut in half at M (each half ${(hh/k).toFixed(2)} cm)<br>OM = ${(a/k).toFixed(2)} cm, O′M = ${((d-a)/k).toFixed(2)} cm ${chip('OO′ ⟂ AB, always',true)}`}else{svg.innerHTML=s;rd.innerHTML=chip('the circles do not cross — no common chord. Change the distance.',false)}})};
 /* ---------- M7 c7 · a line at 90° to a radius is a tangent ---------- */
@@ -61,8 +61,8 @@ MV.m7c8={title:'Only two tangents can be parallel to a line',steps:[
  {c:'Now slide a copy downwards: it just touches at the bottom. That is a second tangent.',d:3},
  {c:'Any other parallel line either cuts the circle or misses it. So there are <b>only two</b> tangents parallel to a given line — one on each side, at the two ends of a diameter.',d:1.4}],keys:[3],
  draw:(k,t,p)=>{const R=100,ang=-20,u=[Math.cos(rad(ang)),-Math.sin(rad(ang))],n=[-u[1],u[0]];let s=K.circle(O,R,1)+K.cen(O);const base=add(O,mul(n,30));s+=longLine(base,u,CK.chord,4,260);
-  const off=d=>add(O,mul(n,d));if(k>=1){const d=k==1?30-(130*ease(t)):-R;const L=off(d);s+=longLine(L,u,Math.abs(d+R)<.5?CK.tan:'#94A3B8',4,260);if(Math.abs(d+R)<.5)s+=G.dot(L,CK.ang,6)}
-  if(k>=2){const d=k==2?30+70*ease(t):R;const L=off(d);s+=longLine(L,u,Math.abs(d-R)<.5?CK.tan:'#94A3B8',4,260);if(Math.abs(d-R)<.5)s+=G.dot(L,CK.ang,6)}
+  const off=d=>add(O,mul(n,d));if(k>=1){const d=k==1?30-(130*ease(t)):-R;const L=off(d);s+=longLine(L,u,Math.abs(d+R)<.5?CK.tan:'#A39BA8',4,260);if(Math.abs(d+R)<.5)s+=G.dot(L,CK.ang,6)}
+  if(k>=2){const d=k==2?30+70*ease(t):R;const L=off(d);s+=longLine(L,u,Math.abs(d-R)<.5?CK.tan:'#A39BA8',4,260);if(Math.abs(d-R)<.5)s+=G.dot(L,CK.ang,6)}
   if(k>=3)s+=G.dash(off(-R),off(R),p(3),CK.ang)+G.fade(G.tag([240,26],'exactly two parallel tangents',CK.tan),p(3));return s}};
 WG.v7_8=h=>{const {svg,rd}=mk(h,{w:440,h:300,controls:rng('a','Turn the secant',0,180,25,1,'°')});const c=[220,150],R=90;
  live(h,v=>{const u=[Math.cos(rad(v.a)),-Math.sin(rad(v.a))],n=[-u[1],u[0]];svg.innerHTML=K.circle(c,R,1)+K.cen(c)+longLine(add(c,mul(n,35)),u,CK.chord,4,300)+longLine(add(c,mul(n,R)),u,CK.tan,4,300)+longLine(add(c,mul(n,-R)),u,CK.tan,4,300)+G.dot(add(c,mul(n,R)),CK.ang,6)+G.dot(add(c,mul(n,-R)),CK.ang,6)+G.dash(add(c,mul(n,R)),add(c,mul(n,-R)),1,CK.ang);
@@ -74,12 +74,12 @@ MV.m7c9={title:'Circles that touch each other',steps:[
  {c:'The touching point P lies on the line joining the centres. So OO′ = OP + PO′ = <b>4 + 3 = 7 cm</b>. Touching from <b>outside</b>: distance = <b>sum</b> of the radii.',d:1.6},
  {c:'Now put a small circle of radius 1.5 cm <b>inside</b> the 4 cm circle so they touch at P.',d:2.6},
  {c:'Again P is on the line of centres, but now OO′ = OP − O′P = 4 − 1.5 = <b>2.5 cm</b>. Touching from <b>inside</b>: distance = <b>difference</b> of the radii.',d:1.4}],keys:[2,4],
- draw:(k,t,p)=>{let s='';const r1=72,r2=54;if(k<=2){const x2=k==0?400:k==1?400-(400-(130+r1+r2))*ease(t):130+r1+r2,c1=[130,165],c2=[x2,165];s+=K.circle(c1,r1,1)+K.circle(c2,r2,1,'#C084FC')+K.cen(c1,1,'O')+G.dot(c2,CK.ink,6)+G.t([c2[0]+14,c2[1]+18],'O′',CK.ink,16)+G.seg(c1,on(c1,r1,100),1,CK.rad,3)+K.len(c1,on(c1,r1,100),'4 cm',CK.rad,-14)+G.seg(c2,on(c2,r2,80),1,'#A855F7',3)+K.len(c2,on(c2,r2,80),'3 cm','#A855F7',14);
+ draw:(k,t,p)=>{let s='';const r1=72,r2=54;if(k<=2){const x2=k==0?400:k==1?400-(400-(130+r1+r2))*ease(t):130+r1+r2,c1=[130,165],c2=[x2,165];s+=K.circle(c1,r1,1)+K.circle(c2,r2,1,'#7489AB')+K.cen(c1,1,'O')+G.dot(c2,CK.ink,6)+G.t([c2[0]+14,c2[1]+18],'O′',CK.ink,16)+G.seg(c1,on(c1,r1,100),1,CK.rad,3)+K.len(c1,on(c1,r1,100),'4 cm',CK.rad,-14)+G.seg(c2,on(c2,r2,80),1,'#4F6890',3)+K.len(c2,on(c2,r2,80),'3 cm','#4F6890',14);
    if(k==2){const P=[130+r1,165];s+=G.seg(c1,c2,1,CK.ink,3)+G.pop(G.dot(P,CK.ang,7),p(2),P)+G.t([P[0],P[1]+24],'P',CK.ang,17)+G.fade(G.tag([240,290],'OO′ = 4 + 3 = 7 cm',CK.ink),p(2))}}
-  else{const c1=[240,165],R1=120,R2=45,cx=k==3?lerp(240,240+R1-R2,ease(t)):240+R1-R2;s+=K.circle(c1,R1,1)+K.cen(c1,1,'O')+K.circle([cx,165],R2,1,'#C084FC')+G.dot([cx,165],CK.ink,6)+G.t([cx,190],'O′',CK.ink,16);
+  else{const c1=[240,165],R1=120,R2=45,cx=k==3?lerp(240,240+R1-R2,ease(t)):240+R1-R2;s+=K.circle(c1,R1,1)+K.cen(c1,1,'O')+K.circle([cx,165],R2,1,'#7489AB')+G.dot([cx,165],CK.ink,6)+G.t([cx,190],'O′',CK.ink,16);
    if(k>=4){const P=[240+R1,165];s+=G.seg(c1,P,1,CK.ink,3)+G.pop(G.dot(P,CK.ang,7),p(4),P)+G.t([P[0]+14,P[1]-12],'P',CK.ang,17)+G.fade(G.tag([240,26],'OO′ = 4 − 1.5 = 2.5 cm',CK.ink)+K.len(c1,on(c1,R1,120),'4 cm',CK.rad,-14),p(4))}}return s}};
 WG.v7_9=h=>{const {svg,rd}=mk(h,{w:460,h:300,controls:rng('r1','Radius of circle 1 (cm)',2,6,4,0.5,' cm')+rng('r2','Radius of circle 2 (cm)',1,6,3,0.5,' cm')+rng('d','Distance between centres (cm)',0,12,7,0.5,' cm')});
- live(h,v=>{const k=20,c1=[150,150],c2=[150+v.d*k,150];svg.innerHTML=K.circle(c1,v.r1*k,1)+K.circle(c2,v.r2*k,1,'#C084FC')+G.dot(c1)+G.dot(c2)+G.seg(c1,c2,1,CK.ink,2.5)+G.t([c1[0]-4,c1[1]+20],'O',CK.ink,15)+G.t([c2[0]+4,c2[1]+20],'O′',CK.ink,15);
+ live(h,v=>{const k=20,c1=[150,150],c2=[150+v.d*k,150];svg.innerHTML=K.circle(c1,v.r1*k,1)+K.circle(c2,v.r2*k,1,'#7489AB')+G.dot(c1)+G.dot(c2)+G.seg(c1,c2,1,CK.ink,2.5)+G.t([c1[0]-4,c1[1]+20],'O',CK.ink,15)+G.t([c2[0]+4,c2[1]+20],'O′',CK.ink,15);
   const s=v.r1+v.r2,df=Math.abs(v.r1-v.r2);let msg=Math.abs(v.d-s)<0.01?chip('d = r₁ + r₂ → touching from OUTSIDE',true):Math.abs(v.d-df)<0.01&&v.d>0?chip('d = r₁ − r₂ → touching from INSIDE',true):v.d>s?chip('d > r₁ + r₂ → apart',undefined):v.d<df?chip('d < r₁ − r₂ → one inside the other',undefined):chip('crossing at two points',undefined);
   rd.innerHTML=`d = <b>${v.d} cm</b><br>r₁ + r₂ = ${s}<br>r₁ − r₂ = ${df}<br>${msg}<br><small>Try to make them touch from outside, then from inside.</small>`})};
 /* ---------- M7 c10 · common tangents ---------- */
@@ -90,9 +90,9 @@ MV.m7c10={title:'How many tangents can two circles share?',steps:[
  {c:'Closer: the small circle <b>touches from inside</b>. Only <b>1</b> common tangent, at the touching point.',d:3},
  {c:'Fully inside: <b>0</b>. Apart 4<br>Touching outside 3<br>Crossing 2<br>Touching inside 1<br>Inside 0.',d:2.4}],keys:[4],
  draw:(k,t,p)=>{const r1=80,r2=45,stops=[210,r1+r2,80,r1-r2,12];const d=k==0?stops[0]:lerp(stops[k-1],stops[k],ease(t));const c1=[180,160],c2=[180+d,160];
-  let s=drawCT(c1,r1,c2,r2)+K.circle(c1,r1,1)+K.circle(c2,r2,1,'#C084FC')+G.dot(c1)+G.dot(c2);const n=ctCount(d/20,r1/20,r2/20);s+=G.tag([240,26],n+' common tangent'+(n==1?'':'s'),n?CK.tan:CK.mute);return s}};
+  let s=drawCT(c1,r1,c2,r2)+K.circle(c1,r1,1)+K.circle(c2,r2,1,'#7489AB')+G.dot(c1)+G.dot(c2);const n=ctCount(d/20,r1/20,r2/20);s+=G.tag([240,26],n+' common tangent'+(n==1?'':'s'),n?CK.tan:CK.mute);return s}};
 WG.v7_10=h=>{const {svg,rd}=mk(h,{w:460,h:300,controls:rng('d','Distance between centres (cm)',0,12,9,0.25,' cm')});const k=20,r1=4,r2=2.25,c1=[150,150];
- live(h,v=>{const c2=[150+v.d*k,150];svg.innerHTML=drawCT(c1,r1*k,c2,r2*k)+K.circle(c1,r1*k,1)+K.circle(c2,r2*k,1,'#C084FC')+G.dot(c1)+G.dot(c2);const n=ctCount(v.d,r1,r2);rd.innerHTML=`radii 4 cm and 2.25 cm<br>d = <b>${v.d} cm</b><br>${chip(ctWord(n),true)}<br><small>Try d = 6.25 (touch outside) and d = 1.75 (touch inside).</small>`})};
+ live(h,v=>{const c2=[150+v.d*k,150];svg.innerHTML=drawCT(c1,r1*k,c2,r2*k)+K.circle(c1,r1*k,1)+K.circle(c2,r2*k,1,'#7489AB')+G.dot(c1)+G.dot(c2);const n=ctCount(v.d,r1,r2);rd.innerHTML=`radii 4 cm and 2.25 cm<br>d = <b>${v.d} cm</b><br>${chip(ctWord(n),true)}<br><small>Try d = 6.25 (touch outside) and d = 1.75 (touch inside).</small>`})};
 /* ---------- M7 c11 · circle inside a triangle ---------- */
 MV.m7c11={title:'The circle inside a triangle: Area = r × s',steps:[
  {c:'A circle sits inside triangle ABC, touching all three sides. Its centre is I and its radius is r.',d:1.8},
@@ -104,7 +104,7 @@ MV.m7c11={title:'The circle inside a triangle: Area = r × s',steps:[
   const ft=(P,Q)=>{const u=unit(sub(Q,P));return add(P,mul(u,dot(sub(I,P),u)))};const D=ft(B,C),E=ft(C,A),F=ft(A,B),r=dist(I,D);
   let s=`<polygon points="${pts([A,B,C])}" fill="none" stroke="${CK.chord}" stroke-width="4" stroke-linejoin="round"/>`+K.circle(I,r,p(0))+G.dot(I)+G.t(add(I,[12,-10]),'I',CK.ink,16)+G.t(add(A,[0,-14]),'A',CK.ink,17)+G.t(add(B,[-14,8]),'B',CK.ink,17)+G.t(add(C,[14,8]),'C',CK.ink,17);
   if(k>=1)[D,E,F].forEach(Q=>{s+=G.seg(I,Q,p(1),CK.rad,3.5)});if(k>=1)s+=G.fade(G.right(D,I,C,11)+G.right(E,I,A,11)+G.right(F,I,B,11)+K.len(I,D,'r',CK.rad,12),p(1));
-  if(k>=2){const cols=['#F59E0B','#10B981','#7C3AED'];[[B,C],[C,A],[A,B]].forEach((pq,i)=>s+=G.fade(G.fillp([I,pq[0],pq[1]],cols[i],.22),clamp(p(2)*3-i,0,1)));s+=G.seg(I,A,p(2),'#64748B',2)+G.seg(I,B,p(2),'#64748B',2)+G.seg(I,C,p(2),'#64748B',2)}
+  if(k>=2){const cols=['#D4A02A','#2C7A78','#34507A'];[[B,C],[C,A],[A,B]].forEach((pq,i)=>s+=G.fade(G.fillp([I,pq[0],pq[1]],cols[i],.22),clamp(p(2)*3-i,0,1)));s+=G.seg(I,A,p(2),'#6B6372',2)+G.seg(I,B,p(2),'#6B6372',2)+G.seg(I,C,p(2),'#6B6372',2)}
   if(k>=3)s+=G.fade(G.tag([360,40],'Area = r × s',CK.ink,'#fff',17),p(3));if(k>=4)s+=G.fade(K.len(B,C,'14',CK.chord,-14)+K.len(C,A,'15',CK.chord,-14)+K.len(A,B,'13',CK.chord,-14)+G.tag([360,80],'r = 84 ÷ 21 = 4',CK.rad),p(4));return s}};
 WG.v7_11=h=>{const {svg,rd}=mk(h,{w:460,h:300,controls:rng('a','Side a = BC (cm)',4,14,14,1,' cm')+rng('b','Side b = CA (cm)',4,14,15,1,' cm')+rng('c','Side c = AB (cm)',4,14,13,1,' cm')});
  live(h,v=>{const {a,b,c}=v;if(a+b<=c||a+c<=b||b+c<=a){svg.innerHTML='';rd.innerHTML=chip('These sides can’t make a triangle (two sides must add to more than the third).',false);return}
@@ -170,7 +170,7 @@ MV.tool1={title:'Pythagoras',steps:[
  {c:'9 + 16 = 25! The two small squares together equal the big one.',d:1.6},
  {c:'<b>(hypotenuse)² = (side)² + (side)²</b>. In circles you use it with a radius as the hypotenuse — for chords and tangents.',d:1}],keys:[3],
  draw:(k,t,p)=>{const u=27,B=[150,178],C=[150+4*u,178],A=[150,178-3*u];let s=tri([A,B,C])+G.right(B,A,C,12)+lab([A,B,C],'ABC',[200,200])+K.len(A,B,'3',CK.ink,-14)+K.len(B,C,'4',CK.ink,14)+K.len(C,A,'5',CK.ang,-14);
-  if(k>=1){const sq=(P,Q,col,n)=>{const v=sub(Q,P),nn=[v[1],-v[0]];const R=add(Q,nn),S2=add(P,nn);return G.fade(G.shape([P,Q,R,S2],1,col,col,2,.25)+G.t(mul(add(add(P,Q),add(R,S2)),.25),n,col,18),1)};s+=G.fade(sq(B,A,'#10B981','9')+sq(C,B,'#7C3AED','16')+sq(A,C,'#F59E0B','25'),p(1))}
+  if(k>=1){const sq=(P,Q,col,n)=>{const v=sub(Q,P),nn=[v[1],-v[0]];const R=add(Q,nn),S2=add(P,nn);return G.fade(G.shape([P,Q,R,S2],1,col,col,2,.25)+G.t(mul(add(add(P,Q),add(R,S2)),.25),n,col,18),1)};s+=G.fade(sq(B,A,'#2C7A78','9')+sq(C,B,'#34507A','16')+sq(A,C,'#D4A02A','25'),p(1))}
   if(k>=2)s+=G.pop(G.tag([380,40],'9 + 16 = 25',CK.ink),p(2),[380,40]);return s}};
 MV.tool2={title:'Angles of a triangle',steps:[
  {c:'The three angles of any triangle add up to <b>180°</b> (a straight line).',d:1.8},
@@ -178,9 +178,9 @@ MV.tool2={title:'Angles of a triangle',steps:[
  {c:'The exterior angle = the <b>two far inside angles added together</b>: 50° + 70° = 120°.',d:1.6},
  {c:'Also: angles on a straight line add to 180°, and vertically opposite angles are equal.',d:1}],keys:[0,2],
  draw:(k,t,p)=>{const B=[110,240],C=[300,240],A=[110+190*Math.tan(rad(20))/(Math.tan(rad(20))+Math.tan(rad(20)))*0+175*0.55,240-140];const A2=lineInter(B,[Math.cos(rad(-50)),Math.sin(rad(-50))],C,[Math.cos(rad(180+60)),Math.sin(rad(180+60))])||A;
-  const D=[400,240];let s=tri([A2,B,C])+lab([A2,B,C],'ABC',[200,200])+K.ang(B,C,A2,'50°',1,30)+K.ang(A2,B,C,'70°',1,28,'#7C3AED')+K.ang(C,A2,B,'60°',1,30,'#10B981');
+  const D=[400,240];let s=tri([A2,B,C])+lab([A2,B,C],'ABC',[200,200])+K.ang(B,C,A2,'50°',1,30)+K.ang(A2,B,C,'70°',1,28,'#34507A')+K.ang(C,A2,B,'60°',1,30,'#2C7A78');
   if(k==0)s+=G.fade(G.tag([380,60],'50 + 70 + 60 = 180',CK.ink),p(0));
-  if(k>=1)s+=G.seg(C,D,p(1),CK.chord,4)+K.ang(C,D,A2,k>=2?'120°':'',p(1),34,'#F59E0B');
+  if(k>=1)s+=G.seg(C,D,p(1),CK.chord,4)+K.ang(C,D,A2,k>=2?'120°':'',p(1),34,'#D4A02A');
   if(k>=2)s+=G.pop(G.tag([380,60],'exterior 120° = 50° + 70°',CK.ink),p(2),[380,60]);return s}};
 MV.tool3={title:'Isosceles triangles',steps:[
  {c:'An <b>isosceles</b> triangle has two equal sides (marked with dashes).',d:1.4},
@@ -188,9 +188,9 @@ MV.tool3={title:'Isosceles triangles',steps:[
  {c:'Example: the top angle is 40°. The base angles share 140°, so each is <b>70°</b>.',d:1.6},
  {c:'In circles: <b>two radii</b> always make an isosceles triangle!',d:1}],keys:[1,3],
  draw:(k,t,p)=>{const A=[240,60],B=[160,260],C=[320,260];let s=tri([A,B,C])+lab([A,B,C],'ABC',[240,200])+G.tick(A,B,1,CK.ang)+G.tick(A,C,1,CK.ang);
-  if(k==1){const f=Math.sin(PI*ease(t));s+=`<polygon points="${pts([A,[240,260],[lerp(160,320,f*.98),260]])}" fill="#4F46E5" fill-opacity=".25"/>`}
-  if(k>=1)s+=G.dash(A,[240,260],p(1))+K.ang(B,C,A,k>=2?'70°':'',p(1),30)+K.ang(C,A,B,k>=2?'70°':'',p(1),30);if(k>=2)s+=K.ang(A,B,C,'40°',p(2),34,'#7C3AED');
-  if(k>=3)s+=G.fade(K.circle(A,dist(A,B),1,'#C4B5FD',2,90,'stroke-dasharray="5 6"')+G.tag([400,60],'radius = radius',CK.rad),p(3));return s}};
+  if(k==1){const f=Math.sin(PI*ease(t));s+=`<polygon points="${pts([A,[240,260],[lerp(160,320,f*.98),260]])}" fill="#34507A" fill-opacity=".25"/>`}
+  if(k>=1)s+=G.dash(A,[240,260],p(1))+K.ang(B,C,A,k>=2?'70°':'',p(1),30)+K.ang(C,A,B,k>=2?'70°':'',p(1),30);if(k>=2)s+=K.ang(A,B,C,'40°',p(2),34,'#34507A');
+  if(k>=3)s+=G.fade(K.circle(A,dist(A,B),1,'#A7B6CD',2,90,'stroke-dasharray="5 6"')+G.tag([400,60],'radius = radius',CK.rad),p(3));return s}};
 MV.tool4={title:'The mid-point theorem',steps:[
  {c:'Triangle ABC. Mark D, the <b>middle</b> of AB, and E, the middle of AC.',d:1.6},
  {c:'Join D to E.',d:1.4},
@@ -200,15 +200,15 @@ MV.tool4={title:'The mid-point theorem',steps:[
  draw:(k,t,p)=>{const A=[200,50],B=[100,260],C=[380,260],D=mid(A,B),E=mid(A,C);let s=tri([A,B,C])+lab([A,B,C],'ABC',[230,190]);
   s+=G.fade(G.dot(D,CK.ang,6)+G.dot(E,CK.ang,6)+G.t(add(D,[-16,0]),'D',CK.ang,16)+G.t(add(E,[16,0]),'E',CK.ang,16)+G.tick(A,D,1,CK.ang)+G.tick(D,B,1,CK.ang)+G.tick(A,E,2,CK.ang)+G.tick(E,C,2,CK.ang),p(0));
   if(k>=1)s+=G.seg(D,E,p(1),CK.rad,5);if(k>=2)s+=G.fade(G.par(D,E,1,CK.ang)+G.par(B,C,1,CK.ang),p(2));
-  if(k>=3){const L=dist(D,E),u=ease(k==3?t:1);s+=G.seg([100,282],[100+L*u,282],1,CK.rad,6)+G.seg([100+L,282],[100+L+L*u,282],1,'#7C3AED',6)+G.fade(G.t([240,302],'DE + DE = BC',CK.ink,15),u)}return s}};
+  if(k>=3){const L=dist(D,E),u=ease(k==3?t:1);s+=G.seg([100,282],[100+L*u,282],1,CK.rad,6)+G.seg([100+L,282],[100+L+L*u,282],1,'#34507A',6)+G.fade(G.t([240,302],'DE + DE = BC',CK.ink,15),u)}return s}};
 MV.tool5={title:'Similar triangles',steps:[
  {c:'Two triangles with the <b>same angles</b> have the same shape — one is just a zoomed copy. They are <b>similar</b>.',d:2},
  {c:'Watch the small one grow into the big one…',d:2.6},
  {c:'Every side grows by the <b>same number</b> (here × 2): 3 → 6, 4 → 8, 5 → 10.',d:1.6},
  {c:'So matching sides are in the same ratio: AB/PQ = BC/QR = CA/RP. Always match sides that face <b>equal angles</b>!',d:1}],keys:[3],
  draw:(k,t,p)=>{const s0=18,b=[60,270],sm=[[0,0],[4,0],[0,-3]],f=k==1?1+ease(t):k>=2?2:1;const P1=sm.map(q=>add(b,mul(q,s0)));const P2=sm.map(q=>add([230,270],mul(q,s0*f)));
-  let s=tri(P1,CK.chord,.1)+lab(P1,'BCA',add(b,[30,-20]))+tri(P2,'#7C3AED',.1)+lab(P2,'QRP',add([230,270],[30*f,-20*f]))+G.right(P1[0],P1[1],P1[2],10)+G.right(P2[0],P2[1],P2[2],10);
-  if(k>=2)s+=G.fade(K.len(P1[0],P1[1],'4',CK.chord,14)+K.len(P1[0],P1[2],'3',CK.chord,-14)+K.len(P2[0],P2[1],'8','#7C3AED',14)+K.len(P2[0],P2[2],'6','#7C3AED',-14)+G.tag([360,40],'× 2 everywhere',CK.ink),p(2));return s}};
+  let s=tri(P1,CK.chord,.1)+lab(P1,'BCA',add(b,[30,-20]))+tri(P2,'#34507A',.1)+lab(P2,'QRP',add([230,270],[30*f,-20*f]))+G.right(P1[0],P1[1],P1[2],10)+G.right(P2[0],P2[1],P2[2],10);
+  if(k>=2)s+=G.fade(K.len(P1[0],P1[1],'4',CK.chord,14)+K.len(P1[0],P1[2],'3',CK.chord,-14)+K.len(P2[0],P2[1],'8','#34507A',14)+K.len(P2[0],P2[2],'6','#34507A',-14)+G.tag([360,40],'× 2 everywhere',CK.ink),p(2));return s}};
 MV.tool6={title:'Congruent triangles',steps:[
  {c:'Two triangles are <b>congruent</b> when one fits exactly on top of the other: every side and every angle matches.',d:1.8},
  {c:'<b>SSS</b>: all three pairs of sides are equal.',d:1.6},

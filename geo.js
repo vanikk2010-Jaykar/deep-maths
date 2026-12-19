@@ -20,11 +20,11 @@
      dots:'O'       extra-large dots; hide:'XY' points without a label/dot
      lab:{A:[dx,dy]} label offsets; name:{O:"O'"} display names
      txt:[[x,y,'7 cm',col]] free text;  len:[['AB','7 cm']] length label on a segment
-     fill:[['OAB','#F59E0B']] filled polygon; sec:[[k,'A','B','#…']] shaded sector of circle k (A→B anticlockwise)
+     fill:[['OAB','#D4A02A']] filled polygon; sec:[[k,'A','B','#…']] shaded sector of circle k (A→B anticlockwise)
      seg:[[k,'A','B','#…']] shaded segment (region between chord AB and arc A→B anticlockwise)
    }
    ===================================================================== */
-const FIGC={circ:'#7C3AED',seg:'#3F3D8F',rad:'#0E9F6E',tan:'#0284C7',ang:'#E8553F',lab:'#1B1B2F',fillA:'#F59E0B'};
+const FIGC={circ:'#34507A',seg:'#3F3D8F',rad:'#0E9F6E',tan:'#3D6B8F',ang:'#A8473F',lab:'#2A2433',fillA:'#D4A02A'};
 function figPts(sp){
  const P={},cs=(sp.c||[[120,95,70]]).map(c=>Array.isArray(c)?c.slice():c);
  const L=n=>{if(!P[n])throw new Error('point '+n+' used before defined');return P[n]};
@@ -63,25 +63,25 @@ function fig(sp,cls='qfig'){
  toks(sp.l).forEach(t=>{const a=P[t[0]],b=P[t[1]],[e1,e2]=ext(a,b,sp.lx||34,sp.lx||34);s+=S.line(e1,e2,FIGC.tan,2.4)+arrowHead(e2,unit(sub(b,a)),FIGC.tan)+arrowHead(e1,unit(sub(a,b)),FIGC.tan)});
  toks(sp.r).forEach(t=>{const a=P[t[0]],b=P[t[1]],[,e2]=ext(a,b,0,sp.rx||30);s+=S.line(a,e2,FIGC.seg,2.4)+arrowHead(e2,unit(sub(b,a)),FIGC.seg)});
  toks(sp.s).forEach(t=>{for(let i=0;i<t.length-1;i++){const a=t[i],b=t[i+1];s+=S.line(P[a],P[b],colFor(a,b),2.4)}});
- toks(sp.d).forEach(t=>{for(let i=0;i<t.length-1;i++)s+=S.line(P[t[i]],P[t[i+1]],'#64748B',2,'stroke-dasharray="5 4"')});
+ toks(sp.d).forEach(t=>{for(let i=0;i<t.length-1;i++)s+=S.line(P[t[i]],P[t[i+1]],'#6B6372',2,'stroke-dasharray="5 4"')});
  // marks
- toks(sp.t).forEach(t=>s+=S.tick(P[t[0]],P[t[1]],1,'#334155'));
- toks(sp.t2).forEach(t=>s+=S.tick(P[t[0]],P[t[1]],2,'#334155'));
+ toks(sp.t).forEach(t=>s+=S.tick(P[t[0]],P[t[1]],1,'#3D3646'));
+ toks(sp.t2).forEach(t=>s+=S.tick(P[t[0]],P[t[1]],2,'#3D3646'));
  toks(sp.pa).forEach(t=>s+=S.par(P[t[0]],P[t[1]],1,FIGC.ang));
  toks(sp.ra).forEach(t=>s+=S.rt(P[t[1]],P[t[0]],P[t[2]],9).replace(C.ang,FIGC.ang));
  (sp.a||[]).forEach(([k,lb,r,col])=>{const refl=k.endsWith('>'),A=P[k[0]],V=P[k[1]],B=P[k[2]];r=r||20;col=col||FIGC.ang;
   const a1=Math.atan2(A[1]-V[1],A[0]-V[0]),a2=Math.atan2(B[1]-V[1],B[0]-V[0]);let d=a2-a1;while(d>PI)d-=2*PI;while(d<-PI)d+=2*PI;if(refl)d=d>0?d-2*PI:d+2*PI;
   s+=S.arcRaw(V,a1,d,r,col,.16);
   if(lb){const m=a1+d/2,R=r+(String(lb).length>3?17:12);s+=`<text x="${(V[0]+R*Math.cos(m)).toFixed(1)}" y="${(V[1]+R*Math.sin(m)).toFixed(1)}" font-size="12.5" font-weight="700" fill="${col}" text-anchor="middle" dominant-baseline="middle" paint-order="stroke" stroke="#fff" stroke-width="3.5">${lb}</text>`}});
- (sp.len||[]).forEach(([ab,t,off])=>{const a=P[ab[0]],b=P[ab[1]],m=mid(a,b),u=unit(sub(b,a)),nr=[u[1],-u[0]],o=off||11;s+=`<text x="${(m[0]+nr[0]*o).toFixed(1)}" y="${(m[1]+nr[1]*o).toFixed(1)}" font-size="12" font-weight="700" fill="#475569" text-anchor="middle" dominant-baseline="middle" paint-order="stroke" stroke="#fff" stroke-width="3">${t}</text>`});
+ (sp.len||[]).forEach(([ab,t,off])=>{const a=P[ab[0]],b=P[ab[1]],m=mid(a,b),u=unit(sub(b,a)),nr=[u[1],-u[0]],o=off||11;s+=`<text x="${(m[0]+nr[0]*o).toFixed(1)}" y="${(m[1]+nr[1]*o).toFixed(1)}" font-size="12" font-weight="700" fill="#4E4757" text-anchor="middle" dominant-baseline="middle" paint-order="stroke" stroke="#fff" stroke-width="3">${t}</text>`});
  // points & labels
  const hide=sp.hide||'',c0=cs[0];
  const all=Object.values(P),cg=[all.reduce((a,p)=>a+p[0],0)/all.length,all.reduce((a,p)=>a+p[1],0)/all.length];
  for(const [n,p] of Object.entries(P)){if(hide.includes(n))continue;
-  const big=(sp.dots||'').includes(n)||/^O/.test(n);s+=S.dot(p,big?'#1B1B2F':'#1B1B2F',big?3.6:2.6);
+  const big=(sp.dots||'').includes(n)||/^O/.test(n);s+=S.dot(p,big?'#2A2433':'#2A2433',big?3.6:2.6);
   let off;if(sp.lab&&sp.lab[n])off=sp.lab[n];else{const onC=cs.find(c=>Math.abs(dist(p,[c[0],c[1]])-c[2])<1.5);const ref=onC?[onC[0],onC[1]]:(dist(p,[c0[0],c0[1]])<2?[p[0]+1,p[1]+1]:cg);let u=unit(sub(p,ref));if(!onC&&dist(p,[c0[0],c0[1]])<2)u=[0.6,0.8];off=mul(u,12)}
   const nm=(sp.name&&sp.name[n])||n;s+=`<text x="${(p[0]+off[0]).toFixed(1)}" y="${(p[1]+off[1]).toFixed(1)}" font-size="13.5" font-weight="700" fill="${FIGC.lab}" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-family="Georgia,serif" paint-order="stroke" stroke="#fff" stroke-width="3">${nm}</text>`}
- (sp.txt||[]).forEach(([x,y,t,col,sz])=>s+=`<text x="${x}" y="${y}" font-size="${sz||12.5}" font-weight="700" fill="${col||'#475569'}" text-anchor="middle" dominant-baseline="middle" paint-order="stroke" stroke="#fff" stroke-width="3">${t}</text>`);
+ (sp.txt||[]).forEach(([x,y,t,col,sz])=>s+=`<text x="${x}" y="${y}" font-size="${sz||12.5}" font-weight="700" fill="${col||'#4E4757'}" text-anchor="middle" dominant-baseline="middle" paint-order="stroke" stroke="#fff" stroke-width="3">${t}</text>`);
  return`<svg viewBox="0 0 ${W} ${H}" class="geo ${cls}" role="img" aria-label="${escA(sp.alt||figDesc(sp,P,cs))}">${s}</svg>`}
 /* a plain description of the figure, built from the same spec that draws it,
    so a screen reader hears exactly what the picture shows */

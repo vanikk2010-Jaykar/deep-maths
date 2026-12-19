@@ -3,8 +3,8 @@
    Movies (kept in MVs until the chapter opens), Try-it widgets (WG.s3_*), lessons, rules, checks, examples. */
 {
 const MW=480,MH=320,MVs={};
-const WATER={top:'#7DD3FC',front:'#38BDF8',side:'#0EA5E9'};
-const water=(vw,l,b,lev,x0=0,z0=0)=>lev<=0?'':solidSVG({...SOL.box(l,b,lev),V:SOL.box(l,b,lev).V.map(p=>[p[0]+x0,p[1],p[2]+z0])},vw,{op:.45,noHidden:true,fill:WATER,edge:'#0284C7'});
+const WATER={top:'#9FC0D8',front:'#6E9DC0',side:'#4A7FA8'};
+const water=(vw,l,b,lev,x0=0,z0=0)=>lev<=0?'':solidSVG({...SOL.box(l,b,lev),V:SOL.box(l,b,lev).V.map(p=>[p[0]+x0,p[1],p[2]+z0])},vw,{op:.45,noHidden:true,fill:WATER,edge:'#3D6B8F'});
 const ballsSVG=(x0,y0,w,n,r)=>{let s='';const per=Math.max(1,Math.floor(w/(2*r+4)));for(let i=0;i<n;i++){const x=x0+(i%per)*(2*r+4)+r,y=y0+Math.floor(i/per)*(2*r+4)+r;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${SK.curve}" fill-opacity=".35" stroke="${SK.edge}" stroke-width="1.4"/>`}return s};
 /* grid lines on the visible faces of a box: n1 × n2 × n3 parts */
 const gridOn=(vw,l,b,h,nl,nb,nh,col='#fff')=>{let s='';const L=(a,c)=>G.seg(vw.P(a),vw.P(c),1,col,1.6);
@@ -17,7 +17,7 @@ MVs.m3c1={title:'How many fit?',steps:[
  {c:'Cement and sand fill <b>1/20</b> of the wall: 15 ÷ 20 = 0.75 m³. Bricks fill the rest: 15 − 0.75 = <b>14.25 m³</b>.',d:2.2},
  {c:'One brick, in metres: 0.25 × 0.125 × 0.075 = <b>3/1280 m³</b>.',d:1.8},
  {c:'Number of bricks = space for bricks ÷ one brick = 14.25 ÷ 3/1280 = <b>6080</b>.',d:1.6}],keys:[2,4],
- draw:(k,t,p)=>{const B=SOL.box(6,.5,5),vw=fitView(B.V,MW,MH,{pad:60,yaw:22,tilt:16});let s=solidSVG(B,vw,{fill:{front:'#F87171',side:'#FCA5A5',top:'#FECACA'},op:.35})+boxDims(vw,B,{l:'6 m',b:'0.5 m',h:'5 m'});
+ draw:(k,t,p)=>{const B=SOL.box(6,.5,5),vw=fitView(B.V,MW,MH,{pad:60,yaw:22,tilt:16});let s=solidSVG(B,vw,{fill:{front:'#C97A5A',side:'#DDA287',top:'#EBC6B5'},op:.35})+boxDims(vw,B,{l:'6 m',b:'0.5 m',h:'5 m'});
   if(k>=1)s+=gridOn(vw,6,.5,5,k>=3?12:6,1,k>=3?20:10);
   const msg=['','wall = 15 m³','bricks: 15 − 0.75 = 14.25 m³','one brick = 3/1280 m³','14.25 ÷ 3/1280 = 6080 bricks'][k];if(msg)s+=G.tag([MW/2,26],msg,SK.ink);return s}};
 /* c2 · melting and recasting */
@@ -28,9 +28,9 @@ MVs.m3c2={title:'Melting and recasting',steps:[
  {c:'Number of balls = big volume ÷ small volume = <b>1000</b>.',d:2.4},
  {c:'Always: <b>volume before = volume after</b>. Then divide (how many) or solve (a new length).',d:1.4}],keys:[1,4],
  draw:(k,t,p)=>{let s='';const vw=view({s:22,c:[130,170],tilt:18});const shrink=k==0?1:k==1?1-.0*p(1):1;
-  if(k<=1)s+=solidSVG(SOL.sphere(3*shrink),vw,{fill:{curve:'#F59E0B'},op:.4})+G.t([130,250],'r = 3 cm',SK.r,15);
+  if(k<=1)s+=solidSVG(SOL.sphere(3*shrink),vw,{fill:{curve:'#D4A02A'},op:.4})+G.t([130,250],'r = 3 cm',SK.r,15);
   if(k==1)s+=G.tag([MW/2,26],'same volume, new shape',SK.ink);
-  if(k>=2){s+=G.fade(solidSVG(SOL.sphere(3),vw,{fill:{curve:'#F59E0B'},op:.15}),k==2?1-p(2)*.6:.4);s+=ballsSVG(260,70,200,Math.round((k==2?p(2)*60:k==3?60+p(3)*60:120)),5);s+=G.t([360,290],'each r = 0.3 cm',SK.r,14)}
+  if(k>=2){s+=G.fade(solidSVG(SOL.sphere(3),vw,{fill:{curve:'#D4A02A'},op:.15}),k==2?1-p(2)*.6:.4);s+=ballsSVG(260,70,200,Math.round((k==2?p(2)*60:k==3?60+p(3)*60:120)),5);s+=G.t([360,290],'each r = 0.3 cm',SK.r,14)}
   if(k>=3)s+=G.tag([MW/2,26],k==3?'27π·4/3 ÷ (0.027π·4/3) = 1000':'volume before = volume after',SK.ink);return s}};
 /* c3 · capacity and litres */
 MVs.m3c3={title:'Capacity and litres',steps:[
@@ -50,8 +50,8 @@ MVs.m3c4={title:'Water rises when a solid goes in',steps:[
  {c:'The same idea: soil dug from a pit and spread over a field raises the field by volume ÷ area.',d:1.6}],keys:[1,3,4],
  draw:(k,t,p)=>{const l=6,b=4,h=4,B=SOL.box(l,b,h),vw=fitView(B.V,MW,MH,{pad:60});const base=1.6,rise=k==0?0:k==1?.6*p(1):.6;let s=solidSVG(B,vw,{op:.04});
   const cy=k==0?h+1.4:k==1?Math.max(.8,h+1.4-(h+1.4-.8)*Math.min(1,p(1)*1.6)):.8;const C=SOL.box(1.6,1.6,1.6);C.V=C.V.map(q=>[q[0]+2.2,q[1]+cy-.8,q[2]+1.2]);
-  s+=solidSVG(C,vw,{op:.9,fill:{top:'#D6D3D1',front:'#A8A29E',side:'#78716C'}})+water(vw,l,b,base+rise);
-  if(k>=2)s+=G.fade(solidSVG({...SOL.box(l,b,.6),V:SOL.box(l,b,.6).V.map(q=>[q[0],q[1]+base,q[2]])},vw,{op:.6,noHidden:true,fill:{top:'#FDE68A',front:'#FBBF24',side:'#F59E0B'}}),k==2?p(2):1);
+  s+=solidSVG(C,vw,{op:.9,fill:{top:'#D4CCC0',front:'#A8A29E',side:'#78716C'}})+water(vw,l,b,base+rise);
+  if(k>=2)s+=G.fade(solidSVG({...SOL.box(l,b,.6),V:SOL.box(l,b,.6).V.map(q=>[q[0],q[1]+base,q[2]])},vw,{op:.6,noHidden:true,fill:{top:'#F3E3B5',front:'#DDB14A',side:'#D4A02A'}}),k==2?p(2):1);
   const msg=['','the water goes up','extra water = volume of the stone','rise = volume ÷ base area','soil spread: rise = volume ÷ area'][k];if(msg)s+=G.tag([MW/2,26],msg,SK.ink);return s}};
 /* c5 · flowing water */
 MVs.m3c5={title:'Water flowing through a pipe',steps:[
@@ -71,7 +71,7 @@ MVs.m3c6={title:'Mass from volume',steps:[
  {c:'A metal ball of diameter 4.2 cm: volume = 4/3 × 22/7 × 2.1³ = 38.808 cm³.',d:2},
  {c:'At 8.9 g per cm³: mass = 38.808 × 8.9 = <b>345.39 g</b>.',d:1.6}],keys:[2,4],
  draw:(k,t,p)=>{let s='';const v1=view({s:26,c:[140,170],tilt:18}),v2=view({s:26,c:[340,170],tilt:18});
-  s+=solidSVG(SOL.sphere(2.1),v1,{fill:{curve:'#64748B'},op:.5})+G.t([140,250],k>=3?'d = 4.2 cm':'iron',SK.ink,15);if(k<3)s+=solidSVG(SOL.sphere(2.1),v2,{fill:{curve:'#D97706'},op:.4})+G.t([340,250],'wood',SK.ink,15);
+  s+=solidSVG(SOL.sphere(2.1),v1,{fill:{curve:'#6B6372'},op:.5})+G.t([140,250],k>=3?'d = 4.2 cm':'iron',SK.ink,15);if(k<3)s+=solidSVG(SOL.sphere(2.1),v2,{fill:{curve:'#B3841F'},op:.4})+G.t([340,250],'wood',SK.ink,15);
   const msg=['same size, different mass','iron 7.8 g/cm³ · wood 0.6 g/cm³','mass = volume × density','V = 38.808 cm³','38.808 × 8.9 = 345.39 g'][k];s+=G.tag([MW/2,26],msg,SK.ink);return s}};
 
 /* ---------- Try-it widgets ---------- */
@@ -81,7 +81,7 @@ WG.s3_1=h=>solidLab(h,{controls:rng('A','Big cube edge (cm)',10,60,20,5,' cm')+r
  read:v=>{const n=v.A/v.a,ok=Number.isInteger(n);return ok?`${n} small cubes along each edge<br>${n} × ${n} × ${n} = ${chip(Math.pow(n,3)+' small cubes',true)}<br><small>Check by volume: ${v.A}³ ÷ ${v.a}³ = ${Math.pow(v.A,3)} ÷ ${Math.pow(v.a,3)} = ${Math.pow(n,3)}.</small>`:`${v.A} ÷ ${v.a} is not a whole number, so the small cubes do not fit exactly along an edge. By volume: ${fmtN(Math.pow(n,3))} — but you can only cut <b>${Math.pow(Math.floor(n),3)}</b> whole cubes.`}});
 WG.s3_2=h=>{const W=460,H=320;const {svg,rd}=mk(h,{w:W,h:H,controls:rng('R','Big sphere radius (cm)',2,12,6,1,' cm')+rng('r','Small ball radius (cm)',.5,4,2,.5,' cm')});
  live(h,v=>{const n=Math.pow(v.R/v.r,3),vw=view({s:Math.min(14,100/v.R),c:[120,170],tilt:18});const sr=Math.max(3,v.r*Math.min(14,100/v.R));
-  svg.innerHTML=solidSVG(SOL.sphere(v.R),vw,{fill:{curve:'#F59E0B'},op:.4})+G.t([120,300],'R = '+v.R+' cm',SK.r,14)+ballsSVG(240,30,210,Math.min(Math.floor(n),Math.floor(210/(2*sr+4))*Math.floor(260/(2*sr+4))),sr)+G.t([345,300],Number.isInteger(n)?n+' balls':'',SK.ink,14);
+  svg.innerHTML=solidSVG(SOL.sphere(v.R),vw,{fill:{curve:'#D4A02A'},op:.4})+G.t([120,300],'R = '+v.R+' cm',SK.r,14)+ballsSVG(240,30,210,Math.min(Math.floor(n),Math.floor(210/(2*sr+4))*Math.floor(260/(2*sr+4))),sr)+G.t([345,300],Number.isInteger(n)?n+' balls':'',SK.ink,14);
   rd.innerHTML=`Volume of the big sphere = 4/3 π × ${v.R}³<br>Volume of one ball = 4/3 π × ${v.r}³<br>Number = ${v.R}³ ÷ ${v.r}³ = (${v.R} ÷ ${v.r})³ = ${chip(fmtN(n)+(Number.isInteger(n)?'':' → '+Math.floor(n)+' whole balls'),Number.isInteger(n))}<br><small>The 4/3 π cancels: only the radii matter.</small>`})};
 WG.s3_3=h=>solidLab(h,{controls:rng('l','Length (m)',1,4,2.5,.5,' m')+rng('b','Breadth (m)',1,4,2.5,.5,' m')+rng('d','Depth (m)',1,3,2.5,.5,' m')+rng('rate','Water in (litres per minute)',30,300,60,30,'')+rng('pc','Filled so far',0,100,40,5,'%'),
  fit:v=>({ctr:[v.l/2,v.d/2,v.b/2],size:Math.max(v.l,v.b,v.d)*1.8}),label:v=>'A water tank',
@@ -89,7 +89,7 @@ WG.s3_3=h=>solidLab(h,{controls:rng('l','Length (m)',1,4,2.5,.5,' m')+rng('b','B
  read:v=>{const V=v.l*v.b*v.d,L=V*1000,min=L/v.rate;return`Capacity = ${v.l} × ${v.b} × ${v.d} = <b>${+V.toFixed(4)} m³</b> = ${fmtN(L)} litres<br>Time to fill at ${v.rate} L/min = ${fmtN(L)} ÷ ${v.rate} = <b>${fmtN(min)} min</b> = ${fmtN(min/60)} h<br>Water in now: ${fmtN(L*v.pc/100)} litres`}});
 WG.s3_4=h=>solidLab(h,{controls:rng('l','Tank length (cm)',20,60,40,5,' cm')+rng('b','Tank breadth (cm)',20,50,30,5,' cm')+rng('a','Cube dropped in: edge (cm)',0,20,10,1,' cm'),
  fit:v=>({ctr:[v.l/2,20,v.b/2],size:Math.max(v.l,v.b,40)*1.6}),label:v=>'A tank with a cube dropped in',
- draw:(v,vw)=>{const H0=40,base=15,rise=Math.pow(v.a,3)/(v.l*v.b),B=SOL.box(v.l,v.b,H0);let s=solidSVG(B,vw,{op:.04});if(v.a>0){const C=SOL.box(v.a,v.a,v.a);C.V=C.V.map(q=>[q[0]+v.l/2-v.a/2,q[1],q[2]+v.b/2-v.a/2]);s+=solidSVG(C,vw,{op:.9,fill:{top:'#D6D3D1',front:'#A8A29E',side:'#78716C'}})}
+ draw:(v,vw)=>{const H0=40,base=15,rise=Math.pow(v.a,3)/(v.l*v.b),B=SOL.box(v.l,v.b,H0);let s=solidSVG(B,vw,{op:.04});if(v.a>0){const C=SOL.box(v.a,v.a,v.a);C.V=C.V.map(q=>[q[0]+v.l/2-v.a/2,q[1],q[2]+v.b/2-v.a/2]);s+=solidSVG(C,vw,{op:.9,fill:{top:'#D4CCC0',front:'#A8A29E',side:'#78716C'}})}
   return s+water(vw,v.l,v.b,base+rise)+boxDims(vw,B,{l:v.l+' cm',b:v.b+' cm',h:false})},
  read:v=>{const V=Math.pow(v.a,3),A=v.l*v.b;return`Volume of the cube = ${v.a}³ = ${V} cm³<br>Base of the tank = ${v.l} × ${v.b} = ${A} cm²<br>Rise = ${V} ÷ ${A} = ${chip(fmtN(V/A)+' cm',true)}<br><small>The water started 15 cm deep (the cube is under water).</small>`}});
 WG.s3_5=h=>{const W=460,H=300;const {svg,rd}=mk(h,{w:W,h:H,controls:rng('w','Pipe width (cm)',10,60,20,5,' cm')+rng('d','Pipe depth (cm)',5,40,15,5,' cm')+rng('v','Speed (km per hour)',1,20,15,1,' km/h')+rng('A','Tank base (m²)',100,20000,15000,100,' m²')+rng('rise','Rise wanted (m)',.5,4,3,.5,' m')});

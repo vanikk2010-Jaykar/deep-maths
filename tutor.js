@@ -38,7 +38,7 @@ const LVN=['Spot the rule','One step','Two steps','Challenge'];
 const WAY={discover:['🔬','Find it yourself','You did not know this rule yet, so you will discover it with your own hands first — then fresh questions, from easy to test level.'],
  figure:['🔎','Read the figure','You knew the rule but used the wrong part of the figure. First a few quick “what am I looking at?” drills, then fresh questions.'],
  steps:['🪜','Small steps','You knew the idea but slipped while working it out. Every question is first done in small steps, then on your own.']};
-const CAUSE={idea:['Didn’t know the rule','#E8553F'],read:['Read the figure wrongly','#7C3AED'],calc:['Calculation slip','#0284C7'],guess:['Guessed','#F59E0B'],skip:['Skipped','#94A3B8']};
+const CAUSE={idea:['Didn’t know the rule','#A8473F'],read:['Read the figure wrongly','#34507A'],calc:['Calculation slip','#3D6B8F'],guess:['Guessed','#D4A02A'],skip:['Skipped','#A39BA8']};
 const wayFor=cause=>cause=='read'?'figure':cause=='calc'?'steps':'discover';
 /* level-0 question: “which rule do you need?” */
 function genQ(c,L,seed){const R=RNG(seed);if(L>0)return GEN[c](L,R);

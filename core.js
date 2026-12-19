@@ -1,7 +1,7 @@
 'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const PI=Math.PI,rad=d=>d*PI/180,deg=r=>r*180/PI,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const C={side:'#4F46E5',ang:'#F4634E',diag:'#10B981',par:'#F59E0B',ink:'#1B1B2F',mute:'#8A8AA3',soft:'#EEF0FF',circ:'#7C3AED',rad:'#10B981',chord:'#4F46E5',arc:'#F59E0B',tan:'#0EA5E9'};
+const C={side:'#2A2433',ang:'#B5414F',diag:'#2C7A78',par:'#D4A02A',ink:'#2A2433',mute:'#8C8494',soft:'#EEF1F6',circ:'#34507A',rad:'#2C7A78',chord:'#2A2433',arc:'#D4A02A',tan:'#4A7FA8'};
 const fr=(a,b)=>`<span class="fr"><i>${a}</i><b>${b}</b></span>`;
 const fm=s=>String(s).replace(/\{\{(.+?)\/(.+?)\}\}/g,(m,a,b)=>fr(a,b)).replace(/\^\(([^)]+)\)/g,'<sup>$1</sup>').replace(/\^(\d)/g,'<sup>$1</sup>');
 const r1=x=>String(Math.round(x*10)/10),r2=x=>String(Math.round(x*100)/100);

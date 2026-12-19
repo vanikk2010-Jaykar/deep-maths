@@ -7,7 +7,7 @@ const rh=(o={})=>fSol(SOL.prism([[-3,0],[0,-1.4],[3,0],[0,1.4]],3.2),Object.assi
 const hex=(o={})=>fSol(SOL.prism(SOL.ngon(6,2,0),4),Object.assign({w:300,h:236,yaw:20,fill:{base:SK.top,lat:SK.lat}},o));
 /* the copper piece of the book: two cuboids along a 22 cm length */
 const copper=()=>SVF((()=>{const A=SOL.box(22,2,5),B=SOL.box(22,10,3);A.V=A.V.map(q=>[q[0],q[1]+3,q[2]]);const vw=fitView(A.V.concat(B.V),300,236,{pad:36,yaw:30,tilt:24});
- return solidSVG(B,vw,{fill:{top:'#FDBA74',front:'#F97316',side:'#EA580C'},op:.45})+solidSVG(A,vw,{fill:{top:'#FDBA74',front:'#F97316',side:'#EA580C'},op:.45})+dimSVG(vw,[0,0,10],[22,0,10],'22 cm',SK.l,[11,4,5])})(),300,236);
+ return solidSVG(B,vw,{fill:{top:'#E9C66E',front:'#D4A02A',side:'#B3841F'},op:.45})+solidSVG(A,vw,{fill:{top:'#E9C66E',front:'#D4A02A',side:'#B3841F'},op:.45})+dimSVG(vw,[0,0,10],[22,0,10],'22 cm',SK.l,[11,4,5])})(),300,236);
 const tri2=(a,b,c,o={})=>{const x=(b*b+c*c-a*a)/(2*b),y=Math.sqrt(c*c-x*x),s=Math.min(200/b,150/y),off=[150-s*b/2,200];const P=q=>[off[0]+q[0]*s,off[1]-q[1]*s];
  return SVF(`<polygon points="${[[0,0],[b,0],[x,y]].map(q=>P(q).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${SK.top}" fill-opacity=".28" stroke="${SK.edge}" stroke-width="2.4"/>`+G.t(add(P([b/2,0]),[0,20]),String(b),SK.l,15)+G.t(add(P([(b+x)/2,y/2]),[18,0]),String(a),SK.l,15)+G.t(add(P([x/2,y/2]),[-18,0]),String(c),SK.l,15),300,236)};
 

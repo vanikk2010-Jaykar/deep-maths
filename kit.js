@@ -3,7 +3,7 @@
    Circle kit: helpers for movies and Try-it widgets.
    Angles are in degrees, measured anticlockwise (maths convention, y up on screen).
    ===================================================================== */
-const CK={circ:'#7C3AED',rad:'#10B981',chord:'#4F46E5',arc:'#F59E0B',tan:'#0EA5E9',ang:'#F4634E',ink:'#1B1B2F',mute:'#8A8AA3',fill:'#7C3AED'};
+const CK={circ:'#34507A',rad:'#2C7A78',chord:'#34507A',arc:'#D4A02A',tan:'#4A7FA8',ang:'#B5414F',ink:'#2A2433',mute:'#8C8494',fill:'#34507A'};
 const on=(c,r,a)=>[c[0]+r*Math.cos(rad(a)),c[1]-r*Math.sin(rad(a))];
 const angOf=(c,p)=>{let a=deg(Math.atan2(c[1]-p[1],p[0]-c[0]));return(a+360)%360};
 const nrm=a=>((a%360)+360)%360;
@@ -23,8 +23,8 @@ const K={
  pt:(p,col=CK.ink,r=5.5)=>G.dot(p,col,r),
  cen:(c,amt=1,nm='O')=>G.fade(G.dot(c,CK.ink,6)+G.t([c[0]+14,c[1]+16],nm,CK.ink,16),amt),
  /* compass: pivot at c, pencil at angle a */
- compass:(c,r,a)=>{const p=on(c,r,a),m=add(mid(c,p),mul([Math.cos(rad(a+90)),-Math.sin(rad(a+90))],-r*.45));return`<g opacity=".95"><line x1="${c[0]}" y1="${c[1]}" x2="${m[0].toFixed(1)}" y2="${m[1].toFixed(1)}" stroke="#64748B" stroke-width="5" stroke-linecap="round"/><line x1="${m[0].toFixed(1)}" y1="${m[1].toFixed(1)}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="#64748B" stroke-width="5" stroke-linecap="round"/><circle cx="${m[0].toFixed(1)}" cy="${m[1].toFixed(1)}" r="7" fill="#334155"/><circle cx="${c[0]}" cy="${c[1]}" r="4" fill="#334155"/>${G.dot(p,'#F59E0B',5)}</g>`},
- len:(a,b,t,col='#475569',off=14)=>{const m=mid(a,b),u=unit(sub(b,a)),n=[u[1],-u[0]];return G.t(add(m,mul(n,off)),t,col,15)},
+ compass:(c,r,a)=>{const p=on(c,r,a),m=add(mid(c,p),mul([Math.cos(rad(a+90)),-Math.sin(rad(a+90))],-r*.45));return`<g opacity=".95"><line x1="${c[0]}" y1="${c[1]}" x2="${m[0].toFixed(1)}" y2="${m[1].toFixed(1)}" stroke="#6B6372" stroke-width="5" stroke-linecap="round"/><line x1="${m[0].toFixed(1)}" y1="${m[1].toFixed(1)}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="#6B6372" stroke-width="5" stroke-linecap="round"/><circle cx="${m[0].toFixed(1)}" cy="${m[1].toFixed(1)}" r="7" fill="#3D3646"/><circle cx="${c[0]}" cy="${c[1]}" r="4" fill="#3D3646"/>${G.dot(p,'#D4A02A',5)}</g>`},
+ len:(a,b,t,col='#4E4757',off=14)=>{const m=mid(a,b),u=unit(sub(b,a)),n=[u[1],-u[0]];return G.t(add(m,mul(n,off)),t,col,15)},
  line:(a,b,col=CK.tan,w=4,ext=60)=>{const u=unit(sub(b,a));return G.seg(sub(a,mul(u,ext)),add(b,mul(u,ext)),1,col,w)}
 };
 /* ---------- Try-it widget factory: draggable points on (or off) a circle ----------

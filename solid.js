@@ -8,8 +8,8 @@
    with fixed pixel positions: every point comes from the measurements.
    ===================================================================== */
 /* figure colours, like CK in kit.js: one tint per pair of equal faces */
-const SK={ink:'#1B1B2F',edge:'#3B3355',hid:'#9A94B0',l:'#4F46E5',b:'#10B981',h:'#F4634E',r:'#7C3AED',sl:'#F59E0B',
- top:'#F59E0B',front:'#4F46E5',side:'#10B981',base:'#7C3AED',lat:'#0EA5E9',curve:'#0EA5E9',diag:'#E5484D',unit:'#6366F1'};
+const SK={ink:'#2A2433',edge:'#3B3355',hid:'#9A94B0',l:'#34507A',b:'#2C7A78',h:'#B5414F',r:'#34507A',sl:'#D4A02A',
+ top:'#D4A02A',front:'#34507A',side:'#2C7A78',base:'#34507A',lat:'#4A7FA8',curve:'#4A7FA8',diag:'#E5484D',unit:'#3F5E8C'};
 const V3={add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],
  dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
  len:a=>Math.hypot(a[0],a[1],a[2]),unit:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]},
@@ -120,7 +120,7 @@ function cubesSVG(vw,l,b,h,k){let s='';const all=[];for(let y=0;y<h;y++)for(let 
  const show=all.slice(0,Math.max(0,Math.min(all.length,Math.round(k))));
  /* draw far cubes first */
  const cube=p=>({...SOL.box(1,1,1),V:SOL.box(1,1,1).V.map(v=>V3.add(v,p))});
- show.sort((p,q)=>vw.r3(V3.add(p,[.5,.5,.5]))[2]-vw.r3(V3.add(q,[.5,.5,.5]))[2]).forEach(p=>{s+=solidSVG(cube(p),vw,{op:1,noHidden:true,edge:'#fff',fill:{top:'#C7D2FE',front:'#818CF8',side:'#A5B4FC'}})});return s}
+ show.sort((p,q)=>vw.r3(V3.add(p,[.5,.5,.5]))[2]-vw.r3(V3.add(q,[.5,.5,.5]))[2]).forEach(p=>{s+=solidSVG(cube(p),vw,{op:1,noHidden:true,edge:'#fff',fill:{top:'#C9D3E2',front:'#7489AB',side:'#A7B6CD'}})});return s}
 
 /* ---------- the net of a box: t = 0 folded, 1 flat ----------
    The bottom stays down; front, back, left, right turn out about the bottom's edges; the top rides on the back. */

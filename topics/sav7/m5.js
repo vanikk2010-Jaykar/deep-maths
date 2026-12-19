@@ -32,8 +32,8 @@ MVs.m5c3={title:'Volume of a cylinder',steps:[
  {c:'14 temple pillars, radius 20 cm, height 10 m: each = 22/7 × 0.2 × 0.2 × 10 = 44/35 m³.',d:2.2},
  {c:'All 14: 14 × 44/35 = <b>17.6 m³</b> of concrete.',d:1.6}],keys:[2,4],
  draw:(k,t,p)=>{let s='';const r=2,H=4;const vw=view({s:34,c:[MW/2,250],ctr:[0,0,0],tilt:22,yaw:30});const n=k==0?Math.max(1,Math.round(16*p(0))):16;
-  if(k<=2){for(let i=0;i<n;i++){const C=SOL.cylinder(r,.25);C.V=C.V.map(q=>[q[0],q[1]+i*.25,q[2]]);s+=solidSVG(C,vw,{fill:{base:'#FCD34D',lat:'#F59E0B'},op:.5})}if(k>=1)s+=G.tag([MW/2,26],k==1?'one layer: πr²':'V = πr² × h',SK.ink);return s}
-  for(let i=0;i<7;i++)s+=cylAt(.5,5,[60+i*60,170],22,{fill:{base:SK.top,lat:'#D6D3D1'}});s+=G.tag([MW/2,26],k==3?'one pillar: 44/35 m³':'14 pillars: 17.6 m³',SK.ink);return s}};
+  if(k<=2){for(let i=0;i<n;i++){const C=SOL.cylinder(r,.25);C.V=C.V.map(q=>[q[0],q[1]+i*.25,q[2]]);s+=solidSVG(C,vw,{fill:{base:'#E9C66E',lat:'#D4A02A'},op:.5})}if(k>=1)s+=G.tag([MW/2,26],k==1?'one layer: πr²':'V = πr² × h',SK.ink);return s}
+  for(let i=0;i<7;i++)s+=cylAt(.5,5,[60+i*60,170],22,{fill:{base:SK.top,lat:'#D4CCC0'}});s+=G.tag([MW/2,26],k==3?'one pillar: 44/35 m³':'14 pillars: 17.6 m³',SK.ink);return s}};
 MVs.m5c4={title:'Rolling a sheet into a cylinder',steps:[
  {c:'A sheet of paper 22 cm by 6 cm is rolled so that the 22 cm side goes round.',d:2},
  {c:'The side that goes round becomes the <b>circumference</b>: 2πr = 22 → r = 3.5 cm.',d:2},
@@ -55,8 +55,8 @@ MVs.m5c6={title:'Rollers and wound wire',steps:[
  {c:'500 turns cover 500 × 2πrl. Then cost = area × rate.',d:1.8},
  {c:'Wire wound round a cylinder: each turn is one circumference long.',d:2},
  {c:'Number of turns = length of the cylinder ÷ thickness of the wire. Wire = turns × 2πr.',d:1.8}],keys:[1,4],
- draw:(k,t,p)=>{let s='';if(k<=2){const run=k==0?p(0):1;s+=rect(30,200,run*370,60,'#A3E635',.35,'');s+=cylAt(1.6,3.2,[60+run*360,170],22,{tilt:70,fill:{base:SK.top,lat:'#94A3B8'}});if(k>=1)s+=G.tag([MW/2,26],k==1?'one turn = 2πr × length':'area = turns × 2πrl',SK.ink);return s}
-  s+=cylAt(2,5,[MW/2,170],28,{fill:{base:SK.top,lat:SK.lat}});const vw=view({s:28,c:[MW/2,170],ctr:[0,2.5,0],tilt:20,yaw:30});for(let i=0;i<14;i++){const y=.2+i*.33;const P=SOL.ngon(40,2.05,0).map(q=>vw.P([q[0],y,q[1]]));s+=`<polyline points="${P.slice(0,21).map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#B45309" stroke-width="3" opacity="${clamp((k==3?p(3):1)*14-i,0,1)}"/>`}
+ draw:(k,t,p)=>{let s='';if(k<=2){const run=k==0?p(0):1;s+=rect(30,200,run*370,60,'#A3E635',.35,'');s+=cylAt(1.6,3.2,[60+run*360,170],22,{tilt:70,fill:{base:SK.top,lat:'#A39BA8'}});if(k>=1)s+=G.tag([MW/2,26],k==1?'one turn = 2πr × length':'area = turns × 2πrl',SK.ink);return s}
+  s+=cylAt(2,5,[MW/2,170],28,{fill:{base:SK.top,lat:SK.lat}});const vw=view({s:28,c:[MW/2,170],ctr:[0,2.5,0],tilt:20,yaw:30});for(let i=0;i<14;i++){const y=.2+i*.33;const P=SOL.ngon(40,2.05,0).map(q=>vw.P([q[0],y,q[1]]));s+=`<polyline points="${P.slice(0,21).map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#8A6416" stroke-width="3" opacity="${clamp((k==3?p(3):1)*14-i,0,1)}"/>`}
   s+=G.tag([MW/2,26],k==3?'each turn = 2πr':'turns = length ÷ wire thickness',SK.ink);return s}};
 MVs.m5c7={title:'Cylinder ratio rules',steps:[
  {c:'Double the radius, keep the height: the curved surface (2πrh) <b>doubles</b>.',d:2},
@@ -76,17 +76,17 @@ WG.s5_2=h=>solidLab(h,{controls:rng('r','Radius r',1,7,3.5,.5,' cm')+rng('ht','H
  draw:(v,vw)=>solidSVG(SOL.cylinder(v.r,v.ht),vw,{hl:v.open?['lat','bottom']:['lat','base'],fill:{lat:SK.lat,base:SK.top}}),
  read:v=>{const C=2*PI7*v.r*v.ht,B=PI7*v.r*v.r;return`CSA = 2πrh = 2 × 22/7 × ${v.r} × ${v.ht} = <b>${fmtN(C)} cm²</b><br>Each end πr² = ${fmtN(B)} cm²<br>${v.open?chip('open at the top: CSA + πr² = '+fmtN(C+B)+' cm²',true):chip('TSA = 2πr(h + r) = '+fmtN(C+2*B)+' cm²',true)}`}});
 WG.s5_3=h=>solidLab(h,{controls:rng('r','Radius r',1,7,3.5,.5,' cm')+rng('ht','Height h',1,12,6,1,' cm'),fit:cylFit,label:v=>'A cylinder made of discs',
- draw:(v,vw)=>{let s='';const n=Math.min(24,Math.max(2,Math.round(v.ht*2)));for(let i=0;i<n;i++){const C=SOL.cylinder(v.r,v.ht/n);C.V=C.V.map(q=>[q[0],q[1]+i*v.ht/n,q[2]]);s+=solidSVG(C,vw,{fill:{base:'#FCD34D',lat:'#F59E0B'},op:.45,noHidden:true})}return s},
+ draw:(v,vw)=>{let s='';const n=Math.min(24,Math.max(2,Math.round(v.ht*2)));for(let i=0;i<n;i++){const C=SOL.cylinder(v.r,v.ht/n);C.V=C.V.map(q=>[q[0],q[1]+i*v.ht/n,q[2]]);s+=solidSVG(C,vw,{fill:{base:'#E9C66E',lat:'#D4A02A'},op:.45,noHidden:true})}return s},
  read:v=>{const B=PI7*v.r*v.r;return`Each layer: πr² = 22/7 × ${v.r}² = ${fmtN(B)} cm²<br>${chip('V = πr²h = '+fmtN(B)+' × '+v.ht+' = '+fmtN(B*v.ht)+' cm³',true)}<br><small>${fmtN(B*v.ht/1000)} litre.</small>`}});
 WG.s5_4=h=>{const W=460,H=320;const {svg,rd}=mk(h,{w:W,h:H,controls:rng('L','Sheet length',6,44,22,1,' cm')+rng('B','Sheet breadth',4,30,6,1,' cm')+sel('way','Which side goes round?',[['L','The length'],['B','The breadth']],'L')});
  live(h,v=>{const round=v.way=='L'?v.L:v.B,ht=v.way=='L'?v.B:v.L,r=round/(2*PI7),V=PI7*r*r*ht,sc=Math.min(180/v.L,110/v.B),cs=Math.min(110/(2*r+1),190/(ht+1));
   svg.innerHTML=rect(20,40,v.L*sc,v.B*sc,SK.lat,.35,v.L+' × '+v.B)+G.seg([20,40+v.B*sc+10],[20+(v.way=='L'?v.L*sc:0),40+v.B*sc+10+(v.way=='L'?0:0)],1,SK.l,4)+cylAt(r,ht,[340,170],cs,{fill:{base:SK.top,lat:SK.lat}});
   rd.innerHTML=`The side that goes round = circumference: 2πr = ${round} → r = ${round} × 7 ÷ 44 = <b>${fmtN(r)} cm</b><br>The other side = height: <b>${ht} cm</b><br>${chip('V = πr²h = '+fmtN(V)+' cm³',true)} · CSA = sheet area = ${v.L*v.B} cm²`})};
 WG.s5_5=h=>solidLab(h,{controls:rng('R','Outer radius R',2,10,3,.5,' cm')+rng('r','Inner radius r',1,9,2,.5,' cm')+rng('ht','Length h',2,20,10,1,' cm'),fit:v=>({ctr:[0,v.ht/2,0],size:Math.max(2*v.R,v.ht)*1.6}),label:v=>'A pipe',
- draw:(v,vw)=>{const r=Math.min(v.r,v.R-.5),S0=SOL.cylinder(v.R,v.ht),I=SOL.ngon(56,r,0).map(p=>vw.P([p[0],v.ht,p[1]]));return solidSVG(S0,vw,{fill:{lat:'#94A3B8',base:'#CBD5E1'}})+`<polygon points="${I.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="#fff" stroke="${SK.edge}" stroke-width="2"/>`},
+ draw:(v,vw)=>{const r=Math.min(v.r,v.R-.5),S0=SOL.cylinder(v.R,v.ht),I=SOL.ngon(56,r,0).map(p=>vw.P([p[0],v.ht,p[1]]));return solidSVG(S0,vw,{fill:{lat:'#A39BA8',base:'#D4CCC0'}})+`<polygon points="${I.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="#fff" stroke="${SK.edge}" stroke-width="2"/>`},
  read:v=>{const r=Math.min(v.r,v.R-.5),M=PI7*(v.R*v.R-r*r)*v.ht,Ri=PI7*(v.R*v.R-r*r);return`Thickness = R − r = ${fmtN(v.R-r)} cm<br>${chip('metal = π(R² − r²)h = '+fmtN(M)+' cm³',true)}<br>Outer CSA 2πRh = ${fmtN(2*PI7*v.R*v.ht)} · inner CSA 2πrh = ${fmtN(2*PI7*r*v.ht)} · each ring π(R² − r²) = ${fmtN(Ri)} cm²<br>Total surface = ${fmtN(2*PI7*(v.R+r)*v.ht+2*Ri)} cm²`}});
 WG.s5_6=h=>{const W=460,H=280;const {svg,rd}=mk(h,{w:W,h:H,controls:rng('d','Roller diameter (cm)',28,140,84,14,' cm')+rng('L','Roller length (cm)',50,200,120,10,' cm')+rng('n','Turns',10,1000,500,10,'')+rng('rate','Rate (paise per m²)',25,200,75,25,'')});
- live(h,v=>{const r=v.d/2,one=2*PI7*r*v.L,A=one*v.n/10000;svg.innerHTML=rect(20,190,420,60,'#A3E635',.35,'')+cylAt(1.6,3.2,[100,160],22,{tilt:70,fill:{base:SK.top,lat:'#94A3B8'}})+G.t([300,170],`one turn rolls ${fmtN(one/10000)} m²`,SK.ink,14);
+ live(h,v=>{const r=v.d/2,one=2*PI7*r*v.L,A=one*v.n/10000;svg.innerHTML=rect(20,190,420,60,'#A3E635',.35,'')+cylAt(1.6,3.2,[100,160],22,{tilt:70,fill:{base:SK.top,lat:'#A39BA8'}})+G.t([300,170],`one turn rolls ${fmtN(one/10000)} m²`,SK.ink,14);
   rd.innerHTML=`One turn: 2πr × length = 2 × 22/7 × ${r} × ${v.L} = ${fmtN(one)} cm² = <b>${fmtN(one/10000)} m²</b><br>${v.n} turns: <b>${fmtN(A)} m²</b><br>${chip('cost = '+fmtN(A)+' × ₹'+fmtN(v.rate/100)+' = ₹'+fmtN(A*v.rate/100),true)}`})};
 WG.s5_7=h=>{const W=460,H=280;const {svg,rd}=mk(h,{w:W,h:H,controls:rng('kr','Radius × ',.5,3,2,.5,'')+rng('kh','Height × ',.5,3,1,.5,'')});
  live(h,v=>{svg.innerHTML=cylAt(1.2,2.5,[120,150],30,{fill:{base:SK.top,lat:SK.lat}})+G.t([120,260],'first',SK.ink,14)+cylAt(1.2*v.kr,2.5*v.kh,[330,150],Math.min(30,90/(1.2*v.kr),180/(2.5*v.kh)),{fill:{base:SK.top,lat:SK.h}})+G.t([330,260],'second',SK.ink,14);

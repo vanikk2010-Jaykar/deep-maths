@@ -83,7 +83,7 @@ Object.entries(LAY).forEach(([k,v])=>{const M=MV[k];if(!M||!v.cap)return;if(v.ca
 /* find a book question by its reference */
 const qByRef=r=>Q.find(q=>q.ref&&q.ref.startsWith(r));
 WG.seeInQ=h=>{const key=h.dataset.k,L=LAY[key];const q=qByRef(L.q);if(!q||!q.fig){h.remove();return}
- h.innerHTML=`<div class="siq"><div class="siq-q"><span class="chip" style="background:#FEF3C7">📖 ${q.ref}</span><div style="margin-top:6px">${fm(q.q)}</div></div><div class="siq-p"></div></div>`;
+ h.innerHTML=`<div class="siq"><div class="siq-q"><span class="chip" style="background:#F7EDD4">📖 ${q.ref}</span><div style="margin-top:6px">${fm(q.q)}</div></div><div class="siq-p"></div></div>`;
  const steps=FA.read(q.fig).slice(0,-1).concat([{c:'🔎 <b>Spot the property:</b> '+L.spot,f:{all:1}}]).concat(FA.solve(q.fig,q.sol,'',q.hl).slice(1));
  figPlayer($('.siq-p',h),q.fig,steps,{title:'🎬 Watch: read the figure, then solve'})};
 /* ---------- "How to read a circle figure" ---------- */
@@ -100,7 +100,7 @@ const DICT=[
  ['A letter or ? in an angle',{c:[[60,50,38,'none']],p:{A:[20,80],B:[60,25],C:[100,80]},s:'AB BC',a:[['ABC','x',18]],w:120,h:100},'the <b>unknown</b>','This is what you must find.']];
 WG.figDict=h=>{h.innerHTML=`<div class="fdict">${DICT.map(d=>`<div class="fd"><div class="fd-f">${fig(Object.assign({},d[1]),'fdfig')}</div><div><b>${d[0]}</b><br>means ${d[2]}.<br><span class="fd-r">👉 ${d[3]}</span></div></div>`).join('')}</div>`};
 WG.figTour=h=>{const refs=['Level I · Teacher Task · Q4','Level I · Student Task · Q9','Level I · Teacher Task · Q11'];
- h.innerHTML=refs.map((r,i)=>`<div class="ftour"><div class="ftq"><span class="chip" style="background:#FEF3C7">📖 ${r}</span><div class="ftt"></div></div><div class="ftp"></div></div>`).join('');
+ h.innerHTML=refs.map((r,i)=>`<div class="ftour"><div class="ftq"><span class="chip" style="background:#F7EDD4">📖 ${r}</span><div class="ftt"></div></div><div class="ftp"></div></div>`).join('');
  $$('.ftour',h).forEach((el,i)=>{const q=qByRef(refs[i]);if(!q)return;$('.ftt',el).innerHTML=fm(q.q);figPlayer($('.ftp',el),q.fig,FA.read(q.fig),{title:'👀 Reading figure '+(i+1),autoplay:i==0})})};
 
 /* highlights for solutions that name no line or angle */

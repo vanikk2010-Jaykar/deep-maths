@@ -4,7 +4,7 @@ const MODS=[],CM={},KEY={},VIZ={},CHKAT={},CAR={},CMX={},MVKEY={},PZ={},TG={},TC
 /* the chapter's own words on shared pages. Another chapter sets its own TXT; keys it leaves out get plain defaults (topic.js) */
 const TXT={name:'Circles',hero:'Let’s learn circles, one idea at a time.',dial:'Seven modules round the circle. Tap one to open it.',
  lead:'Watch every property come alive, drag it yourself, and see <em>why</em> it is true. By the end you will solve every question in your book’s Circles chapter — Level I, II and III — on your own.',
- legend:'<b>Colour code used in every diagram:</b><span><i style="background:#7C3AED"></i>circle</span><span><i style="background:#10B981"></i>radius</span><span><i style="background:#4F46E5"></i>chord / sides</span><span><i style="background:#F59E0B"></i>arc</span><span><i style="background:#0EA5E9"></i>tangent</span><span><i style="background:#F4634E"></i>angles</span>',
+ legend:'<b>Colour code used in every diagram:</b><span><i style="background:#34507A"></i>circle</span><span><i style="background:#2C7A78"></i>radius</span><span><i style="background:#34507A"></i>chord / sides</span><span><i style="background:#D4A02A"></i>arc</span><span><i style="background:#4A7FA8"></i>tangent</span><span><i style="background:#B5414F"></i>angles</span>',
  lab:'Slice a ball, roll a can: circles in 3D',
  practice:'Every question from your book’s Circles chapter (Level I, II, III · Teacher Task and Student Task), plus extra practice. Filter by module, level, format or task. Stuck? Tap <b>🧠 Reveal next thought</b>.',
  revise:'All the circle properties in one place — the rule, a picture, a memory trick, how to spot it in a figure, and its video. Perfect for the night before the exam. Tick “I know this” as you go, or hide the answers to test yourself.',
@@ -14,9 +14,9 @@ const STEPS=['Hook & real-world spark','Concept movie (watch)','Plain English �
 const MINS=[3,6,6,8,3,10,8];
 /* module-builder helpers */
 const pf=(p,f)=>`<div class="ln"><div class="pl"><small>Plain English</small>${fm(p)}</div><div class="fo"><small>Formal maths</small>${fm(f)}</div></div>`;
-const sb=(t,p,w)=>`<div class="card"><h4 style="font-family:Inter;margin:0">${t}</h4><p style="margin:.2em 0 .6em;color:#6B6B85;font-size:.92rem">${p}</p><div data-w="${w}"></div></div>`;
-const vid=(file,title,cap)=>`<div class="card vcard"><h4 style="font-family:Inter;margin:0 0 .3em">🎥 ${title}</h4><p style="margin:.1em 0 .6em;color:#6B6B85;font-size:.92rem">${cap}</p><div data-w="video" data-src="${file}" data-title="${title}"></div></div>`;
-const mvc=(key,title,cap)=>`<div class="card"><h4 style="font-family:Inter;margin:0">🎬 ${title}</h4>${cap?`<p style="margin:.2em 0 .4em;color:#6B6B85;font-size:.92rem">${cap}</p>`:''}<div data-w="movie" data-mv="${key}"></div></div>`;
+const sb=(t,p,w)=>`<div class="card"><h4 style="font-family:Inter;margin:0">${t}</h4><p style="margin:.2em 0 .6em;color:#6B6372;font-size:.92rem">${p}</p><div data-w="${w}"></div></div>`;
+const vid=(file,title,cap)=>`<div class="card vcard"><h4 style="font-family:Inter;margin:0 0 .3em">🎥 ${title}</h4><p style="margin:.1em 0 .6em;color:#6B6372;font-size:.92rem">${cap}</p><div data-w="video" data-src="${file}" data-title="${title}"></div></div>`;
+const mvc=(key,title,cap)=>`<div class="card"><h4 style="font-family:Inter;margin:0">🎬 ${title}</h4>${cap?`<p style="margin:.2em 0 .4em;color:#6B6372;font-size:.92rem">${cap}</p>`:''}<div data-w="movie" data-mv="${key}"></div></div>`;
 /* video player: a "Watch the video" button that opens the MP4 inline */
 const VCACHE={};
 const vblob=src=>VCACHE[src]||(VCACHE[src]=fetch(src).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(b=>URL.createObjectURL(b)));

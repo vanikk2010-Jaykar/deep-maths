@@ -7,7 +7,7 @@
    Panels: t = 'wrong' (the wrong idea), 'right' (what is true), 'info'.
    An angle label '#' is measured from the geometry when drawn.
    ===================================================================== */
-const FL={RED:'#E8553F',GRN:'#0E9F6E',BLU:'#0284C7',PUR:'#7C3AED',AMB:'#F59E0B',GRY:'#94A3B8'};
+const FL={RED:'#A8473F',GRN:'#0E9F6E',BLU:'#3D6B8F',PUR:'#34507A',AMB:'#D4A02A',GRY:'#A39BA8'};
 const flR=(V,d,L)=>[+(V[0]+L*Math.cos(d*Math.PI/180)).toFixed(2),+(V[1]-L*Math.sin(d*Math.PI/180)).toFixed(2)];
 /* open figure (no circle): 240 × 180 */
 const AF=(p,x)=>Object.assign({w:240,h:180,c:[[-900,-900,1,'none']],noRad:true,p},x||{});
@@ -17,14 +17,14 @@ const CF=(p,x)=>Object.assign({w:300,h:236,c:[[150,118,88]],p:Object.assign({O:[
 function flArc(cx,cy,r,d1,d2,col,w,dash){if(((d2-d1)%360+360)%360>350)return flArc(cx,cy,r,d1,d1+180,col,w,dash)+flArc(cx,cy,r,d1+180,d2,col,w,dash);let span=((d2-d1)%360+360)%360;if(span==0)span=360;const P=d=>[cx+r*Math.cos(d*Math.PI/180),cy-r*Math.sin(d*Math.PI/180)];const a=P(d1),b=P(d1+span-(span==360?.01:0));
  return`<path d="M${a[0].toFixed(1)},${a[1].toFixed(1)} A${r},${r} 0 ${span>180?1:0} 0 ${b[0].toFixed(1)},${b[1].toFixed(1)}" fill="none" stroke="${col}" stroke-width="${w||6}" stroke-linecap="round" stroke-opacity=".85"${dash?' stroke-dasharray="7 6"':''}/>`}
 /* a protractor (semicircle with two scales) centred at (cx,cy) */
-function flProt(cx,cy,R,mark,hi){let s=`<path d="M${cx-R},${cy} A${R},${R} 0 0 1 ${cx+R},${cy} Z" fill="#EEF2FF" fill-opacity=".7" stroke="#94A3B8" stroke-width="1.5"/>`;
- for(let d=0;d<=180;d+=10){const c=Math.cos(d*Math.PI/180),n=Math.sin(d*Math.PI/180),r1=R-(d%30?6:10);s+=`<line x1="${(cx+R*c).toFixed(1)}" y1="${(cy-R*n).toFixed(1)}" x2="${(cx+r1*c).toFixed(1)}" y2="${(cy-r1*n).toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>`}
- s+=`<circle cx="${cx}" cy="${cy}" r="3" fill="#475569"/>`;
+function flProt(cx,cy,R,mark,hi){let s=`<path d="M${cx-R},${cy} A${R},${R} 0 0 1 ${cx+R},${cy} Z" fill="#EEF1F6" fill-opacity=".7" stroke="#A39BA8" stroke-width="1.5"/>`;
+ for(let d=0;d<=180;d+=10){const c=Math.cos(d*Math.PI/180),n=Math.sin(d*Math.PI/180),r1=R-(d%30?6:10);s+=`<line x1="${(cx+R*c).toFixed(1)}" y1="${(cy-R*n).toFixed(1)}" x2="${(cx+r1*c).toFixed(1)}" y2="${(cy-r1*n).toFixed(1)}" stroke="#A39BA8" stroke-width="1"/>`}
+ s+=`<circle cx="${cx}" cy="${cy}" r="3" fill="#4E4757"/>`;
  (mark||[]).forEach(([d,inner,outer,h])=>{const dd=d>0&&d<180?d+9:d,c=Math.cos(dd*Math.PI/180),n=Math.sin(dd*Math.PI/180);
   const t=(r,v,col,b)=>`<text x="${(cx+r*c).toFixed(1)}" y="${(cy-r*n).toFixed(1)}" font-size="${b?15:11}" font-weight="700" fill="${col}" text-anchor="middle" dominant-baseline="middle" paint-order="stroke" stroke="#fff" stroke-width="3">${v}</text>`;
-  const hh=h||'';if(inner!=null)s+=t(R-24,inner,hh=='in'?FL.GRN:'#64748B',hh=='in');if(outer!=null)s+=t(R+12,outer,hh=='out'?FL.RED:'#64748B',hh=='out')});
+  const hh=h||'';if(inner!=null)s+=t(R-24,inner,hh=='in'?FL.GRN:'#6B6372',hh=='in');if(outer!=null)s+=t(R+12,outer,hh=='out'?FL.RED:'#6B6372',hh=='out')});
  return s}
-const flT=(x,y,t,col,sz)=>[x,y,t,col||'#475569',sz||12.5];
+const flT=(x,y,t,col,sz)=>[x,y,t,col||'#4E4757',sz||12.5];
 /* points for the circle figures */
 const cp=d=>'0@'+d;
 /* triangle for A19: ∠BAC = 60°, bisector foot D, midpoint M */
@@ -119,7 +119,7 @@ const FIGLIB=[
  {t:'right',lab:'Corner at C',f:CF({A:cp(180),B:cp(0),C:cp(60)},{s:'AB AC CB',col:{AC:FL.RED,CB:FL.RED},ra:'ACB',a:[['AOB','180°',18,FL.BLU]]}),note:'Path A → C → B: the corner C is 90°. It is half of the straight 180° at O.'}]},
 {id:'F-C2-7',m:'C2-7',c:['m5c2','m6c1'],cap:'Same segment equal; other segment 180° minus',panels:[
  {t:'wrong',lab:'R across the chord',f:CF({A:cp(200),B:cp(340),P:cp(70),R:cp(270)},{s:'AB PA PB RA RB',hide:'O',a:[['APB','70°',22],['ARB','?',22]],txt:[flT(150,14,'∠ARB = 70°? ✗',FL.RED,13)]}),note:'R is on the other side of AB.'},
- {t:'right',lab:'Two segments',f:CF({A:cp(200),B:cp(340),P:cp(70),Q:cp(120),R:cp(270)},{s:'AB PA PB QA QB RA RB',hide:'O',seg:[[0,'B','A','#FDE68A']],a:[['APB','70°',20],['AQB','70°',20],['ARB','110°',20,FL.BLU]]}),note:'P and Q share a segment: equal. R: 180° − 70° = 110°.'}]},
+ {t:'right',lab:'Two segments',f:CF({A:cp(200),B:cp(340),P:cp(70),Q:cp(120),R:cp(270)},{s:'AB PA PB QA QB RA RB',hide:'O',seg:[[0,'B','A','#F3E3B5']],a:[['APB','70°',20],['AQB','70°',20],['ARB','110°',20,FL.BLU]]}),note:'P and Q share a segment: equal. R: 180° − 70° = 110°.'}]},
 {id:'F-C2-8',m:'C2-8',c:['m5c4'],cap:'P on the small arc gives an obtuse angle',panels:[
  {t:'wrong',lab:'Half of the small angle?',f:CF({A:cp(210),B:cp(330),P:cp(270)},{s:'PA PB OA OB',a:[['AOB','120°',20],['APB','?',20]],txt:[flT(150,14,'∠APB = 60°? ✗',FL.RED,13)]}),note:'P’s arms do not hold the small arc.'},
  {t:'right',lab:'Half of the reflex angle',f:CF({A:cp(210),B:cp(330),P:cp(270)},{s:'PA PB OA OB',a:[['AOB>','240°',22,FL.BLU],['APB','120°',18]],raw:flArc(150,118,88,330,210,FL.GRN,7)}),note:'240° ÷ 2 = 120° (= 180° − 60°).'}]},
@@ -142,7 +142,7 @@ const FIGLIB=[
  {t:'info',lab:'Big circle',f:{w:240,h:180,c:[[120,90,80]],p:{O:[120,90],A:flR([120,90],240,80),B:flR([120,90],300,80)},s:'AB OA OB',a:[['AOB','#',18]],len:[['AB','80',-14]]},note:'The same chord 80 in a bigger circle: a much smaller angle.'}]},
 {id:'F-C2-15',m:'C2-15',c:['m7c5'],cap:'Tangent-chord angle = angle in the OTHER segment',panels:[
  {t:'wrong',lab:'Same side?',f:CF({A:cp(270),B:cp(30),Q:cp(330),T:{tan:[0,'A',70]},U:{tan:[0,'A',-70]}},{s:'TU AB QA QB',hide:'OTU',a:[['TAB','#',22,FL.BLU],['AQB','?',18]],txt:[flT(150,20,'∠AQB = tangent angle? ✗',FL.RED,13)]}),note:'Q is in the segment next to the tangent angle.'},
- {t:'right',lab:'Alternate segment',f:CF({A:cp(270),B:cp(30),P:cp(150),T:{tan:[0,'A',70]},U:{tan:[0,'A',-70]}},{s:'TU AB PA PB',hide:'OTU',a:[['TAB','#',22,FL.BLU],['APB','60°',26]],seg:[[0,'B','A','#FDE68A']]}),note:'P is across the chord from the tangent angle: equal angles.'}]},
+ {t:'right',lab:'Alternate segment',f:CF({A:cp(270),B:cp(30),P:cp(150),T:{tan:[0,'A',70]},U:{tan:[0,'A',-70]}},{s:'TU AB PA PB',hide:'OTU',a:[['TAB','#',22,FL.BLU],['APB','60°',26]],seg:[[0,'B','A','#F3E3B5']]}),note:'P is across the chord from the tangent angle: equal angles.'}]},
 {id:'F-C2-16',m:'C2-16',c:['m7c5','m7c1'],cap:'Tangent-chord angle is half the centre angle',panels:[
  {t:'wrong',lab:'Equal to ∠AOB?',f:CF({A:cp(270),B:cp(30),T:{tan:[0,'A',70]},U:{tan:[0,'A',-70]}},{s:'TU AB OA OB',hide:'TU',a:[['AOB','120°',20],['TAB','?',22,FL.BLU]],txt:[flT(150,20,'tangent angle = 120°? ✗',FL.RED,13)]}),note:'The centre angle is the double one.'},
  {t:'right',lab:'90° − 30° = 60°',f:CF({A:cp(270),B:cp(30),T:{tan:[0,'A',70]},U:{tan:[0,'A',-70]}},{s:'TU AB OA OB',hide:'TU',ra:'OAT',a:[['AOB','120°',20],['OAB','30°',30],['TAB','#',44,FL.BLU]]}),note:'Radius ⟂ tangent (90°), ∠OAB = 30°, so the tangent angle is 60° = ½ × 120°.'}]}

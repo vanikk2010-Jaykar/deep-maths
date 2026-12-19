@@ -105,9 +105,9 @@ MVs.m1c6={title:'Covering or filling? The units',steps:[
  draw:(k,t,p)=>{let s='';const l=4,b=3,h=2,B=SOL.box(l,b,h),vw=fitView(B.V,MW,MH,{pad:70});
   if(k==0){s+=solidSVG(B,vw,{hl:['top','front','right','bottom','back','left'].slice(0,1+Math.floor(p(0)*5.99))});s+=G.tag([MW/2,26],'surface area: cover the outside · cm²',SK.ink);return s}
   if(k==1){s+=solidSVG(B,vw,{op:.03})+cubesSVG(vw,l,b,h,p(1)*l*b*h);s+=G.tag([MW/2,26],Math.round(p(1)*l*b*h)+' cubes inside · volume in cm³',SK.ink);return s}
-  if(k==2){const C=SOL.box(1,1,1),v=fitView(C.V,MW,MH,{pad:90});s+=solidSVG(C,v,{op:.4,fill:{top:'#C7D2FE',front:'#818CF8',side:'#A5B4FC'}})+boxDims(v,C,{l:'1 cm',b:'1 cm',h:'1 cm'});s+=G.tag([MW/2,26],'1 cm³',SK.ink);return s}
+  if(k==2){const C=SOL.box(1,1,1),v=fitView(C.V,MW,MH,{pad:90});s+=solidSVG(C,v,{op:.4,fill:{top:'#C9D3E2',front:'#7489AB',side:'#A7B6CD'}})+boxDims(v,C,{l:'1 cm',b:'1 cm',h:'1 cm'});s+=G.tag([MW/2,26],'1 cm³',SK.ink);return s}
   const C=SOL.box(10,10,10),v=fitView(C.V,MW,MH,{pad:70});s+=solidSVG(C,v,{fill:{top:SK.curve,front:SK.curve,side:SK.curve}});
-  const wl=10*(k==3?p(3):1);if(wl>0)s+=solidSVG(SOL.box(10,10,wl),v,{op:.35,noHidden:true,fill:{top:'#38BDF8',front:'#0EA5E9',side:'#0284C7'}});
+  const wl=10*(k==3?p(3):1);if(wl>0)s+=solidSVG(SOL.box(10,10,wl),v,{op:.35,noHidden:true,fill:{top:'#6E9DC0',front:'#4A7FA8',side:'#3D6B8F'}});
   s+=boxDims(v,C,k==3?{l:'10 cm',b:'10 cm',h:'10 cm'}:{l:'1 m',b:'1 m',h:'1 m'});s+=G.tag([MW/2,26],k==3?'1000 cm³ = 1 litre':'1 m³ = 1000 litres',SK.ink);return s}};
 
 /* ---------- Try-it widgets ---------- */

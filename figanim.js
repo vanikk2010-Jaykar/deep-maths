@@ -10,7 +10,7 @@ const FA={};
 {
 const distToSeg=(p,a,b)=>{const ab=sub(b,a),L2_=dot(ab,ab);if(L2_<1e-9)return dist(p,a);const t=clamp(dot(sub(p,a),ab)/L2_,0,1);return dist(p,add(a,mul(ab,t)))};
 const toks=x=>(x||'').split(/\s+/).filter(Boolean);
-const HL='#F2A007',KNOWN='#0E8A8C';  /* colour roles: marigold = look here, peacock = what we know */
+const HL='#D4A02A',KNOWN='#2C7A78';  /* colour roles: marigold = look here, peacock = what we know */
 FA.info=sp=>{const {P,cs}=figPts(sp),hide=sp.hide||'',nm=n=>(sp.name&&sp.name[n]!=null?sp.name[n]:n);
  const vis=n=>P[n]&&!hide.includes(n);
  const onCirc=(n,k)=>Math.abs(dist(P[n],[cs[k][0],cs[k][1]])-cs[k][2])<1.6;

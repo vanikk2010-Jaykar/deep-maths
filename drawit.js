@@ -75,11 +75,11 @@ function planeBoard(h,k,D){
   else if(tool=='label'){if(sel==null){how.textContent='First pick a number below.';return}const o=nearest(q);if(!o){how.textContent='Tap closer to a line, a circle or a point.';return}
    save();B.labels=B.labels.filter(l=>l.t!==chips[sel]);B.labels.push({t:chips[sel],on:o});sel=null;$$('.dw-chips .lbl-c',h).forEach(b=>b.setAttribute('aria-pressed','false'))}
   draw()};
- function draw(){let s='';B.circs.forEach(c=>s+=`<circle cx="${c.c[0]}" cy="${c.c[1]}" r="${c.r.toFixed(1)}" fill="none" stroke="#6A3F86" stroke-width="2.2"/>`);
-  B.segs.forEach(g=>{const a=B.pts[g.a],b=B.pts[g.b];s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#2E1A3D" stroke-width="2.2"/>`});
-  B.pts.forEach((p,i)=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${i===pend?5.5:3.5}" fill="${i===pend?'#D6336C':'#2E1A3D'}"/><text x="${p[0]-12}" y="${p[1]-7}" class="dw-n">${p.n}</text>`);
+ function draw(){let s='';B.circs.forEach(c=>s+=`<circle cx="${c.c[0]}" cy="${c.c[1]}" r="${c.r.toFixed(1)}" fill="none" stroke="#34507A" stroke-width="2.2"/>`);
+  B.segs.forEach(g=>{const a=B.pts[g.a],b=B.pts[g.b];s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#2A2433" stroke-width="2.2"/>`});
+  B.pts.forEach((p,i)=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${i===pend?5.5:3.5}" fill="${i===pend?'#B5414F':'#2A2433'}"/><text x="${p[0]-12}" y="${p[1]-7}" class="dw-n">${p.n}</text>`);
   B.labels.forEach(l=>{const q=lpos(l.on),w=l.t.length*6.6+10;s+=`<rect x="${(q[0]-w/2).toFixed(1)}" y="${(q[1]-10).toFixed(1)}" width="${w.toFixed(1)}" height="18" rx="5" class="dw-lb${/^\?|^Find/.test(l.t)?' find':''}"/><text x="${q[0].toFixed(1)}" y="${(q[1]+3).toFixed(1)}" text-anchor="middle" class="dw-lt">${l.t}</text>`});
-  art.innerHTML=s;$('.dw-cur',svg).innerHTML=svg.classList.contains('kb')?`<path d="M${cur[0]-8},${cur[1]}h16M${cur[0]},${cur[1]-8}v16" stroke="#D6336C" stroke-width="2"/>`:''}
+  art.innerHTML=s;$('.dw-cur',svg).innerHTML=svg.classList.contains('kb')?`<path d="M${cur[0]-8},${cur[1]}h16M${cur[0]},${cur[1]-8}v16" stroke="#B5414F" stroke-width="2"/>`:''}
  const toSvg=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
  svg.addEventListener('pointerdown',e=>{svg.classList.remove('kb');act(toSvg(e))});
  svg.addEventListener('keydown',e=>{const d={ArrowLeft:[-SN,0],ArrowRight:[SN,0],ArrowUp:[0,-SN],ArrowDown:[0,SN]}[e.key];
@@ -164,10 +164,10 @@ function solidBoard(h,k,D){let kind=null,dm={};const lab={};let sel=null;
   if(kind=='sphere')return[['r',P([dm.r,0,0]),[1,0,0]]];if(kind=='pyramid')return[['a',P([dm.a,0,dm.a]),[1,0,0]],['h',P([dm.a/2,dm.h,dm.a/2]),[0,1,0]]];return[]};
  const S0=()=>mk(kind,dm);
  const draw=()=>{const v=vw(),pt=spots();let s=solidSVG(S0(),v,{});
-  if(kind=='cuboid'||kind=='cube'){const l=dm.l||dm.a,b=dm.b||dm.a,hh=dm.h||dm.a;s+=`<line x1="${v.P([0,0,0])[0]}" y1="${v.P([0,0,0])[1]}" x2="${v.P([l,hh,b])[0]}" y2="${v.P([l,hh,b])[1]}" stroke="#D6336C" stroke-width="1.6" stroke-dasharray="5 4"/>`}
-  if(kind=='cylinder'){const t=v.yaw*PI/180,a=v.P([-dm.r*Math.cos(t),dm.h,dm.r*Math.sin(t)]),c=v.P([dm.r*Math.cos(t),dm.h,-dm.r*Math.sin(t)]);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${c[0]}" y2="${c[1]}" stroke="#0E8A8C" stroke-width="2"/>`}
-  if(kind=='cone'){const a=v.P([0,0,0]),c=v.P([0,dm.h,0]);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${c[0]}" y2="${c[1]}" stroke="#D6336C" stroke-width="2" stroke-dasharray="5 4"/>`}
-  if(kind=='sphere'){const c=v.P([0,0,0]);s+=`<line x1="${c[0]}" y1="${c[1]}" x2="${c[0]+dm.r*v.s}" y2="${c[1]}" stroke="#0E8A8C" stroke-width="2"/>`}
+  if(kind=='cuboid'||kind=='cube'){const l=dm.l||dm.a,b=dm.b||dm.a,hh=dm.h||dm.a;s+=`<line x1="${v.P([0,0,0])[0]}" y1="${v.P([0,0,0])[1]}" x2="${v.P([l,hh,b])[0]}" y2="${v.P([l,hh,b])[1]}" stroke="#B5414F" stroke-width="1.6" stroke-dasharray="5 4"/>`}
+  if(kind=='cylinder'){const t=v.yaw*PI/180,a=v.P([-dm.r*Math.cos(t),dm.h,dm.r*Math.sin(t)]),c=v.P([dm.r*Math.cos(t),dm.h,-dm.r*Math.sin(t)]);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${c[0]}" y2="${c[1]}" stroke="#2C7A78" stroke-width="2"/>`}
+  if(kind=='cone'){const a=v.P([0,0,0]),c=v.P([0,dm.h,0]);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${c[0]}" y2="${c[1]}" stroke="#B5414F" stroke-width="2" stroke-dasharray="5 4"/>`}
+  if(kind=='sphere'){const c=v.P([0,0,0]);s+=`<line x1="${c[0]}" y1="${c[1]}" x2="${c[0]+dm.r*v.s}" y2="${c[1]}" stroke="#2C7A78" stroke-width="2"/>`}
   const ks=Object.keys(pt);s+=ks.map((n,i)=>{const q=pt[n],L=lab[n];return`<g class="lbl-t${L!=null?' ok':''}" data-p="${n}" tabindex="0" role="button" aria-label="Place ${i+1}${L!=null?': '+D.chips[L][0]:''}"><circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="11"/><text x="${q[0].toFixed(1)}" y="${(q[1]+4).toFixed(1)}" text-anchor="middle">${L!=null?'✓':i+1}</text></g>`}).join('');
   s+=handles().map(([n,q])=>`<circle class="dw-h" data-h="${n}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="8"/>`).join('');
   svg.innerHTML=s;

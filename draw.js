@@ -154,12 +154,12 @@ function drSpec(M,lay,hl){hl=hl||{};const W=300,H=236;const {P,C}=lay;
  if(M.dashed.length)sp.d=M.dashed.join(' ');
  /* marks */
  const ras=[];let ar=18;
- M.given.forEach(g=>{if(g.t=='ang'&&g.show)sp.a.push([g.a,(+g.v.toFixed(1))+'°',ar+=0,'#E8553F']);if(g.t=='right')ras.push(g.a);if(g.t=='eq'){sp.t+=(sp.t?' ':'')+g.x+' '+g.y}if(g.t=='eqa'){sp.a.push([g.x,'',16,'#7C3AED']);sp.a.push([g.y,'',16,'#7C3AED'])}if(g.t=='len'&&g.show){const a=p[g.s[0]],b=p[g.s[1]],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],busy=Object.values(p).some(v=>Math.hypot(v[0]-m[0],v[1]-m[1])<14&&v!==a&&v!==b);sp.len.push([g.s,g.v+(g.u?' '+g.u:''),busy?-20:12])}if(g.t=='par'){sp.pa=(sp.pa?sp.pa+' ':'')+g.x+' '+g.y}});
- M.find.forEach(f=>{if(f.t=='ang')sp.a.push([f.a,'?',24,'#0284C7']);else sp.len.push([f.s,'?',12])});
+ M.given.forEach(g=>{if(g.t=='ang'&&g.show)sp.a.push([g.a,(+g.v.toFixed(1))+'°',ar+=0,'#A8473F']);if(g.t=='right')ras.push(g.a);if(g.t=='eq'){sp.t+=(sp.t?' ':'')+g.x+' '+g.y}if(g.t=='eqa'){sp.a.push([g.x,'',16,'#34507A']);sp.a.push([g.y,'',16,'#34507A'])}if(g.t=='len'&&g.show){const a=p[g.s[0]],b=p[g.s[1]],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],busy=Object.values(p).some(v=>Math.hypot(v[0]-m[0],v[1]-m[1])<14&&v!==a&&v!==b);sp.len.push([g.s,g.v+(g.u?' '+g.u:''),busy?-20:12])}if(g.t=='par'){sp.pa=(sp.pa?sp.pa+' ':'')+g.x+' '+g.y}});
+ M.find.forEach(f=>{if(f.t=='ang')sp.a.push([f.a,'?',24,'#3D6B8F']);else sp.len.push([f.s,'?',12])});
  sp.ra=ras.join(' ');
  /* highlights for a teaching step */
- (hl.red||[]).forEach(sg=>{sg=String(sg).toUpperCase();if(sg.length==2&&p[sg[0]]&&p[sg[1]]){sp.col[sg]='#E8553F';sp.col[sg[1]+sg[0]]='#E8553F';if(!segs.includes(sg)&&!segs.includes(sg[1]+sg[0]))sp.s+=' '+sg}});
- (hl.shade||[]).forEach(tr=>{tr=String(tr).toUpperCase();if([...tr].every(n=>p[n]))sp.fill.push([tr,'#F59E0B'])});
+ (hl.red||[]).forEach(sg=>{sg=String(sg).toUpperCase();if(sg.length==2&&p[sg[0]]&&p[sg[1]]){sp.col[sg]='#A8473F';sp.col[sg[1]+sg[0]]='#A8473F';if(!segs.includes(sg)&&!segs.includes(sg[1]+sg[0]))sp.s+=' '+sg}});
+ (hl.shade||[]).forEach(tr=>{tr=String(tr).toUpperCase();if([...tr].every(n=>p[n]))sp.fill.push([tr,'#D4A02A'])});
  let raw='';(hl.arcs||[]).forEach(a=>{const A=P[String(a.from||'').toUpperCase()],B=P[String(a.to||'').toUpperCase()],cn=M.circles[0].name,c=C[cn];if(!A||!B)return;
   const ang=v=>Math.atan2(v[1]-c[1],v[0]-c[0])/D2R;let d1=ang(A),d2=ang(B);const span=((d2-d1)%360+360)%360;
   const ref=a.avoid?P[String(a.avoid).toUpperCase()]:a.through?P[String(a.through).toUpperCase()]:null;let useAB=span<=180;

@@ -34,8 +34,8 @@ MVs.m6c3={title:'Volume of a cone',steps:[
  {c:'So the cone holds one third of the cylinder: <b>V = ⅓ πr²h</b>.',d:1.6},
  {c:'The same is true of every pyramid: ⅓ × base area × height.',d:1.4}],keys:[3],
  draw:(k,t,p)=>{let s='';const r=2,h=4,sc=30;const lev=k<=1?0:k==2?Math.min(3,Math.floor(p(2)*3.2))/3:1;
-  s+=cylAt(r,h,[320,170],sc,{op:.05});if(lev>0)s+=solidSVG(SOL.cylinder(r,h*lev),view({s:sc,c:[320,170],ctr:[0,h/2,0],tilt:20,yaw:30}),{fill:{base:'#FDE68A',lat:'#F59E0B'},op:.5,noHidden:true});
-  s+=coneAt(r,h,[120,170],sc,{fill:{lat:'#FDE68A',base:'#F59E0B'},op:.35});s+=G.tag([MW/2,26],['same base, same height','pour the sand','3 cones fill the cylinder','V = ⅓πr²h','pyramids too: ⅓ base × h'][k],SK.ink);return s}};
+  s+=cylAt(r,h,[320,170],sc,{op:.05});if(lev>0)s+=solidSVG(SOL.cylinder(r,h*lev),view({s:sc,c:[320,170],ctr:[0,h/2,0],tilt:20,yaw:30}),{fill:{base:'#F3E3B5',lat:'#D4A02A'},op:.5,noHidden:true});
+  s+=coneAt(r,h,[120,170],sc,{fill:{lat:'#F3E3B5',base:'#D4A02A'},op:.35});s+=G.tag([MW/2,26],['same base, same height','pour the sand','3 cones fill the cylinder','V = ⅓πr²h','pyramids too: ⅓ base × h'][k],SK.ink);return s}};
 MVs.m6c4={title:'Tents, heaps and canvas',steps:[
  {c:'A conical tent: radius 7 m, height 24 m. Its slant height l = √(49 + 576) = <b>25 m</b>.',d:2},
  {c:'Canvas covers the curved surface: πrl = 22/7 × 7 × 25 = <b>550 m²</b>.',d:1.8},
@@ -43,7 +43,7 @@ MVs.m6c4={title:'Tents, heaps and canvas',steps:[
  {c:'Add a little extra for stitching and cutting when the question asks.',d:1.4},
  {c:'A heap of grain is a cone too: its volume is ⅓πr²h.',d:1.4}],keys:[2],
  draw:(k,t,p)=>{let s='';if(k<=3){s+=fCone(7,24,{r:'7 m',h:'24 m',l:'25 m'},{w:260,h:MH}).raw;if(k>=2){const L=k==2?p(2):1;s+=`<rect x="270" y="140" width="${(200*L).toFixed(1)}" height="40" fill="${SK.lat}" fill-opacity=".35" stroke="${SK.edge}" stroke-width="2"/>`+G.t([370,200],'5 m wide · 110 m long',SK.ink,14)}}
-  else s+=coneAt(4,2.5,[MW/2,200],40,{fill:{lat:'#FCD34D',base:'#F59E0B'},op:.6});s+=G.tag([MW/2,26],['l = 25 m','canvas 550 m²','550 ÷ 5 = 110 m','+ extra for stitching','heap: ⅓πr²h'][k],SK.ink);return s}};
+  else s+=coneAt(4,2.5,[MW/2,200],40,{fill:{lat:'#E9C66E',base:'#D4A02A'},op:.6});s+=G.tag([MW/2,26],['l = 25 m','canvas 550 m²','550 ÷ 5 = 110 m','+ extra for stitching','heap: ⅓πr²h'][k],SK.ink);return s}};
 MVs.m6c5={title:'Cone ratio rules',steps:[
  {c:'Same base radius: volumes are in the ratio of the <b>heights</b>; curved surfaces in the ratio of the <b>slant heights</b>.',d:2.4},
  {c:'Same height: volumes are in the ratio of the <b>squares</b> of the radii.',d:2},
@@ -71,10 +71,10 @@ WG.s6_2=h=>{const W=460,H=320;const {svg,rd}=mk(h,{w:W,h:H,controls:rng('L','Rad
  live(h,v=>{const r=v.L*v.th/360,hh=Math.sqrt(Math.max(0,v.L*v.L-r*r)),sc=Math.min(9,110/v.L);svg.innerHTML=sectorS([120,230],v.L*sc,v.th)+G.t([120,300],'arc = 2πr',SK.l,14)+coneAt(r,hh,[340,170],Math.min(12,120/Math.max(r,hh)),{fill:{lat:SK.lat,base:SK.top}});
   rd.innerHTML=`Folded, the arc goes round the base: 2πr = (${v.th}/360) × 2π × ${v.L} → r = <b>${fmtN(r)} cm</b><br>Sector radius = slant height l = <b>${v.L} cm</b>; height h = √(l² − r²) = ${fmtN(hh)} cm<br>${chip('CSA = πrl = sector area = '+fmtN(PI7*r*v.L)+' cm²',true)}`})};
 WG.s6_3=h=>solidLab(h,{controls:rng('r','Radius r',1,7,3.5,.5,' cm')+rng('ht','Height h',2,12,6,1,' cm')+rng('n','Cones of sand poured',0,3,1,1,''),fit:v=>({ctr:[0,v.ht/2,0],size:Math.max(2*v.r,v.ht)*1.7}),label:v=>'A cone and a cylinder with the same base and height',
- draw:(v,vw)=>{const C=SOL.cylinder(v.r,v.ht);let s=solidSVG(C,vw,{op:.04});if(v.n>0)s+=solidSVG(SOL.cylinder(v.r,v.ht*v.n/3),vw,{fill:{base:'#FDE68A',lat:'#F59E0B'},op:.45,noHidden:true});return s+solidSVG(SOL.cone(v.r,v.ht),vw,{fill:{lat:SK.lat},op:.15})},
+ draw:(v,vw)=>{const C=SOL.cylinder(v.r,v.ht);let s=solidSVG(C,vw,{op:.04});if(v.n>0)s+=solidSVG(SOL.cylinder(v.r,v.ht*v.n/3),vw,{fill:{base:'#F3E3B5',lat:'#D4A02A'},op:.45,noHidden:true});return s+solidSVG(SOL.cone(v.r,v.ht),vw,{fill:{lat:SK.lat},op:.15})},
  read:v=>{const Vc=PI7*v.r*v.r*v.ht;return`Cylinder: πr²h = ${fmtN(Vc)} cm³<br>Cone: ⅓πr²h = ${chip(fmtN(Vc/3)+' cm³',true)}<br>${v.n} cone${v.n==1?'':'s'} of sand fill${v.n==1?'s':''} ${v.n==3?'the whole cylinder — full!':v.n+'/3 of the cylinder'}`}});
 WG.s6_4=h=>solidLab(h,{controls:rng('r','Tent radius r',2,12,7,1,' m')+rng('ht','Tent height h',2,30,24,1,' m')+rng('w','Width of the cloth',1,6,5,.5,' m')+rng('x','Extra for stitching',0,2,0,.1,' m'),fit:coneFit,label:v=>'A conical tent',
- draw:(v,vw)=>solidSVG(SOL.cone(v.r,v.ht),vw,{fill:{lat:'#FBBF24',base:SK.top},op:.3}),
+ draw:(v,vw)=>solidSVG(SOL.cone(v.r,v.ht),vw,{fill:{lat:'#DDB14A',base:SK.top},op:.3}),
  read:v=>{const l=Math.sqrt(v.r*v.r+v.ht*v.ht),A=PI7*v.r*l;return`l = √(${v.r}² + ${v.ht}²) = ${fmtN(l)} m<br>Canvas = πrl = <b>${fmtN(A)} m²</b><br>${chip('cloth = '+fmtN(A)+' ÷ '+v.w+(v.x?' + '+fmtN(v.x):'')+' = '+fmtN(A/v.w+v.x)+' m',true)}<br>Air inside = ⅓πr²h = ${fmtN(PI7*v.r*v.r*v.ht/3)} m³`}});
 WG.s6_5=h=>{const W=460,H=280;const {svg,rd}=mk(h,{w:W,h:H,controls:rng('kr','Radius ×',.5,3,2,.5,'')+rng('kh','Height ×',.5,3,.5,.5,'')});
  live(h,v=>{svg.innerHTML=coneAt(1.2,2.5,[120,160],32,{fill:{lat:SK.lat,base:SK.top}})+G.t([120,265],'first',SK.ink,14)+coneAt(1.2*v.kr,2.5*v.kh,[330,160],Math.min(32,95/(1.2*v.kr),170/(2.5*v.kh)),{fill:{lat:SK.h,base:SK.top}})+G.t([330,265],'second',SK.ink,14);

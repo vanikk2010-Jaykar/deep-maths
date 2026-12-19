@@ -12,7 +12,7 @@ MV.m6c1={title:'Opposite angles add up to 180°',steps:[
  draw:(k,t,p,T)=>{const w=k==4?Math.sin(T*1.2)*14:0;const ang=[205+w,120,45-w*.7,315+w*.5],Q=ang.map(a=>on(O,R,a));let s=K.circle(O,R,1)+K.cen(O,.5)+quad(Q)+'ABCD'.split('').map((n,i)=>K.lab(Q[i],O,n)).join('');
   if(k>=1&&k<4)s+=G.fade(K.arc(O,R,ang[3],nrm(ang[1]-ang[3]+0)>0?0:0,CK.arc,1),0);
   if(k>=1)s+=G.fade(K.arc(O,R,ang[3]-360,(ang[1]-(ang[3]-360)),CK.arc,8,.8)+K.ang(Q[0],Q[3],Q[1],dg(ang3(Q[0],Q[3],Q[1])),1,30),k==1?p(1):1);
-  if(k>=2)s+=G.fade(K.arc(O,R,ang[1],ang[3]-ang[1],'#7C3AED',8,.7)+K.ang(Q[2],Q[1],Q[3],dg(ang3(Q[2],Q[1],Q[3])),1,30,'#7C3AED'),k==2?p(2):1);
+  if(k>=2)s+=G.fade(K.arc(O,R,ang[1],ang[3]-ang[1],'#34507A',8,.7)+K.ang(Q[2],Q[1],Q[3],dg(ang3(Q[2],Q[1],Q[3])),1,30,'#34507A'),k==2?p(2):1);
   if(k>=3)s+=G.pop(G.tag([240,26],`∠A + ∠C = ${dg(ang3(Q[0],Q[3],Q[1]))} + ${dg(ang3(Q[2],Q[1],Q[3]))} = 180°`,CK.ink),k==3?p(3):1,[240,26]);return s}};
 MV.m6c2={title:'The exterior angle equals the interior opposite angle',steps:[
  {c:'Cyclic quadrilateral ABCD. Extend side AB beyond B to E.',d:2},
@@ -20,7 +20,7 @@ MV.m6c2={title:'The exterior angle equals the interior opposite angle',steps:[
  {c:'But ∠ADC = 180° − ∠ABC too (opposite angles)!',d:1.8},
  {c:'So <b>∠CBE = ∠ADC</b>: the exterior angle equals the <b>interior opposite</b> angle.',d:1.2}],keys:[3],
  draw:(k,t,p)=>{const Q=[210,300,40,130].map(a=>on(O,R,a)),E=add(Q[1],mul(unit(sub(Q[1],Q[0])),110*p(0)));let s=K.circle(O,R,1)+quad(Q)+G.seg(Q[1],E,1,CK.chord,4)+'ABCD'.split('').map((n,i)=>K.lab(Q[i],O,n)).join('')+(p(0)>.9?G.t(add(E,[10,10]),'E',CK.ink,17):'');
-  if(k>=1)s+=K.ang(Q[1],Q[0],Q[2],dg(ang3(Q[1],Q[0],Q[2])),p(1),26,'#7C3AED')+K.ang(Q[1],Q[2],E,dg(ang3(Q[1],Q[2],E)),p(1),34);
+  if(k>=1)s+=K.ang(Q[1],Q[0],Q[2],dg(ang3(Q[1],Q[0],Q[2])),p(1),26,'#34507A')+K.ang(Q[1],Q[2],E,dg(ang3(Q[1],Q[2],E)),p(1),34);
   if(k>=2)s+=K.ang(Q[3],Q[0],Q[2],dg(ang3(Q[3],Q[0],Q[2])),p(2),32);
   if(k>=3)s+=G.pop(G.tag([240,26],'exterior ∠CBE = interior opposite ∠ADC',CK.ang),p(3),[240,26]);return s}};
 MV.m6c3={title:'Which special quadrilaterals fit in a circle?',steps:[
@@ -28,18 +28,18 @@ MV.m6c3={title:'Which special quadrilaterals fit in a circle?',steps:[
  {c:'…but a cyclic quadrilateral needs them to add to 180°. 70 + 70 ≠ 180. Only if each is <b>90°</b>! So a cyclic parallelogram is a <b>rectangle</b>.',d:2.6},
  {c:'Same idea: a cyclic rhombus must be a <b>square</b>.',d:1.6},
  {c:'A trapezium in a circle (two parallel sides) is always an <b>isosceles</b> trapezium: its legs and its diagonals are equal.',d:2.2}],keys:[1,3],
- draw:(k,t,p)=>{let s='';if(k<=1){const c=[240,165],P=[[150,215],[300,215],[340,115],[190,115]];const u=k==1?ease(t):0,Q=P.map((q,i)=>L2(q,[[160,225],[320,225],[320,105],[160,105]][i],u));s+=quad(Q)+K.circle(c,dist(c,Q[0]),u>.99?1:0,CK.circ,4);if(k==0){s+=K.circle([245,165],100,1,'#CBD5E1',3)+G.no([420,60],p(0))}else s+=G.ok([420,60],p(1))+G.tag([240,290],'cyclic parallelogram = rectangle',CK.chord)}
-  else if(k==2){const Q=[45,135,225,315].map(a=>on(O,R,a));s+=K.circle(O,R,1)+quad(Q,'#7C3AED')+G.tag([240,26],'cyclic rhombus = square','#7C3AED')}
+ draw:(k,t,p)=>{let s='';if(k<=1){const c=[240,165],P=[[150,215],[300,215],[340,115],[190,115]];const u=k==1?ease(t):0,Q=P.map((q,i)=>L2(q,[[160,225],[320,225],[320,105],[160,105]][i],u));s+=quad(Q)+K.circle(c,dist(c,Q[0]),u>.99?1:0,CK.circ,4);if(k==0){s+=K.circle([245,165],100,1,'#D4CCC0',3)+G.no([420,60],p(0))}else s+=G.ok([420,60],p(1))+G.tag([240,290],'cyclic parallelogram = rectangle',CK.chord)}
+  else if(k==2){const Q=[45,135,225,315].map(a=>on(O,R,a));s+=K.circle(O,R,1)+quad(Q,'#34507A')+G.tag([240,26],'cyclic rhombus = square','#34507A')}
   else{const Q=[50,130,200,340].map(a=>on(O,R,a));s+=K.circle(O,R,1)+quad(Q)+G.par(Q[1],Q[0],1,CK.ang)+G.par(Q[2],Q[3],1,CK.ang)+G.tick(Q[1],Q[2],2,CK.ink)+G.tick(Q[3],Q[0],2,CK.ink)+G.dash(Q[0],Q[2],p(3),CK.ang)+G.dash(Q[1],Q[3],p(3),CK.ang)+G.fade(G.tag([240,26],'isosceles trapezium: equal legs, equal diagonals',CK.ink),p(3))}return s}};
 MV.m6c4={title:'Do four points lie on one circle?',steps:[
  {c:'Draw the circle through A, B and C. Where must D be to lie on it too?',d:1.8},
  {c:'Move D around. Watch ∠B + ∠D…',d:4.6,loop:true},
  {c:'Exactly when ∠B + ∠D = 180°, D sits <b>on</b> the circle. Inside the circle the sum is more than 180°; outside it is less.',d:1.6},
  {c:'So: <b>if a pair of opposite angles adds to 180°, the quadrilateral is cyclic.</b>',d:1}],keys:[3],
- draw:(k,t,p,T)=>{const A=on(O,R,200),B=on(O,R,110),Cc=on(O,R,10);const da=k==1?1+0.28*Math.sin(T*1.3):1,D=on(O,R*da,295);let s=K.circle(O,R,1,'#CBD5E1',3,90,'stroke-dasharray="6 6"')+quad([A,B,Cc,D])+'ABC'.split('').map((n,i)=>K.lab([A,B,Cc][i],O,n)).join('')+G.t(add(D,[14,14]),'D',CK.ink,17);
+ draw:(k,t,p,T)=>{const A=on(O,R,200),B=on(O,R,110),Cc=on(O,R,10);const da=k==1?1+0.28*Math.sin(T*1.3):1,D=on(O,R*da,295);let s=K.circle(O,R,1,'#D4CCC0',3,90,'stroke-dasharray="6 6"')+quad([A,B,Cc,D])+'ABC'.split('').map((n,i)=>K.lab([A,B,Cc][i],O,n)).join('')+G.t(add(D,[14,14]),'D',CK.ink,17);
   const sm=ang3(B,A,Cc)+ang3(D,Cc,A);s+=G.tag([240,26],'∠B + ∠D = '+dg(sm),Math.abs(sm-180)<1.5?CK.rad:CK.ang);if(Math.abs(da-1)<.03)s+=G.ring(D,CK.rad,14,3);return s}};
 /* ---------- Try-it widgets ---------- */
-WG.v6_1=h=>circLab(h,{r:105,pts:{A:{a:200},B:{a:120},C:{a:40},D:{a:300}},draw:(P,v,g)=>{const Q=[P.A,P.B,P.C,P.D];return K.circle(g.c,g.R,1)+quad(Q)+Q.map((q,i)=>K.ang(q,Q[(i+3)%4],Q[(i+1)%4],'',1,24,i%2?'#7C3AED':CK.ang)).join('')+'ABCD'.split('').map(n=>K.lab(P[n],g.c,n)).join('')},
+WG.v6_1=h=>circLab(h,{r:105,pts:{A:{a:200},B:{a:120},C:{a:40},D:{a:300}},draw:(P,v,g)=>{const Q=[P.A,P.B,P.C,P.D];return K.circle(g.c,g.R,1)+quad(Q)+Q.map((q,i)=>K.ang(q,Q[(i+3)%4],Q[(i+1)%4],'',1,24,i%2?'#34507A':CK.ang)).join('')+'ABCD'.split('').map(n=>K.lab(P[n],g.c,n)).join('')},
  read:(P)=>{const a=ang3(P.A,P.D,P.B),b=ang3(P.B,P.A,P.C),c=ang3(P.C,P.B,P.D),d=ang3(P.D,P.C,P.A);return`∠A + ∠C = ${dg(a)} + ${dg(c)} = <b>${dg(a+c)}</b><br>∠B + ∠D = ${dg(b)} + ${dg(d)} = <b>${dg(b+d)}</b><br><small>Keep the letters in order round the circle.</small>`}});
 WG.v6_2=h=>circLab(h,{r:105,pts:{A:{a:210},B:{a:300},C:{a:40},D:{a:130}},draw:(P,v,g)=>{const E=add(P.B,mul(unit(sub(P.B,P.A)),90));return K.circle(g.c,g.R,1)+quad([P.A,P.B,P.C,P.D])+G.seg(P.B,E,1,CK.chord,4)+K.ang(P.B,P.C,E,'',1,30)+K.ang(P.D,P.A,P.C,'',1,30)+'ABCD'.split('').map(n=>K.lab(P[n],g.c,n)).join('')+G.t(add(E,[10,8]),'E',CK.ink,16)},
  read:(P)=>{const E=add(P.B,mul(unit(sub(P.B,P.A)),90));return`exterior ∠CBE = <b>${dg(ang3(P.B,P.C,E))}</b><br>Interior opposite ∠ADC = <b>${dg(ang3(P.D,P.A,P.C))}</b> ${chip('always equal',true)}`}});
@@ -48,7 +48,7 @@ WG.v6_3=h=>{const {svg,rd}=mk(h,{w:440,h:300,controls:rng('sl','Slant of the par
   const ang=ang3(Q[0],Q[3],Q[1]),cyc=Math.abs(ang-90)<0.6;let s=quad(Q,cyc?CK.rad:CK.chord);if(cyc)s+=K.circle(c,dist(c,Q[0]),1,CK.circ,3);svg.innerHTML=s+Q.map((q,i)=>K.ang(q,Q[(i+3)%4],Q[(i+1)%4],'',1,20)).join('');
   rd.innerHTML=`∠A = <b>${dg(ang)}</b>, ∠C = <b>${dg(ang)}</b> → sum ${dg(2*ang)}<br>${cyc?chip(v.sk?'cyclic! it is a square':'cyclic! it is a rectangle',true):chip('not cyclic — opposite angles must add to 180°',false)}`})};
 WG.v6_4=h=>circLab(h,{r:105,pts:{D:{p:[300,240],free:true,col:CK.ang}},draw:(P,v,g)=>{const c=g.c,A=on(c,g.R,200),B=on(c,g.R,110),Cc=on(c,g.R,10),sm=ang3(B,A,Cc)+ang3(P.D,Cc,A);const onc=Math.abs(sm-180)<1.5;
- return K.circle(c,g.R,1,'#CBD5E1',3,90,'stroke-dasharray="6 6"')+quad([A,B,Cc,P.D],onc?CK.rad:CK.chord)+K.lab(A,c,'A')+K.lab(B,c,'B')+K.lab(Cc,c,'C')+G.t(add(P.D,[14,14]),'D',CK.ink,16)},
+ return K.circle(c,g.R,1,'#D4CCC0',3,90,'stroke-dasharray="6 6"')+quad([A,B,Cc,P.D],onc?CK.rad:CK.chord)+K.lab(A,c,'A')+K.lab(B,c,'B')+K.lab(Cc,c,'C')+G.t(add(P.D,[14,14]),'D',CK.ink,16)},
  read:(P,v,g)=>{const c=g.c,A=on(c,g.R,200),B=on(c,g.R,110),Cc=on(c,g.R,10),sm=ang3(B,A,Cc)+ang3(P.D,Cc,A),dd=dist(P.D,c)-g.R;return`∠B + ∠D = <b>${dg(sm)}</b> ${Math.abs(sm-180)<1.5?chip('≈ 180° → D is ON the circle: ABCD is cyclic',true):dd<0?chip('> 180°: D is inside',undefined):chip('< 180°: D is outside',undefined)}`}});
 CM[6]=[['Opposite angles add up to 180°','The headline fact for cyclic quadrilaterals: half of your book’s Level II questions use it.'],
  ['Exterior angle = interior opposite angle','A shortcut that saves a whole step whenever a side is “produced”.'],

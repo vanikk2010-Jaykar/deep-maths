@@ -3,7 +3,7 @@
 {
 const O=[240,168],R=110;
 /* c1 · what is a circle (goat + compass) */
-const goat=(p,dir)=>`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${deg(dir).toFixed(1)})"><ellipse cx="0" cy="0" rx="15" ry="9" fill="#F8FAFC" stroke="#475569" stroke-width="2"/><circle cx="15" cy="-3" r="6" fill="#F8FAFC" stroke="#475569" stroke-width="2"/><path d="M17,-9 l4,-6 M13,-9 l-1,-7" stroke="#92400E" stroke-width="2"/><path d="M-9,8 v6 M9,8 v6" stroke="#475569" stroke-width="2.5"/></g>`;
+const goat=(p,dir)=>`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${deg(dir).toFixed(1)})"><ellipse cx="0" cy="0" rx="15" ry="9" fill="#F7F3EC" stroke="#4E4757" stroke-width="2"/><circle cx="15" cy="-3" r="6" fill="#F7F3EC" stroke="#4E4757" stroke-width="2"/><path d="M17,-9 l4,-6 M13,-9 l-1,-7" stroke="#6E5012" stroke-width="2"/><path d="M-9,8 v6 M9,8 v6" stroke="#4E4757" stroke-width="2.5"/></g>`;
 MV.m1c1={title:'What is a circle',steps:[
  {c:'A goat is tied to a peg with a rope. The peg is the point <b>O</b>.',d:1.4},
  {c:'The goat walks round and round, always keeping the rope tight…',d:4.2},
@@ -12,8 +12,8 @@ MV.m1c1={title:'What is a circle',steps:[
  {c:'A <b>circle</b> is the set of all points in a plane at the <b>same distance</b> from a fixed point. The fixed point is the <b>centre</b>.',d:1.2}],
  keys:[4],
  draw:(k,t,p,T)=>{let s='';const peg=K.cen(O,p(0),'O');
-  if(k<3){s+=G.fade(`<rect x="0" y="0" width="480" height="320" fill="#DCFCE7" opacity=".55"/>`,1);const a=k==0?90:90+360*p(1),g=on(O,R,a);s+=K.circle(O,R,k==0?0:p(1),'#15803D',4,90,'stroke-dasharray="2 9"');
-   s+=G.seg(O,g,1,'#92400E',3)+goat(g,rad(-(a+90)));s+=peg;
+  if(k<3){s+=G.fade(`<rect x="0" y="0" width="480" height="320" fill="#D3E8E6" opacity=".55"/>`,1);const a=k==0?90:90+360*p(1),g=on(O,R,a);s+=K.circle(O,R,k==0?0:p(1),'#1F5755',4,90,'stroke-dasharray="2 9"');
+   s+=G.seg(O,g,1,'#6E5012',3)+goat(g,rad(-(a+90)));s+=peg;
    if(k==2){[20,140,250].forEach((b,i)=>{const q=on(O,R,b);s+=G.fade(G.seg(O,q,1,CK.rad,4)+K.len(O,q,'same',CK.rad,14),clamp(p(2)*2-i*.3,0,1))});s+=G.fade(K.circle(O,R,1,CK.circ,5),p(2))}}
   else{const a=k==3?90+360*p(3):90;s+=K.circle(O,R,k==3?p(3):1,CK.circ,5)+K.compass(O,R,a)+peg;
    if(k==4){s+=G.seg(O,on(O,R,30),1,CK.rad,4)+K.len(O,on(O,R,30),'radius',CK.rad,16)+G.pop(G.tag([240,26],'circle = all points at one distance from O',CK.circ),p(4),[240,26])}}
@@ -40,7 +40,7 @@ MV.m1c3={title:'Inside, on or outside',steps:[
  {c:'Point B: OB is <b>exactly</b> the radius → B is <b>on</b> the circle.',d:2},
  {c:'Point C: OC is <b>longer</b> than the radius → C is <b>outside</b> (in the exterior).',d:2},
  {c:'Compare the distance from O with r: <b>&lt; r inside<br>= r on<br>&gt; r outside</b>.',d:1.2}],keys:[4],
- draw:(k,t,p)=>{let s='';if(k==0||k==4)s+=G.fade(`<rect width="480" height="320" fill="#F1F5F9"/>`+K.disc(O,R,'#6366F1',.16),k==0?p(0):1);s+=K.circle(O,R,1)+K.cen(O);
+ draw:(k,t,p)=>{let s='';if(k==0||k==4)s+=G.fade(`<rect width="480" height="320" fill="#F1ECE3"/>`+K.disc(O,R,'#3F5E8C',.16),k==0?p(0):1);s+=K.circle(O,R,1)+K.cen(O);
   const A=on(O,R*.55,140),B=on(O,R,35),Cc=on(O,R*1.35,-30);
   [[A,'A','inside',CK.chord,1],[B,'B','on',CK.arc,2],[Cc,'C','outside',CK.ang,3]].forEach(([P,n,w,col,i])=>{if(k<i)return;const a=k==i?p(i):1;s+=G.seg(O,P,a,col,5)+G.fade(K.pt(P,col)+G.t(add(P,[14,-14]),n,col,18)+G.tag(add(P,[0,i==3?28:-30]),`O${n} ${i==1?'<':i==2?'=':'>'} r · ${w}`,col),a)});
   if(k==4)s+=G.pop(G.tag([240,22],'distance from O vs r',CK.ink),p(4),[240,22]);return s}};
@@ -51,7 +51,7 @@ MV.m1c4={title:'Concentric and congruent circles',steps:[
  {c:'Now two bangles of the <b>same size</b>, lying in different places.',d:1.6},
  {c:'Slide one onto the other: they fit exactly. Circles with <b>equal radii</b> are <b>congruent</b>.',d:2.6},
  {c:'Concentric = same centre. Congruent = same radius.',d:1}],keys:[4],
- draw:(k,t,p,T)=>{let s='';if(k<=1){const c=[240,165];[0,1,2,3].forEach(i=>{const rr=clamp(p(0)*4-i,0,1)*(30+i*30);if(rr>2)s+=K.circle(c,rr,1,i%2?CK.circ:'#6366F1',3.5)});s+=K.cen(c,p(0));if(k==1)s+=G.pop(G.tag([240,28],'concentric · one centre',CK.circ),p(1),[240,28])}
+ draw:(k,t,p,T)=>{let s='';if(k<=1){const c=[240,165];[0,1,2,3].forEach(i=>{const rr=clamp(p(0)*4-i,0,1)*(30+i*30);if(rr>2)s+=K.circle(c,rr,1,i%2?CK.circ:'#3F5E8C',3.5)});s+=K.cen(c,p(0));if(k==1)s+=G.pop(G.tag([240,28],'concentric · one centre',CK.circ),p(1),[240,28])}
   else{const r=62,c1=[130,170],c2=[350,170],m=k>=3?(k==3?p(3):1):0,cm=L2(c2,c1,ease(m));s+=K.circle(c1,r,1,CK.circ,6)+K.circle(cm,r,p(2),CK.arc,6)+G.seg(c1,on(c1,r,60),1,CK.rad,3)+G.seg(cm,on(cm,r,60),1,CK.rad,3)+K.len(c1,on(c1,r,60),'r')+K.len(cm,on(cm,r,60),'r');
    if(k>=3&&m>=1)s+=G.pop(G.tag([240,40],'they fit exactly → congruent',CK.arc),1,[240,40]);if(k==4)s+=G.tag([240,290],'same radius',CK.ink)}
   return s}};
@@ -66,7 +66,7 @@ WG.v1_2=h=>{circLab(h,{controls:rng('r','Radius (cm)',2,6,5,0.5,' cm'),pts:{A:{a
  draw:(P,v,g)=>{const r=v.r*SC,c=g.c,a=angOf(c,P.A),A=on(c,r,a),B=on(c,r,a+180);P.A=A;return K.circle(c,r,1,CK.circ,4)+G.seg(A,B,1,CK.chord,5)+G.seg(c,A,1,CK.rad,3)+K.len(c,A,'r',CK.rad,14)+K.lab(A,c,'A')+K.lab(B,c,'B')+K.cen(c)},
  read:(P,v)=>`radius r = <b>${v.r} cm</b><br>Diameter AB = <b>${fmt(2*v.r)} cm</b> = 2 × ${v.r}. Turn the diameter: it always goes through O and is always 2r.`})};
 WG.v1_3=h=>{circLab(h,{pts:{P:{p:[300,120],free:true,col:CK.ang}},
- draw:(P,v,g)=>{const d=dist(P.P,g.c)/SC,r=g.R/SC,inS=d<r-0.08,onC=Math.abs(d-r)<=0.08;return K.disc(g.c,g.R,'#6366F1',.12)+K.circle(g.c,g.R,1,CK.circ,4)+K.cen(g.c)+G.dash(g.c,P.P,1,CK.ang,3)+K.len(g.c,P.P,'OP = '+d.toFixed(1)+' cm',CK.ang,14)},
+ draw:(P,v,g)=>{const d=dist(P.P,g.c)/SC,r=g.R/SC,inS=d<r-0.08,onC=Math.abs(d-r)<=0.08;return K.disc(g.c,g.R,'#3F5E8C',.12)+K.circle(g.c,g.R,1,CK.circ,4)+K.cen(g.c)+G.dash(g.c,P.P,1,CK.ang,3)+K.len(g.c,P.P,'OP = '+d.toFixed(1)+' cm',CK.ang,14)},
  read:(P,v,g)=>{const d=dist(P.P,g.c)/SC,r=g.R/SC,onC=Math.abs(d-r)<=0.08;return `r = ${fmt(r)} cm<br>OP = <b>${d.toFixed(1)} cm</b> ${onC?chip('P is ON the circle (OP = r)',true):d<r?chip('P is INSIDE (OP < r)',true):chip('P is OUTSIDE (OP > r)',false)}<br><small>Tip: try to put P exactly on the circle — OP must equal ${fmt(r)} cm.</small>`}})};
 WG.v1_4=h=>{circLab(h,{controls:rng('r1','Radius of circle 1',2,7,4,0.5,' cm')+rng('r2','Radius of circle 2',2,7,4,0.5,' cm'),pts:{Q:{p:[320,160],free:true,col:CK.arc}},c:[170,160],
  draw:(P,v,g)=>{const c=g.c,Q=P.Q;return K.circle(c,v.r1*SC,1,CK.circ,4)+K.circle(Q,v.r2*SC,1,CK.arc,4)+K.cen(c,1,'O')+K.pt(Q,CK.arc)+G.t(add(Q,[14,16]),"O′",CK.arc,16)},

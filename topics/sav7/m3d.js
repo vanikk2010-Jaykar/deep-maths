@@ -3,8 +3,8 @@
 topicPack('sav7',()=>{
 const sm={w:220,h:170},W={w:300,h:236};
 const bx=(l,b,h,lbl,o={})=>fBox(l,b,h,Object.assign({lbl},o));
-const WATER={top:'#7DD3FC',front:'#38BDF8',side:'#0EA5E9'};
-const tank=(l,b,h,lev,lbl,o={})=>fBox(l,b,h,Object.assign({lbl,op:.04,extra:(vw)=>solidSVG(SOL.box(l,b,lev),vw,{op:.45,noHidden:true,fill:WATER,edge:'#0284C7'})},o));
+const WATER={top:'#9FC0D8',front:'#6E9DC0',side:'#4A7FA8'};
+const tank=(l,b,h,lev,lbl,o={})=>fBox(l,b,h,Object.assign({lbl,op:.04,extra:(vw)=>solidSVG(SOL.box(l,b,lev),vw,{op:.45,noHidden:true,fill:WATER,edge:'#3D6B8F'})},o));
 const sph=(r,lbl,o)=>fSph(r,{r:lbl},Object.assign({},sm,o||{}));
 
 Object.assign(DL,{

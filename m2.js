@@ -21,7 +21,7 @@ MV.m2c2={title:'Arcs: minor, major and semicircle',steps:[
  {c:'Move B until AB is a diameter: the two arcs become equal. Each is a <b>semicircle</b> (exactly half the circle).',d:2.6},
  {c:'Minor arc &lt; half<br>Semicircle = half<br>Major arc &gt; half.',d:1}],keys:[4],
  draw:(k,t,p)=>{let s='';const a0=200,b=k<3?310:310+(380-310)*ease(k==3?t:1),sw=b-a0;const A=on(O,R,a0),B=on(O,R,b);
-  s+=K.circle(O,R,1,'#CBD5E1',4);
+  s+=K.circle(O,R,1,'#D4CCC0',4);
   if(k>=1)s+=G.fade(K.arc(O,R,a0,sw,CK.arc,9),k==1?p(1):1);
   if(k>=2)s+=G.fade(K.arc(O,R,b,360-sw,CK.circ,9),k==2?p(2):1);
   if(k==0)s+=K.circle(O,R,1,CK.circ,4);
@@ -38,7 +38,7 @@ MV.m2c3={title:'Sector and segment',steps:[
  draw:(k,t,p)=>{let s='';const c1=[130,170],c2=[355,170],r=88;
   s+=K.circle(c1,r,1)+K.cen(c1,1,'O');s+=K.sector(c1,r,20,70,CK.arc,.55*p(0))+G.seg(c1,on(c1,r,20),p(0),CK.rad,4)+G.seg(c1,on(c1,r,90),p(0),CK.rad,4)+G.fade(K.arc(c1,r,20,70,CK.arc,6)+G.tag([130,40],'sector',CK.arc),p(0));
   if(k>=1){s+=K.circle(c2,r,1)+K.cen(c2,1,'O');const A=on(c2,r,200),B=on(c2,r,340);s+=K.segment(c2,r,200,140,CK.arc,.55*p(1))+G.seg(A,B,p(1),CK.chord,5)+G.fade(G.tag([355,300],'minor segment',CK.arc),p(1));
-   if(k>=2)s+=G.fade(K.segment(c2,r,340,220,'#7C3AED',.22)+G.tag([355,40],'major segment',CK.circ),p(2))}
+   if(k>=2)s+=G.fade(K.segment(c2,r,340,220,'#34507A',.22)+G.tag([355,40],'major segment',CK.circ),p(2))}
   return s}};
 /* c4 lines and a circle */
 MV.m2c4={title:'Secant and tangent',steps:[
@@ -56,8 +56,8 @@ const SC=18;
 WG.v2_1=h=>circLab(h,{r:100,pts:{A:{a:200},B:{a:290}},draw:(P,v,g)=>{const thr=Math.abs(nrm(angOf(g.c,P.A)-angOf(g.c,P.B))-180)<2;return K.circle(g.c,g.R,1)+G.seg(P.A,P.B,1,thr?CK.ang:CK.chord,5)+K.cen(g.c)+K.lab(P.A,g.c,'A')+K.lab(P.B,g.c,'B')},
  read:(P,v,g)=>{const L=dist(P.A,P.B)/SC,D=2*g.R/SC,thr=Math.abs(nrm(angOf(g.c,P.A)-angOf(g.c,P.B))-180)<2;return`chord AB = <b>${L.toFixed(1)} cm</b><br>Diameter = <b>${D.toFixed(1)} cm</b> ${thr?chip('AB passes through O: it IS the diameter — the longest chord',true):chip('shorter than the diameter',undefined)}`}});
 WG.v2_2=h=>circLab(h,{r:100,pts:{A:{a:200},B:{a:320}},draw:(P,v,g)=>{const a=angOf(g.c,P.A),b=angOf(g.c,P.B),sw=nrm(b-a),mn=Math.min(sw,360-sw);const st=sw<=180?a:b,sw2=sw<=180?sw:360-sw;
- return K.circle(g.c,g.R,1,'#CBD5E1',3)+K.arc(g.c,g.R,st,sw2,CK.arc,9)+K.arc(g.c,g.R,st+sw2,360-sw2,CK.circ,6)+G.seg(g.c,P.A,1,CK.rad,2.5)+G.seg(g.c,P.B,1,CK.rad,2.5)+K.cen(g.c)+K.lab(P.A,g.c,'A')+K.lab(P.B,g.c,'B')},
- read:(P,v,g)=>{const sw=nrm(angOf(g.c,P.B)-angOf(g.c,P.A)),mn=Math.min(sw,360-sw);return Math.abs(mn-180)<1.5?chip('both arcs are semicircles (180° each)',true):`<span style="color:#B45309">■</span> minor arc: angle at O = <b>${dg(mn)}</b> (less than 180°) &nbsp; <span style="color:#7C3AED">■</span> major arc: <b>${dg(360-mn)}</b> (more than 180°)`}});
+ return K.circle(g.c,g.R,1,'#D4CCC0',3)+K.arc(g.c,g.R,st,sw2,CK.arc,9)+K.arc(g.c,g.R,st+sw2,360-sw2,CK.circ,6)+G.seg(g.c,P.A,1,CK.rad,2.5)+G.seg(g.c,P.B,1,CK.rad,2.5)+K.cen(g.c)+K.lab(P.A,g.c,'A')+K.lab(P.B,g.c,'B')},
+ read:(P,v,g)=>{const sw=nrm(angOf(g.c,P.B)-angOf(g.c,P.A)),mn=Math.min(sw,360-sw);return Math.abs(mn-180)<1.5?chip('both arcs are semicircles (180° each)',true):`<span style="color:#8A6416">■</span> minor arc: angle at O = <b>${dg(mn)}</b> (less than 180°) &nbsp; <span style="color:#34507A">■</span> major arc: <b>${dg(360-mn)}</b> (more than 180°)`}});
 WG.v2_3=h=>circLab(h,{r:100,controls:sel('mode','Show',[['sec','Sector'],['seg','Segment']],'sec'),pts:{A:{a:210},B:{a:320}},draw:(P,v,g)=>{const a=angOf(g.c,P.A),sw=nrm(angOf(g.c,P.B)-a);let s=K.circle(g.c,g.R,1);
  if(v.mode=='sec')s+=K.sector(g.c,g.R,a,sw,CK.arc,.5)+G.seg(g.c,P.A,1,CK.rad,4)+G.seg(g.c,P.B,1,CK.rad,4);else s+=K.segment(g.c,g.R,a,sw,CK.arc,.5)+G.seg(P.A,P.B,1,CK.chord,4);return s+K.arc(g.c,g.R,a,sw,CK.arc,6)+K.cen(g.c)+K.lab(P.A,g.c,'A')+K.lab(P.B,g.c,'B')},
  read:(P,v,g)=>{const sw=nrm(angOf(g.c,P.B)-angOf(g.c,P.A));return v.mode=='sec'?`Sector = radius OA + arc AB + radius OB. Angle of the sector: <b>${dg(sw)}</b>. ${sw<180?chip('minor sector'):chip('major sector')}`:`Segment = chord AB + arc AB. ${sw<180?chip('minor segment'):sw>180?chip('major segment'):chip('a semicircular region')}`}});

@@ -122,10 +122,11 @@ function guide(q,R,lvl){const dBad=R.draw.filter(x=>!x[0]),gBad=R.giv.filter(x=>
  else{const p=next;target=p.f;key='n:'+factName(p.f);head=found.length?`Yes! You have found ${found.length} of ${n} hidden facts. Let’s find the next one.`:`Your figure and the given facts are right. Now the rules can tell you ${n} more thing${n>1?'s':''}.`;
   body=(lvl==0?`<p class="dw-look"><b>Think:</b> what else do the rules tell you about this figure? Mark it on your board.</p>`:`<p class="dw-look"><b>Look here:</b> ${p.f.look}</p>`)
    +(lvl>1?`<p class="dw-small">${typeof uiIco=='function'?uiIco('hint'):''} The rule to use: <b>${ruleOf(p.f)}</b>.</p>`:'')+(lvl>2?`<p class="dw-small">${typeof uiIco=='function'?uiIco('hint'):''} Mark <b>${factName(p.f)}</b> on your board. What do you write there?</p>`:'')+btns(lvl<3)}
- if(found.length&&!all)body+=`<details class="dw-all"><summary>The hidden facts you found (${found.length})</summary><ul class="qb-found">${found.map(p=>`<li>✓ <b>${p.msg}</b> · ${p.f.why}</li>`).join('')}</ul></details>`;
+ const dOK=!dBad.length,gOk=R.giv.filter(x=>x[0]).length,gN=R.giv.length;
+ const prog=`<p class="qb-prog"><span class="${dOK?'ok':''}">Figure ${dOK?'✓':'…'}</span> · <span class="${gOk==gN?'ok':''}">Given ${gOk}/${gN}</span> · <span class="${found.length==n?'ok':''}">Hidden facts ${found.length}/${n}</span></p>`;
  const L=R.draw.concat(R.giv.map(x=>[x[0],x[0]?'Given: '+x[1]:x[1]]));
- const html=`<div class="dw-say${all?' ok':''}">${typeof asha=='function'?asha(all?'point':'talk'):''}<div class="dw-sb"><p class="dw-sh">${head}</p>${body}
-  <details class="dw-all"><summary>Every check</summary><ul class="dw-res">${L.map(([o,m])=>`<li class="${o?'ok':'no'}">${o?'✓':'○'} ${m}</li>`).join('')}<li class="${found.length==n?'ok':'no'}">${found.length==n?'✓':'○'} Hidden facts found: ${found.length} of ${n}</li></ul></details></div></div>`;
+ const det=`<details class="dw-all"><summary>See every check</summary>${found.length&&!all?`<ul class="qb-found">${found.map(p=>`<li>✓ <b>${p.msg}</b> · ${p.f.why}</li>`).join('')}</ul>`:''}<ul class="dw-res">${L.map(([o,m])=>`<li class="${o?'ok':'no'}">${o?'✓':'○'} ${m}</li>`).join('')}</ul></details>`;
+ const html=`<div class="dw-say qb-asha${all?' ok':''}">${typeof asha=='function'?asha(all?'point':'talk'):''}<div class="dw-sb">${prog}${all?`<p class="dw-sh">${head}</p>`:''}${body}${det}</div></div>`;
  return{html,target:lvl>0?target:null,key,all}}
 /* ---------- drawing ---------- */
 function arcPath(V,A,C,refl,r){let a1=Math.atan2(A.y-V.y,A.x-V.x),a2=Math.atan2(C.y-V.y,C.x-V.x),d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<=-Math.PI)d+=2*Math.PI;if(refl)d=d>0?d-2*Math.PI:d+2*Math.PI;
@@ -165,22 +166,32 @@ function centre(h,q){const B=st(q),C=B.c[0];let cx,cy,k=1;
  if(!dur){apply(1);keep();return}
  const step=now=>{const t=Math.min(1,(now-t0)/dur);apply(t);if(t<1)requestAnimationFrame(step);else keep()};requestAnimationFrame(step)}
 /* ---------- the board ---------- */
-const TOOLS=[['circle','○ Circle','Press where the centre goes and drag out to the size you want.'],['point','• Point','Tap to put a point, then choose its letter. Points jump onto the circle, the centre, crossings and mid-points.'],
- ['join','╱ Join','Tap one point, then another, to join them. Or press on a point and drag to the other.'],['angle','∠ Mark angle','Tap three points, the vertex in the middle (for ∠ABC: A, then B, then C). Then write what you know.'],
- ['side','| Mark side','Tap the two ends of a side, then write its length or a letter. Equal sides get the same letter.'],['move','✋ Move','Drag a point to put it right.'],['pen','✎ Pen','Rough work. Asha Ma’am does not check the pen.']];
+const TOOLS=[['circle','Circle','Press where the centre goes, and drag.','draw'],['point','Point','Tap to put a point, then pick its letter.','draw'],
+ ['join','Join','Tap two points to join them, or drag from one to the other.','draw'],['angle','Angle','Tap three points, with the corner in the middle.','mark'],
+ ['side','Side','Tap the two ends of a side. Equal sides get the same letter.','mark'],['move','Move','Drag a point to put it right.','x'],['pen','Pen','Rough work. Asha Ma’am does not check it.','x']];
+const IC=k=>typeof uiIco=='function'?uiIco(k):'';
 function open(card,q){if(card.querySelector('.qb'))return card.querySelector('.qb');
  const fw=card.querySelector('.qfigw');const row=document.createElement('div');row.className='qb-row';fw.parentNode.insertBefore(row,fw);row.appendChild(fw);
  const h=document.createElement('div');h.className='qb';row.appendChild(h);
- h.innerHTML=`<div class="qb-top"><b>${typeof uiIco=='function'?uiIco('draw'):''} Draw and mark</b><span>Draw the book’s figure again. Mark what the question gives, then what the rules give you.</span></div>
- <div class="qb-tools" role="toolbar" aria-label="Board tools">${TOOLS.map(([k,t])=>`<button class="qb-t" data-t="${k}" aria-pressed="false">${t}</button>`).join('')}<button class="qb-t" data-x="undo">↶ Undo</button><button class="qb-t" data-x="centre" title="Put my figure in the middle">⌖ Centre</button><button class="qb-t" data-x="clear">Clear</button><button class="qb-t qb-full" data-x="full" aria-pressed="false" title="Use the whole screen">⤢ Big board</button></div>
- <svg class="qb-svg" viewBox="0 0 ${W} ${H}" tabindex="0" role="application" aria-label="Drawing board. Use the arrow keys to move the cross and Enter to tap."><rect width="${W}" height="${H}" class="qb-bg"/><g></g></svg>
- <p class="qb-hint" aria-live="polite"></p><div class="qb-pop" hidden></div>
- <div class="qb-go"><button class="btn sm" data-x="send">Send to Asha Ma’am</button><span class="qb-saved"></span></div><div class="qb-say" aria-live="polite"></div>`;
+ h.innerHTML=`<div class="qb-steps" role="tablist" aria-label="Steps of the board"><button role="tab" data-step="draw" aria-selected="true"><span>1</span> Draw</button><button role="tab" data-step="mark" aria-selected="false"><span>2</span> Mark</button><button role="tab" data-step="check" aria-selected="false"><span>3</span> Check</button></div>
+ <div class="qb-tools" role="toolbar" aria-label="Tools for this step">${TOOLS.filter(t=>t[3]!='x').map(([k,t,,g])=>`<button class="qb-t" data-t="${k}" data-g="${g}" aria-pressed="false">${t}</button>`).join('')}<button class="btn sm" data-x="send" data-g="check">Send to Asha Ma’am</button></div>
+ <div class="qb-canvas"><svg class="qb-svg" viewBox="0 0 ${W} ${H}" tabindex="0" role="application" aria-label="Drawing board. Use the arrow keys to move the cross and Enter to tap."><rect width="${W}" height="${H}" class="qb-bg"/><g></g></svg>
+  <div class="qb-corner"><button class="qb-ic" data-t="move" aria-pressed="false" aria-label="Move a point" title="Move a point">${IC('move')}</button><button class="qb-ic" data-x="undo" aria-label="Undo" title="Undo">${IC('undo')}</button><button class="qb-ic" data-x="centre" aria-label="Put my figure in the middle" title="Put my figure in the middle">${IC('centre')}</button><button class="qb-ic" data-x="more" aria-expanded="false" aria-label="More tools" title="More tools">${IC('more')}</button>
+   <div class="qb-more" hidden><button class="qb-t" data-t="pen" aria-pressed="false">${IC('draw')} Pen (rough work)</button><button class="qb-t qb-full" data-x="full" aria-pressed="false">${IC('expand')} Big board</button><button class="qb-t" data-x="clear">${IC('trash')} Clear all</button></div></div>
+  <p class="qb-hint qb-cap" aria-live="polite"></p></div>
+ <div class="qb-pop" hidden></div><div class="qb-say" aria-live="polite"></div>`;
  const u=h._ui={tool:st(q).c.length?'point':'circle',sel:[],cx:W/2,cy:H/2,kb:false,hist:[]};
  const svg=h.querySelector('.qb-svg'),hint=h.querySelector('.qb-hint'),pop=h.querySelector('.qb-pop');
  const snapS=()=>{u.hist.push(JSON.stringify(st(q)));if(u.hist.length>60)u.hist.shift()};
  const setTool=t=>{u.tool=t;u.sel=[];pop.hidden=true;h.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==t));hint.textContent=(TOOLS.find(x=>x[0]==t)||[])[2]||'';render(h,q)};
- const done=()=>{keep();render(h,q)};
+ const setStep=(k,quiet)=>{u.step=k;h.dataset.step=k;h.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-selected',b.dataset.step==k));
+  if(k=='draw'&&!['circle','point','join','move','pen'].includes(u.tool))setTool(st(q).c.length?'point':'circle');
+  if(k=='mark'&&!['angle','side','move','pen'].includes(u.tool))setTool('angle');
+  if(k=='check'){hint.textContent='Asha Ma’am’s notes are just below your board.';if(!quiet)h.querySelector('[data-x=send]').click()}};
+ /* the board moves on by itself: all points placed → Join; figure right → Mark */
+ const nudge=()=>{const B=st(q),M=model(q);if(u.step=='draw'&&u.tool=='point'&&M.names.every(n=>B.pts.some(p=>p.n==n))&&!u.joinHint){u.joinHint=1;setTool('join');hint.textContent='All the points are in. Now join them.'}
+  if(u.step=='draw'&&!u.markHint){const R=check(q,B);if(R.draw.every(x=>x[0])){u.markHint=1;setStep('mark',1);hint.textContent='Your figure is right. Now mark what the question gives.'}}};
+ const done=()=>{keep();render(h,q);if(typeof nudge=='function')setTimeout(nudge,0)};
  const used=()=>new Set(st(q).pts.map(p=>p.n));
  function ask(html,onOk,focus){pop.innerHTML=html;pop.hidden=false;const f=pop.querySelector(focus||'input,button');f&&f.focus({preventScroll:true});
   pop.onclick=e=>{const b=e.target.closest('button');if(!b)return;onOk(b,pop)};
@@ -236,16 +247,20 @@ function open(card,q){if(card.querySelector('.qb'))return card.querySelector('.q
  svg.addEventListener('focus',()=>{if(svg.matches(':focus-visible')){u.kb=true;render(h,q)}});
  svg.addEventListener('blur',()=>{u.kb=false;render(h,q)});
  h.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!h.contains(b)||pop.contains(b))return;
+  if(b.dataset.step){setStep(b.dataset.step);return}
+  if(b.dataset.x=='more'){const m=h.querySelector('.qb-more'),op=m.hidden;m.hidden=!op;b.setAttribute('aria-expanded',op);return}
+  if(b.closest('.qb-more'))h.querySelector('.qb-more').hidden=true;
   if(b.dataset.t){setTool(b.dataset.t);return}
   if(b.dataset.x=='centre'){snapS();centre(h,q);return}
-  if(b.dataset.x=='full'){const row=h.closest('.qb-row')||h,on=!row.classList.contains('qb-big');row.classList.toggle('qb-big',on);document.body.classList.toggle('qb-big-on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'✕ Close big board':'⤢ Big board';return}
+  if(b.dataset.x=='full'){const row=h.closest('.qb-row')||h,on=!row.classList.contains('qb-big');row.classList.toggle('qb-big',on);document.body.classList.toggle('qb-big-on',on);b.setAttribute('aria-pressed',on);b.innerHTML=IC('expand')+(on?' Close big board':' Big board');return}
   if(b.dataset.x=='undo'){const s=u.hist.pop();if(s){ST.qb[q.ref]=JSON.parse(s);done()}return}
   if(b.dataset.x=='clear'){if(!st(q).pts.length&&!st(q).c.length)return;snapS();ST.qb[q.ref]={c:[],pts:[],seg:[],ang:[],sid:[],pen:[]};u.sel=[];setTool('circle');done();return}
   if(b.dataset.x=='send'||b.dataset.x=='hint'){const R=check(q,st(q)),probe=guide(q,R,0);
    if(b.dataset.x=='hint'&&u.gkey==probe.key)u.glvl=(u.glvl||0)+1;else u.glvl=0;u.gkey=probe.key;
    const G=guide(q,R,u.glvl);u.hl='';const card=h.closest('.q');card&&card.querySelectorAll('.qfigw .qb-hlg').forEach(x=>x.remove());if(G.target&&card)point(card,q,G.target);else render(h,q);
    const out=h.querySelector('.qb-say');out.innerHTML=G.html;const B=st(q);if(G.all&&!B.ok&&typeof award=='function'){try{award(5,'qb'+q.ref)}catch(e){}}B.sent=(B.sent||0)+1;B.hints=(B.hints||0)+(b.dataset.x=='hint'?1:0);B.ok=G.all;keep();out.scrollIntoView({behavior:'smooth',block:'nearest'})}});
- setTool(u.tool);hint.textContent=st(q).c.length?TOOLS[1][2]:TOOLS[0][2];render(h,q);
+ setTool(u.tool);setStep(st(q).c.length&&check(q,st(q)).draw.every(x=>x[0])?'mark':'draw',1);hint.textContent=st(q).c.length?TOOLS[1][2]:TOOLS[0][2];render(h,q);
+ if(matchMedia('(max-width:760px)').matches){row.classList.add('qb-big');document.body.classList.add('qb-big-on');const fb=h.querySelector('[data-x=full]');if(fb){fb.setAttribute('aria-pressed','true');fb.innerHTML=IC('expand')+' Close big board'}}
  return h}
 /* ---------- pointers from "Reveal next thought" ---------- */
 function hlSvg(f,pt,refl){const out=[];const A=k=>{const r=k.endsWith('>'),[x,y,z]=k.replace('>','').split('').map(pt);if(!x||!y||!z)return;out.push(`<path class="qb-hl" d="${arcPath(y,x,z,r,r?20:28).d}"/>`)};

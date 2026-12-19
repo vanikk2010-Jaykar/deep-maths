@@ -9,9 +9,9 @@ const FAM={
  lines:{n:'Lines, angles and shapes',hue:'#C27C00',tint:'#FFF1D1',deep:'#4D3100',glyph:'angle'},
  tri:{n:'Triangles',hue:'#2E8B47',tint:'#E2F3E6',deep:'#10391B',glyph:'tri'},
  quad:{n:'Quadrilaterals and polygons',hue:'#DD5A22',tint:'#FDE8DE',deep:'#561F06',glyph:'quad'},
- circ:{n:'Circles',hue:'#D6336C',tint:'#FCE4EC',deep:'#5A0F2B',glyph:'circle'},
- coord:{n:'Coordinate geometry',hue:'#0E8A8C',tint:'#DCF2F2',deep:'#063A3B',glyph:'axes'},
- mens:{n:'Measurement: area and volume',hue:'#7A4DB6',tint:'#EEE6F8',deep:'#2D1850',glyph:'cube'},
+ circ:{n:'Circles',hue:'#B5414F',tint:'#F6E4E2',deep:'#4A1820',glyph:'circle'},
+ coord:{n:'Coordinate geometry',hue:'#2C7A78',tint:'#DCF2F2',deep:'#063A3B',glyph:'axes'},
+ mens:{n:'Measurement: area and volume',hue:'#5B4A7C',tint:'#ECE7F1',deep:'#2D1850',glyph:'cube'},
  trig:{n:'Trigonometry',hue:'#B04A33',tint:'#F7E4DF',deep:'#461B10',glyph:'trig'},
  build:{n:'Constructions and symmetry',hue:'#5F7A14',tint:'#ECF2D8',deep:'#263208',glyph:'compass'}};
 const CHAPTERS=[

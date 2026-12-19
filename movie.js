@@ -25,7 +25,7 @@ const G={
  /* stroke a polyline progressively; amount a in 0..1 */
  trace:(P,a,col=C.side,w=4,closed=false,ex='')=>a<=0?'':`<polyline points="${pts(a>=1&&closed?[...P,P[0]]:partial(P,a,closed))}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${ex}/>`,
  /* closed shape: outline traced, fill fades in */
- shape:(P,a,fill='#4F46E5',col=C.side,w=3.5,fo=.14)=>a<=0?'':(a>=.6?`<polygon points="${pts(P)}" fill="${fill}" fill-opacity="${(fo*clamp((a-.6)/.4,0,1)).toFixed(3)}" stroke="none"/>`:'')+G.trace(P,a,col,w,true),
+ shape:(P,a,fill='#34507A',col=C.side,w=3.5,fo=.14)=>a<=0?'':(a>=.6?`<polygon points="${pts(P)}" fill="${fill}" fill-opacity="${(fo*clamp((a-.6)/.4,0,1)).toFixed(3)}" stroke="none"/>`:'')+G.trace(P,a,col,w,true),
  fillp:(P,fill,op=.18,ex='')=>`<polygon points="${pts(P)}" fill="${fill}" fill-opacity="${op}" stroke="none" ${ex}/>`,
  seg:(a,b,amt,col=C.side,w=4,ex='')=>amt<=0?'':`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${lerp(a[0],b[0],amt).toFixed(1)}" y2="${lerp(a[1],b[1],amt).toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" ${ex}/>`,
  dash:(a,b,amt,col=C.mute,w=2.5)=>G.seg(a,b,amt,col,w,'stroke-dasharray="7 6"'),
@@ -48,12 +48,12 @@ const G={
  right:(P,A,B,s=13,col=C.ang)=>{const u=unit(sub(A,P)),v=unit(sub(B,P)),p1=add(P,mul(u,s)),p3=add(P,mul(v,s)),p2=add(p1,mul(v,s));return`<polyline points="${pts([p1,p2,p3])}" fill="none" stroke="${col}" stroke-width="2.5"/>`},
  tick:(a,b,n=1,col=C.side)=>S.tick(a,b,n,col),
  par:(a,b,n=1,col=C.par)=>S.par(a,b,n,col),
- ok:(p,a=1,sz=26)=>G.pop(`<circle cx="${p[0]}" cy="${p[1]}" r="${sz/2}" fill="#10B981"/><polyline points="${p[0]-sz*.22},${p[1]} ${p[0]-sz*.04},${p[1]+sz*.18} ${p[0]+sz*.25},${p[1]-sz*.16}" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`,a,p),
+ ok:(p,a=1,sz=26)=>G.pop(`<circle cx="${p[0]}" cy="${p[1]}" r="${sz/2}" fill="#2C7A78"/><polyline points="${p[0]-sz*.22},${p[1]} ${p[0]-sz*.04},${p[1]+sz*.18} ${p[0]+sz*.25},${p[1]-sz*.16}" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`,a,p),
  no:(p,a=1,sz=26)=>G.pop(`<circle cx="${p[0]}" cy="${p[1]}" r="${sz/2}" fill="#E5484D"/><path d="M${p[0]-sz*.18},${p[1]-sz*.18} L${p[0]+sz*.18},${p[1]+sz*.18} M${p[0]+sz*.18},${p[1]-sz*.18} L${p[0]-sz*.18},${p[1]+sz*.18}" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>`,a,p),
  /* walking arrow (a little turtle) at p heading dir (radians) */
  walker:(p,dir,col=C.ink)=>`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${deg(dir).toFixed(1)})"><path d="M14,0 L-9,-10 L-4,0 L-9,10 Z" fill="${col}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g>`,
- ant:(p,dir)=>`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${deg(dir).toFixed(1)})"><ellipse cx="-8" cy="0" rx="7" ry="5" fill="#7C2D12"/><circle cx="1" cy="0" r="4" fill="#7C2D12"/><circle cx="8" cy="0" r="4.5" fill="#7C2D12"/><path d="M-4,-4 L-6,-11 M1,-3 L1,-11 M5,-3 L8,-10 M-4,4 L-6,11 M1,3 L1,11 M5,3 L8,10 M11,-2 L16,-7 M11,2 L16,7" stroke="#7C2D12" stroke-width="1.6"/></g>`,
- pencil:(p)=>`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(-35)"><rect x="2" y="-5" width="44" height="10" rx="2" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/><path d="M2,-5 L-10,0 L2,5 Z" fill="#FDE68A" stroke="#92400E" stroke-width="1.5"/><path d="M-10,0 L-5,-2 L-5,2 Z" fill="#1B1B2F"/></g>`,
+ ant:(p,dir)=>`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${deg(dir).toFixed(1)})"><ellipse cx="-8" cy="0" rx="7" ry="5" fill="#5A410E"/><circle cx="1" cy="0" r="4" fill="#5A410E"/><circle cx="8" cy="0" r="4.5" fill="#5A410E"/><path d="M-4,-4 L-6,-11 M1,-3 L1,-11 M5,-3 L8,-10 M-4,4 L-6,11 M1,3 L1,11 M5,3 L8,10 M11,-2 L16,-7 M11,2 L16,7" stroke="#5A410E" stroke-width="1.6"/></g>`,
+ pencil:(p)=>`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(-35)"><rect x="2" y="-5" width="44" height="10" rx="2" fill="#D4A02A" stroke="#6E5012" stroke-width="1.5"/><path d="M2,-5 L-10,0 L2,5 Z" fill="#F3E3B5" stroke="#6E5012" stroke-width="1.5"/><path d="M-10,0 L-5,-2 L-5,2 Z" fill="#2A2433"/></g>`,
  big:(p,s,col=C.ink,sz=26)=>G.t(p,s,col,sz,'middle',800),
  pulse:T=>.5+.5*Math.sin(T*5),
 };

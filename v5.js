@@ -11,9 +11,10 @@
 {
 /* figure colours: circle, chord, radius, tangent, angle, shading */
 /* the interactive figures use the same brand set */
-Object.assign(C,{side:'#4A2D5E',chord:'#4A2D5E',ang:'#D6336C',diag:'#0E8A8C',rad:'#0E8A8C',par:'#E39A0B',arc:'#E39A0B',ink:'#2E1A3D',mute:'#8A7F92',soft:'#F3ECF1',circ:'#6A3F86',tan:'#2D5F8B'});
-if(typeof DCOL!='undefined')Object.assign(DCOL,{c:'#6A3F86',o:'#0E8A8C',arc:'#E39A0B',t:'#0E8A8C',p:'#6A3F86',r:'#D6336C',ink:'#2E1A3D',mute:'#9A90A2'});
-Object.assign(FIGC,{circ:'#6A3F86',seg:'#2E1A3D',rad:'#0E8A8C',tan:'#2D5F8B',ang:'#D6336C',lab:'#2E1A3D',fillA:'#F2A007'});
+/* colour roles: neel = the circle and lines, kajal = segments, sindoor = angles, peacock = radii, haldi = arcs and highlights, aasmani = tangents */
+Object.assign(C,{side:'#2A2433',chord:'#2A2433',ang:'#B5414F',diag:'#2C7A78',rad:'#2C7A78',par:'#D4A02A',arc:'#D4A02A',ink:'#2A2433',mute:'#8C8494',soft:'#F1ECE3',circ:'#34507A',tan:'#4A7FA8'});
+if(typeof DCOL!='undefined')Object.assign(DCOL,{c:'#34507A',o:'#2C7A78',arc:'#D4A02A',t:'#2C7A78',p:'#34507A',r:'#B5414F',ink:'#2A2433',mute:'#9A90A2'});
+Object.assign(FIGC,{circ:'#34507A',seg:'#2A2433',rad:'#2C7A78',tan:'#4A7FA8',ang:'#B5414F',lab:'#2A2433',fillA:'#D4A02A'});
 
 /* the real-object pictures sit on one warm paper tone, not a rainbow of tints */
 if(typeof PH3!='undefined')for(const k in PH3)PH3[k].bg=['#FFFCF6','#EEE3EA'];

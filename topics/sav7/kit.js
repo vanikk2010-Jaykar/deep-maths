@@ -50,7 +50,7 @@ topicPack('sav7',()=>{
  Object.assign(TXT,{name:'Surface area and volume – 1',
   hero:'Let’s learn surface area and volume, one idea at a time.',
   lead:'Turn every solid, unfold it, fill it with cubes, and see <em>why</em> each formula is true. By the end you will solve every question in your book’s Surface Area and Volume chapter — Level I, II and III — on your own.',
-  legend:'<b>Colour code used in every solid:</b><span><i style="background:var(--sk-l,#4F46E5)"></i>length</span><span><i style="background:var(--sk-b,#10B981)"></i>breadth</span><span><i style="background:var(--sk-h,#F4634E)"></i>height</span><span><i style="background:var(--sk-r,#7C3AED)"></i>radius</span><span><i style="background:var(--sk-sl,#F59E0B)"></i>slant height</span>',
+  legend:'<b>Colour code used in every solid:</b><span><i style="background:var(--sk-l,#34507A)"></i>length</span><span><i style="background:var(--sk-b,#2C7A78)"></i>breadth</span><span><i style="background:var(--sk-h,#B5414F)"></i>height</span><span><i style="background:var(--sk-r,#34507A)"></i>radius</span><span><i style="background:var(--sk-sl,#D4A02A)"></i>slant height</span>',
   lab:'',
   practice:'Every question from your book’s Surface Area and Volume chapter (Level I, II, III · Teacher Task and Student Task), plus extra practice. Filter by module, level, format or task. Stuck? Tap <b>🧠 Reveal next thought</b>.',
   revise:'All the formulas of surface area and volume in one place — the rule, a picture, a memory trick and how to spot it. Perfect for the night before the exam. Tick “I know this” as you go, or hide the answers to test yourself.',

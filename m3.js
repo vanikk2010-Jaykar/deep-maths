@@ -10,9 +10,9 @@ MV.m3c1={title:'Unroll a wheel: meet π',steps:[
  {c:'Three diameters fit, plus a little bit more: C is about <b>3.14 × d</b>. This works for <b>every</b> circle!',d:1.6},
  {c:'The number C ÷ d is called <b>π</b> (pi) ≈ 3.14 or 22/7. So <b>C = πd = 2πr</b>.',d:1}],keys:[3,4],
  draw:(k,t,p)=>{const r=40,y0=250,x0=50,d=2*r,C=2*PI*r;const u=k==0?0:k==1?ease(t):1,cx=x0+C*u,ang=-u*360;let s='';
-  s+=G.seg([20,y0],[460,y0],1,'#94A3B8',3);for(let i=0;i<=26;i++)s+=G.seg([20+i*17,y0],[20+i*17,y0+(i%5?7:13)],1,'#94A3B8',1.5);
-  s+=G.seg([x0,y0-1.5],[x0+C*u,y0-1.5],1,'#DC2626',6);
-  const c=[cx,y0-r];s+=`<g transform="rotate(${ang.toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)})">${K.circle(c,r,1,CK.circ,5)}${[0,60,120].map(a=>G.seg(on(c,r,a),on(c,r,a+180),1,'#C4B5FD',2)).join('')}${G.dot(on(c,r,270),'#DC2626',6)}</g>${G.dot(c,CK.ink,4)}`;
+  s+=G.seg([20,y0],[460,y0],1,'#A39BA8',3);for(let i=0;i<=26;i++)s+=G.seg([20+i*17,y0],[20+i*17,y0+(i%5?7:13)],1,'#A39BA8',1.5);
+  s+=G.seg([x0,y0-1.5],[x0+C*u,y0-1.5],1,'#964A31',6);
+  const c=[cx,y0-r];s+=`<g transform="rotate(${ang.toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)})">${K.circle(c,r,1,CK.circ,5)}${[0,60,120].map(a=>G.seg(on(c,r,a),on(c,r,a+180),1,'#A7B6CD',2)).join('')}${G.dot(on(c,r,270),'#964A31',6)}</g>${G.dot(c,CK.ink,4)}`;
   if(k==0)s+=G.seg(on(c,r,180),on(c,r,0),1,CK.chord,4)+G.t([c[0],c[1]-14],'d',CK.chord,16);
   if(k>=2){for(let i=0;i<3;i++){const a=clamp(p(2)*3-i,0,1);s+=G.seg([x0+i*d,y0-22-i%2*8],[x0+i*d+d*a,y0-22-i%2*8],1,CK.chord,6)+G.fade(G.t([x0+i*d+d/2,y0-40-i%2*8],'d',CK.chord,15),a)}
    if(k>=3)s+=G.seg([x0+3*d,y0-22],[x0+C,y0-22],p(3),CK.ang,6)+G.fade(G.t([x0+3*d+12,y0-46],'0.14d',CK.ang,14),p(3))}
@@ -23,7 +23,7 @@ MV.m3c2={title:'Using C = 2πr',steps:[
  {c:'C = 2 × 22/7 × 7 = 2 × 22 = <b>44 cm</b>.',d:1.6},
  {c:'With π = 3.14 you get 43.96 cm — almost the same. Use whichever value the question tells you.',d:1.2}],keys:[0,2],
  draw:(k,t,p)=>{const c=[130,165],r=80;let s=K.circle(c,r,1)+K.cen(c)+G.seg(c,on(c,r,30),1,CK.rad,4)+K.len(c,on(c,r,30),k>=1?'7 cm':'r',CK.rad,16);
-  s+=G.fade(G.t([350,70],'C = π × d',CK.ink,24)+G.t([350,110],'C = 2 × π × r',CK.ink,24),p(0));if(k>=1)s+=G.fade(G.t([350,165],'= 2 × <tspan fill="#F4634E">22/7</tspan> × 7',CK.ink,22),p(1));
+  s+=G.fade(G.t([350,70],'C = π × d',CK.ink,24)+G.t([350,110],'C = 2 × π × r',CK.ink,24),p(0));if(k>=1)s+=G.fade(G.t([350,165],'= 2 × <tspan fill="#B5414F">22/7</tspan> × 7',CK.ink,22),p(1));
   if(k>=2)s+=G.pop(G.tag([350,215],'= 44 cm',CK.circ,'#fff',22),p(2),[350,215]);if(k>=3)s+=G.fade(G.t([350,265],'(π = 3.14 → 43.96 cm)',CK.mute,17),p(3));return s}};
 MV.m3c3={title:'Perimeter of a semicircle and a quadrant',steps:[
  {c:'Cut a circle in half. The curved edge is half the circumference: <b>πr</b>.',d:2},
@@ -37,7 +37,7 @@ MV.m3c4={title:'How far does a wheel go?',steps:[
  {c:'In <b>one</b> turn, a wheel moves forward exactly one circumference.',d:2.6},
  {c:'In 3 turns it moves 3 circumferences.',d:5},
  {c:'If the wheel rolls without slipping: distance = number of turns × circumference. And: number of turns = distance ÷ circumference.',d:1.2}],keys:[2],
- draw:(k,t,p)=>{const r=20,y0=230,x0=40,C=2*PI*r;const n=k==0?ease(t):k==1?1+2*ease(t):3,cx=x0+C*n;let s=G.seg([20,y0],[470,y0],1,'#94A3B8',3);
+ draw:(k,t,p)=>{const r=20,y0=230,x0=40,C=2*PI*r;const n=k==0?ease(t):k==1?1+2*ease(t):3,cx=x0+C*n;let s=G.seg([20,y0],[470,y0],1,'#A39BA8',3);
   for(let i=1;i<=Math.floor(n+1e-6);i++)s+=G.seg([x0+C*i,y0-8],[x0+C*i,y0+14],1,CK.ang,3)+G.t([x0+C*(i-.5),y0+26],'C',CK.ang,15);
   const c=[cx,y0-r];s+=`<g transform="rotate(${(-n*360).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)})">${K.circle(c,r,1,CK.circ,5)}${G.seg(c,on(c,r,270),1,CK.rad,3)}</g>`;
   s+=G.tag([240,60],'turns: '+n.toFixed(1)+' → distance = '+n.toFixed(1)+' × C',CK.ink);return s}};
@@ -49,7 +49,7 @@ MV.m3c5={title:'Area of a circle: πr²',steps:[
  {c:'Area = length × width = πr × r = <b>πr²</b>.',d:1}],keys:[3,4],
  draw:(k,t,p)=>{const r=70,n=k>=2?32:8,c=[110,140];let s='';const u=k==0?0:k==1?p(1):k==2?(p(2)):1;const L=PI*r,w=L/(n/2),x0=240-L/2+60,y0=200;
   for(let i=0;i<n;i++){const a0=i*360/n,am=a0+180/n,up=i%2==0;const tx=x0+Math.floor(i/2)*w+(up?w/2:w),ty=up?y0:y0-r;
-   const rot=up?(90-am):(270-am);const P0=k==0?c:L2(c,[tx,ty],u),R0=k==0?0:rot*u;const col=up?'#7C3AED':'#F59E0B';
+   const rot=up?(90-am):(270-am);const P0=k==0?c:L2(c,[tx,ty],u),R0=k==0?0:rot*u;const col=up?'#34507A':'#D4A02A';
    s+=`<g transform="translate(${P0[0].toFixed(1)} ${P0[1].toFixed(1)}) rotate(${(-R0).toFixed(1)})"><path d="M0,0 L${arcD([0,0],r,a0,360/n).slice(1)} Z" fill="${col}" fill-opacity=".5" stroke="#fff" stroke-width="${n>16?.5:1.2}"/></g>`}
   if(k>=3){s+=G.fade(G.seg([x0+w/2,y0+12],[x0+w/2+L,y0+12],1,CK.arc,4)+G.t([x0+w/2+L/2,y0+30],'πr  (half of 2πr)',CK.arc,16)+G.seg([x0+w/2+L+14,y0],[x0+w/2+L+14,y0-r],1,CK.rad,4)+G.t([x0+w/2+L+28,y0-r/2],'r',CK.rad,18),p(3))}
   if(k>=4)s+=G.pop(G.tag([240,40],'Area = πr × r = πr²',CK.circ,'#fff',20),p(4),[240,40]);return s}};
@@ -58,14 +58,14 @@ MV.m3c6={title:'Rings and shaded regions',steps:[
  {c:'The path is a <b>ring</b>. Its area = big circle − small circle.',d:2},
  {c:'Ring area = πR² − πr² = <b>π(R² − r²)</b>.',d:1.4},
  {c:'Any shaded region: <b>add</b> the pieces you need, <b>subtract</b> the holes.',d:1}],keys:[2,3],
- draw:(k,t,p)=>{const c=[180,165],R=120,r=78;let s=K.disc(c,R,'#F59E0B',.45*p(0))+K.disc(c,r,'#22C55E',.6*p(0))+K.circle(c,R,1,CK.circ,4)+K.circle(c,r,1,CK.circ,4)+K.cen(c);
+ draw:(k,t,p)=>{const c=[180,165],R=120,r=78;let s=K.disc(c,R,'#D4A02A',.45*p(0))+K.disc(c,r,'#2C7A78',.6*p(0))+K.circle(c,R,1,CK.circ,4)+K.circle(c,r,1,CK.circ,4)+K.cen(c);
   s+=G.seg(c,on(c,R,30),1,CK.rad,3)+K.len(c,on(c,R,30),'R',CK.rad,14)+G.seg(c,on(c,r,150),1,CK.ang,3)+K.len(c,on(c,r,150),'r',CK.ang,14);
-  if(k>=1)s+=G.fade(`<path d="M${c[0]-R},${c[1]} a${R},${R} 0 1,0 ${2*R},0 a${R},${R} 0 1,0 ${-2*R},0 M${c[0]-r},${c[1]} a${r},${r} 0 1,0 ${2*r},0 a${r},${r} 0 1,0 ${-2*r},0" fill="#F59E0B" fill-rule="evenodd" opacity=".55"/>`+G.tag([390,90],'ring = big − small',CK.arc),p(1));
+  if(k>=1)s+=G.fade(`<path d="M${c[0]-R},${c[1]} a${R},${R} 0 1,0 ${2*R},0 a${R},${R} 0 1,0 ${-2*R},0 M${c[0]-r},${c[1]} a${r},${r} 0 1,0 ${2*r},0 a${r},${r} 0 1,0 ${-2*r},0" fill="#D4A02A" fill-rule="evenodd" opacity=".55"/>`+G.tag([390,90],'ring = big − small',CK.arc),p(1));
   if(k>=2)s+=G.pop(G.tag([390,150],'π(R² − r²)',CK.circ,'#fff',19),p(2),[390,150]);return s}};
 /* ---------- Try-it widgets ---------- */
 WG.v3_1=h=>{const {svg,rd}=mk(h,{w:460,h:240,controls:rng('d','Diameter (cm)',2,6,4,0.5,' cm')+`<button class="btn sm" data-roll>▶ Roll one turn</button>`});let u=0,raf=0,V={d:4};
- const draw=()=>{const r=V.d*9,y0=200,x0=30,C=2*PI*r,cx=x0+C*u;let s=G.seg([10,y0],[450,y0],1,'#94A3B8',3)+G.seg([x0,y0-1.5],[x0+C*u,y0-1.5],1,'#DC2626',6);const c=[cx,y0-r];
-  s+=`<g transform="rotate(${(-u*360).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)})">${K.circle(c,r,1,CK.circ,4)}${G.dot(on(c,r,270),'#DC2626',5)}</g>`;svg.innerHTML=s;
+ const draw=()=>{const r=V.d*9,y0=200,x0=30,C=2*PI*r,cx=x0+C*u;let s=G.seg([10,y0],[450,y0],1,'#A39BA8',3)+G.seg([x0,y0-1.5],[x0+C*u,y0-1.5],1,'#964A31',6);const c=[cx,y0-r];
+  s+=`<g transform="rotate(${(-u*360).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)})">${K.circle(c,r,1,CK.circ,4)}${G.dot(on(c,r,270),'#964A31',5)}</g>`;svg.innerHTML=s;
   const Cv=PI*V.d;rd.innerHTML=`d = <b>${V.d} cm</b><br>Rolled: <b>${(Cv*u).toFixed(2)} cm</b>${u>=1?`<br>C ÷ d = ${(Cv).toFixed(2)} ÷ ${V.d} = <b>3.14</b> ${chip('same for every size!',true)}`:''}`};
  live(h,v=>{V=v;u=0;draw()});$('[data-roll]',h).onclick=()=>{cancelAnimationFrame(raf);const t0=performance.now();const f=now=>{u=Math.min(1,(now-t0)/2600);u=ease(u);draw();if(u<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}};
 WG.v3_2=h=>{const {svg,rd}=mk(h,{w:420,h:260,controls:rng('r','Radius r (cm)',1,21,7,0.5,' cm')+sel('pi','Use π =',[['227','22/7'],['314','3.14']],'227')});
@@ -75,14 +75,14 @@ WG.v3_3=h=>{const {svg,rd}=mk(h,{w:420,h:260,controls:sel('sh','Shape',[['s','Se
  live(h,v=>{const r=v.r,cur=v.sh=='s'?22/7*r:11/7*r,str=2*r,c=[200,200],R=110;let s='';if(v.sh=='s')s+=K.arc(c,R,0,180,CK.arc,7)+G.seg(on(c,R,180),on(c,R,0),1,CK.ang,7);else s+=K.arc([120,215],170,0,90,CK.arc,7)+G.seg([120,215],[290,215],1,CK.ang,6)+G.seg([120,215],[120,45],1,CK.ang,6);svg.innerHTML=s;
   rd.innerHTML=`curved part = ${v.sh=='s'?'πr':'½πr'} = <b>${r2(cur)} cm</b><br>straight part = 2r = <b>${str} cm</b><br>perimeter = <b>${r2(cur+str)} cm</b> (π = 22/7)`})};
 WG.v3_4=h=>{const {svg,rd}=mk(h,{w:420,h:160,controls:rng('r','Wheel radius (cm)',7,42,35,7,' cm')+rng('n','Number of turns',1,500,100,1,'')});
- live(h,v=>{const C=2*22/7*v.r,c=[60,90];svg.innerHTML=K.circle(c,40,1)+G.seg(c,on(c,40,40),1,CK.rad,3)+G.seg([10,130],[410,130],1,'#94A3B8',3)+G.t([250,70],v.n+' × '+r2(C)+' cm',CK.ink,20);
+ live(h,v=>{const C=2*22/7*v.r,c=[60,90];svg.innerHTML=K.circle(c,40,1)+G.seg(c,on(c,40,40),1,CK.rad,3)+G.seg([10,130],[410,130],1,'#A39BA8',3)+G.t([250,70],v.n+' × '+r2(C)+' cm',CK.ink,20);
   rd.innerHTML=`C = 2 × 22/7 × ${v.r} = <b>${r2(C)} cm</b><br>distance = ${v.n} × ${r2(C)} = <b>${r2(v.n*C)} cm</b> = ${r2(v.n*C/100)} m`})};
 WG.v3_5=h=>{const {svg,rd}=mk(h,{w:460,h:250,controls:rng('n','Number of sectors',4,48,8,2,'')+rng('r','Radius (cm)',3.5,14,7,3.5,' cm')});
  live(h,v=>{const n=v.n,r=60,L=PI*r,w=L/(n/2),x0=230-L/2,y0=180;let s='';for(let i=0;i<n;i++){const a0=i*360/n,am=a0+180/n,up=i%2==0,tx=x0+Math.floor(i/2)*w+(up?w/2:w),ty=up?y0:y0-r,rot=up?(90-am):(270-am);
-  s+=`<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${(-rot).toFixed(1)})"><path d="M0,0 L${arcD([0,0],r,a0,360/n).slice(1)} Z" fill="${up?'#7C3AED':'#F59E0B'}" fill-opacity=".55" stroke="#fff" stroke-width=".8"/></g>`}
+  s+=`<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${(-rot).toFixed(1)})"><path d="M0,0 L${arcD([0,0],r,a0,360/n).slice(1)} Z" fill="${up?'#34507A':'#D4A02A'}" fill-opacity=".55" stroke="#fff" stroke-width=".8"/></g>`}
   s+=G.t([230,215],'length ≈ πr',CK.arc,16)+G.t([x0+L+w+22,y0-r/2],'r',CK.rad,18);svg.innerHTML=s;rd.innerHTML=`${n} sectors → ${n>=24?chip('almost a rectangle!',true):chip('still bumpy — add more sectors',undefined)}<br>area = πr² = 22/7 × ${v.r} × ${v.r} = <b>${r2(22/7*v.r*v.r)} cm²</b>`})};
 WG.v3_6=h=>{const {svg,rd}=mk(h,{w:400,h:280,controls:rng('R','Outer radius R (cm)',7,21,14,0.5,' cm')+rng('r','Inner radius r (cm)',1,20,7,0.5,' cm')});
- live(h,v=>{const R=v.R,r=Math.min(v.r,v.R-0.5),c=[200,140],k=120/21;svg.innerHTML=`<path d="M${c[0]-R*k},${c[1]} a${R*k},${R*k} 0 1,0 ${2*R*k},0 a${R*k},${R*k} 0 1,0 ${-2*R*k},0 M${c[0]-r*k},${c[1]} a${r*k},${r*k} 0 1,0 ${2*r*k},0 a${r*k},${r*k} 0 1,0 ${-2*r*k},0" fill="#F59E0B" fill-opacity=".55" fill-rule="evenodd"/>`+K.circle(c,R*k,1,CK.circ,3)+K.circle(c,r*k,1,CK.circ,3)+K.cen(c);
+ live(h,v=>{const R=v.R,r=Math.min(v.r,v.R-0.5),c=[200,140],k=120/21;svg.innerHTML=`<path d="M${c[0]-R*k},${c[1]} a${R*k},${R*k} 0 1,0 ${2*R*k},0 a${R*k},${R*k} 0 1,0 ${-2*R*k},0 M${c[0]-r*k},${c[1]} a${r*k},${r*k} 0 1,0 ${2*r*k},0 a${r*k},${r*k} 0 1,0 ${-2*r*k},0" fill="#D4A02A" fill-opacity=".55" fill-rule="evenodd"/>`+K.circle(c,R*k,1,CK.circ,3)+K.circle(c,r*k,1,CK.circ,3)+K.cen(c);
   rd.innerHTML=`ring area = π(R² − r²) = 22/7 × (${R}² − ${r}²) = 22/7 × ${r2(R*R-r*r)} = <b>${r2(22/7*(R*R-r*r))} cm²</b><br>path width = R − r = ${r2(R-r)} cm`})};
 CM[3]=[['Circumference and π','How far round is a circle? One special number, π, answers it for every circle.'],
  ['Using C = 2πr','Fencing a round garden or a running track — you will use this formula again and again.'],

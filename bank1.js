@@ -16,7 +16,7 @@ BQ({m:4,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q1 (p.152)',
  h1:'Both arcs have the same radius r. The perpendicular from a centre to the chord AB bisects AB, so AG = GB = 8 cm (G = midpoint of AB).',
  h2:'Let k = distance of each centre from AB. Then k² = r² − 8². C is on the far side of its centre, D is on the near side of its centre.',
  sol:['AG = 8 cm. Each centre is k cm from AB, where k² = r² − 8².','Arc ACB bulges a long way out: GC = r + k. Arc ADB bulges only a little: GD = r − k.','CD = GC − GD = (r + k) − (r − k) = 2k = 12, so k = 6.','r² = 8² + 6² = 64 + 36 = 100, so r = <b>10 cm</b>.'],
- fig:{w:240,h:180,c:[[114,90,60,'none'],[186,90,60,'none']],p:{A:[150,42],B:[150,138],E:[114,90],F:[186,90],C:[54,90],D:[126,90],G:[150,90]},arcs:[[0,'A','B'],[1,'A','B']],s:'AB',d:'CF',lab:{E:[0,12],G:[9,-9],F:[0,12],D:[-8,-10]},raw:'<path d="M150,42 A60,60 0 1 0 150,138 A60,60 0 0 1 150,42Z" fill="#F59E0B" fill-opacity=".22"/>'}});
+ fig:{w:240,h:180,c:[[114,90,60,'none'],[186,90,60,'none']],p:{A:[150,42],B:[150,138],E:[114,90],F:[186,90],C:[54,90],D:[126,90],G:[150,90]},arcs:[[0,'A','B'],[1,'A','B']],s:'AB',d:'CF',lab:{E:[0,12],G:[9,-9],F:[0,12],D:[-8,-10]},raw:'<path d="M150,42 A60,60 0 1 0 150,138 A60,60 0 0 1 150,42Z" fill="#D4A02A" fill-opacity=".22"/>'}});
 BQ({m:4,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q2 (p.152)',
  q:'In the figure, OE ⊥ CD, OF ⊥ AB and AB ∥ CD. AB = 48 cm, CD = 20 cm and the radius OA = 26 cm. The length of EF is',
  o:['6 cm','8 cm','14 cm','16 cm'],a:2,

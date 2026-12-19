@@ -131,7 +131,7 @@ for(const k in HIMG)if(HOOK[k])HOOK[k].img='sv/'+HIMG[k];
 /* ---------- Label it / Given or find? : solids drawn from their measurements ----------
    sv(make, points, lines) gives a figure: the solid, then dashed lines for parts
    that are inside it (height, slant, radius, diagonal), then a dot at each point. */
-const PLUM='#4A2D5E',PK='#D6336C',TL='#0E8A8C';
+const PLUM='#3D3646',PK='#B5414F',TL='#2C7A78';
 const ln=(a,b,c=PLUM,d=1)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${c}" stroke-width="2.4"${d?' stroke-dasharray="6 4"':''}/>`;
 const dt=(a,c=PLUM)=>`<circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="3.5" fill="${c}"/>`;
 const sv=(make,pts,lines=[],o={})=>()=>{const S0=make(),w=o.w||300,h=o.h||236,vw=fitView(o.fit||solPts(S0),w,h,{yaw:o.yaw==null?32:o.yaw,tilt:o.tilt==null?22:o.tilt,pad:o.pad||44});

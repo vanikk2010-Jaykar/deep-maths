@@ -8,76 +8,76 @@
    ===================================================================== */
 const P3=(c,r,a)=>on(c,r,a);
 const PH3={
- clock:{bg:['#FFF7D6','#FDE68A'],alt:'A shiny round wall clock with a red centre pin and one hand',
+ clock:{bg:['#FFF7D6','#F3E3B5'],alt:'A shiny round wall clock with a red centre pin and one hand',
   shape:()=>{const c=[160,100];return K.circle(c,77,1,OV.c,5)+aln(c,P3(c,77,30),OV.r,5)+K.cen(c,1,'centre')},tag:'centre · radius'},
- bangles:{bg:['#FDF2F8','#FBCFE8'],alt:'Three glass bangles of the same size: pink, gold and purple',
+ bangles:{bg:['#FAF0EF','#EDC8C5'],alt:'Three glass bangles of the same size: pink, gold and purple',
   shape:()=>[[79,100],[160,100],[241,100]].map((c,i)=>K.circle(c,53,1,i==1?OV.a:OV.c,4)+aln(c,P3(c,53,270),OV.r,4)).join(''),tag:'congruent circles (same radius)'},
- wheel:{bg:['#E0F2FE','#BAE6FD'],alt:'A bicycle wheel with a silver hub and many spokes',
+ wheel:{bg:['#E3EDF4','#C9DCE9'],alt:'A bicycle wheel with a silver hub and many spokes',
   shape:()=>{const c=[160,100];return K.circle(c,72,1,OV.c,5)+[60,120,240,300].map(a=>aln(c,P3(c,72,a),OV.r,4)).join('')+aln(P3(c,72,180),P3(c,72,0),OV.ch,5)},tag:'many radii · a diameter'},
- pizza:{bg:['#FFF7ED','#FED7AA'],alt:'A pizza cut into slices, with one slice pulled out',
+ pizza:{bg:['#FBF6EA','#F3E3B5'],alt:'A pizza cut into slices, with one slice pulled out',
   shape:()=>{const c=[172,97];return K.sector(c,82,0,50,OV.a,.5)+K.arc(c,82,0,50,OV.a,5)+aln(c,P3(c,82,0),OV.r,4)+aln(c,P3(c,82,50),OV.r,4)},tag:'sector = a slice'},
- rainbow:{bg:['#F0F9FF','#BAE6FD'],alt:'A rainbow shaped like half a circle, with clouds at both ends',
+ rainbow:{bg:['#F0F5F9','#C9DCE9'],alt:'A rainbow shaped like half a circle, with clouds at both ends',
   shape:()=>{const c=[160,145];return K.arc(c,108,0,180,OV.a,6)+aln([40,145],[280,145],OV.ch,4,'stroke-dasharray="8 6"')+K.cen(c,1,'')},tag:'arc (here: a semicircle)'},
- watermelon:{bg:['#F0FDF4','#BBF7D0'],alt:'A watermelon piece cut off by one straight cut',
+ watermelon:{bg:['#E9F3F2','#AED4D1'],alt:'A watermelon piece cut off by one straight cut',
   shape:()=>`<path d="M49,45 A111.8,111.8 0 1 0 271,45 Z" fill="${OV.a}" fill-opacity=".45"/>`+aln([49,45],[271,45],OV.ch,6),tag:'segment: between a chord and an arc'},
  trundle:{bg:['#F7FEE7','#D9F99D'],alt:'A measuring wheel standing on a long ruler',
   shape:()=>{const c=[160,114],r=65,sw=130;return K.circle(c,r,1,OV.c,4)+K.arc(c,r,270,sw,OV.a,6)+aln([160,184],[160+2*PI*r*sw/360,184],OV.a,6)},tag:'one turn = one circumference'},
- dartboard:{bg:['#EEF2FF','#C7D2FE'],alt:'A colourful dartboard with rings that share one centre',
+ dartboard:{bg:['#EEF1F6','#C9D3E2'],alt:'A colourful dartboard with rings that share one centre',
   shape:()=>`<path d="M99,100 a61,61 0 1,0 122,0 a61,61 0 1,0 -122,0 M116,100 a44,44 0 1,0 88,0 a44,44 0 1,0 -88,0" fill="${OV.a}" fill-opacity=".55" fill-rule="evenodd"/>`+K.circle([160,100],61,1,OV.c,4)+K.circle([160,100],44,1,OV.c,4),tag:'ring: area = πR² − πr²'},
- park:{bg:['#F0FDF4','#BBF7D0'],alt:'A round park seen from above, with a fountain in the middle and a circular path',
+ park:{bg:['#E9F3F2','#AED4D1'],alt:'A round park seen from above, with a fountain in the middle and a circular path',
   shape:()=>{const c=[160,100];return K.circle(c,74,1,OV.c,4)+K.circle(c,54,1,OV.c,4)+aln(c,P3(c,74,30),OV.r,4)+K.cen(c,1,'')},tag:'concentric circles · a circular path'},
- window:{bg:['#FFF7ED','#FED7AA'],alt:'A round window with two equal wooden bars across it',
+ window:{bg:['#FBF6EA','#F3E3B5'],alt:'A round window with two equal wooden bars across it',
   shape:()=>{const c=[160,100],h=Math.sqrt(58.5*58.5-410);return K.circle(c,58.5,1,OV.c,4)+aln([160-h,79.5],[160+h,79.5],OV.ch,5)+aln([160-h,120.5],[160+h,120.5],OV.ch,5)+aln(c,[160,79.5],OV.r,4,'stroke-dasharray="5 4"')+aln(c,[160,120.5],OV.r,4,'stroke-dasharray="5 4"')+K.cen(c,1,'')},tag:'equal chords are equally far from the centre'},
- ferris:{bg:['#EEF2FF','#C7D2FE'],alt:'A Ferris wheel with eight coloured cabins',
+ ferris:{bg:['#EEF1F6','#C9D3E2'],alt:'A Ferris wheel with eight coloured cabins',
   shape:()=>{const c=[160,85],r=80;return K.circle(c,r,1,OV.c,4)+aln(P3(c,r,45),P3(c,r,135),OV.ch,5)+aln(P3(c,r,225),P3(c,r,315),OV.ch,5)+aln(c,P3(c,r*Math.SQRT1_2,90),OV.r,3,'stroke-dasharray="5 4"')+aln(c,P3(c,r*Math.SQRT1_2,270),OV.r,3,'stroke-dasharray="5 4"')},tag:'chords between seats'},
- arch:{bg:['#EEF2FF','#E0E7FF'],alt:'A stone archway covered with flowers',
+ arch:{bg:['#EEF1F6','#E1E7F0'],alt:'A stone archway covered with flowers',
   shape:()=>{const c=[160,82],r=46,A=P3(c,r,165),B=P3(c,r,105),C=P3(c,r,35);const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];
    const bis=(p,q)=>{const m=mid(p,q);return aln(m,c,OV.g,3,'stroke-dasharray="5 4"')};
    return K.arc(c,r,0,180,OV.a,5)+aln(A,B,OV.ch,4)+aln(B,C,OV.ch,4)+bis(A,B)+bis(B,C)+K.cen(c,1,'centre?')},tag:'find the centre of an arch'},
- theatre:{bg:['#F5F3FF','#DDD6FE'],alt:'An open-air theatre with rows of seats curving round a stage',
+ theatre:{bg:['#EEF1F6','#C9D3E2'],alt:'An open-air theatre with rows of seats curving round a stage',
   shape:()=>{const c=[160,102],r=50,A=[122.5,135],B=[197.5,135];let o='';[150,90,30].forEach(a=>{const p=P3(c,r,a);o+=aln(p,A,OV.g,3)+aln(p,B,OV.g,3)});
    return K.arc(c,r,-41.4,262.8,OV.c,4)+o+aln(A,B,OV.ch,5)},tag:'every seat on the arc sees the stage at the same angle'},
- goal:{bg:['#F0FDF4','#BBF7D0'],alt:'A football pitch from above with a goal and three balls on a curved line',
+ goal:{bg:['#E9F3F2','#AED4D1'],alt:'A football pitch from above with a goal and three balls on a curved line',
   shape:()=>{const c=[160,107.6],r=68.6,A=[106,150],B=[214,150];let o='';[140,90,40].forEach(a=>{const p=P3(c,r,a);o+=aln(p,A,OV.g,3)+aln(p,B,OV.g,3)});
    return K.arc(c,r,-38.1,256.2,OV.c,4)+o+aln(A,B,OV.ch,5)},tag:'same shooting angle anywhere on the arc'},
- protractor:{bg:['#FEFCE8','#FEF08A'],alt:'A clear plastic protractor shaped like half a circle',
+ protractor:{bg:['#FBF6EA','#F3E3B5'],alt:'A clear plastic protractor shaped like half a circle',
   shape:()=>{const c=[160,160],r=129,A=[31,160],B=[289,160],P=P3(c,r,120);return aln(A,B,OV.ch,5)+aln(A,P,OV.g,5)+aln(B,P,OV.g,5)+S.rt(P,A,B,12)},tag:'angle in a semicircle = 90°'},
- table:{bg:['#FFF7ED','#FED7AA'],alt:'A round wooden table seen from above, with four chairs touching its edge',
+ table:{bg:['#FBF6EA','#F3E3B5'],alt:'A round wooden table seen from above, with four chairs touching its edge',
   shape:()=>{const c=[160,100],Q=[90,0,270,180].map(a=>P3(c,68,a));return K.circle(c,68,1,OV.c,4)+G.fillp(Q,OV.a,.35)+`<polygon points="${pts(Q)}" fill="none" stroke="${OV.ch}" stroke-width="4"/>`},tag:'four corners on a circle: a cyclic quadrilateral'},
- plate:{bg:['#F8FAFC','#E2E8F0'],alt:'A square cake on a round plate, its corners touching the rim',
+ plate:{bg:['#F7F3EC','#E6E0D6'],alt:'A square cake on a round plate, its corners touching the rim',
   shape:()=>{const Q=[[100,41],[220,41],[220,159],[100,159]];return K.circle([160,100],85,1,OV.c,4)+`<polygon points="${pts(Q)}" fill="none" stroke="${OV.ch}" stroke-width="4"/>`+aln(Q[0],Q[2],OV.g,4)+aln(Q[1],Q[3],OV.g,4)+K.cen([160,100],1,'')},tag:'a square in a circle: its diagonals are diameters'},
- road:{bg:['#E0F2FE','#BAE6FD'],alt:'A wheel standing on a flat road, with a spoke pointing straight down',
+ road:{bg:['#E3EDF4','#C9DCE9'],alt:'A wheel standing on a flat road, with a spoke pointing straight down',
   shape:()=>{const c=[160,100],T=[160,177.5];return K.circle(c,77.5,1,OV.c,4)+aln([30,177.5],[290,177.5],OV.t,6)+aln(c,T,OV.r,5)+S.rt(T,c,[290,177.5],12)},tag:'the road is a tangent: radius ⟂ road'},
- pulley:{bg:['#F1F5F9','#CBD5E1'],alt:'Two pulley wheels of different sizes joined by a belt',
+ pulley:{bg:['#F1ECE3','#D4CCC0'],alt:'Two pulley wheels of different sizes joined by a belt',
   shape:()=>{const C1=[91,100],r1=67,C2=[253.5,100],r2=42,d=C2[0]-C1[0],k=(r1-r2)/d,h=Math.sqrt(1-k*k);let o='';
    [-1,1].forEach(s=>{const T1=[C1[0]+r1*k,C1[1]+s*r1*h],T2=[C2[0]+r2*k,C2[1]+s*r2*h];o+=aln(T1,T2,OV.t,6)+aln(C1,T1,OV.r,4)+aln(C2,T2,OV.r,4)+S.rt(T1,C1,T2,10)+S.rt(T2,C2,T1,9)});
    return K.circle(C1,r1,1,OV.c,3)+K.circle(C2,r2,1,OV.c,3)+o},tag:'a belt is a common tangent'},
- ringtoss:{bg:['#FFFBEB','#FDE68A'],alt:'A ring-toss game: a ring lying round a wooden pole',
+ ringtoss:{bg:['#FBF6EA','#F3E3B5'],alt:'A ring-toss game: a ring lying round a wooden pole',
   shape:()=>`<ellipse cx="174" cy="131" rx="46" ry="25" fill="none" stroke="${OV.c}" stroke-width="5"/>`+aln([151,35],[151,128],OV.t,5)+aln([171,35],[171,128],OV.t,5),tag:'the pole touches the ring like tangents'}};
 /* ---------- pictures drawn here, for ideas none of the 3D pictures shows ---------- */
 const tP=(P,c,r,s)=>{const d=Math.hypot(c[0]-P[0],c[1]-P[1]),a=Math.atan2(c[1]-P[1],c[0]-P[0]),t=Math.asin(r/d),L=Math.sqrt(d*d-r*r),b=a+s*t;return[P[0]+L*Math.cos(b),P[1]+L*Math.sin(b)]};
 const chordThru=(c,r,P,deg)=>{const u=[Math.cos(deg*PI/180),-Math.sin(deg*PI/180)],w=[P[0]-c[0],P[1]-c[1]],b=w[0]*u[0]+w[1]*u[1],q=w[0]*w[0]+w[1]*w[1]-r*r,s=Math.sqrt(b*b-q);return[[P[0]+(-b+s)*u[0],P[1]+(-b+s)*u[1]],[P[0]+(-b-s)*u[0],P[1]+(-b-s)*u[1]]]};
 const XP={
- coins:{bg:['#FFFBEB','#FDE68A'],alt:'Two gold coins lying side by side, just touching',
-  draw:()=>{const coin=(c,r)=>`<circle cx="${c[0]+3}" cy="${c[1]+5}" r="${r}" fill="#0002"/><circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="url(#xpGold)" stroke="#B45309" stroke-width="3"/><circle cx="${c[0]}" cy="${c[1]}" r="${r*.8}" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="3 4"/><text x="${c[0]}" y="${c[1]+r*.25}" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="${r*.75}" fill="#B45309" opacity=".8">₹</text>`;
-   return`<defs><radialGradient id="xpGold" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FEF3C7"/><stop offset=".55" stop-color="#FBBF24"/><stop offset="1" stop-color="#D97706"/></radialGradient></defs>`+coin([112,100],62)+coin([229,100],55)},
-  shape:()=>{const A=[112,100],B=[229,100],T=[174,100];return K.circle(A,62,1,OV.c,4)+K.circle(B,55,1,OV.c,4)+aln(A,T,OV.r,5)+aln(T,B,OV.a,5)+G.dot(A,'#1E1B4B',5)+G.dot(B,'#1E1B4B',5)+G.dot(T,OV.g,6)},tag:'touching circles: d = r₁ + r₂'},
- frame:{bg:['#F5F3FF','#DDD6FE'],alt:'A round mirror fitted snugly inside a square wooden frame, touching all four sides',
-  draw:()=>`<defs><linearGradient id="xpWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D97706"/><stop offset="1" stop-color="#92400E"/></linearGradient><radialGradient id="xpGlass" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#BAE6FD"/><stop offset="1" stop-color="#7DD3FC"/></radialGradient></defs><rect x="58" y="-2" width="204" height="204" rx="8" fill="#0002"/><rect x="62" y="2" width="196" height="196" rx="8" fill="url(#xpWood)"/><rect x="80" y="20" width="160" height="160" fill="#FEF3C7"/><circle cx="160" cy="100" r="78" fill="url(#xpGlass)" stroke="#64748B" stroke-width="4"/><path d="M122,72 q18,-22 46,-24" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>`,
+ coins:{bg:['#FBF6EA','#F3E3B5'],alt:'Two gold coins lying side by side, just touching',
+  draw:()=>{const coin=(c,r)=>`<circle cx="${c[0]+3}" cy="${c[1]+5}" r="${r}" fill="#0002"/><circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="url(#xpGold)" stroke="#8A6416" stroke-width="3"/><circle cx="${c[0]}" cy="${c[1]}" r="${r*.8}" fill="none" stroke="#B3841F" stroke-width="2" stroke-dasharray="3 4"/><text x="${c[0]}" y="${c[1]+r*.25}" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="${r*.75}" fill="#8A6416" opacity=".8">₹</text>`;
+   return`<defs><radialGradient id="xpGold" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#F7EDD4"/><stop offset=".55" stop-color="#DDB14A"/><stop offset="1" stop-color="#B3841F"/></radialGradient></defs>`+coin([112,100],62)+coin([229,100],55)},
+  shape:()=>{const A=[112,100],B=[229,100],T=[174,100];return K.circle(A,62,1,OV.c,4)+K.circle(B,55,1,OV.c,4)+aln(A,T,OV.r,5)+aln(T,B,OV.a,5)+G.dot(A,'#2A2433',5)+G.dot(B,'#2A2433',5)+G.dot(T,OV.g,6)},tag:'touching circles: d = r₁ + r₂'},
+ frame:{bg:['#EEF1F6','#C9D3E2'],alt:'A round mirror fitted snugly inside a square wooden frame, touching all four sides',
+  draw:()=>`<defs><linearGradient id="xpWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B3841F"/><stop offset="1" stop-color="#6E5012"/></linearGradient><radialGradient id="xpGlass" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#C9DCE9"/><stop offset="1" stop-color="#9FC0D8"/></radialGradient></defs><rect x="58" y="-2" width="204" height="204" rx="8" fill="#0002"/><rect x="62" y="2" width="196" height="196" rx="8" fill="url(#xpWood)"/><rect x="80" y="20" width="160" height="160" fill="#F7EDD4"/><circle cx="160" cy="100" r="78" fill="url(#xpGlass)" stroke="#6B6372" stroke-width="4"/><path d="M122,72 q18,-22 46,-24" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>`,
   shape:()=>{const c=[160,100],T=[[160,20],[240,100],[160,180],[80,100]];return`<rect x="80" y="20" width="160" height="160" fill="none" stroke="${OV.t}" stroke-width="5"/>`+K.circle(c,80,1,OV.c,4)+T.map(t=>aln(c,t,OV.r,4)+G.dot(t,OV.g,5)).join('')+aln([80,20],[160,20],OV.a,6)+aln([80,20],[80,100],OV.a,6)},tag:'every side is a tangent'},
- cone:{bg:['#FDF2F8','#FBCFE8'],alt:'An ice-cream cone: a round scoop sitting in a cone whose two straight edges touch the scoop',
-  draw:()=>{const O=[160,74],r=50,P=[160,192],T1=tP(P,O,r,1),T2=tP(P,O,r,-1);let w='';for(let i=-6;i<=6;i++){w+=`<line x1="${160+i*14}" y1="70" x2="${160+i*14+60}" y2="200" stroke="#B45309" stroke-width="1.5" opacity=".5"/><line x1="${160+i*14}" y1="70" x2="${160+i*14-60}" y2="200" stroke="#B45309" stroke-width="1.5" opacity=".5"/>`}
-   return`<defs><clipPath id="xpCone"><polygon points="${pts([P,T1,T2])}"/></clipPath><radialGradient id="xpScoop" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF1F2"/><stop offset=".6" stop-color="#F9A8D4"/><stop offset="1" stop-color="#EC4899"/></radialGradient></defs><polygon points="${pts([P,T1,T2])}" fill="#FBBF24"/><g clip-path="url(#xpCone)">${w}</g><circle cx="${O[0]}" cy="${O[1]}" r="${r}" fill="url(#xpScoop)"/><circle cx="142" cy="56" r="4" fill="#fff"/><circle cx="172" cy="48" r="3" fill="#7C3AED"/><circle cx="182" cy="80" r="3" fill="#10B981"/><circle cx="150" cy="92" r="3" fill="#F59E0B"/>`},
+ cone:{bg:['#FAF0EF','#EDC8C5'],alt:'An ice-cream cone: a round scoop sitting in a cone whose two straight edges touch the scoop',
+  draw:()=>{const O=[160,74],r=50,P=[160,192],T1=tP(P,O,r,1),T2=tP(P,O,r,-1);let w='';for(let i=-6;i<=6;i++){w+=`<line x1="${160+i*14}" y1="70" x2="${160+i*14+60}" y2="200" stroke="#8A6416" stroke-width="1.5" opacity=".5"/><line x1="${160+i*14}" y1="70" x2="${160+i*14-60}" y2="200" stroke="#8A6416" stroke-width="1.5" opacity=".5"/>`}
+   return`<defs><clipPath id="xpCone"><polygon points="${pts([P,T1,T2])}"/></clipPath><radialGradient id="xpScoop" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FAF0EF"/><stop offset=".6" stop-color="#DFA29E"/><stop offset="1" stop-color="#B5414F"/></radialGradient></defs><polygon points="${pts([P,T1,T2])}" fill="#DDB14A"/><g clip-path="url(#xpCone)">${w}</g><circle cx="${O[0]}" cy="${O[1]}" r="${r}" fill="url(#xpScoop)"/><circle cx="142" cy="56" r="4" fill="#fff"/><circle cx="172" cy="48" r="3" fill="#34507A"/><circle cx="182" cy="80" r="3" fill="#2C7A78"/><circle cx="150" cy="92" r="3" fill="#D4A02A"/>`},
   shape:()=>{const O=[160,74],r=50,P=[160,192],T1=tP(P,O,r,1),T2=tP(P,O,r,-1);return K.circle(O,r,1,OV.c,4)+aln(P,T1,OV.t,6)+aln(P,T2,OV.t,6)+aln(O,T1,OV.r,4)+aln(O,T2,OV.r,4)+S.rt(T1,O,P,9)+S.rt(T2,O,P,9)+G.dot(P,OV.g,6)},tag:'two tangents from one point are equal'},
- tower:{bg:['#E0F2FE','#7DD3FC'],alt:'A lighthouse standing on the curved Earth, with a line of sight that just touches the horizon',
-  draw:()=>{const c=[100,395],r=260;return`<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="#0EA5E9"/><circle cx="${c[0]}" cy="${c[1]}" r="${r-6}" fill="#38BDF8" opacity=".6"/><path d="M60,140 q40,-12 80,0 l0,10 h-80z" fill="#16A34A"/><polygon points="92,136 108,136 104,92 96,92" fill="#F8FAFC" stroke="#334155" stroke-width="2"/><rect x="93" y="106" width="14" height="8" fill="#EF4444"/><rect x="94" y="122" width="12" height="7" fill="#EF4444"/><rect x="92" y="80" width="16" height="12" rx="2" fill="#FDE68A" stroke="#334155" stroke-width="2"/><path d="M90,80 L100,70 L110,80z" fill="#EF4444"/><circle cx="100" cy="86" r="3" fill="#F59E0B"/>`},
+ tower:{bg:['#E3EDF4','#9FC0D8'],alt:'A lighthouse standing on the curved Earth, with a line of sight that just touches the horizon',
+  draw:()=>{const c=[100,395],r=260;return`<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="#4A7FA8"/><circle cx="${c[0]}" cy="${c[1]}" r="${r-6}" fill="#6E9DC0" opacity=".6"/><path d="M60,140 q40,-12 80,0 l0,10 h-80z" fill="#256866"/><polygon points="92,136 108,136 104,92 96,92" fill="#F7F3EC" stroke="#3D3646" stroke-width="2"/><rect x="93" y="106" width="14" height="8" fill="#B0573A"/><rect x="94" y="122" width="12" height="7" fill="#B0573A"/><rect x="92" y="80" width="16" height="12" rx="2" fill="#F3E3B5" stroke="#3D3646" stroke-width="2"/><path d="M90,80 L100,70 L110,80z" fill="#B0573A"/><circle cx="100" cy="86" r="3" fill="#D4A02A"/>`},
   shape:()=>{const c=[100,395],r=260,P=[100,86],T=tP(P,c,r,-1);return K.arc(c,r,40,100,OV.c,4)+aln(P,T,OV.t,5)+aln(c,T,OV.r,4)+aln(c,P,OV.a,3,'stroke-dasharray="6 5"')+S.rt(T,c,P,10)+G.dot(P,OV.g,6)+G.dot(T,OV.g,6)},tag:'tangent length = √(d² − r²)'},
- hoop:{bg:['#ECFDF5','#A7F3D0'],alt:'A hula hoop with two sticks crossing inside it, each stick touching the hoop at both ends',
-  draw:()=>{const c=[160,100],r=84,P=[184,82],a=chordThru(c,r,P,18),b=chordThru(c,r,P,118);return`<circle cx="163" cy="104" r="${r}" fill="none" stroke="#0002" stroke-width="12"/><circle cx="160" cy="100" r="${r}" fill="none" stroke="#F43F5E" stroke-width="11"/><circle cx="160" cy="100" r="${r}" fill="none" stroke="#FDE68A" stroke-width="11" stroke-dasharray="14 14"/>`+aln(a[0],a[1],'#92400E',8)+aln(b[0],b[1],'#B45309',8)},
-  shape:()=>{const c=[160,100],r=84,P=[184,82],a=chordThru(c,r,P,18),b=chordThru(c,r,P,118);return K.circle(c,r,1,OV.c,4)+aln(P,a[0],OV.a,6)+aln(P,a[1],OV.r,6)+aln(P,b[0],OV.t,6)+aln(P,b[1],OV.g,6)+G.dot(P,'#1E1B4B',6)},tag:'PA × PB = PC × PD'},
- rings:{bg:['#EFF6FF','#BFDBFE'],alt:'Two ripples spreading on a pond and overlapping each other',
-  draw:()=>{let s='';[[125,100,70],[205,100,60]].forEach(([x,y,r])=>{[1,.72,.44].forEach((k,i)=>s+=`<circle cx="${x}" cy="${y}" r="${r*k}" fill="none" stroke="#fff" stroke-width="${4-i}" opacity="${.95-i*.25}"/>`);s+=`<circle cx="${x}" cy="${y}" r="5" fill="#1D4ED8" opacity=".5"/>`});return`<rect width="320" height="200" fill="#60A5FA" opacity=".55"/>`+s},
-  shape:()=>{const A=[125,100],B=[205,100],r1=70,r2=60,d=80,x=(d*d+r1*r1-r2*r2)/(2*d),h=Math.sqrt(r1*r1-x*x),M=[125+x,100],P=[M[0],100-h],Q=[M[0],100+h];return K.circle(A,r1,1,OV.c,4)+K.circle(B,r2,1,OV.c,4)+aln(P,Q,OV.ch,6)+aln(A,B,OV.r,4)+S.rt(M,B,P,9)+G.dot(A,'#1E1B4B',5)+G.dot(B,'#1E1B4B',5)},tag:'the line of centres cuts the common chord in half at 90°'}};
+ hoop:{bg:['#E9F3F2','#AED4D1'],alt:'A hula hoop with two sticks crossing inside it, each stick touching the hoop at both ends',
+  draw:()=>{const c=[160,100],r=84,P=[184,82],a=chordThru(c,r,P,18),b=chordThru(c,r,P,118);return`<circle cx="163" cy="104" r="${r}" fill="none" stroke="#0002" stroke-width="12"/><circle cx="160" cy="100" r="${r}" fill="none" stroke="#B5414F" stroke-width="11"/><circle cx="160" cy="100" r="${r}" fill="none" stroke="#F3E3B5" stroke-width="11" stroke-dasharray="14 14"/>`+aln(a[0],a[1],'#6E5012',8)+aln(b[0],b[1],'#8A6416',8)},
+  shape:()=>{const c=[160,100],r=84,P=[184,82],a=chordThru(c,r,P,18),b=chordThru(c,r,P,118);return K.circle(c,r,1,OV.c,4)+aln(P,a[0],OV.a,6)+aln(P,a[1],OV.r,6)+aln(P,b[0],OV.t,6)+aln(P,b[1],OV.g,6)+G.dot(P,'#2A2433',6)},tag:'PA × PB = PC × PD'},
+ rings:{bg:['#EEF1F6','#C9D3E2'],alt:'Two ripples spreading on a pond and overlapping each other',
+  draw:()=>{let s='';[[125,100,70],[205,100,60]].forEach(([x,y,r])=>{[1,.72,.44].forEach((k,i)=>s+=`<circle cx="${x}" cy="${y}" r="${r*k}" fill="none" stroke="#fff" stroke-width="${4-i}" opacity="${.95-i*.25}"/>`);s+=`<circle cx="${x}" cy="${y}" r="5" fill="#2C4466" opacity=".5"/>`});return`<rect width="320" height="200" fill="#7489AB" opacity=".55"/>`+s},
+  shape:()=>{const A=[125,100],B=[205,100],r1=70,r2=60,d=80,x=(d*d+r1*r1-r2*r2)/(2*d),h=Math.sqrt(r1*r1-x*x),M=[125+x,100],P=[M[0],100-h],Q=[M[0],100+h];return K.circle(A,r1,1,OV.c,4)+K.circle(B,r2,1,OV.c,4)+aln(P,Q,OV.ch,6)+aln(A,B,OV.r,4)+S.rt(M,B,P,9)+G.dot(A,'#2A2433',5)+G.dot(B,'#2A2433',5)},tag:'the line of centres cuts the common chord in half at 90°'}};
 Object.assign(PH3,XP);
 let ph3n=0;
 function ph3SVG(id,cls=''){const P=PH3[id],g='ph3g'+(++ph3n);

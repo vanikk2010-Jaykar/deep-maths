@@ -41,7 +41,7 @@ MVs.m7c4={title:'Hollow spheres and bowls',steps:[
  {c:'Its rim is a ring: <b>π(R² − r²)</b>.',d:1.6},
  {c:'Total surface of the bowl = 2πR² + 2πr² + π(R² − r²) = <b>π(3R² + r²)</b>.',d:2}],keys:[1,3,4],
  draw:(k,t,p)=>{let s='';if(k<=1){s+=sph(3,[MW/2,170],32,{op:.25})+`<circle cx="${MW/2}" cy="170" r="${2.3*32}" fill="#fff" fill-opacity=".85" stroke="${SK.hid}" stroke-dasharray="6 5" stroke-width="2"/>`+G.t([MW/2,170],'r',SK.b,16)+G.t([MW/2+80,130],'R',SK.r,16);s+=G.tag([MW/2,26],k==0?'R outside, r inside':'4/3 π(R³ − r³)',SK.ink);return s}
-  s+=fHemi(3,{r:false},{w:MW,h:MH}).raw;const vw=fitView(solPts(SOL.hemi(3)),MW,MH,{pad:44,tilt:22}),I=SOL.ngon(56,2.4,0).map(q=>vw.P([q[0],0,q[1]]));s+=`<polygon points="${I.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="${k>=3?'#fff':'#E0F2FE'}" stroke="${SK.edge}" stroke-width="2"/>`;
+  s+=fHemi(3,{r:false},{w:MW,h:MH}).raw;const vw=fitView(solPts(SOL.hemi(3)),MW,MH,{pad:44,tilt:22}),I=SOL.ngon(56,2.4,0).map(q=>vw.P([q[0],0,q[1]]));s+=`<polygon points="${I.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="${k>=3?'#fff':'#E3EDF4'}" stroke="${SK.edge}" stroke-width="2"/>`;
   s+=G.tag([MW/2,26],['','','outer 2πR², inner 2πr²','rim ring π(R² − r²)','π(3R² + r²)'][k],SK.ink);return s}};
 MVs.m7c5={title:'Spheres with other solids',steps:[
  {c:'The biggest ball that fits in a cube of edge a has radius <b>a/2</b>.',d:1.8},

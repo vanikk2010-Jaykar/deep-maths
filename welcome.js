@@ -9,7 +9,7 @@ const DEMO={q:'O is the centre. ∠AOB = 100°. Find ∠APB.',
   {v:'200°',who:'Arjun',said:'200°',reads:'You doubled 100° instead of halving it. You know a “2 times” rule exists, but not which angle is the big one.',way:'Find it yourself',teach:'You drag P round the circle and watch: the angle at the centre is always twice ∠APB. You discover the rule with your own hands.',ty:'idea'},
   {v:'130°',who:'Kavya',said:'130°',reads:'You worked out (360° − 100°) ÷ 2. That is the answer for a point on the small arc, but P is on the big arc. The rule is right; you looked at the wrong part of the figure.',way:'Read the figure',teach:'Quick drills first: trace the two arms from P, find which arc they hold, then use the rule.',ty:'read'},
   {v:'25°',who:'Rahul',said:'25°',reads:'You halved 100° to get 50°, then halved again. You know the rule; the working slipped.',way:'Small steps',teach:'Each question is done one step at a time, with a box for each number, until the working is steady.',ty:'calc'}]};
-const TYC={ok:'var(--ok)',idea:'#D6336C',read:'#7A4DB6',calc:'#C27C00'};
+const TYC={ok:'var(--ok)',idea:'#B5414F',read:'#34507A',calc:'#C27C00'};
 function demoFig(sel){const cx=150,cy=128,r=92,pt=a=>[cx+r*Math.cos(a*Math.PI/180),cy-r*Math.sin(a*Math.PI/180)];const A=pt(220),B=pt(320),P=pt(90);
  const big=sel===2;/* Kavya: show the other arc */
  const arcO=`M${cx+24*Math.cos(220*Math.PI/180)} ${cy-24*Math.sin(220*Math.PI/180)}A24 24 0 0 0 ${cx+24*Math.cos(320*Math.PI/180)} ${cy-24*Math.sin(320*Math.PI/180)}`;
@@ -76,7 +76,7 @@ const WICO={think:'<path d="M16 4a8 8 0 00-5 14.3V22h10v-3.7A8 8 0 0016 4z"/><pa
    grow, then P's arms grow. Each child's video then shows what that child
    thought and how Asha Ma'am teaches that kind of thinking. */
 {
-const KC=[150,178],KR=100,KA=on(KC,KR,220),KB=on(KC,KR,320),KP=on(KC,KR,90),PX=375,RED='#C0262D',GRN='#0E8A6E',INK='#2E1A3D',PNK='#D6336C',TEAL='#0E8A8C',GOLD='#F2A007';
+const KC=[150,178],KR=100,KA=on(KC,KR,220),KB=on(KC,KR,320),KP=on(KC,KR,90),PX=375,RED='#B0573A',GRN='#4F7A3A',INK='#2A2433',PNK='#B5414F',TEAL='#2C7A78',GOLD='#D4A02A';
 const base=(k,p,opt={})=>{const P=opt.P||KP,full=k>2;let s=K.circle(KC,KR,p(0),INK,3)+K.cen(KC,p(0));
  if(k>=1)s+=G.seg(KC,KA,p(1),TEAL,4)+G.seg(KC,KB,p(1),TEAL,4)+G.fade(K.pt(KA)+K.pt(KB)+K.lab(KA,KC,'A')+K.lab(KB,KC,'B'),p(1))+K.ang(KC,KA,KB,'100°',p(1),26,TEAL);
  if(k>=2){s+=G.seg(P,KA,p(2),PNK,4)+G.seg(P,KB,p(2),PNK,4)+G.fade(K.pt(P)+K.lab(P,KC,opt.Pn||'P'),p(2));if(!opt.noQ)s+=K.ang(P,KA,KB,opt.pl||'?',p(2),30,PNK)}
@@ -115,7 +115,7 @@ MV.kidKavya={title:'Kavya answers 130°',steps:[...intro,
  {c:'Thinking habit: read the figure before choosing the rule.',say:'Thinking habit: read the figure before choosing the rule. Always ask first: which arc does my angle stand on?',d:1.4}],
  draw:(k,t,p)=>{let s=base(k,p,{pl:k>=6?'50°':'?'});if(k>=3)s+=G.pop(who('Kavya','130°',0),p(3),[PX,42])+G.fade(G.t([PX,82],'(360° − 100°) ÷ 2',RED,15),p(3));
   if(k>=4){const a=p(4),u=clamp(a/.55,0,1),v=clamp((a-.55)/.45,0,1);s+=G.dot([lerp(KP[0],KA[0],u),lerp(KP[1],KA[1],u)],GOLD,7)+G.dot([lerp(KP[0],KB[0],u),lerp(KP[1],KB[1],u)],GOLD,7)+minor(v)+G.fade(G.tag([PX,130],'P’s arms → small arc',GOLD,INK,15),v)}
-  if(k>=5){const Q=on(KC,KR,270);s+=G.seg(Q,KA,p(5),'#7A4DB6',3.5)+G.seg(Q,KB,p(5),'#7A4DB6',3.5)+G.fade(K.pt(Q,'#7A4DB6')+G.t([Q[0],Q[1]+20],'Q','#7A4DB6',16),p(5))+K.ang(Q,KA,KB,'130°',p(5),24,'#7A4DB6')+G.fade(G.tag([PX,176],'130° is Q’s angle',' #7A4DB6'.trim(),'#fff',15),p(5))}
+  if(k>=5){const Q=on(KC,KR,270);s+=G.seg(Q,KA,p(5),'#34507A',3.5)+G.seg(Q,KB,p(5),'#34507A',3.5)+G.fade(K.pt(Q,'#34507A')+G.t([Q[0],Q[1]+20],'Q','#34507A',16),p(5))+K.ang(Q,KA,KB,'130°',p(5),24,'#34507A')+G.fade(G.tag([PX,176],'130° is Q’s angle',' #5B4A7C'.trim(),'#fff',15),p(5))}
   if(k>=6)s+=G.fade(G.tag([PX,222],'∠APB = ½ × 100° = 50°',PNK,'#fff',15),p(6));
   if(k>=7)s+=habit('read the figure first',p(7));return s}};
 MV.kidRahul={title:'Rahul answers 25°',steps:[...intro,
