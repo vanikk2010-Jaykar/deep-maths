@@ -355,3 +355,5 @@ line.qb-hl{fill:none}
 .qs-none{padding:12px 14px;border:1.5px dashed var(--rule);border-radius:12px;margin:0 0 12px}.qs-none p{margin:0 0 8px}
 .qb-tgt{fill:var(--marigold);fill-opacity:.18;stroke:none}
 line.qb-ghost{stroke-dasharray:5 4;opacity:.7}
+.fabtns [data-lock]{opacity:.75;border-style:dashed;cursor:not-allowed}
+.fa-lockmsg{margin:6px 0;padding:8px 12px;border-radius:10px;background:var(--plum-t);border-left:4px solid var(--marigold);font-size:.92rem}

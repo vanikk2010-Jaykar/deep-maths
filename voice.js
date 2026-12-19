@@ -54,11 +54,14 @@ addEventListener('hashchange',()=>{VO.stop();if(VO.on)setTimeout(readPage,900)})
    New lines grow from their first point, outlines are traced, filled
    shapes and labels fade in. Things already on screen stay still. */
 const SM_TAGS='line,path,polyline,polygon,circle,ellipse,rect,text';
-function smSig(n){return n.tagName+'|'+['x1','y1','x2','y2','d','points','cx','cy','r','x','y','width','height'].map(a=>n.getAttribute(a)||'').join(',')+'|'+(n.tagName=='text'?n.textContent:'')}
-function smoothSwap(el,html){if(!el)return;const old=new Set([...el.querySelectorAll(SM_TAGS)].map(smSig));el.innerHTML=html;
- if(typeof RMO!='undefined'&&RMO||!old.size||!Element.prototype.animate)return;let i=0;
- el.querySelectorAll(SM_TAGS).forEach(n=>{if(old.has(smSig(n)))return;const cs=getComputedStyle(n),delay=Math.min(i++,6)*90;
+function smSig(n){return n.tagName+'|'+(n.getAttribute('stroke')||'')+(n.getAttribute('class')||'')+(n.closest('.fa-hl')?'hl':'')+'|'+['x1','y1','x2','y2','d','points','cx','cy','r','x','y','width','height'].map(a=>n.getAttribute(a)||'').join(',')+'|'+(n.tagName=='text'?n.textContent:'')}
+function smoothSwap(el,html,drawAll){if(!el)return;const old=drawAll?new Set():new Set([...el.querySelectorAll(SM_TAGS)].map(smSig));el.innerHTML=html;
+ if(typeof RMO!='undefined'&&RMO||(!old.size&&!drawAll)||!Element.prototype.animate)return;let i=0;const gap=drawAll?160:90,cap=drawAll?14:6;
+ el.querySelectorAll(SM_TAGS).forEach(n=>{if(old.has(smSig(n)))return;const cs=getComputedStyle(n),delay=Math.min(i++,cap)*gap;
   const stroked=cs.stroke&&cs.stroke!='none',filled=cs.fill&&cs.fill!='none'&&cs.fillOpacity!='0',dashed=cs.strokeDasharray&&cs.strokeDasharray!='none';
+  if(n.dataset&&n.dataset.arc){const [vx,vy,a1,d,r]=n.dataset.arc.split(',').map(Number),full=n.getAttribute('d'),t0=performance.now()+delay,dur=700;
+   const P=t=>{const e=a1+d*t;return`M${vx.toFixed(1)},${vy.toFixed(1)} L${(vx+r*Math.cos(a1)).toFixed(1)},${(vy+r*Math.sin(a1)).toFixed(1)} A${r},${r} 0 ${Math.abs(d*t)>Math.PI?1:0} ${d>0?1:0} ${(vx+r*Math.cos(e)).toFixed(1)},${(vy+r*Math.sin(e)).toFixed(1)} Z`};
+   n.setAttribute('d',P(0.001));const go=now=>{if(!n.isConnected)return;const t=Math.min(1,Math.max(0,(now-t0)/dur)),ez=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;if(t>=1){n.setAttribute('d',full);return}n.setAttribute('d',P(Math.max(.001,ez)));requestAnimationFrame(go)};requestAnimationFrame(go);return}
   if(n.tagName!='text'&&stroked&&!filled&&!dashed&&n.getTotalLength){let L=0;try{L=n.getTotalLength()}catch(e){}if(L>4){n.style.strokeDasharray=L;n.style.strokeDashoffset=L;
     n.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:650,delay,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{n.style.strokeDasharray='';n.style.strokeDashoffset=''};return}}
   n.style.opacity=0;n.animate([{opacity:0},{opacity:1}],{duration:n.tagName=='text'?420:520,delay:delay+(n.tagName=='text'?220:0),easing:'ease-out',fill:'forwards'}).onfinish=()=>{n.style.opacity=''}})}

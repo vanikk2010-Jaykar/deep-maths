@@ -95,7 +95,7 @@ FA.render=(sp,step,showKnown)=>{const I=FA.info(sp),P=I.P,f=step.f||{},kn=step.k
  (f.circ||[]).forEach(k=>{const c=I.cs[k];o+=`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${c[2].toFixed(1)}" fill="none" stroke="${HL}" stroke-width="5"/>`});
  (f.segs||[]).forEach(s=>{if(P[s.a]&&P[s.b])o+=L(s.a,s.b)});
  (f.lines||[]).forEach(l=>{const u=unit(sub(P[l.b],P[l.a])),e1=sub(P[l.a],mul(u,sp.lx||34)),e2=add(P[l.b],mul(u,sp.lx||34));o+=`<line x1="${e1[0].toFixed(1)}" y1="${e1[1].toFixed(1)}" x2="${e2[0].toFixed(1)}" y2="${e2[1].toFixed(1)}" stroke="${HL}" stroke-width="6" stroke-linecap="round"/>`});
- (f.angs||[]).forEach(k=>{const refl=k.endsWith('>'),A=P[k[0]],V=P[k[1]],B=P[k[2]];if(!A||!V||!B)return;const a1=Math.atan2(A[1]-V[1],A[0]-V[0]),a2=Math.atan2(B[1]-V[1],B[0]-V[0]);let d=a2-a1;while(d>PI)d-=2*PI;while(d<-PI)d+=2*PI;if(refl)d=d>0?d-2*PI:d+2*PI;o+=S.arcRaw(V,a1,d,24,HL,.45).replace(/stroke-width="[\d.]+"/,'stroke-width="4"')});
+ (f.angs||[]).forEach(k=>{const refl=k.endsWith('>'),A=P[k[0]],V=P[k[1]],B=P[k[2]];if(!A||!V||!B)return;const a1=Math.atan2(A[1]-V[1],A[0]-V[0]),a2=Math.atan2(B[1]-V[1],B[0]-V[0]);let d=a2-a1;while(d>PI)d-=2*PI;while(d<-PI)d+=2*PI;if(refl)d=d>0?d-2*PI:d+2*PI;o+=S.arcRaw(V,a1,d,24,HL,.45).replace(/stroke-width="[\d.]+"/,'stroke-width="4"').replace(/^<path /,`<path data-arc="${V[0].toFixed(1)},${V[1].toFixed(1)},${a1.toFixed(4)},${d.toFixed(4)},24" `)});
  (f.ras||[]).forEach(t=>o+=`<circle cx="${P[t[1]][0].toFixed(1)}" cy="${P[t[1]][1].toFixed(1)}" r="15" fill="${HL}" fill-opacity=".25" stroke="${HL}" stroke-width="3"/>`);
  (f.pts||[]).forEach(n=>o+=`<circle cx="${P[n][0].toFixed(1)}" cy="${P[n][1].toFixed(1)}" r="11" fill="none" stroke="${HL}" stroke-width="4"/>`);
  const labels=(svg.match(/<text[\s\S]*?<\/text>/g)||[]).join('');return svg.replace(/<\/svg>$/,`<rect width="${W}" height="${H}" fill="#fff" opacity=".6"/><g class="fa-hl">${o}</g>${labels}</svg>`)};
@@ -113,7 +113,7 @@ function figPlayer(host,sp,steps,opt={}){const n=steps.length;let k=0,playing=fa
  const runBar=()=>{clearTimeout(timer);const h=faHold(steps[k].c),adv=()=>{if(k<n-1)show(k+1);else{playing=false;ui();opt.onEnd&&opt.onEnd()}};const bb=$('b',bars[k]);bb.style.transition='none';bb.style.width='0%';void bb.offsetWidth;bb.style.transition=`width ${h}ms linear`;bb.style.width='100%';t0=performance.now();
   if(typeof VO!='undefined'&&VO.canSpeak()&&VO.mv()&&started){const mine=k;VO.say(steps[k].c,{owner:host}).then(ok=>{if(!ok||!playing||k!=mine)return;clearTimeout(timer);timer=setTimeout(adv,450)})}else timer=setTimeout(adv,h)};
  const ui=()=>{pb.innerHTML=playing?'❚❚ Pause':(k==n-1?'↺ Play again':'▶ Play');big.hidden=playing||started};
- const play=()=>{started=true;if(k==n-1&&!playing)show(0);playing=true;ui();runBar()};
+ const play=()=>{const first=!started;started=true;if(k==n-1&&!playing)show(0);else if(first&&k==0)smoothSwap(A,FA.render(sp,steps[0]),true);playing=true;ui();runBar()};
  const pause=()=>{playing=false;clearTimeout(timer);if(typeof VO!='undefined')VO.stopIf(host);const bb=$('b',bars[k]);const w=getComputedStyle(bb).width;bb.style.transition='none';bb.style.width=w;ui()};
  host.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){const a=b.dataset.f;if(a=='play')playing?pause():play();else if(a=='next'){pause();show(k+1)}else if(a=='prev'){pause();show(k-1)}return}if(e.target.closest('.fap-stage'))playing?pause():play()});
  show(0);ui();
@@ -125,8 +125,14 @@ function renderEx(el,e){if(!e.fig){el.innerHTML=`<div class="exv"><div class="ex
  const lis=$$('.exsteps li',el);const steps=FA.solve(e.fig,e.s,e.look||'Look at the figure. Find what is <b>given</b> and what we must <b>find</b>.');
  figPlayer($('.exfig',el),e.fig,steps,{title:'▶ Watch it solved',onStep:i=>lis.forEach((li,j)=>{li.className=j<i-1?'past':j==i-1?'on':''}),onEnd:()=>award(5,'ex'+e.q)})}
 /* ---------- buttons for every practice question that has a figure ---------- */
-function faButtons(q){return q.fig?`<div class="fabtns"><button class="btn sm alt" data-fa="read">👀 Read the figure</button><button class="btn sm ghost2" data-fa="sol">🎬 Stuck? Watch the solution</button></div><div class="fahost"></div>`:''}
+/* The solution video stays locked until the child has opened every thinking step, or has answered correctly:
+   thinking comes first, the solution last. */
+const SOL_LOCK='🔒 Solution video: open all the thinking steps first';
+const solOpen=q=>!!(ST.solok&&ST.solok[q.id])||!!(ST.done&&ST.done['q'+q.id]);
+function solUnlock(el,q){ST.solok=ST.solok||{};if(!ST.solok[q.id]){ST.solok[q.id]=1;try{save()}catch(e){}}const b=el&&el.querySelector('[data-fa=sol]');if(b&&b.dataset.lock){delete b.dataset.lock;b.removeAttribute('aria-disabled');b.textContent='🎬 Watch the solution';b.title='';const n=el.querySelector('.fa-lockmsg');n&&n.remove()}}
+function faButtons(q){if(!q.fig)return'';const open=solOpen(q);return`<div class="fabtns"><button class="btn sm alt" data-fa="read">👀 Read the figure</button><button class="btn sm ghost2" data-fa="sol"${open?'':` data-lock="1" aria-disabled="true" title="Open every 🧠 thinking step first, or answer the question"`}>${open?'🎬 Watch the solution':SOL_LOCK}</button></div><div class="fahost"></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fa]');if(!b)return;const cardEl=b.closest('.q');if(!cardEl)return;const id=+cardEl.dataset.id,q=Q.find(x=>x.id==id);if(!q||!q.fig)return;const host=$('.fahost',cardEl);
+ if(b.dataset.lock){if(!cardEl.querySelector('.fa-lockmsg'))b.closest('.fabtns').insertAdjacentHTML('afterend','<p class="fa-lockmsg">Think first! Press <b>🧠 Reveal next thought</b> and open every step. The solution video opens after the last step, or as soon as you answer correctly.</p>');return}
  if(host.dataset.mode==b.dataset.fa){host.innerHTML='';host.dataset.mode='';return}host.dataset.mode=b.dataset.fa;
  if(b.dataset.fa=='read')figPlayer(host,q.fig,FA.read(q.fig),{title:'👀 Reading the figure'});else figPlayer(host,q.fig,FA.solve(q.fig,q.sol,'Here is the figure. Watch how each step uses it.',q.hl),{title:'🎬 The solution, step by step'});
  host.scrollIntoView({behavior:'smooth',block:'nearest'})});
