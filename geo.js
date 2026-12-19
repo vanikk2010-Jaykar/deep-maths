@@ -24,7 +24,7 @@
      seg:[[k,'A','B','#…']] shaded segment (region between chord AB and arc A→B anticlockwise)
    }
    ===================================================================== */
-const FIGC={circ:'#34507A',seg:'#3F3D8F',rad:'#0E9F6E',tan:'#3D6B8F',ang:'#A8473F',lab:'#2A2433',fillA:'#D4A02A'};
+const FIGC={circ:'#34507A',seg:'#2A2433',rad:'#2C7A78',tan:'#4A7FA8',ang:'#A8473F',lab:'#2A2433',fillA:'#D4A02A'};
 function figPts(sp){
  const P={},cs=(sp.c||[[120,95,70]]).map(c=>Array.isArray(c)?c.slice():c);
  const L=n=>{if(!P[n])throw new Error('point '+n+' used before defined');return P[n]};

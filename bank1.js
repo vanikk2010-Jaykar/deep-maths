@@ -65,28 +65,28 @@ BQ({m:7,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q9 (p.153)',
  h1:'The two tangents drawn from one outside point to a circle are equal.',
  h2:'For a quadrilateral drawn round a circle: AB + CD = AD + BC.',
  sol:['Tangents from each corner are equal: AP = AS, BP = BQ, CR = CQ, DR = DS.','Add them: (AP + BP) + (CR + DR) = (AS + DS) + (BQ + CQ), i.e. AB + CD = AD + BC.','8 + 4 = AD + 7 → AD = <b>5 cm</b>.'],
- fig:{c:[[120,95,48]],p:{P:'0@262',Q:'0@352',R:'0@100',S:'0@190',A:{tt:[0,190,262]},B:{tt:[0,262,352]},C:{tt:[0,352,100]},D:{tt:[0,100,190]}},s:'ABCDA'}});
+ fig:{c:[[120,95,40]],p:{P:'0@284.59',Q:'0@46.64',R:'0@118.32',S:'0@190',A:{tt:[0,190,284.59]},B:{tt:[0,284.59,406.64]},C:{tt:[0,46.64,118.32]},D:{tt:[0,118.32,190]}},s:'ABCDA'}});
 BQ({m:7,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q10 (p.153)',
  q:'Quadrilateral ABCD is drawn round a circle, touching it at P, Q, R and S. If AP = 6 cm, BP = 5 cm, CQ = 3 cm and DR = 4 cm, then the perimeter of ABCD is',
  o:['18 cm','27 cm','36 cm','22 cm'],a:2,
  h1:'Two tangents from the same outside point are equal.',
  h2:'Every corner gives you TWO equal tangent pieces. Perimeter = 2 × (sum of one tangent from each corner).',
  sol:['AS = AP = 6, BQ = BP = 5, CR = CQ = 3, DS = DR = 4.','Perimeter = each tangent piece counted twice = 2 × (6 + 5 + 3 + 4).','= 2 × 18 = <b>36 cm</b>.'],
- fig:{c:[[120,95,48]],p:{P:'0@262',Q:'0@352',R:'0@100',S:'0@190',A:{tt:[0,190,262]},B:{tt:[0,262,352]},C:{tt:[0,352,100]},D:{tt:[0,100,190]}},s:'ABCDA'}});
+ fig:{c:[[120,95,48]],p:{P:'0@298',Q:'0@35.84',R:'0@104.92',S:'0@190',A:{tt:[0,190,298]},B:{tt:[0,298,395.84]},C:{tt:[0,35.84,104.92]},D:{tt:[0,104.92,190]}},s:'ABCDA'}});
 BQ({m:7,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q11 (p.153)',
  q:'O is the centre of the circle. PA and PB are tangents and ∠APB = 75°. Q is on the major arc and M on the minor arc. Then ∠AQB and ∠AMB are',
  o:['52½°, 127½°','53½°, 127½°','52½°, 128½°','58½°, 127½°'],a:0,
  h1:'A tangent is perpendicular to the radius: ∠OAP = ∠OBP = 90°.',
  h2:'Find ∠AOB from quadrilateral OAPB, then halve it.',
  sol:['In quadrilateral OAPB: ∠AOB = 360° − 90° − 90° − 75° = 105°.','∠AQB = ½ × ∠AOB = ½ × 105° = <b>52½°</b>.','AQBM is cyclic → ∠AMB = 180° − 52½° = <b>127½°</b>.'],
- fig:{c:[[155,95,55]],p:{O:[155,95],P:[36,95],A:{t:['P',0,1]},B:{t:['P',0,-1]},Q:'0@0',M:'0@180'},s:'PA PB AQ QB AM MB OA OB',a:[['APB','75°',22]],lab:{M:[-11,0]}}});
+ fig:{c:[[155,95,55]],p:{O:[155,95],P:[64.65,95],A:{t:['P',0,1]},B:{t:['P',0,-1]},Q:'0@0',M:'0@180'},s:'PA PB AQ QB AM MB OA OB',a:[['APB','75°',22]],lab:{M:[-11,0]}}});
 BQ({m:4,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q12 (p.154)',
  q:'The diameter of a circle is 30 cm and a chord is 24 cm long. The distance of the chord from the centre is',
  o:['6 cm','7 cm','9 cm','10 cm'],a:2,
  h1:'The perpendicular from the centre bisects the chord, making a right triangle with the radius.',
  h2:'Radius = 15, half-chord = 12. distance² = 15² − 12².',
  sol:['Radius = 30 ÷ 2 = 15 cm. Half of the chord = 12 cm.','distance² = 15² − 12² = 225 − 144 = 81.','distance = <b>9 cm</b>.'],
- fig:{c:[[120,95,70]],p:{O:[120,95],A:'0@205',B:'0@335',M:{m:'AB'}},s:'AB OA',d:'OM',ra:'OMB',len:[['OA','15'],['AM','12',-11]]}});
+ fig:{c:[[120,95,70]],p:{O:[120,95],A:'0@216.87',B:'0@323.13',M:{m:'AB'}},s:'AB OA',d:'OM',ra:'OMB',len:[['OA','15'],['AM','12',-11]]}});
 BQ({m:7,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q13 (p.154)',
  q:'Two circles touch at Q, and PQ is their common tangent at Q. SR is a tangent to the small circle (touching at S) and PT is a tangent to the big circle (touching at T). If SR = 4 cm and PT = 7 cm, then RP =',
  o:['4 cm','3 cm','11 cm','6 cm'],a:1,
@@ -100,7 +100,7 @@ BQ({m:7,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q14 (p.154)',
  h1:'Tangent lengths from each corner are equal. That gives you all three sides.',
  h2:'Area of a triangle = r × s, where s = half the perimeter. Find the area with Heron’s formula √(s(s − a)(s − b)(s − c)).',
  sol:['AR = AP = 4, so CR = 12 − 4 = 8 = CQ. BQ = BP = 6.','Sides: AB = 10, BC = 6 + 8 = 14, CA = 12. s = (10 + 14 + 12) ÷ 2 = 18.','Area = √(18 × 8 × 4 × 6) = √3456 = 24√6.','Area = r × s → r = 24√6 ÷ 18 = <b>4√6/3 cm</b>.'],
- fig:{c:[{pc:'I',pr:'Q'}],p:{B:[30,172],C:[198,172],A:[95.1,51],I:{inc:'ABC'},P:{f:['I','AB']},Q:{f:['I','BC']},R:{f:['I','AC']}},s:'ABCA IQ',hide:'I',ra:'IQC'}});
+ fig:{c:[{pc:'I',pr:'Q'}],p:{B:[30,172],C:[198,172],A:[95.14,71.2],I:{inc:'ABC'},P:{f:['I','AB']},Q:{f:['I','BC']},R:{f:['I','AC']}},s:'ABCA IQ',hide:'I',ra:'IQC'}});
 BQ({m:7,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q15 (p.154)',
  q:'ABCD is a cyclic quadrilateral and PAT is the tangent at A. BD is a diameter, ∠ABD = 30° and ∠BDC = 60°. Which of the following is true?',
  o:['∠TAD = 30°','∠BAD = 90°','∠DBC = 30°','All of these'],a:3,
@@ -122,7 +122,7 @@ BQ({m:6,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q2 (p.154)',
  h1:'a = ∠AOC stands on arc AC — the same arc that B looks at. So a = 2x.',
  h2:'ABCD is cyclic, so b = 180° − x. Now use the ratio.',
  sol:['∠AOC = 2∠ABC (angle at centre), so a = 2x.','Opposite angles of cyclic ABCD: b = 180° − x.','2x : (180° − x) = 2 : 5 → 10x = 360° − 2x → 12x = 360° → x = <b>30°</b>.'],
- fig:{c:[[120,95,70]],p:{O:[120,95],B:'0@90',A:'0@243',C:'0@297',D:'0@270'},s:'BA BC AD DC OA OC',a:[['ABC','x',30],['AOC','a',18],['ADC','b',14]]}});
+ fig:{c:[[120,95,70]],p:{O:[120,95],B:'0@90',A:'0@240',C:'0@300',D:'0@270'},s:'BA BC AD DC OA OC',a:[['ABC','x',30],['AOC','a',18],['ADC','b',14]]}});
 BQ({m:4,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q3 (p.155)',
  q:'In the figure, chord RS = chord NS. How is arc RS related to arc NS?',
  o:['arc RS is smaller than arc NS','Both are equal','arc RS is greater than arc NS','None of these'],a:1,
@@ -136,7 +136,7 @@ BQ({m:7,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q4 (p.155)',
  h1:'Tangent ⟂ radius at the point of contact → a right triangle.',
  h2:'(distance)² = (radius)² + (tangent)².',
  sol:['In the right triangle, the hypotenuse is the distance 8 cm and one leg is the radius 6 cm.','tangent² = 8² − 6² = 64 − 36 = 28.','tangent = √28 = <b>2√7 cm</b>.'],
- fig:{c:[[150,95,55]],p:{O:[150,95],P:[30,95],T:{t:['P',0,1]}},s:'PT OT PO',ra:'OTP',len:[['PO','8',-11],['OT','6']]}});
+ fig:{c:[[150,95,66]],p:{O:[150,95],P:[62,95],T:{t:['P',0,1]}},s:'PT OT PO',ra:'OTP',len:[['PO','8',-11],['OT','6']]}});
 BQ({m:7,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q5 (p.155)',
  q:'PQ is a tangent from a point P to a circle with centre O, touching it at Q. If △OPQ is an isosceles triangle, then ∠OPQ is equal to',
  o:['30°','45°','60°','90°'],a:1,

@@ -8,7 +8,7 @@ BQ({m:6,L:2,t:'T',f:'mcq',ref:'Level II · Teacher Task · Q1 (p.156)',
  h1:'Vertically opposite angles at N are equal, and the exterior angle of a cyclic quadrilateral equals the interior opposite angle.',
  h2:'Write the angle sums of △PMN and △NQR, then add them. You should get x + y = 58°.',
  sol:['∠MNP = ∠QNR = 61° (vertically opposite).','∠PMN is the exterior angle of cyclic MNQS at M, so ∠PMN = ∠SQN. And ∠NQR = 180° − ∠SQN (straight line SQR). So ∠PMN + ∠NQR = 180°.','△PMN: x + 61° + ∠PMN = 180°. △NQR: y + 61° + ∠NQR = 180°.','Add: x + y + 122° + 180° = 360° → x + y = 58°.','x = 2y → 3y = 58° → y = 19⅓°, x = <b>38⅔°</b>.'],
- fig:{w:250,h:215,c:[[125,72,55]],p:{S:'0@90',M:'0@212',Q:'0@328',N:'0@270',P:{x:['SM','QN']},R:{x:['SQ','MN']}},s:'SP SR PQ MR',a:[['QNR','61°',16],['MPN','x',24],['NRQ','y',24]],lab:{N:[0,13]}}});
+ fig:{w:270,h:225,c:[[95,70,55]],p:{S:'0@110',M:'0@210.667',Q:'0@332.667',N:'0@270.667',P:{x:['SM','QN']},R:{x:['SQ','MN']}},s:'SP SR PQ MR',a:[['QNR','61°',16],['MPN','x',24],['NRQ','y',24]],lab:{N:[0,13]}}});
 BQ({m:5,L:2,t:'T',f:'mcq',ref:'Level II · Teacher Task · Q2 (p.157)',
  q:'AOB is a diameter of the circle and ∠BOC = 120°. Then x = ∠ADC is',
  o:['70°','40°','30°','60°'],a:2,
@@ -36,7 +36,7 @@ BQ({m:6,L:2,t:'T',f:'mcq',ref:'Level II · Teacher Task · Q5 (p.157)',
  h1:'Use “opposite angles = 180°” in the first circle, then again in the second.',
  h2:'∠BAD from circle 1 is the same angle as ∠BAF in circle 2.',
  sol:['Circle 1 (ABCD): ∠BAD = 180° − 110° = 70°.','A, D, F are in a line, so ∠BAF = 70°.','Circle 2 (ABEF): ∠BEF = 180° − ∠BAF = 180° − 70° = <b>110°</b>.'],
- fig:{w:260,h:210,c:[[95,105,75],[175,105,75]],p:{A:{ix:[0,1,-1]},B:{ix:[0,1,1]},D:'0@345',C:'0@15',F:{o:['A','D',1]},E:{o:['B','C',1]}},s:'AF BE AB DC FE',a:[['BCD','110°',16]],lab:{A:[0,-12],B:[0,12]}}});
+ fig:{w:260,h:210,c:[[110,105,60],[150,105,94.218]],p:{A:'0@140',B:'0@220',D:'0@0',C:'0@290',F:{o:['A','D',1]},E:{o:['B','C',1]}},s:'AF BE AB DC FE',a:[['BCD','110°',16]],lab:{A:[0,-12],B:[0,12]}}});
 BQ({m:6,L:2,t:'T',f:'mcq',ref:'Level II · Teacher Task · Q6 (p.157)',
  q:'O is the centre of the circle. x = ∠DAB, 3x = ∠DCB, y = ∠DOB (the angle facing C) and z = reflex ∠DOB. The values of x, y, z are',
  o:['40°, 90°, 250°','45°, 90°, 270°','45°, 80°, 270°','None of these'],a:1,
@@ -64,7 +64,7 @@ BQ({m:7,L:2,t:'T',f:'mcq',ref:'Level II · Teacher Task · Q9 (p.158)',
  h1:'OA, OB, OC, OD bisect the corner angles (tangents from a corner are equal, so the two halves are congruent).',
  h2:'∠AOB = 180° − ½(∠A + ∠B) and ∠COD = 180° − ½(∠C + ∠D).',
  sol:['Each line from O to a corner bisects that corner’s angle.','∠AOB + ∠COD = 360° − ½(∠A + ∠B + ∠C + ∠D) = 360° − ½ × 360° = 180°.','∠COD = 180° − 110° = <b>70°</b>.'],
- fig:{c:[[120,98,45]],p:{O:[120,98],A:{tt:[0,170,80]},B:{tt:[0,80,355]},C:{tt:[0,355,270]},D:{tt:[0,270,170]}},s:'ABCDA OA OB OC OD',a:[['AOB','110°',16]]}});
+ fig:{c:[[120,98,45]],p:{O:[120,98],A:{tt:[0,170,60]},B:{tt:[0,60,-50]},C:{tt:[0,-50,-120]},D:{tt:[0,-120,-190]}},s:'ABCDA OA OB OC OD',a:[['AOB','110°',16]]}});
 BQ({m:7,L:2,t:'T',f:'mcq',ref:'Level II · Teacher Task · Q10 (p.158)',
  q:'PQ is a tangent drawn from a point P to a circle with centre O, and QOR is a diameter. If ∠POR = 120°, then ∠OPQ is',
  o:['60°','45°','30°','90°'],a:2,
@@ -131,7 +131,7 @@ BQ({m:4,L:2,t:'T',f:'comp',ref:'Level II · Teacher Task · Q19–21 (p.160)',
  h1:'Half-chord, distance from the centre and radius form a right triangle: r² = d² + (½chord)².',
  h2:'(20): the two distances add up to 17. Try r = 13: √(169 − 25) + √(169 − 144) = 12 + 5 = 17 ✓.',
  sol:['(19) d² = 13² − 5² = 144 → d = <b>12 cm</b>.','(20) Distances: √(r² − 5²) + √(r² − 12²) = 17. For r = 13: 12 + 5 = 17 ✓ → r = <b>13 cm</b>.','(21) half-chord² = 10² − 6² = 64 → half-chord = 8 → chord = <b>16 cm</b>.'],
- fig:{c:[[120,95,70]],p:{O:[120,95],L:'0@158',M:'0@22',N:'0@247',P:'0@293',E:{m:'LM'},F:{m:'NP'}},s:'LM NP OL ON',d:'EF',ra:'OEM OFP'}});
+ fig:{c:[[120,95,70]],p:{O:[120,95],L:'0@112.62',M:'0@67.38',N:'0@202.62',P:'0@337.38',E:{m:'LM'},F:{m:'NP'}},s:'LM NP OL ON',d:'EF',ra:'OEM OFP'}});
 BQ({m:6,L:2,t:'T',f:'comp',ref:'Level II · Teacher Task · Q22–23 (p.160)',
  pass:'<b>Comprehension II:</b> If the sum of a pair of opposite angles of a quadrilateral inscribed in a circle is 180°, the quadrilateral is called a cyclic quadrilateral.',
  q:'Answer both questions.',
@@ -179,7 +179,7 @@ BQ({m:7,L:2,t:'T',f:'int',ref:'Level II · Teacher Task · Q29 (p.162)',
  q:'PAB is a secant of a circle and PT is a tangent from the same outside point P. If PA = 3 cm and PT = 6 cm, find 3AB (in cm).',a:27,
  h1:'Tangent–secant rule: PT² = PA × PB.',h2:'36 = 3 × PB.',
  sol:['PT² = PA × PB → 36 = 3 × PB → PB = 12 cm.','AB = PB − PA = 12 − 3 = 9 cm.','3AB = <b>27</b>.'],
- fig:{c:[[150,95,52]],p:{O:[150,95],P:[30,95],A:'0@180',B:'0@0',T:{t:['P',0,1]}},s:'PB PT',hide:'O'}});
+ fig:{c:[[150,95,52]],p:{O:[150,95],P:[63.33,95],A:'0@180',B:'0@0',T:{t:['P',0,1]}},s:'PB PT',hide:'O'}});
 BQ({m:7,L:2,t:'T',f:'int',ref:'Level II · Teacher Task · Q30 (p.162)',
  q:'A is a point 13 cm from the centre O of a circle of radius 5 cm. AP and AQ are tangents at P and Q. A tangent BC is drawn at a point R on the minor arc PQ, meeting AP at B and AQ at C. Find the perimeter of △ABC (in cm).',a:24,
  h1:'AP = AQ = √(13² − 5²).',

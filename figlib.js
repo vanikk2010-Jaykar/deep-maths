@@ -7,7 +7,7 @@
    Panels: t = 'wrong' (the wrong idea), 'right' (what is true), 'info'.
    An angle label '#' is measured from the geometry when drawn.
    ===================================================================== */
-const FL={RED:'#A8473F',GRN:'#0E9F6E',BLU:'#3D6B8F',PUR:'#34507A',AMB:'#D4A02A',GRY:'#A39BA8'};
+const FL={RED:'#A8473F',GRN:'#2C7A78',BLU:'#3D6B8F',PUR:'#34507A',AMB:'#D4A02A',GRY:'#A39BA8'};
 const flR=(V,d,L)=>[+(V[0]+L*Math.cos(d*Math.PI/180)).toFixed(2),+(V[1]-L*Math.sin(d*Math.PI/180)).toFixed(2)];
 /* open figure (no circle): 240 × 180 */
 const AF=(p,x)=>Object.assign({w:240,h:180,c:[[-900,-900,1,'none']],noRad:true,p},x||{});

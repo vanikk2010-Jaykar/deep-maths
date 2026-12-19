@@ -135,7 +135,7 @@ BQ({m:4,L:3,t:'T',f:'int',ref:'Level III · Teacher Task · Q25 (p.173)',
  q:'CD is the diameter of a circle with centre O and CD ⟂ chord AB at E. If AB = 12 cm and CE = 3 cm, the radius is r cm. Find 2r.',a:15,
  h1:'AE = 6 and OE = r − 3.',h2:'r² = 6² + (r − 3)².',
  sol:['AE = 6 (CD bisects AB). OE = OC − CE = r − 3.','r² = 36 + r² − 6r + 9 → 6r = 45 → r = 7.5.','2r = <b>15</b>.'],
- fig:{c:[[120,95,68]],p:{O:[120,95],D:'0@90',C:'0@270',A:'0@233.13',B:'0@306.87',E:{m:'AB'}},s:'CD AB',d:'OA',ra:'OEB'}});
+ fig:{c:[[120,95,68]],p:{O:[120,95],D:'0@90',C:'0@270',A:'0@216.87',B:'0@323.13',E:{m:'AB'}},s:'CD AB',d:'OA',ra:'OEB'}});
 /* ---------------- LEVEL III · STUDENT TASK ---------------- */
 BQ({m:6,L:3,t:'S',f:'mcq',ref:'Level III · Student Task · Q1 (p.173)',
  q:'O is the centre and ∠BOD = 160° (the angle facing A). y = ∠BAD and x = ∠BCD. Then the values of <b>y and x</b> are',
@@ -150,7 +150,7 @@ BQ({m:3,L:3,t:'S',f:'mcq',ref:'Level III · Student Task · Q2 (p.173)',
  note:'The big circle’s radius is not readable in the scan; 12 cm is the value that fits the options.',
  h1:'The two medium circles sit side by side across a diameter of the big circle.',h2:'Medium radius = 12 ÷ 2 = 6, small radius = ⅔ × 6 = 4.',
  sol:['Medium radius = 6 cm, small radius = 4 cm.','White area = 2 × π × 6² + 2 × π × 4² = 72π + 32π = <b>104π cm²</b>.','Big circle = π × 12² = 144π. Shaded = 144π − 104π = 40π.','Fraction shaded = 40π ÷ 144π = <b>5/18</b>.'],
- fig:{c:[[120,95,84,'fill:#3F3D8F'],[92,95,42,'fill:#fff'],[148,95,42,'fill:#fff'],[120,39,28,'fill:#fff'],[120,151,28,'fill:#fff']],p:{O:[120,95]},hide:'O'}});
+ fig:{c:[[120,95,84,'fill:#34507A'],[92,95,42,'fill:#fff'],[148,95,42,'fill:#fff'],[120,39,28,'fill:#fff'],[120,151,28,'fill:#fff']],p:{O:[120,95]},hide:'O'}});
 BQ({m:6,L:3,t:'S',f:'mcq',ref:'Level III · Student Task · Q3 (p.174)',
  q:'O is the centre of the circle and ∠BOD = 160° (facing A). With y = ∠BAD and x = ∠BCD, which is true?',
  o:['y = 100°','x = 70°','x = 90°','y = 60°'],a:0,
@@ -162,19 +162,19 @@ BQ({m:6,L:3,t:'S',f:'mcq',ref:'Level III · Student Task · Q4 (p.174)',
  o:['70°','60°','50°','40°'],a:0,
  h1:'∠A + ∠C = 180° and ∠B + ∠D = 180°.',h2:'2x + y = 220 and x + y = 170.',
  sol:['∠A + ∠C = 180°: 2x + y − 40 = 180 → 2x + y = 220.','∠B + ∠D = 180°: x + y + 10 = 180 → x + y = 170.','Subtract: x = 50 (and y = 120). ∠B = 50° + 20° = <b>70°</b>.'],
- fig:{c:[[120,95,62]],p:{A:'0@180',B:'0@270',C:'0@0',D:'0@90'},s:'ABCDA'}});
+ fig:{c:[[120,95,62]],p:{A:'0@180',B:'0@250',C:'0@40',D:'0@110'},s:'ABCDA'}});
 BQ({m:6,L:3,t:'S',f:'mcq',ref:'Level III · Student Task · Q5 (p.174)',
  q:'PQRS is cyclic, PT ∥ RS, ∠QRS = 120° and ∠RQP = 100°. U, P, Q are in a line. Then ∠UPT is',
- o:['20°','30°','40°','50°'],a:0,
- h1:'Cyclic: ∠QPS = 180° − 120° and ∠PSR = 180° − 100°.',h2:'PT ∥ RS → ∠TPS + ∠PSR = 180°. Then use the straight line UPQ.',
- sol:['∠QPS = 180° − 120° = 60°; ∠PSR = 180° − 100° = 80°.','PT ∥ RS → ∠TPS = 180° − 80° = 100° (co-interior).','At P on line UPQ: ∠UPT + ∠TPS + ∠SPQ = 180° → ∠UPT = 180° − 100° − 60° = <b>20°</b>.'],
+ o:['20°','30°','40°','50°'],a:2,note:'The book’s key says 20°. That needs ∠TPS = 100°, but with T on U’s side of PS, ∠TPS and ∠PSR are alternate angles, so ∠TPS = 80° and ∠UPT = 40°.',
+ h1:'Cyclic: ∠QPS = 180° − 120° and ∠PSR = 180° − 100°.',h2:'PT ∥ RS, and T and R are on opposite sides of PS: ∠TPS and ∠PSR are alternate angles. Then use the straight line UPQ.',
+ sol:['∠QPS = 180° − 120° = 60°; ∠PSR = 180° − 100° = 80°.','PT ∥ RS, with T and R on opposite sides of PS → ∠TPS = ∠PSR = 80° (alternate angles).','At P on line UPQ: ∠UPT + ∠TPS + ∠SPQ = 180° → ∠UPT = 180° − 80° − 60° = <b>40°</b>.'],
  fig:{w:240,h:190,c:[[130,95,62]],p:{P:'0@130',Q:'0@10',R:'0@330',S:'0@250',T:{v:['P','R','S',0.9]},V:{v:['S','R','S',0.5]},U:{e:['Q','P',1.35]}},s:'UQ PT SV PQ QR RS SP',pa:'PT SV',a:[['QRS','120°',12],['RQP','100°',12],['UPT','?',18]]}});
 BQ({m:6,L:3,t:'S',f:'mcq',ref:'Level III · Student Task · Q6 (p.174)',
  q:'∠BAD = 100° and ∠AQB = 25°. P, A, B are in a line; Q, C, B are in a line; P, D, C are in a line; Q, D, A are in a line. The value of y = ∠BPC is',
  o:['45°','48°','50°','55°'],a:0,
  h1:'△ABQ gives ∠B. Cyclic ABCD gives ∠BCD.',h2:'Then △PBC.',
  sol:['△ABQ: ∠ABQ = 180° − 100° − 25° = 55°.','ABCD cyclic → ∠BCD = 180° − 100° = 80°.','△PBC: y = 180° − 55° − 80° = <b>45°</b>.'],
- fig:{w:270,h:230,c:[[120,75,58]],p:{B:'0@100',C:'0@325',D:'0@265',A:'0@215',P:{x:['BA','CD']},Q:{x:['AD','BC']}},s:'BP BQ PC QA',a:[['BAD','100°',12],['AQB','25°',24],['BPC','y',24]]}});
+ fig:{w:270,h:230,c:[[120,75,58]],p:{B:'0@100',C:'0@310',D:'0@260',A:'0@200',P:{x:['BA','CD']},Q:{x:['AD','BC']}},s:'BP BQ PC QA',a:[['BAD','100°',12],['AQB','25°',24],['BPC','y',24]]}});
 BQ({m:5,L:3,t:'S',f:'mcq',ref:'Level III · Student Task · Q7 (p.174)',
  q:'PQ is the diameter of the circle with centre O. PR and QS produced meet at T. If ∠ROS = 42°, then ∠RTS =',
  o:['69°','111°','21°','84°'],a:0,
@@ -212,7 +212,7 @@ BQ({m:7,L:3,t:'S',f:'multi',ref:'Level III · Student Task · Q12 (p.176)',
  note:'The book’s figure shows 6 cm and 8 cm the other way round; we follow the words (BD = 8, DC = 6).',
  h1:'Let the tangent from A be x. Then AB = x + 8, AC = x + 6, BC = 14.',h2:'Area = r × s and area = √(s(s − a)(s − b)(s − c)) with s = x + 14.',
  sol:['AB = x + 8, AC = x + 6, BC = 14, s = x + 14.','Area = 4(x + 14) and area = √((x + 14) × x × 6 × 8).','Square both: 16(x + 14)² = 48x(x + 14) → x + 14 = 3x → x = 7.','AB = <b>15 cm</b>, AC = <b>13 cm</b>. (Check: s = 21, area = √(21 × 6 × 8 × 7) = 84 = 4 × 21 ✓)'],
- fig:{c:[{pc:'O',pr:'D'}],p:{B:[22,172],C:[178,172],A:[87.9,28],O:{inc:'ABC'},D:{f:['O','BC']}},s:'ABCA OD',ra:'ODC',len:[['BD','8 cm',-12],['DC','6 cm',-12]]}});
+ fig:{c:[{pc:'O',pr:'D'}],p:{B:[22,172],C:[178,172],A:[122.3,38.3],O:{inc:'ABC'},D:{f:['O','BC']}},s:'ABCA OD',ra:'ODC',len:[['BD','8 cm',-12],['DC','6 cm',-12]]}});
 BQ({m:7,L:3,t:'S',f:'multi',ref:'Level III · Student Task · Q13 (p.176)',
  q:'PQ is the tangent at R to the circle with centre O; ST is a diameter. If ∠TRQ = 30°, then ∠PRS = (tick all)',
  o:['180°','⅓ of a straight angle','60°','each angle of an equilateral triangle'],a:[1,2,3],

@@ -1,0 +1,30 @@
+/* Kajal gradients. Loaded last.
+   Kajal is never a flat block: it flows a little into neel, the way kajal looks on skin.
+   Big surfaces get the full gradient with a soft haldi glow; small parts get a quiet one. */
+:root{
+ --kajal:#2A2433;--kajal-2:#3B3350;--neel:#34507A;
+ --kajal-g:linear-gradient(135deg,#2A2433 0%,#352C46 55%,#3A4566 100%);
+ --kajal-g-big:radial-gradient(120% 150% at 100% 0%,rgba(212,160,42,.20) 0%,rgba(212,160,42,0) 42%),linear-gradient(125deg,#241F2D 0%,#2F2840 45%,#34507A 135%);
+ --kajal-g-soft:linear-gradient(160deg,#3B3350 0%,#2A2433 100%);
+ --haldi-g:linear-gradient(90deg,#D4A02A 0%,#E2B957 100%);
+ --sindoor-g:linear-gradient(135deg,#B5414F 0%,#963440 100%);
+ --peacock-g:linear-gradient(135deg,#2C7A78 0%,#34507A 100%)
+}
+
+/* big surfaces: rich gradient */
+.v5-hero,.l5-bq,.wl-grown,.al-next,.wl-ptc,body:not([data-route="welcome"]) .wl-ptc,.mk-bar,.formula,.vo-bar,#toast{background:var(--kajal-g-big)!important}
+
+/* number dots and small badges */
+.step>.n,.pathlist .pn,.bp-n,.tr-t h2 span,.qc-h span,.stp a.on .stp-d,.ab-n div,.kd-S{background:var(--kajal-g-soft)}
+
+/* gentle accents in the other pigments */
+.kd-P{background:var(--sindoor-g)!important}
+.kd-C{background:var(--peacock-g)!important}
+.qb-steps button[aria-selected=true] span{background:var(--haldi-g)}
+.l5-goal{border-left:0!important;position:relative}
+.l5-goal::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:linear-gradient(180deg,#D4A02A,#B5414F)}
+
+/* a soft lift on gradient buttons, so they feel pressed-in when tapped */
+.btn:not(.alt):not(.ghost):not(.ghost2):not(.glow):not(.good):not(.bad):not(.on){box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 12px -6px rgba(42,36,51,.55)}
+.btn:not(.alt):not(.ghost):not(.ghost2):not(.glow):not(.good):not(.bad):not(.on):active{box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
+@media (prefers-reduced-motion:no-preference){.btn,.pill,.qb-steps button{transition:filter .15s,box-shadow .15s}.btn:not(.alt):not(.ghost):not(.ghost2):not(.glow):not(.good):not(.bad):not(.on):hover{filter:brightness(1.12)}}

@@ -115,7 +115,7 @@ MV.kidKavya={title:'Kavya answers 130°',steps:[...intro,
  {c:'Thinking habit: read the figure before choosing the rule.',say:'Thinking habit: read the figure before choosing the rule. Always ask first: which arc does my angle stand on?',d:1.4}],
  draw:(k,t,p)=>{let s=base(k,p,{pl:k>=6?'50°':'?'});if(k>=3)s+=G.pop(who('Kavya','130°',0),p(3),[PX,42])+G.fade(G.t([PX,82],'(360° − 100°) ÷ 2',RED,15),p(3));
   if(k>=4){const a=p(4),u=clamp(a/.55,0,1),v=clamp((a-.55)/.45,0,1);s+=G.dot([lerp(KP[0],KA[0],u),lerp(KP[1],KA[1],u)],GOLD,7)+G.dot([lerp(KP[0],KB[0],u),lerp(KP[1],KB[1],u)],GOLD,7)+minor(v)+G.fade(G.tag([PX,130],'P’s arms → small arc',GOLD,INK,15),v)}
-  if(k>=5){const Q=on(KC,KR,270);s+=G.seg(Q,KA,p(5),'#34507A',3.5)+G.seg(Q,KB,p(5),'#34507A',3.5)+G.fade(K.pt(Q,'#34507A')+G.t([Q[0],Q[1]+20],'Q','#34507A',16),p(5))+K.ang(Q,KA,KB,'130°',p(5),24,'#34507A')+G.fade(G.tag([PX,176],'130° is Q’s angle',' #5B4A7C'.trim(),'#fff',15),p(5))}
+  if(k>=5){const Q=on(KC,KR,270);s+=G.seg(Q,KA,p(5),'#34507A',3.5)+G.seg(Q,KB,p(5),'#34507A',3.5)+G.fade(K.pt(Q,'#34507A')+G.t([Q[0],Q[1]+20],'Q','#34507A',16),p(5))+K.ang(Q,KA,KB,'130°',p(5),24,'#34507A')+G.fade(G.tag([PX,176],'130° is Q’s angle','#34507A','#fff',15),p(5))}
   if(k>=6)s+=G.fade(G.tag([PX,222],'∠APB = ½ × 100° = 50°',PNK,'#fff',15),p(6));
   if(k>=7)s+=habit('read the figure first',p(7));return s}};
 MV.kidRahul={title:'Rahul answers 25°',steps:[...intro,

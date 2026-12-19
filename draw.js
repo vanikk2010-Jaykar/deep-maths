@@ -164,7 +164,7 @@ function drSpec(M,lay,hl){hl=hl||{};const W=300,H=236;const {P,C}=lay;
   const ang=v=>Math.atan2(v[1]-c[1],v[0]-c[0])/D2R;let d1=ang(A),d2=ang(B);const span=((d2-d1)%360+360)%360;
   const ref=a.avoid?P[String(a.avoid).toUpperCase()]:a.through?P[String(a.through).toUpperCase()]:null;let useAB=span<=180;
   if(ref){const r=((ang(ref)-d1)%360+360)%360,inAB=r<span;useAB=a.avoid?!inAB:inAB}
-  if(!useAB){const t=d1;d1=d2;d2=t}raw+=typeof flArc=='function'?flArc(ox+s*c[0],oy-s*c[1],s*c[2],d1,d2,'#0E9F6E',7):''});
+  if(!useAB){const t=d1;d1=d2;d2=t}raw+=typeof flArc=='function'?flArc(ox+s*c[0],oy-s*c[1],s*c[2],d1,d2,'#2C7A78',7):''});
  if(raw)sp.raw=raw;
  if(!sp.fill.length)delete sp.fill;
  return sp}

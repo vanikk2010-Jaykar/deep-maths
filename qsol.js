@@ -10,7 +10,19 @@ const R_={
  seg:'Angles in the same segment are equal',semi:'Angle in a semicircle = 90°',line:'Angles on a straight line add up to 180°',
  pt:'Angles round a point add up to 360°',cyc:'Opposite angles of a cyclic quadrilateral add up to 180°',vop:'Vertically opposite angles are equal',
  part:'Parts add up',alt:'Alternate angles on parallel lines are equal',cor:'Corresponding angles on parallel lines are equal',
- ext:'Exterior angle of a triangle = sum of the two opposite inside angles',mid:'Mid-point theorem',para:'Opposite angles of a parallelogram are equal',aa:'Two pairs of equal angles make similar triangles (AA)'};
+ ext:'Exterior angle of a triangle = sum of the two opposite inside angles',mid:'Mid-point theorem',para:'Opposite angles of a parallelogram are equal',aa:'Two pairs of equal angles make similar triangles (AA)',
+ dia:'Radius = diameter ÷ 2',perp:'The perpendicular from the centre to a chord bisects the chord',bisp:'The line from the centre to the mid-point of a chord is perpendicular to it',
+ pbis:'The perpendicular bisector of a chord passes through the centre',pyth:'Pythagoras: hypotenuse² = sum of the squares of the other two sides',
+ eqd:'Equal chords are equally far from the centre (and chords equally far are equal)',eqarc:'Equal angles at the centre cut off equal arcs',
+ equi:'A triangle with all three sides equal has every angle 60°',cen2:'The line of centres is perpendicular to the common chord and bisects it',
+ bisd:'A point on an angle bisector is equally far from both arms',area:'Area of a circle = πr²',ratio:'Share a total in a given ratio',
+ quad:'Angles of a quadrilateral add up to 360°',coint:'Co-interior angles on parallel lines add up to 180°',exc:'Exterior angle of a cyclic quadrilateral = interior opposite angle',
+ trap:'A cyclic quadrilateral with a pair of parallel sides is an isosceles trapezium',tan:'The tangent is perpendicular to the radius at the point of contact',
+ tlen:'Two tangents from an outside point are equal',alts:'Angle between a tangent and a chord = angle in the alternate segment',
+ ts:'Tangent and secant: PT² = PA × PB',tquad:'Quadrilateral round a circle: AB + CD = AD + BC',bis:'The line from the centre to the corner of a quadrilateral round a circle bisects that corner',
+ inr:'Area of a triangle = r × s (inradius × semi-perimeter)',heron:'Heron’s formula: area = √(s(s − a)(s − b)(s − c))',touch:'Touching circles: the distance between centres = sum (or difference) of the radii',
+ sq:'Two equal adjacent sides and right angles make a square',sim:'Similar triangles have their sides in the same ratio',
+ rh:'A rhombus has all four sides equal',ar:'Area of a triangle = ½ × base × height'};
 const L_=t=>`<b>Look:</b> ${t}`,S_=(r,t)=>`<b>Rule · ${R_[r]||r}.</b> ${t}`,W_=t=>`<b>Work:</b> ${t}`,C_=t=>`<b>Check:</b> ${t}`;
 const QSOL={
 'Level I · Teacher Task · Q3 (p.152)':[L_('five equal chords AB, BC, CD, DE, EA. x is ∠AEO. The question asks for 2x.'),
@@ -184,6 +196,25 @@ const QW={
 'Level III · Teacher Task · Q14 (p.170)':{0:'R5'},
 'Level III · Student Task · Q7 (p.174)':{1:'T2',2:'R5',3:'C2-2'}
 };
-/* put the clear steps in place of the short book lines (the book lines are kept as solBook) */
-if(typeof Q!='undefined')Q.forEach(q=>{if(q.ref&&QSOL[q.ref]){q.solBook=q.sol;q.sol=QSOL[q.ref]}if(q.ref&&QW[q.ref])q.wrongIdea=QW[q.ref]});
+/* the three Module 5 questions that were still on the short book lines */
+Object.assign(QSOL,{
+'Level II · Student Task · Q17–19 (p.166)':[L_('BC is a chord, O the centre, A on an arc BC. x = ∠BAC (on the circle), z = ∠BOC (at the centre), y = ∠OBC.'),
+ S_('cen','(17) When A is on the major arc, ∠BAC and ∠BOC stand on the same arc BC: z = 2x, so x = z/2.'),
+ S_('iso','OB = OC (radii), so in △OBC: y = (180° − z) ÷ 2 = 90° − z/2.'),
+ W_('(18) A on the major arc: x + y = z/2 + 90° − z/2 = 90°.'),
+ S_('half','(19) A on the minor arc sees the major arc, so it uses the reflex angle at O: x = ½(360° − z) = 180° − z/2. Then x − y = (180° − z/2) − (90° − z/2) = 90°.'),
+ C_('(17) z/2, (18) 90°, (19) 90° ✓')],
+'Level III · Teacher Task · Q23 (p.172)':[L_('four separate figures. In each one, name the rule before you work.'),
+ S_('para','P: in parallelogram ACBO, opposite angles are equal: ∠AOB = ∠ACB = x. C is on the minor arc, so it sees the reflex angle: x = ½(360° − x), so 3x = 360° and x = 120°.'),
+ S_('seg','Q: ∠CAE and ∠CBE stand on the same arc CE: ∠CAE = 55°. AC is a diameter, so ∠AEC = 90°, and ∠ACE = 180° − 90° − 55° = 35°.'),
+ S_('alt','Q (continued): ED ∥ AC, so ∠DEC = ∠ACE = 35°.'),
+ S_('cen','R: ∠AOB = 2 × 60° = 120°. OA = OB, so ∠OAB = (180° − 120°) ÷ 2 = 30°.'),
+ S_('half','S: ∠ACB = ½ × 40° = 20°. In △BDC: ∠DBC = 180° − 100° − 20° = 60°, and ∠OBC is the same angle.'),
+ C_('P–120°, Q–35°, R–30°, S–60° ✓')],
+'Level III · Student Task · Q14 (p.176)':[L_('two diameters meet at right angles at O. Join their four end-points.'),
+ S_('pt','The four angles at O are each 360° ÷ 4 = 90°, so they are equal.'),
+ S_('eqc','Equal angles at the centre stand on equal chords, so all four sides are equal. (This is the rule in R, used the other way round.)'),
+ S_('semi','Each corner stands on a diameter, so each corner is 90°. Four equal sides and four right angles: a square. A is true.'),
+ C_('R is true, and it is the rule that makes the four sides equal, so R explains A: option 1 ✓')]
+});
 window.QSOL=QSOL;window.QW=QW;
