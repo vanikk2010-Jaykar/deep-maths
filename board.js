@@ -110,18 +110,18 @@ const factName=f=>f.a?nm(f.a):f.s?f.s.split(' ').join(' and '):f.e.split(' ').ma
 function guide(q,R,lvl){const dBad=R.draw.filter(x=>!x[0]),gBad=R.giv.filter(x=>!x[0]),found=R.pro.filter(p=>p.ok),tried=R.pro.filter(p=>p.tried),n=R.pro.length,next=R.pro.find(p=>!p.ok&&!p.tried);
  const all=!dBad.length&&!gBad.length&&found.length==n;
  let head,body='',target=null,key='';
- const btns=(hint)=>`<div class="qb-gbtn"><button class="btn sm" data-x="send">✓ I have done it: check again</button>${hint?'<button class="btn sm alt" data-x="hint">💡 Give me a hint</button>':''}</div>`;
+ const btns=(hint)=>`<div class="qb-gbtn"><button class="btn sm" data-x="send">✓ I have done it: check again</button>${hint?'<button class="btn sm alt" data-x="hint">Give me a hint</button>':''}</div>`;
  if(all){head='Well done! Your figure shows everything the question gives, and every hidden fact.';
   body=`<p>Here is what you found, and the rule behind each one:</p><ul class="qb-found">${found.map(p=>`<li><b>${p.msg}</b> · ${p.f.why}</li>`).join('')}</ul><p>Now look at what the question asks, and use your figure to work it out. Then choose your answer above.</p>`}
  else if(dBad.length){key='d:'+dBad[0][1];head=R.draw.some(x=>x[0])?'Good start. First, let’s make your figure match the book’s.':'Let’s draw the figure together.';
-  body=`<p class="dw-look"><b>Next step:</b> ${dBad[0][1]}</p>${lvl>0?`<p class="dw-small">💡 Look at the book’s figure beside your board, and copy just this one part.${lvl>1?' Use the tool named in the step above.':''}</p>`:''}${btns(lvl<2)}`}
+  body=`<p class="dw-look"><b>Next step:</b> ${dBad[0][1]}</p>${lvl>0?`<p class="dw-small">${typeof uiIco=='function'?uiIco('hint'):''} Look at the book’s figure beside your board, and copy just this one part.${lvl>1?' Use the tool named in the step above.':''}</p>`:''}${btns(lvl<2)}`}
  else if(gBad.length){key='g:'+gBad[0][1];head='Your drawing is right. Now mark what the question tells you.';
-  body=`<p class="dw-look"><b>Next step:</b> ${gBad[0][1]}</p>${lvl>0?'<p class="dw-small">💡 Read the question again, slowly. Every number in it belongs to one angle or one side of your figure.</p>':''}${btns(lvl<1)}`}
+  body=`<p class="dw-look"><b>Next step:</b> ${gBad[0][1]}</p>${lvl>0?'<p class="dw-small">'+(typeof uiIco=='function'?uiIco('hint'):'')+' Read the question again, slowly. Every number in it belongs to one angle or one side of your figure.</p>':''}${btns(lvl<1)}`}
  else if(tried.length){const p=tried[0];target=p.f;key='t:'+factName(p.f);head=`You have found ${found.length} of ${n} hidden facts. One mark needs another look.`;
-  body=`<p class="dw-look"><b>Look again at ${factName(p.f)}.</b> ${p.f.look}</p>${lvl>0?`<p class="dw-small">💡 The rule to use: <b>${ruleOf(p.f)}</b>.</p>`:''}${btns(lvl<1)}`}
+  body=`<p class="dw-look"><b>Look again at ${factName(p.f)}.</b> ${p.f.look}</p>${lvl>0?`<p class="dw-small">${typeof uiIco=='function'?uiIco('hint'):''} The rule to use: <b>${ruleOf(p.f)}</b>.</p>`:''}${btns(lvl<1)}`}
  else{const p=next;target=p.f;key='n:'+factName(p.f);head=found.length?`Yes! You have found ${found.length} of ${n} hidden facts. Let’s find the next one.`:`Your figure and the given facts are right. Now the rules can tell you ${n} more thing${n>1?'s':''}.`;
-  body=(lvl==0?`<p class="dw-look"><b>Think:</b> what else do the rules tell you about this figure? Mark it on your board.</p>`:`<p class="dw-look"><b>💡 Look here:</b> ${p.f.look}</p>`)
-   +(lvl>1?`<p class="dw-small">💡 The rule to use: <b>${ruleOf(p.f)}</b>.</p>`:'')+(lvl>2?`<p class="dw-small">💡 Mark <b>${factName(p.f)}</b> on your board. What do you write there?</p>`:'')+btns(lvl<3)}
+  body=(lvl==0?`<p class="dw-look"><b>Think:</b> what else do the rules tell you about this figure? Mark it on your board.</p>`:`<p class="dw-look"><b>Look here:</b> ${p.f.look}</p>`)
+   +(lvl>1?`<p class="dw-small">${typeof uiIco=='function'?uiIco('hint'):''} The rule to use: <b>${ruleOf(p.f)}</b>.</p>`:'')+(lvl>2?`<p class="dw-small">${typeof uiIco=='function'?uiIco('hint'):''} Mark <b>${factName(p.f)}</b> on your board. What do you write there?</p>`:'')+btns(lvl<3)}
  if(found.length&&!all)body+=`<details class="dw-all"><summary>The hidden facts you found (${found.length})</summary><ul class="qb-found">${found.map(p=>`<li>✓ <b>${p.msg}</b> · ${p.f.why}</li>`).join('')}</ul></details>`;
  const L=R.draw.concat(R.giv.map(x=>[x[0],x[0]?'Given: '+x[1]:x[1]]));
  const html=`<div class="dw-say${all?' ok':''}">${typeof asha=='function'?asha(all?'point':'talk'):''}<div class="dw-sb"><p class="dw-sh">${head}</p>${body}
@@ -149,6 +149,21 @@ function render(h,q){const B=st(q),u=h._ui,s=[];
  if(u.pen)s.push(`<path class="qb-pen" d="${u.pen}"/>`);
  if(u.kb)s.push(`<g class="qb-cur"><line x1="${u.cx-9}" y1="${u.cy}" x2="${u.cx+9}" y2="${u.cy}"/><line x1="${u.cx}" y1="${u.cy-9}" x2="${u.cx}" y2="${u.cy+9}"/></g>`);
  h.querySelector('.qb-svg g').innerHTML=s.join('')}
+/* ---------- keep the figure in the middle of the board ----------
+   A child cannot be expected to draw the circle in the centre. Whenever a circle is drawn (or "Centre" is pressed),
+   everything slides so the circle sits in the middle, and a very small or very large circle is brought to a good size. */
+function centre(h,q){const B=st(q),C=B.c[0];let cx,cy,k=1;
+ if(C){cx=C.x;cy=C.y;if(C.r<60||C.r>135)k=105/C.r}
+ else if(B.pts.length){const xs=B.pts.map(p=>p.x),ys=B.pts.map(p=>p.y);cx=(Math.min(...xs)+Math.max(...xs))/2;cy=(Math.min(...ys)+Math.max(...ys))/2}
+ else return;
+ const dx=W/2-cx,dy=H/2-cy;if(Math.abs(dx)<1&&Math.abs(dy)<1&&k==1)return;
+ const from=JSON.parse(JSON.stringify(B)),map=(x,y)=>({x:W/2+(x-cx)*k,y:H/2+(y-cy)*k}),t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:420;
+ const path=(d,f)=>d.replace(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g,(m,x,y)=>{const p=f(+x,+y);return p.x.toFixed(1)+','+p.y.toFixed(1)});
+ const apply=t=>{const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,f=(x,y)=>{const p=map(x,y);return{x:x+(p.x-x)*e,y:y+(p.y-y)*e}};
+  B.c=from.c.map(c=>{const p=f(c.x,c.y);return{x:p.x,y:p.y,r:c.r*(1+(k-1)*e)}});
+  B.pts.forEach((p,i)=>{const o=from.pts[i],n=f(o.x,o.y);p.x=n.x;p.y=n.y});B.pen=from.pen.map(d=>path(d,f));render(h,q)};
+ if(!dur){apply(1);keep();return}
+ const step=now=>{const t=Math.min(1,(now-t0)/dur);apply(t);if(t<1)requestAnimationFrame(step);else keep()};requestAnimationFrame(step)}
 /* ---------- the board ---------- */
 const TOOLS=[['circle','○ Circle','Press where the centre goes and drag out to the size you want.'],['point','• Point','Tap to put a point, then choose its letter. Points jump onto the circle, the centre, crossings and mid-points.'],
  ['join','╱ Join','Tap one point, then another, to join them. Or press on a point and drag to the other.'],['angle','∠ Mark angle','Tap three points, the vertex in the middle (for ∠ABC: A, then B, then C). Then write what you know.'],
@@ -156,8 +171,8 @@ const TOOLS=[['circle','○ Circle','Press where the centre goes and drag out to
 function open(card,q){if(card.querySelector('.qb'))return card.querySelector('.qb');
  const fw=card.querySelector('.qfigw');const row=document.createElement('div');row.className='qb-row';fw.parentNode.insertBefore(row,fw);row.appendChild(fw);
  const h=document.createElement('div');h.className='qb';row.appendChild(h);
- h.innerHTML=`<div class="qb-top"><b>✏️ Draw and mark</b><span>Draw the book’s figure again. Mark what the question gives, then what the rules give you.</span></div>
- <div class="qb-tools" role="toolbar" aria-label="Board tools">${TOOLS.map(([k,t])=>`<button class="qb-t" data-t="${k}" aria-pressed="false">${t}</button>`).join('')}<button class="qb-t" data-x="undo">↶ Undo</button><button class="qb-t" data-x="clear">Clear</button></div>
+ h.innerHTML=`<div class="qb-top"><b>${typeof uiIco=='function'?uiIco('draw'):''} Draw and mark</b><span>Draw the book’s figure again. Mark what the question gives, then what the rules give you.</span></div>
+ <div class="qb-tools" role="toolbar" aria-label="Board tools">${TOOLS.map(([k,t])=>`<button class="qb-t" data-t="${k}" aria-pressed="false">${t}</button>`).join('')}<button class="qb-t" data-x="undo">↶ Undo</button><button class="qb-t" data-x="centre" title="Put my figure in the middle">⌖ Centre</button><button class="qb-t" data-x="clear">Clear</button><button class="qb-t qb-full" data-x="full" aria-pressed="false" title="Use the whole screen">⤢ Big board</button></div>
  <svg class="qb-svg" viewBox="0 0 ${W} ${H}" tabindex="0" role="application" aria-label="Drawing board. Use the arrow keys to move the cross and Enter to tap."><rect width="${W}" height="${H}" class="qb-bg"/><g></g></svg>
  <p class="qb-hint" aria-live="polite"></p><div class="qb-pop" hidden></div>
  <div class="qb-go"><button class="btn sm" data-x="send">Send to Asha Ma’am</button><span class="qb-saved"></span></div><div class="qb-say" aria-live="polite"></div>`;
@@ -192,7 +207,7 @@ function open(card,q){if(card.querySelector('.qb'))return card.querySelector('.q
    const need=t=='angle'?3:2;if(u.sel.length<need)hint.textContent=`${u.sel.join(', ')} chosen. Now tap the ${t=='angle'&&u.sel.length==1?'vertex (the corner point)':u.sel.length==1?'second point':'third point'}.`;else hint.textContent=(TOOLS.find(x=>x[0]==t)||[])[2];
    if(t=='join'&&u.sel.length==2){const [a,b]=u.sel;if(!B.seg.some(s=>(s[0]==a&&s[1]==b)||(s[0]==b&&s[1]==a))){snapS();B.seg.push([a,b])}u.sel=[];hint.textContent=`Joined ${a}${b}. `+TOOLS[2][2];done()}
    else if(t=='angle'&&u.sel.length==3)markAng(u.sel);else if(t=='side'&&u.sel.length==2)markSide(u.sel);return}
-  if(t=='circle'){if(!u.kbC){u.kbC={x,y};hint.textContent='Now move the cross to the edge of the circle and press Enter.';return}const c=u.kbC;u.kbC=null;const r=Math.hypot(x-c.x,y-c.y);if(r>15){snapS();B.c.push({x:c.x,y:c.y,r});setTool('point')}done()}}
+  if(t=='circle'){if(!u.kbC){u.kbC={x,y};hint.textContent='Now move the cross to the edge of the circle and press Enter.';return}const c=u.kbC;u.kbC=null;const r=Math.hypot(x-c.x,y-c.y);if(r>15){snapS();B.c.push({x:c.x,y:c.y,r});setTool('point')}done();if(B.c.length==1)centre(h,q)}}
  const xy=e=>{const m=svg.getScreenCTM().inverse(),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const r=p.matrixTransform(m);return{x:Math.max(0,Math.min(W,r.x)),y:Math.max(0,Math.min(H,r.y))}};
  svg.addEventListener('pointerdown',e=>{const p=xy(e),B=st(q);u.kb=false;svg.setPointerCapture(e.pointerId);
   if(u.tool=='circle'){u.drag={c:p,r:0};return}
@@ -206,7 +221,7 @@ function open(card,q){if(card.querySelector('.qb'))return card.querySelector('.q
   else if(u.pen){u.pen+=` L${p.x.toFixed(1)},${p.y.toFixed(1)}`;render(h,q)}
   else if(u.rub){u.rub.x=p.x;u.rub.y=p.y;render(h,q)}});
  svg.addEventListener('pointerup',e=>{const p=xy(e),B=st(q);
-  if(u.drag&&u.drag.c){const d=u.drag;u.drag=null;if(d.r>15){snapS();B.c.push({x:d.c.x,y:d.c.y,r:d.r});setTool('point');hint.textContent='Now put the points. '+TOOLS[1][2]}done();return}
+  if(u.drag&&u.drag.c){const d=u.drag;u.drag=null;if(d.r>15){snapS();B.c.push({x:d.c.x,y:d.c.y,r:d.r});setTool('point');hint.textContent='Now put the points. '+TOOLS[1][2]}done();if(B.c.length==1)centre(h,q);return}
   if(u.drag&&u.drag.p){const pt=u.drag.p;u.drag=null;const s=snap(B,pt.x,pt.y,pt.n);pt.x=s.x;pt.y=s.y;done();return}
   if(u.pen){if(u.pen.includes('L')){snapS();B.pen.push(u.pen)}u.pen=null;done();return}
   if(u.rub){const r=u.rub;u.rub=null;if(Math.hypot(p.x-r.sx,p.y-r.sy)<8){render(h,q);tap(r.sx,r.sy);return}const hp=hitPt(B,p.x,p.y,26);
@@ -222,12 +237,14 @@ function open(card,q){if(card.querySelector('.qb'))return card.querySelector('.q
  svg.addEventListener('blur',()=>{u.kb=false;render(h,q)});
  h.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!h.contains(b)||pop.contains(b))return;
   if(b.dataset.t){setTool(b.dataset.t);return}
+  if(b.dataset.x=='centre'){snapS();centre(h,q);return}
+  if(b.dataset.x=='full'){const row=h.closest('.qb-row')||h,on=!row.classList.contains('qb-big');row.classList.toggle('qb-big',on);document.body.classList.toggle('qb-big-on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'✕ Close big board':'⤢ Big board';return}
   if(b.dataset.x=='undo'){const s=u.hist.pop();if(s){ST.qb[q.ref]=JSON.parse(s);done()}return}
   if(b.dataset.x=='clear'){if(!st(q).pts.length&&!st(q).c.length)return;snapS();ST.qb[q.ref]={c:[],pts:[],seg:[],ang:[],sid:[],pen:[]};u.sel=[];setTool('circle');done();return}
   if(b.dataset.x=='send'||b.dataset.x=='hint'){const R=check(q,st(q)),probe=guide(q,R,0);
    if(b.dataset.x=='hint'&&u.gkey==probe.key)u.glvl=(u.glvl||0)+1;else u.glvl=0;u.gkey=probe.key;
    const G=guide(q,R,u.glvl);u.hl='';const card=h.closest('.q');card&&card.querySelectorAll('.qfigw .qb-hlg').forEach(x=>x.remove());if(G.target&&card)point(card,q,G.target);else render(h,q);
-   const out=h.querySelector('.qb-say');out.innerHTML=G.html;const B=st(q);B.sent=(B.sent||0)+1;B.hints=(B.hints||0)+(b.dataset.x=='hint'?1:0);B.ok=G.all;keep();out.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+   const out=h.querySelector('.qb-say');out.innerHTML=G.html;const B=st(q);if(G.all&&!B.ok&&typeof award=='function'){try{award(5,'qb'+q.ref)}catch(e){}}B.sent=(B.sent||0)+1;B.hints=(B.hints||0)+(b.dataset.x=='hint'?1:0);B.ok=G.all;keep();out.scrollIntoView({behavior:'smooth',block:'nearest'})}});
  setTool(u.tool);hint.textContent=st(q).c.length?TOOLS[1][2]:TOOLS[0][2];render(h,q);
  return h}
 /* ---------- pointers from "Reveal next thought" ---------- */
@@ -238,8 +255,8 @@ function point(card,q,f){const {P:FP}=figPts(q.fig),sv=card.querySelector('.qfig
  const h=card.querySelector('.qb');if(h){const B=st(q);h._ui.hl=hlSvg(f,n=>P(B,n)||null);render(h,q)}}
 /* ---------- hooks used by the Question bank (arena.js) ---------- */
 window.qbBanner=mod=>{if(typeof QBF=='undefined'||(typeof TPK!='undefined'&&TPK.cur!='circles')||!/^#?practice(-|$)/.test(location.hash.replace(/^#/,'')))return'';
- return`<div class="qb-ban">${typeof asha=='function'?asha('point'):''}<div><b>✏️ Draw and mark</b><p>${mod==5?'Under each question, press <b>✏️ Draw and mark</b>. Draw the figure again, mark what the question gives and what the rules give, then send it to Asha Ma’am.':'Draw the figure yourself, mark what you know, and Asha Ma’am checks it. Ready now for the book questions of Module 5, Angles in a circle.'}</p>${mod==5?'':'<button class="btn sm" data-qb5>Show the Module 5 questions</button>'}</div></div>`};
-window.qbBtn=q=>qbOn(q)?`<div class="fabtns"><button class="btn sm qb-open" data-qbopen>✏️ Draw and mark</button></div>`:'';
+ return`<div class="qb-ban">${typeof asha=='function'?asha('point'):''}<div><b>${typeof uiIco=='function'?uiIco('draw'):''} Draw and mark</b><p>${mod==5?'Under each question, press <b>Draw and mark</b>. Draw the figure again, mark what the question gives and what the rules give, then send it to Asha Ma’am.':'Draw the figure yourself, mark what you know, and Asha Ma’am checks it. Ready now for the book questions of Module 5, Angles in a circle.'}</p>${mod==5?'':'<button class="btn sm" data-qb5>Show the Module 5 questions</button>'}</div></div>`};
+window.qbBtn=q=>qbOn(q)?`<div class="fabtns"><button class="btn sm qb-open" data-qbopen>${typeof uiIco=='function'?uiIco('draw'):''} Draw and mark</button></div>`:'';
 window.qbThoughts=q=>{if(!qbOn(q))return null;const F=QBF[q.ref],n=(F.p||[]).length;
  return[['S · Draw and mark','Draw this figure again on the board, and mark everything the question gives.',{open:1}],
   ...(F.p||[]).map((f,i)=>[`C · Hidden fact ${i+1} of ${n}`,f.look,{hl:f}]),

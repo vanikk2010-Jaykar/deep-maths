@@ -382,3 +382,36 @@ details.l5-goal summary{font-weight:700;cursor:pointer}
 .dn-table i{color:var(--peacock);font-style:normal;font-weight:600;font-size:.9rem}
 @media (max-width:640px){.dn-table>div{grid-template-columns:1fr}}
 .dn-quote{font:600 1.35rem/1.35 'Baloo 2',sans-serif;color:var(--kumkum);border-left:4px solid var(--marigold);padding-left:14px}
+
+/* board: big board (whole screen) and phone layout */
+.qb-row.qb-big{position:fixed;inset:0;z-index:300;margin:0;padding:12px;background:var(--paper,#fff);overflow:auto;grid-template-columns:minmax(0,260px) minmax(0,1fr)}
+body.qb-big-on .fab,body.qb-big-on .topbar{visibility:hidden}
+@media (max-width:820px){.qb-row.qb-big{grid-template-columns:1fr}.qb-row.qb-big .qfigw svg{max-height:28vh;width:auto;margin:auto;display:block}
+ .qb-row.qb-big .qb-tools{position:sticky;bottom:0;z-index:2;background:var(--paper,#fff);padding:6px 0;order:9}}
+@media (pointer:coarse){.qb-t,.qb-l,.fabtns .btn,.btn.sm,.s-chip{min-height:44px}.qb-t{padding:8px 12px}}
+.qb-hint{color:var(--ink);opacity:.8}
+
+/* ===== UI/UX redesign (v6) ===== */
+.ico{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+/* question card: 1 Read → 2 Think → 3 Answer */
+.qc-st{padding:6px 0 10px}
+.qc-st+.qc-st{border-top:1.5px dashed var(--rule);padding-top:12px}
+.qc-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:700 .82rem/1 Lexend,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.qc-h span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper,#fff);font-size:.78rem;letter-spacing:0}
+.qc-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.qc-tools .fabtns{display:contents}
+.qc-tools .fahost,.qc-tools .fa-lockmsg,.qc-tools aside.dn{flex-basis:100%}
+.qc-think .qfigw{margin-bottom:4px}
+.chip.chip-ref{background:var(--plum-t)}.chip.chip-task{background:var(--plum-t)}
+/* phones: bottom tab bar */
+.tabbar{display:none}
+@media (max-width:760px){
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--paper,#fff);border-top:1.5px solid var(--rule);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border:0;background:none;color:var(--mute);font:600 .72rem Lexend,sans-serif;text-decoration:none;border-radius:10px;cursor:pointer}
+ .tabbar .ico{width:22px;height:22px}
+ .tabbar a.on{color:var(--kumkum);background:var(--plum-t)}
+ .tabbar a:focus-visible,.tabbar button:focus-visible{outline:3px solid var(--marigold);outline-offset:-3px}
+ .fab{display:none!important}
+ #view{padding-bottom:96px}
+ body.landing .tabbar{display:none}
+}

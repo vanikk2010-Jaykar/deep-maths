@@ -23,7 +23,7 @@ const DN=[
 const dnOn=()=>!!(typeof ST!='undefined'&&ST.dn);
 function dnPaint(root){root=root||document.getElementById('view');if(!root)return;root.querySelectorAll('aside.dn').forEach(x=>x.remove());if(!dnOn())return;
  DN.forEach(([sel,tag,txt,anchor])=>{const el=root.querySelector(sel);if(!el)return;const at=anchor?anchor(el):el;if(!at||!at.parentNode)return;
-  const n=document.createElement('aside');n.className='dn';n.setAttribute('role','note');n.innerHTML=`<b><span aria-hidden="true">✎</span> Designer note · ${tag}</b> ${txt}`;at.parentNode.insertBefore(n,at.nextSibling)})}
+  const n=document.createElement('aside');n.className='dn';n.setAttribute('role','note');n.innerHTML=`<b>${typeof uiIco=='function'?uiIco('note'):''} Designer note · ${tag}</b> ${txt}`;at.parentNode.insertBefore(n,at.nextSibling)})}
 function dnUI(){const b=document.getElementById('dnBtn');if(b)b.setAttribute('aria-pressed',dnOn())}
 document.addEventListener('DOMContentLoaded',()=>{
  /* the switch, beside "Bigger text" */
@@ -36,5 +36,16 @@ document.addEventListener('DOMContentLoaded',()=>{
  /* the Ask Asha button: full at the top of a page, just Asha's picture once scrolled */
  const fab=()=>document.body.classList.toggle('fab-mini',window.scrollY>160);addEventListener('scroll',fab,{passive:true});fab()});
 /* lesson goals open by default, in the words of backward design */
-function dnGoals(root){root.querySelectorAll('details.l5-goal:not([data-dg])').forEach(d=>{d.dataset.dg='1';d.open=true;const s=d.querySelector('summary');if(s)s.innerHTML='🎯 By the end of this lesson, you can…'})}
+function dnGoals(root){root.querySelectorAll('details.l5-goal:not([data-dg])').forEach(d=>{d.dataset.dg='1';d.open=true;const s=d.querySelector('summary');if(s)s.innerHTML=(typeof uiIco=='function'?uiIco('goal'):'')+' By the end of this lesson, you can…'})}
+
+/* phones: a bottom tab bar for the four places a child goes most, plus the full menu */
+function tabBar(){if(document.getElementById('tabBar'))return;const H=h=>typeof tpHref=='function'?tpHref(h):'#'+h;
+ const T=[['home','Today','goal'],['all','Lessons','note'],['practice','Questions','think'],['asha','Asha','hint']];
+ const n=document.createElement('nav');n.id='tabBar';n.className='tabbar';n.setAttribute('aria-label','Main places');
+ n.innerHTML=T.map(([h,t,i])=>`<a href="${H(h)}" data-tb="${h}">${typeof uiIco=='function'?uiIco(i):''}<span>${t}</span></a>`).join('')+`<button type="button" data-tb="menu" aria-label="Open the full menu">${'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'}<span>Menu</span></button>`;
+ document.body.appendChild(n);n.querySelector('[data-tb=menu]').onclick=()=>{const m=document.getElementById('menuBtn');m&&m.click()};
+ const mark=()=>{const h=(location.hash||'#home').slice(1).replace(/^[a-z0-9]+-(?=(home|all|practice|asha)$)/,'');n.querySelectorAll('a').forEach(a=>{const on=a.dataset.tb==h||(a.dataset.tb=='all'&&/^m\d/.test(h));a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  n.querySelectorAll('a').forEach(a=>a.href=H(a.dataset.tb))};
+ addEventListener('hashchange',mark);mark()}
+document.addEventListener('DOMContentLoaded',tabBar);
 window.dnPaint=dnPaint;

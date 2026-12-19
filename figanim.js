@@ -10,7 +10,7 @@ const FA={};
 {
 const distToSeg=(p,a,b)=>{const ab=sub(b,a),L2_=dot(ab,ab);if(L2_<1e-9)return dist(p,a);const t=clamp(dot(sub(p,a),ab)/L2_,0,1);return dist(p,add(a,mul(ab,t)))};
 const toks=x=>(x||'').split(/\s+/).filter(Boolean);
-const HL='#F97316',KNOWN='#7C3AED';
+const HL='#F2A007',KNOWN='#0E8A8C';  /* colour roles: marigold = look here, peacock = what we know */
 FA.info=sp=>{const {P,cs}=figPts(sp),hide=sp.hide||'',nm=n=>(sp.name&&sp.name[n]!=null?sp.name[n]:n);
  const vis=n=>P[n]&&!hide.includes(n);
  const onCirc=(n,k)=>Math.abs(dist(P[n],[cs[k][0],cs[k][1]])-cs[k][2])<1.6;
@@ -120,19 +120,19 @@ function figPlayer(host,sp,steps,opt={}){const n=steps.length;let k=0,playing=fa
  if(opt.autoplay!==false){if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(!document.body.contains(host)){io.disconnect();return}if(es.some(x=>x.isIntersecting)&&!started){play()}},{threshold:.35});io.observe($('.fap-stage',host))}else play()}
  return{show,play,pause}}
 /* ---------- worked examples: the figure plays like a video beside the steps ---------- */
-function renderEx(el,e){if(!e.fig){el.innerHTML=`<div class="exv"><div class="exq">🧠 <b>Worked example:</b> ${fm(e.q)}</div><ol class="exsteps">${e.s.map(s=>`<li class="on"><b>${s[0]}:</b> ${fm(s[1])}</li>`).join('')}</ol></div>`;return}
- el.innerHTML=`<div class="exv"><div class="exq">🧠 <b>Worked example:</b> ${fm(e.q)}</div><div class="exgrid"><div class="exfig"></div><ol class="exsteps">${e.s.map(s=>`<li><b>${s[0]}:</b> ${fm(s[1])}</li>`).join('')}</ol></div></div>`;
+function renderEx(el,e){if(!e.fig){el.innerHTML=`<div class="exv"><div class="exq">${typeof uiIco=='function'?uiIco('think'):''} <b>Worked example:</b> ${fm(e.q)}</div><ol class="exsteps">${e.s.map(s=>`<li class="on"><b>${s[0]}:</b> ${fm(s[1])}</li>`).join('')}</ol></div>`;return}
+ el.innerHTML=`<div class="exv"><div class="exq">${typeof uiIco=='function'?uiIco('think'):''} <b>Worked example:</b> ${fm(e.q)}</div><div class="exgrid"><div class="exfig"></div><ol class="exsteps">${e.s.map(s=>`<li><b>${s[0]}:</b> ${fm(s[1])}</li>`).join('')}</ol></div></div>`;
  const lis=$$('.exsteps li',el);const steps=FA.solve(e.fig,e.s,e.look||'Look at the figure. Find what is <b>given</b> and what we must <b>find</b>.');
  figPlayer($('.exfig',el),e.fig,steps,{title:'▶ Watch it solved',onStep:i=>lis.forEach((li,j)=>{li.className=j<i-1?'past':j==i-1?'on':''}),onEnd:()=>award(5,'ex'+e.q)})}
 /* ---------- buttons for every practice question that has a figure ---------- */
 /* The solution video stays locked until the child has opened every thinking step, or has answered correctly:
    thinking comes first, the solution last. */
-const SOL_LOCK='🔒 Solution video: open all the thinking steps first';
+const SOL_LOCK=(typeof uiIco=='function'?uiIco('lock'):'')+' Solution video: open all the thinking steps first';
 const solOpen=q=>!!(ST.solok&&ST.solok[q.id])||!!(ST.done&&ST.done['q'+q.id]);
-function solUnlock(el,q){ST.solok=ST.solok||{};if(!ST.solok[q.id]){ST.solok[q.id]=1;try{save()}catch(e){}}const b=el&&el.querySelector('[data-fa=sol]');if(b&&b.dataset.lock){delete b.dataset.lock;b.removeAttribute('aria-disabled');b.textContent='🎬 Watch the solution';b.title='';const n=el.querySelector('.fa-lockmsg');n&&n.remove()}}
-function faButtons(q){if(!q.fig)return'';const open=solOpen(q);return`<div class="fabtns"><button class="btn sm alt" data-fa="read">👀 Read the figure</button><button class="btn sm ghost2" data-fa="sol"${open?'':` data-lock="1" aria-disabled="true" title="Open every 🧠 thinking step first, or answer the question"`}>${open?'🎬 Watch the solution':SOL_LOCK}</button></div><div class="fahost"></div>`}
+function solUnlock(el,q){ST.solok=ST.solok||{};if(!ST.solok[q.id]){ST.solok[q.id]=1;try{save()}catch(e){}}const b=el&&el.querySelector('[data-fa=sol]');if(b&&b.dataset.lock){delete b.dataset.lock;b.removeAttribute('aria-disabled');b.innerHTML=(typeof uiIco=='function'?uiIco('play'):'')+' Watch the solution';b.title='';const n=el.querySelector('.fa-lockmsg');n&&n.remove()}}
+function faButtons(q){if(!q.fig)return'';const open=solOpen(q);return`<div class="fabtns"><button class="btn sm alt" data-fa="read">${typeof uiIco=='function'?uiIco('eye'):''} Read the figure</button><button class="btn sm ghost2" data-fa="sol"${open?'':` data-lock="1" aria-disabled="true" title="Open every 🧠 thinking step first, or answer the question"`}>${open?(typeof uiIco=='function'?uiIco('play'):'')+' Watch the solution':SOL_LOCK}</button></div><div class="fahost"></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fa]');if(!b)return;const cardEl=b.closest('.q');if(!cardEl)return;const id=+cardEl.dataset.id,q=Q.find(x=>x.id==id);if(!q||!q.fig)return;const host=$('.fahost',cardEl);
- if(b.dataset.lock){if(!cardEl.querySelector('.fa-lockmsg'))b.closest('.fabtns').insertAdjacentHTML('afterend','<p class="fa-lockmsg">Think first! Press <b>🧠 Reveal next thought</b> and open every step. The solution video opens after the last step, or as soon as you answer correctly.</p>');return}
+ if(b.dataset.lock){if(!cardEl.querySelector('.fa-lockmsg'))b.closest('.fabtns').insertAdjacentHTML('afterend','<p class="fa-lockmsg">Think first! Press <b>Reveal next thought</b> and open every step. The solution video opens after the last step, or as soon as you answer correctly.</p>');return}
  if(host.dataset.mode==b.dataset.fa){host.innerHTML='';host.dataset.mode='';return}host.dataset.mode=b.dataset.fa;
- if(b.dataset.fa=='read')figPlayer(host,q.fig,FA.read(q.fig),{title:'👀 Reading the figure'});else figPlayer(host,q.fig,FA.solve(q.fig,q.sol,'Here is the figure. Watch how each step uses it.',q.hl),{title:'🎬 The solution, step by step'});
+ if(b.dataset.fa=='read')figPlayer(host,q.fig,FA.read(q.fig),{title:(typeof uiIco=='function'?uiIco('eye'):'')+' Reading the figure'});else figPlayer(host,q.fig,FA.solve(q.fig,q.sol,'Here is the figure. Watch how each step uses it.',q.hl),{title:(typeof uiIco=='function'?uiIco('play'):'')+' The solution, step by step'});
  host.scrollIntoView({behavior:'smooth',block:'nearest'})});
