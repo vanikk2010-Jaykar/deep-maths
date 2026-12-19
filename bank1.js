@@ -44,7 +44,7 @@ BQ({m:5,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q5 (p.152)',
  h1:'Equal chords subtend equal angles at any point on the remaining part of the circle.',
  h2:'Chords PS and RS are equal. Which angles at Q stand on them?',
  sol:['∠PQS stands on chord PS. ∠SQR stands on chord SR.','PS = RS, so these two angles at Q are equal.','x = ∠SQR = ∠PQS = <b>80°</b>.'],
- fig:{c:[[120,95,70]],p:{Q:'0@90',P:'0@141',R:'0@39',S:'0@270'},s:'PQRSP QS PR',t:'PS RS',a:[['PQS','80°',26],['SQR','x',20]]}});
+ fig:{c:[[120,95,70]],p:{Q:'0@90',P:'0@110',R:'0@70',S:'0@270'},s:'PQRSP QS PR',t:'PS RS',a:[['PQS','80°',26],['SQR','x',20]]}});
 BQ({m:6,L:1,t:'T',f:'mcq',ref:'Level I · Teacher Task · Q6 (p.153)',
  q:'ABCD is a cyclic quadrilateral. BA is produced to E and DC ∥ AB. ∠FAD = 55°. If y : x = 5 : 4, where y = ∠DCB and x = ∠ABC, then z = ∠FAE is',
  o:['15°','35°','25°','45°'],a:3,
@@ -202,7 +202,7 @@ BQ({m:5,L:1,t:'S',f:'mcq',ref:'Level I · Student Task · Q14 (p.156)',
  h1:'B is on the <b>minor</b> arc AC. Which angle at O does it see?',
  h2:'From the minor arc, ∠ABC is half of the REFLEX angle AOC.',
  sol:['Reflex ∠AOC = 360° − 130° = 230°.','B is on the minor arc, so ∠ABC = ½ × 230° = <b>115°</b>.','Check another way: a point on the major arc would see 65°, and 65° + 115° = 180° (cyclic quadrilateral).'],
- fig:{c:[[120,90,68]],p:{O:[120,80],A:'0@205',C:'0@335',B:'0@270'},s:'OA OC AB BC',a:[['AOC','130°',16],['ABC','?',12]]}});
+ fig:{c:[[120,90,68]],p:{O:[120,90],A:'0@205',C:'0@335',B:'0@270'},s:'OA OC AB BC',a:[['AOC','130°',16],['ABC','?',12]]}});
 BQ({m:7,L:1,t:'S',f:'multi',ref:'Level I · Student Task · Q15 (p.156)',
  q:'O is the centre of the circle and BCD is the tangent at C. B, P, O, A are on one straight line (PA is a diameter). Then ∠BAC + ∠ACD = ______ (tick every correct option)',
  o:['90°','180°','120°','half of a straight angle'],a:[0,3],

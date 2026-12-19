@@ -49,7 +49,7 @@ BQ({m:5,L:3,t:'T',f:'mcq',ref:'Level III · Teacher Task · Q8 (p.169)',
  o:['60°','30°','45°','67°'],a:1,
  h1:'∠BOC and ∠DOC make a straight angle.',h2:'OB = OC.',
  sol:['∠BOC = 180° − 60° = 120°.','OB = OC → ∠OBC = (180° − 120°) ÷ 2 = <b>30°</b>.','(∠ABD = 23° is extra information you don’t need.)'],
- fig:{w:280,h:190,c:[[190,95,62]],p:{O:[190,95],B:'0@60',D:'0@240',C:'0@300',A:'0@180',E:{x:['BA','CD']}},s:'BE CE BD OC BC',a:[['DOC','60°',16],['ABD','23°',28]]}});
+ fig:{w:280,h:190,c:[[190,95,62]],p:{O:[190,95],B:'0@60',D:'0@240',C:'0@300',A:'0@194',E:{x:['BA','CD']}},s:'BE CE BD OC BC',a:[['DOC','60°',16],['ABD','23°',28]]}});
 BQ({m:7,L:3,t:'T',f:'mcq',ref:'Level III · Teacher Task · Q9 (p.169)',
  q:'TAS is the tangent at A to the circle with centre O. If ∠OBA = 32°, then x = ∠BAS and y = ∠ACB are',
  o:['32°, 58°','58°, 48°','58°, 58°','42°, 58°'],a:2,

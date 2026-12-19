@@ -98,21 +98,35 @@ function check(q,B){const M=model(q),draw=[],giv=[],pro=[],C=B.c[0];
  (Q.p||[]).forEach(f=>{const r=one(f,false);pro.push({f,ok:r[0],tried:!r[0]&&r[1]!=null,msg:r[1]})});
  return{draw,giv,pro,M}}
 /* ---------- Asha Ma'am's reply ---------- */
-function say(q,R){const dBad=R.draw.filter(x=>!x[0]),gBad=R.giv.filter(x=>!x[0]),found=R.pro.filter(p=>p.ok),tried=R.pro.filter(p=>p.tried),n=R.pro.length;
- const all=!dBad.length&&!gBad.length&&found.length==n,first=dBad[0]||gBad[0]||(tried[0]?[false,tried[0].msg]:null);
- const rest=n-found.length-tried.length;
- let head,body='';
+/* the rule a fact uses, by name only (never its value): read from its "why" */
+const RULES=[[/same segment/i,'Angles in the same segment are equal'],[/semicircle/i,'The angle in a semicircle is 90°'],[/centre is double|at the centre is double|½ × ∠|half of (it|the reflex)|2 × ∠/i,'The angle at the centre is double the angle on the circle'],
+ [/vertically opposite/i,'Vertically opposite angles are equal'],[/cyclic quadrilateral/i,'Opposite angles of a cyclic quadrilateral add up to 180°'],[/alternate/i,'Alternate angles on parallel lines are equal'],[/corresponding/i,'Corresponding angles on parallel lines are equal'],
+ [/exterior angle/i,'The exterior angle of a triangle = the two opposite inside angles'],[/mid-point/i,'The mid-point theorem'],[/equal chords/i,'Equal chords make equal angles at the centre'],[/straight line/i,'Angles on a straight line add up to 180°'],
+ [/round (O|a point)|360°/i,'Angles round a point add up to 360°'],[/radii/i,'All radii of a circle are equal'],[/isosceles|opposite them are equal/i,'Equal sides make equal base angles'],[/triangle add up/i,'The angles of a triangle add up to 180°'],[/= ∠\w+ [+−] ∠|side by side/i,'The parts add up to the whole angle']];
+const RK={iso:'Equal sides make equal base angles',pt:'Angles round a point add up to 360°',eqc:'Equal chords make equal angles at the centre'};
+const ruleOf=f=>{if(f.r&&RK[f.r])return RK[f.r];for(const [re,t] of RULES)if(re.test(f.why||''))return t;return'Which rule from this lesson fits here?'};
+const factName=f=>f.a?nm(f.a):f.s?f.s.split(' ').join(' and '):f.e.split(' ').map(nm).join(' and ');
+/* Asha Ma'am guides one step at a time. lvl = how many hints the child asked for on this step. */
+function guide(q,R,lvl){const dBad=R.draw.filter(x=>!x[0]),gBad=R.giv.filter(x=>!x[0]),found=R.pro.filter(p=>p.ok),tried=R.pro.filter(p=>p.tried),n=R.pro.length,next=R.pro.find(p=>!p.ok&&!p.tried);
+ const all=!dBad.length&&!gBad.length&&found.length==n;
+ let head,body='',target=null,key='';
+ const btns=(hint)=>`<div class="qb-gbtn"><button class="btn sm" data-x="send">✓ I have done it: check again</button>${hint?'<button class="btn sm alt" data-x="hint">💡 Give me a hint</button>':''}</div>`;
  if(all){head='Well done! Your figure shows everything the question gives, and every hidden fact.';
-  body=`<p>Here is what you found, and the rule behind each one:</p><ul class="qb-found">${found.map(p=>`<li><b>${p.msg}</b> · ${p.f.why}</li>`).join('')}</ul><p>Now look at what you must find, and use your figure to work it out.</p>`}
- else{const good=R.draw.filter(x=>x[0]).length+R.giv.filter(x=>x[0]).length+found.length;
-  head=good?`Good start. Hidden facts found: ${found.length} of ${n}.`:'Let’s look at your figure together.';
-  if(first)body+=`<p class="dw-look"><b>Look again:</b> ${first[1]}</p>`;
-  if(!dBad.length&&!gBad.length&&!tried.length&&rest)body+=`<p class="dw-look"><b>Your figure is right.</b> There ${rest==1?'is':'are'} still ${rest} hidden fact${rest>1?'s':''} the rules can give you. Mark ${rest>1?'them':'it'} on your figure. If you need a pointer, press 🧠 Reveal next thought.</p>`;
-  else if(rest&&first)body+=`<p class="dw-small">After that, ${rest} more hidden fact${rest>1?'s are':' is'} waiting.</p>`;
-  if(found.length)body+=`<ul class="qb-found">${found.map(p=>`<li>✓ <b>${p.msg}</b> · ${p.f.why}</li>`).join('')}</ul>`}
+  body=`<p>Here is what you found, and the rule behind each one:</p><ul class="qb-found">${found.map(p=>`<li><b>${p.msg}</b> · ${p.f.why}</li>`).join('')}</ul><p>Now look at what the question asks, and use your figure to work it out. Then choose your answer above.</p>`}
+ else if(dBad.length){key='d:'+dBad[0][1];head=R.draw.some(x=>x[0])?'Good start. First, let’s make your figure match the book’s.':'Let’s draw the figure together.';
+  body=`<p class="dw-look"><b>Next step:</b> ${dBad[0][1]}</p>${lvl>0?`<p class="dw-small">💡 Look at the book’s figure beside your board, and copy just this one part.${lvl>1?' Use the tool named in the step above.':''}</p>`:''}${btns(lvl<2)}`}
+ else if(gBad.length){key='g:'+gBad[0][1];head='Your drawing is right. Now mark what the question tells you.';
+  body=`<p class="dw-look"><b>Next step:</b> ${gBad[0][1]}</p>${lvl>0?'<p class="dw-small">💡 Read the question again, slowly. Every number in it belongs to one angle or one side of your figure.</p>':''}${btns(lvl<1)}`}
+ else if(tried.length){const p=tried[0];target=p.f;key='t:'+factName(p.f);head=`You have found ${found.length} of ${n} hidden facts. One mark needs another look.`;
+  body=`<p class="dw-look"><b>Look again at ${factName(p.f)}.</b> ${p.f.look}</p>${lvl>0?`<p class="dw-small">💡 The rule to use: <b>${ruleOf(p.f)}</b>.</p>`:''}${btns(lvl<1)}`}
+ else{const p=next;target=p.f;key='n:'+factName(p.f);head=found.length?`Yes! You have found ${found.length} of ${n} hidden facts. Let’s find the next one.`:`Your figure and the given facts are right. Now the rules can tell you ${n} more thing${n>1?'s':''}.`;
+  body=(lvl==0?`<p class="dw-look"><b>Think:</b> what else do the rules tell you about this figure? Mark it on your board.</p>`:`<p class="dw-look"><b>💡 Look here:</b> ${p.f.look}</p>`)
+   +(lvl>1?`<p class="dw-small">💡 The rule to use: <b>${ruleOf(p.f)}</b>.</p>`:'')+(lvl>2?`<p class="dw-small">💡 Mark <b>${factName(p.f)}</b> on your board. What do you write there?</p>`:'')+btns(lvl<3)}
+ if(found.length&&!all)body+=`<details class="dw-all"><summary>The hidden facts you found (${found.length})</summary><ul class="qb-found">${found.map(p=>`<li>✓ <b>${p.msg}</b> · ${p.f.why}</li>`).join('')}</ul></details>`;
  const L=R.draw.concat(R.giv.map(x=>[x[0],x[0]?'Given: '+x[1]:x[1]]));
- return`<div class="dw-say${all?' ok':''}">${typeof asha=='function'?asha(all?'point':'talk'):''}<div class="dw-sb"><p class="dw-sh">${head}</p>${body}
-  <details class="dw-all"><summary>Every check</summary><ul class="dw-res">${L.map(([o,m])=>`<li class="${o?'ok':'no'}">${o?'✓':'○'} ${m}</li>`).join('')}<li class="${found.length==n?'ok':'no'}">${found.length==n?'✓':'○'} Hidden facts found: ${found.length} of ${n}</li></ul></details></div></div>`}
+ const html=`<div class="dw-say${all?' ok':''}">${typeof asha=='function'?asha(all?'point':'talk'):''}<div class="dw-sb"><p class="dw-sh">${head}</p>${body}
+  <details class="dw-all"><summary>Every check</summary><ul class="dw-res">${L.map(([o,m])=>`<li class="${o?'ok':'no'}">${o?'✓':'○'} ${m}</li>`).join('')}<li class="${found.length==n?'ok':'no'}">${found.length==n?'✓':'○'} Hidden facts found: ${found.length} of ${n}</li></ul></details></div></div>`;
+ return{html,target:lvl>0?target:null,key,all}}
 /* ---------- drawing ---------- */
 function arcPath(V,A,C,refl,r){let a1=Math.atan2(A.y-V.y,A.x-V.x),a2=Math.atan2(C.y-V.y,C.x-V.x),d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<=-Math.PI)d+=2*Math.PI;if(refl)d=d>0?d-2*Math.PI:d+2*Math.PI;
  const e=a1+d,x1=V.x+r*Math.cos(a1),y1=V.y+r*Math.sin(a1),x2=V.x+r*Math.cos(e),y2=V.y+r*Math.sin(e),m=a1+d/2;
@@ -210,7 +224,10 @@ function open(card,q){if(card.querySelector('.qb'))return card.querySelector('.q
   if(b.dataset.t){setTool(b.dataset.t);return}
   if(b.dataset.x=='undo'){const s=u.hist.pop();if(s){ST.qb[q.ref]=JSON.parse(s);done()}return}
   if(b.dataset.x=='clear'){if(!st(q).pts.length&&!st(q).c.length)return;snapS();ST.qb[q.ref]={c:[],pts:[],seg:[],ang:[],sid:[],pen:[]};u.sel=[];setTool('circle');done();return}
-  if(b.dataset.x=='send'){u.hl='';render(h,q);const R=check(q,st(q));const out=h.querySelector('.qb-say');out.innerHTML=say(q,R);const B=st(q);B.sent=(B.sent||0)+1;B.ok=R.draw.every(x=>x[0])&&R.giv.every(x=>x[0])&&R.pro.every(p=>p.ok);keep();out.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+  if(b.dataset.x=='send'||b.dataset.x=='hint'){const R=check(q,st(q)),probe=guide(q,R,0);
+   if(b.dataset.x=='hint'&&u.gkey==probe.key)u.glvl=(u.glvl||0)+1;else u.glvl=0;u.gkey=probe.key;
+   const G=guide(q,R,u.glvl);u.hl='';const card=h.closest('.q');card&&card.querySelectorAll('.qfigw .qb-hlg').forEach(x=>x.remove());if(G.target&&card)point(card,q,G.target);else render(h,q);
+   const out=h.querySelector('.qb-say');out.innerHTML=G.html;const B=st(q);B.sent=(B.sent||0)+1;B.hints=(B.hints||0)+(b.dataset.x=='hint'?1:0);B.ok=G.all;keep();out.scrollIntoView({behavior:'smooth',block:'nearest'})}});
  setTool(u.tool);hint.textContent=st(q).c.length?TOOLS[1][2]:TOOLS[0][2];render(h,q);
  return h}
 /* ---------- pointers from "Reveal next thought" ---------- */
@@ -232,5 +249,5 @@ window.qbThoughts=q=>{if(!qbOn(q))return null;const F=QBF[q.ref],n=(F.p||[]).len
 window.qbThought=(card,q,t)=>{if(!t||!t[2])return;if(t[2].open){const h=open(card,q);h.scrollIntoView({behavior:'smooth',block:'nearest'})}if(t[2].hl)point(card,q,t[2].hl)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-qbopen]');if(!b)return;const card=b.closest('.q');if(!card)return;const q=Q.find(x=>x.id==+card.dataset.id);if(!q)return;
  const h=open(card,q);b.closest('.fabtns').remove();h.querySelector('.qb-svg').focus({preventScroll:true});h.scrollIntoView({behavior:'smooth',block:'nearest'})});
-window.QB={check,model,vOK,open};
+window.QB={check,model,vOK,open,guide,ruleOf};
 })();

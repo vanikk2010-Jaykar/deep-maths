@@ -39,7 +39,7 @@ const QBF={
 'Level II · Teacher Task · Q4 (p.157)':{
  g:[{a:'OAC',v:'40'},{a:'ODB',v:'?'}],
  p:[{s:'OA OC',look:'What are OA and OC?',why:'OA and OC are radii.'},
-    {a:'OCA',v:'40',look:'△OAC has two equal sides. Which angle is equal to ∠OAC?',why:'OA = OC, so ∠OCA = ∠OAC.'},
+    {r:'iso',a:'OCA',v:'40',look:'△OAC has two equal sides. Which angle is equal to ∠OAC?',why:'OA = OC, so ∠OCA = ∠OAC.'},
     {a:'AOC',v:'100',look:'You know two angles of △AOC now.',why:'The angles of a triangle add up to 180°.'},
     {a:'BOD',v:'100',look:'AB and CD cross at O. Which angle is opposite ∠AOC?',why:'Vertically opposite angles are equal: ∠BOD = ∠AOC.'},
     {s:'OB OD',look:'What are OB and OD?',why:'OB and OD are radii.'}]},
@@ -71,14 +71,14 @@ const QBF={
 'Level II · Student Task · Q2 (p.163)':{
  g:[{a:'QOT',v:'30'},{a:'RQT',v:'?'},{a:'PUT',v:'?'}],
  p:[{s:'OQ OT',look:'What are OQ and OT?',why:'OQ and OT are radii.'},
-    {a:'OQT',v:'75',look:'△OQT has two equal sides. What can you say about its other two angles?',why:'OQ = OT, so ∠OQT = ∠OTQ = (180° − 30°) ÷ 2.'},
+    {r:'iso',a:'OQT',v:'75',look:'△OQT has two equal sides. What can you say about its other two angles?',why:'OQ = OT, so ∠OQT = ∠OTQ = (180° − 30°) ÷ 2.'},
     {a:'POT',v:'150',look:'P, O, Q are on a straight line. Look at the angles at O on it.',why:'∠POT and ∠QOT are on the straight line PQ, so they add up to 180°.'}]},
 'Level II · Student Task · Q3 (p.163)':{
  g:[{a:'OAB',v:'30'},{a:'OCB',v:'57'},{a:'BOC',v:'?'},{a:'AOC',v:'?'}],
  p:[{s:'OA OB OC',look:'What are OA, OB and OC?',why:'OA, OB and OC are all radii.'},
-    {a:'OBA',v:'30',look:'△OAB has two equal sides. Which angle is equal to ∠OAB?',why:'OA = OB, so ∠OBA = ∠OAB.'},
+    {r:'iso',a:'OBA',v:'30',look:'△OAB has two equal sides. Which angle is equal to ∠OAB?',why:'OA = OB, so ∠OBA = ∠OAB.'},
     {a:'AOB',v:'120',look:'You know two angles of △OAB now.',why:'The angles of a triangle add up to 180°.'},
-    {a:'OBC',v:'57',look:'△OBC has two equal sides too.',why:'OB = OC, so ∠OBC = ∠OCB.'}]},
+    {r:'iso',a:'OBC',v:'57',look:'△OBC has two equal sides too.',why:'OB = OC, so ∠OBC = ∠OCB.'}]},
 'Level II · Student Task · Q4 (p.163)':{
  g:[{a:'AOB',v:'50'},{a:'ACB',v:'x'},{a:'ADB',v:'y'}],
  p:[{a:'ACB',v:'25',look:'∠AOB stands on arc AB at the centre. C is on the circle. Which arc does ∠ACB stand on?',why:'The angle at the centre is double the angle on the circle: ∠ACB = ½ × ∠AOB.'},
@@ -96,7 +96,7 @@ const QBF={
 'Level III · Teacher Task · Q3 (p.168)':{
  g:[{s:'AB BC CD DE EF FG GA'},{a:'ABC',v:'x'}],
  p:[{a:'AOB',v:'360/7',look:'Join O to A and to B. How many angles like ∠AOB fit round O?',why:'Seven equal chords share the 360° at the centre equally: each is 360° ÷ 7.'},
-    {a:'AOC>',v:'1800/7',look:'Join O to C too. ∠ABC stands on the long arc from A to C, away from B. Which angle at O stands on that arc?',why:'That arc is 5 of the 7 equal arcs, so the reflex angle AOC = 5 × 360° ÷ 7. ∠ABC is half of it.'}]},
+    {r:'eqc',a:'AOC>',v:'1800/7',look:'Join O to C too. ∠ABC stands on the long arc from A to C, away from B. Which angle at O stands on that arc?',why:'That arc is 5 of the 7 equal arcs, so the reflex angle AOC = 5 × 360° ÷ 7. ∠ABC is half of it.'}]},
 'Level III · Teacher Task · Q4 (p.168)':{
  g:[{a:'ABQ',v:'30'},{a:'OPQ',v:'x'}],
  p:[{a:'AOP',v:'30',look:'OP ∥ BQ, and the line AB crosses both. Which angle at O matches ∠ABQ?',why:'OP ∥ BQ, so the corresponding angles are equal: ∠AOP = ∠ABQ.'},
@@ -109,10 +109,10 @@ const QBF={
     {s:'OB OC',look:'What are OB and OC?',why:'OB and OC are radii.'}]},
 'Level III · Teacher Task · Q12 (p.170)':{
  g:[{a:'AOB',v:'138'},{a:'ACB',v:'x'}],
- p:[{a:'AOB>',v:'222',look:'C is on the minor arc. Which angle at O faces C: the small one or the big one?',why:'Angles round O add up to 360°: reflex ∠AOB = 360° − 138°. ∠ACB is half of it.'}]},
+ p:[{r:'pt',a:'AOB>',v:'222',look:'C is on the minor arc. Which angle at O faces C: the small one or the big one?',why:'Angles round O add up to 360°: reflex ∠AOB = 360° − 138°. ∠ACB is half of it.'}]},
 'Level III · Teacher Task · Q14 (p.170)':{
  g:[{s:'BC OB'},{a:'ACD',v:'y'},{a:'AOD',v:'x'},{a:'OAB',v:'?'}],
- p:[{a:'BOC',v:'y',look:'BC = OB. Which angle of △OBC is equal to ∠BCO?',why:'BC = OB, so ∠BOC = ∠BCO = y.'},
+ p:[{r:'iso',a:'BOC',v:'y',look:'BC = OB. Which angle of △OBC is equal to ∠BCO?',why:'BC = OB, so ∠BOC = ∠BCO = y.'},
     {a:'OBA',v:'2y',look:'∠OBA is outside △OBC. What is an exterior angle of a triangle equal to?',why:'The exterior angle of a triangle = the sum of the two inside opposite angles: ∠OBA = y + y.'},
     {s:'OA OB',look:'What are OA and OB?',why:'OA and OB are radii.'}]},
 'Level III · Teacher Task · Q15 (p.170)':{
@@ -128,7 +128,7 @@ const QBF={
  g:[{a:'DEF',v:'30'}],
  p:[{a:'OAB',v:'30',look:'D, E, F are mid-points. Which lines in △OAB are parallel to DE and to EF? Look at the shape ADEF.',why:'By the mid-point theorem, DE ∥ AO and EF ∥ AB, so ADEF is a parallelogram and ∠OAB = ∠DEF.'},
     {s:'OA OB',look:'What are OA and OB?',why:'OA and OB are radii.'},
-    {a:'AOB',v:'120',look:'△OAB has two equal sides, and you know ∠OAB.',why:'OA = OB, so ∠OBA = ∠OAB = 30°, and the angles of △OAB add up to 180°.'},
+    {r:'iso',a:'AOB',v:'120',look:'△OAB has two equal sides, and you know ∠OAB.',why:'OA = OB, so ∠OBA = ∠OAB = 30°, and the angles of △OAB add up to 180°.'},
     {a:'ACB',v:'60',look:'∠AOB stands on arc AB. Which angle on the circle stands on the same arc?',why:'The angle at the centre is double the angle on the circle: ∠ACB = ½ × ∠AOB.'}]},
 'Level III · Student Task · Q20 (p.178)':{
  g:[{a:'ABC',v:'160'},{a:'AOC',v:'x'}],

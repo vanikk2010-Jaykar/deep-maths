@@ -57,7 +57,7 @@ BQ({m:5,L:2,t:'T',f:'mcq',ref:'Level II · Teacher Task · Q8 (p.158)',
  h1:'E and D are on the same arc: same-segment angles are equal.',
  h2:'B is on the other arc: ABCE is cyclic.',
  sol:['a = ∠ADC = ∠AEC = 40° (same segment).','c = ∠AOC = 2 × 40° = 80°.','b = ∠ABC = 180° − 40° = 140° (ABCE is cyclic).','a + b + c = 40° + 140° + 80° = <b>260°</b>.'],
- fig:{c:[[120,90,68]],p:{O:[120,90],E:'0@120',D:'0@60',A:'0@225',C:'0@315',B:'0@270'},s:'EA EC DA DC OA OC BA BC',a:[['AEC','40°',22],['ADC','a',20],['AOC','c',16],['ABC','b',14]]}});
+ fig:{c:[[120,90,68]],p:{O:[120,90],E:'0@120',D:'0@60',A:'0@230',C:'0@310',B:'0@270'},s:'EA EC DA DC OA OC BA BC',a:[['AEC','40°',22],['ADC','a',20],['AOC','c',16],['ABC','b',14]]}});
 BQ({m:7,L:2,t:'T',f:'mcq',ref:'Level II · Teacher Task · Q9 (p.158)',
  q:'Quadrilateral ABCD is drawn round a circle with centre O. If ∠AOB = 110°, then ∠COD =',
  o:['80°','70°','60°','65°'],a:1,

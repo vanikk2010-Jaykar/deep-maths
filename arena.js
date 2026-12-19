@@ -46,8 +46,9 @@ const retry=k=>{ST.think=ST.think||{};ST.think[q.id]={ty:thinkType(k),t:Date.now
  if(q.f=='int'&&TK.ro){const n=$('#n'+q.id,el),vals=TK.ro.slice().sort((a,b)=>a-b);n.insertAdjacentHTML('afterend',`<div class="tk-ro">${vals.map(v=>`<label class="opt" style="display:block"><input type="radio" name="r${q.id}" value="${v}"> ${v}</label>`).join('')}</div>`);n.remove()}
  if(q.f=='mcq'||q.f=='ar'){const c=$(`input[name=r${q.id}]:checked`,el);if(c){c.checked=false;c.closest('label').classList.add('tried')}}
  const fo=$(`input[name=r${q.id}]`,el)||$('#n'+q.id,el);fo&&fo.focus({preventScroll:true});el.scrollIntoView({block:'nearest',behavior:'smooth'})};
-const no=(m,real)=>{if(real&&TK&&!tkUsed&&wrong==0){tkUsed=true;wrong++;fb.className='fb no';fb.innerHTML='🤔 Not quite.';thinkRun($('[data-tk]',el),TK,retry);miss();return}
-fb.className='fb no';wrong++;const nudge=wrong==1?q.h1:wrong==2?q.h2:'';fb.innerHTML=m+(nudge?`<div class="nudge">💡 <b>A nudge:</b> ${fm(nudge)}</div>`:'');miss()};
+const wi=()=>typeof wrongIdeaHTML=='function'?wrongIdeaHTML(q,el):'';
+const no=(m,real)=>{if(real&&TK&&!tkUsed&&wrong==0){tkUsed=true;wrong++;fb.className='fb no';fb.innerHTML='🤔 Not quite.'+wi();thinkRun($('[data-tk]',el),TK,retry);miss();return}
+fb.className='fb no';wrong++;const nudge=wrong==1?q.h1:wrong==2?q.h2:'';fb.innerHTML=m+wi()+(nudge?`<div class="nudge">💡 <b>A nudge:</b> ${fm(nudge)}</div>`:'');miss()};
 el.addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;
 if(a=='th'){const T=thoughts(q);if(th>=T.length)return;const t=T[th++];hints=th<=1?0:th==2?1:2;
 hs.insertAdjacentHTML('beforeend',`<div class="hint th"><b>${t[0]}</b> ${t[1]}</div>`);if(typeof qbThought=='function')qbThought(el,q,t);if(th>=T.length){e.target.disabled=true;e.target.textContent='✔ That was the whole thought process';if(typeof solUnlock=='function')solUnlock(el,q)}else e.target.textContent='🧠 Reveal next thought ('+th+'/'+T.length+') →'}
